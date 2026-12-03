@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Tutorial 11 – Non-regular Languages, DFA Minimization, CFGs, CNF</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@700&family=Patrick+Hand&display=swap" rel="stylesheet">
+<style>
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
+--bg:#e9e4d6;--paper:#fffef6;--rule:#cfe3f5;--ink:#1d2b6b;--margin:#e0556b;--okbg:#e6f8ee;--lg:#1f6fd1;--lf:#d9730d;--lc:#168a4a;--why:#e3f0ff;--notebg:#ffe3e3;--notebd:#d04040;--tipbg:#e3efff;--tipbd:#3a6fd0;
+--p1:#e0556b;--p2:#2f7de1;--p3:#14a07d;--p4:#e59a0b;--p5:#8b5cf6}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#15151f;--paper:#22232f;--rule:#33384f;--ink:#e6e8ff;--margin:#ff7b90;--okbg:#133a2a;--lg:#6fb1ff;--lf:#ffb066;--lc:#59d98e;--why:#1d3350;--notebg:#4a1f1f;--notebd:#ff8a8a;--tipbg:#1c2f52;--tipbd:#7fb0ff}}
+:root[data-theme="dark"]{--bg:#15151f;--paper:#22232f;--rule:#33384f;--ink:#e6e8ff;--margin:#ff7b90;--okbg:#133a2a;--lg:#6fb1ff;--lf:#ffb066;--lc:#59d98e;--why:#1d3350;--notebg:#4a1f1f;--notebd:#ff8a8a;--tipbg:#1c2f52;--tipbd:#7fb0ff}
+html{scroll-padding-top:12px}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:20px/32px "Patrick Hand","Comic Sans MS",cursive,sans-serif}
+main{max-width:880px;margin:0 auto;padding:14px 12px 40px}
+h1,h2{font-family:Caveat,"Patrick Hand",cursive;font-weight:700;margin:0}
+h1{text-align:center;color:var(--margin);font-size:2.4rem;line-height:1.15}
+.sub{text-align:center;font-size:17px;line-height:26px;margin:4px 0 10px}
+nav{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;border:2px dashed var(--margin);border-radius:14px;padding:8px;margin-bottom:8px;background:var(--paper)}
+nav a{color:var(--ink);text-decoration:none;border:1px solid var(--margin);border-radius:999px;padding:0 12px;font-size:17px;line-height:28px}
+nav a:hover{background:var(--rule)}
+.q{color:var(--ink);margin:26px 0;padding:10px 14px 12px 54px;border-left:6px double var(--pen);border-radius:6px;box-shadow:0 3px 10px rgba(0,0,0,.18);break-inside:avoid;page-break-inside:avoid;
+background:linear-gradient(to right,transparent 40px,var(--margin) 40px,var(--margin) 42px,transparent 42px),repeating-linear-gradient(var(--paper) 0 31px,var(--rule) 31px 32px)}
+h2{font-size:2rem;line-height:40px;color:var(--pen);text-decoration:underline wavy var(--pen);text-underline-offset:6px;text-decoration-thickness:1.5px}
+.q p{margin:4px 0}
+.qt{background:color-mix(in srgb,var(--pen) 16%,var(--paper));border-left:4px solid var(--pen);padding:4px 10px;border-radius:4px;font-weight:bold}
+b.l{display:inline-block;min-width:5.2em;font-size:.82em;text-transform:uppercase;letter-spacing:.04em;color:var(--pen)}
+b.lg{color:var(--lg)}b.lf{color:var(--lf)}b.lc{color:var(--lc)}
+.why{background:var(--why);border-radius:6px;padding:2px 10px}
+.sol{color:var(--pen);font-weight:bold;font-size:1.1em;margin-top:8px}
+ol{list-style:none;margin:0;padding:0;counter-reset:s}
+li{counter-increment:s;border-left:4px dashed var(--pen);padding:2px 10px;margin:6px 0;background:color-mix(in srgb,var(--paper) 85%,transparent)}
+li::before{content:"Step " counter(s) ": ";font-weight:bold;color:var(--pen)}
+.ans,.note,.tip,.mist{border-radius:10px;padding:4px 12px;margin:10px 0;line-height:28px}
+.ans{background:var(--okbg);border:3px solid #168a4a;box-shadow:3px 3px 0 #168a4a;font-weight:bold}
+.mist{background:#fff3b0;color:#4a3b00}
+.note{background:var(--notebg);border:2px solid var(--notebd)}
+.tip{background:var(--tipbg);border:2px solid var(--tipbd)}
+pre.board{background:#1e4a38;color:#f4f1de;border:6px solid #8b6b3d;border-radius:8px;padding:10px 14px;overflow-x:auto;font:17px/1.4 "Patrick Hand",monospace;margin:8px 0}
+.board i{color:#ffe08a;font-style:normal}.board u{color:#8fd3ff;text-decoration:none}
+.wide{overflow-x:auto}
+table{border-collapse:collapse;width:100%}
+th,td{border:1px solid var(--rule);padding:2px 8px;text-align:left;vertical-align:top;background:var(--paper);line-height:26px}
+th{border-bottom:2px solid var(--pen)}
+ol.sub{margin:2px 0 4px 6px;counter-reset:t}ol.sub>li{counter-increment:t;border-left:3px dotted var(--pen);margin:2px 0;padding:0 8px}ol.sub>li::before{content:none}
+@media print{body{background:#fff}nav{display:none}}
+@media (max-width:520px){body{font-size:18px}.q{padding-left:46px}}
+</style>
+</head>
+<body>
+<main>
+<h1>Tutorial 11 – Non-regular Languages, DFA Minimization, CFGs, CNF</h1>
+<p class="sub">Question → Given → Formula → Why → Solution → Diagram → Check → Answer</p>
+<nav><a href="#q1a">Q1</a><a href="#q2a">Q2</a><a href="#q3a">Q3</a><a href="#q4a">Q4</a><a href="#q5">Q5</a><a href="#q6a">Q6</a><a href="#q7">Q7</a><a href="#q8a">Q8</a><a href="#sum">Summary</a></nav>
+<p class="sub">COMP202 · δ = transition function; Σ = alphabet; ε = empty string; ∎ = proved.</p>
+<section class="q" id="q1a" style="--pen:var(--p1)">
+<h2>Q1(a) L₁ = {0ⁿ1ⁿ | n ≥ 0}</h2>
+<p class="qt">Use the pumping lemma to show that the following languages are not regular: (a) L1 = {0ⁿ1ⁿ | n ≥ 0}.</p>
+<p><b class="l">Type</b> non-regularity, pumping lemma, contradiction (pump up)</p>
+<p><b class="l lg">Given</b> p = pumping length; |w| = length of w; yⁱ = y written i times. L₁ = n zeros then n ones.</p>
+<p><b class="l lf">Formula</b> Pumping lemma: if L is regular there is p ≥ 1 such that every s ∈ L with |s| ≥ p can be written s = xyz with |y| ≥ 1, |xy| ≤ p and xyⁱz ∈ L for all i ≥ 0.</p>
+<p class="why"><b class="l">Why</b> a DFA with p states must repeat a state on a long string, so the loop part y can be repeated or deleted.</p>
+<p class="sol">Solution:</p>
+<ol><li>Assume L₁ regular with pumping length p.</li><li>Choose s = 0ᵖ1ᵖ ∈ L₁, |s| = 2p ≥ p.</li><li>s = xyz, |xy| ≤ p, so x, y lie in the 0’s: y = 0ᵏ, k ≥ 1.</li><li>Pump i = 2: xy²z = 0ᵖ⁺ᵏ1ᵖ.</li><li>It has p + k zeros but p ones; p + k ≠ p since k ≥ 1, so xy²z ∉ L₁. Contradiction.</li></ol>
+<p><b class="l lc">Check</b> p = 3: s = 000111, y = 0 gives 0000111 (4 zeros, 3 ones) ∉ L₁ ✓.</p>
+<div class="mist"><b>Common mistake:</b> choosing the split yourself. The lemma lets the opponent pick x, y, z, so show every legal split fails.</div>
+<div class="ans"><b>Proved – L₁ is not regular. ∎</b></div>
+</section>
+<section class="q" id="q1b" style="--pen:var(--p2)">
+<h2>Q1(b) L₂ = {aˡbᵐcⁿ | l + m ≤ n}</h2>
+<p class="qt">Use the pumping lemma to show that the following languages are not regular: (b) L2 = {aˡbᵐcⁿ | l + m ≤ n}.</p>
+<p><b class="l">Type</b> non-regularity, pumping lemma (pump UP)</p>
+<p><b class="l lg">Given</b> p = pumping length; |w| = length of w; yⁱ = y written i times. l, m, n = counts of a, b, c.</p>
+<p><b class="l lf">Formula</b> Pumping lemma: if L is regular there is p ≥ 1 such that every s ∈ L with |s| ≥ p can be written s = xyz with |y| ≥ 1, |xy| ≤ p and xyⁱz ∈ L for all i ≥ 0.</p>
+<p class="why"><b class="l">Why</b> a DFA with p states must repeat a state on a long string, so the loop part y can be repeated or deleted.</p>
+<p class="sol">Solution:</p>
+<ol><li>Assume regular with pumping length p.</li><li>Choose s = aᵖbᵖc²ᵖ: l + m = 2p ≤ n = 2p, so s ∈ L₂.</li><li>|xy| ≤ p ⇒ y = aᵏ, k ≥ 1.</li><li>i = 2: xy²z = aᵖ⁺ᵏbᵖc²ᵖ, so l + m = 2p + k.</li><li>2p + k > 2p = n, so xy²z ∉ L₂. Contradiction.</li></ol>
+<p><b class="l lc">Check</b> p = 2: aabbcccc, y = a gives aaabbcccc: l + m = 5 > 4 ✓.</p>
+<div class="tip"><b>Exam tip:</b> pumping DOWN (i = 0) fails here: l + m drops to 2p − k ≤ n, which stays in L₂.</div>
+<div class="ans"><b>Proved – L₂ is not regular. ∎</b></div>
+</section>
+<section class="q" id="q1c" style="--pen:var(--p3)">
+<h2>Q1(c) Equal number of 0’s and 1’s</h2>
+<p class="qt">Use the pumping lemma to show that the following languages are not regular: (c) L3 = {w ∈ {0, 1}* | no. of 0’s in w = no. of 1’s in w}.</p>
+<p><b class="l">Type</b> non-regularity, pumping lemma (or closure)</p>
+<p><b class="l lg">Given</b> p = pumping length; |w| = length of w; yⁱ = y written i times. {0,1}* = all strings over 0, 1.</p>
+<p><b class="l lf">Formula</b> Pumping lemma: if L is regular there is p ≥ 1 such that every s ∈ L with |s| ≥ p can be written s = xyz with |y| ≥ 1, |xy| ≤ p and xyⁱz ∈ L for all i ≥ 0. Closure: regular languages are closed under intersection.</p>
+<p class="why"><b class="l">Why</b> a DFA with p states must repeat a state on a long string, so the loop part y can be repeated or deleted.</p>
+<p class="sol">Solution:</p>
+<ol><li>Assume regular with pumping length p.</li><li>Choose s = 0ᵖ1ᵖ ∈ L₃, |s| = 2p ≥ p.</li><li>|xy| ≤ p ⇒ y = 0ᵏ, k ≥ 1.</li><li>xy²z = 0ᵖ⁺ᵏ1ᵖ has p + k zeros, p ones: unequal, so ∉ L₃. Contradiction.</li><li>Second method: L₃ ∩ 0*1* = {0ⁿ1ⁿ}; this is non-regular by (a), but an intersection of regular languages is regular.<ol class="sub"><li>So L₃ is not regular.</li></ol></li></ol>
+<p><b class="l lc">Check</b> p = 2: 0011 with y = 0 gives 00011 (3 zeros, 2 ones) ∉ L₃ ✓.</p>
+<div class="ans"><b>Proved – L₃ is not regular. ∎</b></div>
+</section>
+<section class="q" id="q1d" style="--pen:var(--p4)">
+<h2>Q1(d) Prime lengths</h2>
+<p class="qt">Use the pumping lemma to show that the following languages are not regular: (d) L4 = {0ᵖ | p is a prime}.</p>
+<p><b class="l">Type</b> non-regularity, pumping lemma, pump with a cleverly chosen i</p>
+<p><b class="l lg">Given</b> p = pumping length; |w| = length of w; yⁱ = y written i times. The pumping length is called n here so it does not clash with the prime p. q = a prime ≥ n.</p>
+<p><b class="l lf">Formula</b> Pumping lemma: if L is regular there is p ≥ 1 such that every s ∈ L with |s| ≥ p can be written s = xyz with |y| ≥ 1, |xy| ≤ p and xyⁱz ∈ L for all i ≥ 0.</p>
+<p class="why"><b class="l">Why</b> a DFA with p states must repeat a state on a long string, so the loop part y can be repeated or deleted. Here the length becomes a product, hence composite.</p>
+<p class="sol">Solution:</p>
+<ol><li>Assume regular with pumping length n.</li><li>Choose a prime q ≥ n (infinitely many primes exist). s = 0^q ∈ L₄.</li><li>s = xyz, |y| = k ≥ 1, so |x| + |z| = q − k.</li><li>Pump with i = q + 1:<ol class="sub"><li>x and z together have |x| + |z| = q − k.</li><li>yⁱ has length (q + 1) × k.</li><li>Total |xyⁱz| = (q − k) + (q + 1)k.</li><li>Expand: q − k + qk + k = q + qk = q(1 + k).</li></ol></li><li>q ≥ 2 and 1 + k ≥ 2, so q(1 + k) is composite and 0^(q(1+k)) ∉ L₄. Contradiction.</li></ol>
+<p><b class="l lc">Check</b> q = 5, k = 2: (5 − 2) + 6 × 2 = 15 = 5 × 3, composite ✓.</p>
+<div class="ans"><b>Proved – L₄ is not regular. ∎</b></div>
+</section>
+<section class="q" id="q1e" style="--pen:var(--p5)">
+<h2>Q1(e) L₅ = {www | w ∈ {a,b}*}</h2>
+<p class="qt">Use the pumping lemma to show that the following languages are not regular: (e) L5 = {www | w ∈ {a, b}*}.</p>
+<p><b class="l">Type</b> non-regularity, pumping lemma, structural argument</p>
+<p><b class="l lg">Given</b> p = pumping length; |w| = length of w; yⁱ = y written i times. www = a string w written three times.</p>
+<p><b class="l lf">Formula</b> Pumping lemma: if L is regular there is p ≥ 1 such that every s ∈ L with |s| ≥ p can be written s = xyz with |y| ≥ 1, |xy| ≤ p and xyⁱz ∈ L for all i ≥ 0.</p>
+<p class="why"><b class="l">Why</b> a DFA with p states must repeat a state on a long string, so the loop part y can be repeated or deleted.</p>
+<p class="sol">Solution:</p>
+<ol><li>Assume regular with pumping length p.</li><li>Choose s = (aᵖb)³ = aᵖb aᵖb aᵖb ∈ L₅, |s| = 3p + 3 ≥ p.</li><li>|xy| ≤ p ⇒ y = aᵏ (k ≥ 1) in the first block of a’s.</li><li>i = 2: t = aᵖ⁺ᵏb aᵖb aᵖb (still three b’s).</li><li>Suppose t = uuu for some u:<ol class="sub"><li>t has exactly three b’s, so each u has exactly one b.</li><li>t ends in b, so u ends in b.</li><li>So u = aʲb for some j ≥ 0 and t = aʲb aʲb aʲb.</li></ol></li><li>Compare with t = aᵖ⁺ᵏb aᵖb aᵖb:<ol class="sub"><li>First block of a’s: j = p + k.</li><li>Second block of a’s: j = p.</li><li>So p + k = p, k = 0, which contradicts k ≥ 1.<ol class="sub"><li>Hence t ∉ L₅.</li></ol></li></ol></li></ol>
+<p><b class="l lc">Check</b> p = 2: s = aabaabaab, y = a gives aaabaabaab: blocks a³, a², a² differ, so not uuu ✓.</p>
+<div class="ans"><b>Proved – L₅ is not regular. ∎</b></div>
+</section>
+<section class="q" id="q2a" style="--pen:var(--p1)">
+<h2>Q2(a) DFA_1</h2>
+<div class="note"><b>Notes:</b> the figure is read from the paper and the table below matches it edge by edge. The paper does not spell out “the procedure described in the class”; I use partition refinement.</div>
+<p class="qt">Using the procedure described in the class, determine the number of states in the minimal DFA corresponding to each of the following DFA: DFA 1 (figure in the paper).</p>
+<p><b class="l">Type</b> DFA minimization (partition refinement)</p>
+<p><b class="l lg">Given</b> 6 states q1…q6, start q1, F = {q2, q3, q6} (* = accepting).<br><table><tr><th>state</th><th>a</th><th>b</th></tr><tr><td>→ q1</td><td>q2</td><td>q3</td></tr><tr><td>* q2</td><td>q4</td><td>q5</td></tr><tr><td>* q3</td><td>q5</td><td>q4</td></tr><tr><td>q4</td><td>q6</td><td>q6</td></tr><tr><td>q5</td><td>q6</td><td>q6</td></tr><tr><td>* q6</td><td>q6</td><td>q6</td></tr></table></p>
+<p><b class="l lf">Formula</b> Partition refinement: states p, q stay in one block while no string separates them (δ*(p,w) ∈ F ⇔ δ*(q,w) ∈ F). Steps: drop unreachable states; P₀ = {accepting}|{non-accepting}; split a block when its states go to different blocks; repeat. Blocks = states of the minimal DFA.</p>
+<p class="why"><b class="l">Why</b> two states are merged only if no string can tell them apart.</p>
+<p class="sol">Solution:</p>
+<ol><li>Reachable: q1 → q2, q3 → q4, q5 → q6, so all 6.</li><li>P₀ = {q2,q3,q6} | {q1,q4,q5}.</li><li>Round 1, look at the targets of every state:<ol class="sub"><li>q2 → (q4,q5) and q3 → (q5,q4): both non-accepting.</li><li>q6 → (q6,q6): both accepting, so q6 splits off.</li><li>In {q1,q4,q5}: q1 → (q2,q3), q4 → (q6,q6), q5 → (q6,q6): all accepting, no split.</li><li>P₁ = {q2,q3} | {q6} | {q1,q4,q5}.</li></ol></li><li>Round 2:<ol class="sub"><li>q1 → (q2,q3): both inside block {q2,q3}.</li><li>q4 → (q6,q6) and q5 → (q6,q6): both inside block {q6}.</li><li>These differ, so q1 splits from {q4,q5}.</li><li>P₂ = {q1} | {q2,q3} | {q4,q5} | {q6}.</li></ol></li><li>Round 3:<ol class="sub"><li>q2 → (q4,q5) and q3 → (q5,q4): all inside {q4,q5}.</li><li>q4, q5 → (q6,q6): inside {q6}.</li><li>No block splits: stop with 4 blocks.</li></ol></li></ol>
+<p class="sol">Diagram:</p>
+<div style="background:#1e4a38;color:#f4f1de;border:6px solid #8b6b3d;border-radius:8px;padding:8px 12px;margin:8px 0;overflow-x:auto"><i style="color:#ffe08a;font-style:normal">Diagram</i><div style="color:#ffe08a;font-size:19px;margin-top:6px">Original DFA_1</div><svg viewBox="0 0 560 230" style="width:100%;max-width:560px;height:auto;display:block;margin:4px auto" xmlns="http://www.w3.org/2000/svg" font-family="'Patrick Hand',sans-serif" role="img"><defs><marker id="mf4f1de" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#f4f1de"/></marker><marker id="mff9eb5" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#ff9eb5"/></marker><marker id="mffe08a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#ffe08a"/></marker><marker id="m8fd3ff" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#8fd3ff"/></marker></defs><path d="M88.1 104.4 Q130.0 80.0 169.3 57.1" fill="none" stroke="#8fd3ff" stroke-width="2" marker-end="url(#m8fd3ff)"/><text x="134.9" y="94.9" text-anchor="middle" font-size="17" fill="#8fd3ff" stroke="#1e4a38" stroke-width="3" paint-order="stroke">a</text><path d="M88.1 125.6 Q130.0 150.0 169.3 172.9" fill="none" stroke="#ff9eb5" stroke-width="2" marker-end="url(#mff9eb5)"/><text x="123.8" y="164.1" text-anchor="middle" font-size="17" fill="#ff9eb5" stroke="#1e4a38" stroke-width="3" paint-order="stroke">b</text><path d="M211.0 45.0 Q260.0 45.0 306.0 45.0" fill="none" stroke="#8fd3ff" stroke-width="2" marker-end="url(#m8fd3ff)"/><text x="259.2" y="61.0" text-anchor="middle" font-size="17" fill="#8fd3ff" stroke="#1e4a38" stroke-width="3" paint-order="stroke">a</text><path d="M204.8 59.8 Q260.0 115.0 313.0 168.0" fill="none" stroke="#ff9eb5" stroke-width="2" marker-end="url(#mff9eb5)"/><text x="230.0" y="105.5" text-anchor="middle" font-size="17" fill="#ff9eb5" stroke="#1e4a38" stroke-width="3" paint-order="stroke">b</text><path d="M211.0 185.0 Q260.0 185.0 306.0 185.0" fill="none" stroke="#8fd3ff" stroke-width="2" marker-end="url(#m8fd3ff)"/><text x="259.2" y="201.0" text-anchor="middle" font-size="17" fill="#8fd3ff" stroke="#1e4a38" stroke-width="3" paint-order="stroke">a</text><path d="M204.8 170.2 Q260.0 115.0 313.0 62.0" fill="none" stroke="#ff9eb5" stroke-width="2" marker-end="url(#mff9eb5)"/><text x="245.5" y="150.0" text-anchor="middle" font-size="17" fill="#ff9eb5" stroke="#1e4a38" stroke-width="3" paint-order="stroke">b</text><path d="M348.8 54.4 Q400.0 80.0 448.5 104.3" fill="none" stroke="#ffe08a" stroke-width="2" marker-end="url(#mffe08a)"/><text x="394.4" y="94.5" text-anchor="middle" font-size="17" fill="#ffe08a" stroke="#1e4a38" stroke-width="3" paint-order="stroke">a,b</text><path d="M348.8 175.6 Q400.0 150.0 448.5 125.7" fill="none" stroke="#ffe08a" stroke-width="2" marker-end="url(#mffe08a)"/><text x="404.2" y="165.2" text-anchor="middle" font-size="17" fill="#ffe08a" stroke="#1e4a38" stroke-width="3" paint-order="stroke">a,b</text><path d="M459 96 C436 56 504 56 481 96" fill="none" stroke="#ffe08a" stroke-width="2" marker-end="url(#mffe08a)"/><text x="470" y="64" text-anchor="middle" font-size="17" fill="#ffe08a" stroke="#1e4a38" stroke-width="3" paint-order="stroke">a,b</text><circle cx="70" cy="115" r="21" fill="#1e4a38" stroke="#f4f1de" stroke-width="2"/><text x="70" y="120" text-anchor="middle" font-size="15" fill="#f4f1de">q1</text><circle cx="190" cy="45" r="21" fill="#1e4a38" stroke="#f4f1de" stroke-width="2"/><circle cx="190" cy="45" r="16" fill="none" stroke="#8ef0a8" stroke-width="2"/><text x="190" y="50" text-anchor="middle" font-size="15" fill="#f4f1de">q2</text><circle cx="190" cy="185" r="21" fill="#1e4a38" stroke="#f4f1de" stroke-width="2"/><circle cx="190" cy="185" r="16" fill="none" stroke="#8ef0a8" stroke-width="2"/><text x="190" y="190" text-anchor="middle" font-size="15" fill="#f4f1de">q3</text><circle cx="330" cy="45" r="21" fill="#1e4a38" stroke="#f4f1de" stroke-width="2"/><text x="330" y="50" text-anchor="middle" font-size="15" fill="#f4f1de">q4</text><circle cx="330" cy="185" r="21" fill="#1e4a38" stroke="#f4f1de" stroke-width="2"/><text x="330" y="190" text-anchor="middle" font-size="15" fill="#f4f1de">q5</text><circle cx="470" cy="115" r="21" fill="#1e4a38" stroke="#f4f1de" stroke-width="2"/><circle cx="470" cy="115" r="16" fill="none" stroke="#8ef0a8" stroke-width="2"/><text x="470" y="120" text-anchor="middle" font-size="15" fill="#f4f1de">q6</text><path d="M11 115 L47 115" stroke="#ffe08a" stroke-width="2" marker-end="url(#mffe08a)"/></svg><div style="color:#ffe08a;font-size:19px;margin-top:6px">Minimal DFA_1 (4 states)</div><svg viewBox="0 0 560 200" style="width:100%;max-width:560px;height:auto;display:block;margin:4px auto" xmlns="http://www.w3.org/2000/svg" font-family="'Patrick Hand',sans-serif" role="img"><defs><marker id="mf4f1de" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#f4f1de"/></marker><marker id="mff9eb5" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#ff9eb5"/></marker><marker id="mffe08a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#ffe08a"/></marker><marker id="m8fd3ff" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#8fd3ff"/></marker></defs><path d="M85.0 110.0 Q130.0 110.0 163.0 110.0" fill="none" stroke="#ffe08a" stroke-width="2" marker-end="url(#mffe08a)"/><text x="127.0" y="126.0" text-anchor="middle" font-size="17" fill="#ffe08a" stroke="#1e4a38" stroke-width="3" paint-order="stroke">a,b</text><path d="M234.0 110.0 Q275.0 110.0 313.0 110.0" fill="none" stroke="#ffe08a" stroke-width="2" marker-end="url(#mffe08a)"/><text x="274.2" y="126.0" text-anchor="middle" font-size="17" fill="#ffe08a" stroke="#1e4a38" stroke-width="3" paint-order="stroke">a,b</text><path d="M384.0 110.0 Q420.0 110.0 462.0 110.0" fill="none" stroke="#ffe08a" stroke-width="2" marker-end="url(#mffe08a)"/><text x="421.5" y="126.0" text-anchor="middle" font-size="17" fill="#ffe08a" stroke="#1e4a38" stroke-width="3" paint-order="stroke">a,b</text><path d="M479 87 C456 47 524 47 501 87" fill="none" stroke="#ffe08a" stroke-width="2" marker-end="url(#mffe08a)"/><text x="490" y="55" text-anchor="middle" font-size="17" fill="#ffe08a" stroke="#1e4a38" stroke-width="3" paint-order="stroke">a,b</text><circle cx="60" cy="110" r="25" fill="#1e4a38" stroke="#f4f1de" stroke-width="2"/><text x="60" y="115" text-anchor="middle" font-size="15" fill="#f4f1de">q1</text><circle cx="200" cy="110" r="34" fill="#1e4a38" stroke="#f4f1de" stroke-width="2"/><circle cx="200" cy="110" r="29" fill="none" stroke="#8ef0a8" stroke-width="2"/><text x="200" y="115" text-anchor="middle" font-size="12" fill="#f4f1de">q2,q3</text><circle cx="350" cy="110" r="34" fill="#1e4a38" stroke="#f4f1de" stroke-width="2"/><text x="350" y="115" text-anchor="middle" font-size="12" fill="#f4f1de">q4,q5</text><circle cx="490" cy="110" r="25" fill="#1e4a38" stroke="#f4f1de" stroke-width="2"/><circle cx="490" cy="110" r="20" fill="none" stroke="#8ef0a8" stroke-width="2"/><text x="490" y="115" text-anchor="middle" font-size="15" fill="#f4f1de">q6</text><path d="M-3 110 L33 110" stroke="#ffe08a" stroke-width="2" marker-end="url(#mffe08a)"/></svg><div style="font-size:15px;line-height:22px;color:#f4f1de">Double ring = accepting. Chalk colours: <span style="color:#8fd3ff">a / 0</span>, <span style="color:#ff9eb5">b / 1</span>, <span style="color:#ffe08a">both symbols</span>. Arrow from the left = start.</div></div>
+<p><b class="l lc">Check</b> Language: strings of length 1 or ≥ 3. Lengths 0, 1, 2, ≥ 3 act differently, so 4 states are needed ✓ (also confirmed by program).</p>
+<div class="ans"><b>Final answer: DFA_1 → 4 states</b></div>
+</section>
+<section class="q" id="q2b" style="--pen:var(--p2)">
+<h2>Q2(b) DFA_2</h2>
+<div class="note"><b>Notes:</b> the figure is read from the paper and the table below matches it edge by edge. I use partition refinement.</div>
+<p class="qt">Using the procedure described in the class, determine the number of states in the minimal DFA corresponding to each of the following DFA: DFA 2 (figure in the paper).</p>
+<p><b class="l">Type</b> DFA minimization (partition refinement)</p>
+<p><b class="l lg">Given</b> 8 states q1…q8, start q1, F = {q1, q2}.<br><table><tr><th>state</th><th>a</th><th>b</th></tr><tr><td>→* q1</td><td>q6</td><td>q4</td></tr><tr><td>* q2</td><td>q7</td><td>q5</td></tr><tr><td>q3</td><td>q2</td><td>q8</td></tr><tr><td>q4</td><td>q1</td><td>q8</td></tr><tr><td>q5</td><td>q2</td><td>q6</td></tr><tr><td>q6</td><td>q3</td><td>q1</td></tr><tr><td>q7</td><td>q5</td><td>q2</td></tr><tr><td>q8</td><td>q4</td><td>q2</td></tr></table></p>
+<p><b class="l lf">Formula</b> Partition refinement: states p, q stay in one block while no string separates them (δ*(p,w) ∈ F ⇔ δ*(q,w) ∈ F). Steps: drop unreachable states; P₀ = {accepting}|{non-accepting}; split a block when its states go to different blocks; repeat. Blocks = states of the minimal DFA.</p>
+<p class="why"><b class="l">Why</b> two states are merged only if no string can tell them apart.</p>
+<p class="sol">Solution:</p>
+<ol><li>Reachable: q1 → q6, q4 → q3, q8 → q2 → q7, q5: all 8.</li><li>P₀ = {q1,q2} | {q3,…,q8}.<ol class="sub"><li>Write F = accepting block, N = other.</li></ol></li><li>Round 1 (F = accepting block, N = other):<ol class="sub"><li>q3 → (q2,q8) = (F,N);<ol class="sub"><li>q4 → (q1,q8) = (F,N);</li><li>q5 → (q2,q6) = (F,N).</li></ol></li><li>q6 → (q3,q1) = (N,F); q7 → (q5,q2) = (N,F); q8 → (q4,q2) = (N,F).</li><li>q1 → (q6,q4) = (N,N); q2 → (q7,q5) = (N,N).</li><li>P₁ = {q1,q2} | X = {q3,q4,q5} | Y = {q6,q7,q8}.</li></ol></li><li>Round 2:<ol class="sub"><li>q1 → (q6,q4) = (Y,X);<ol class="sub"><li>q2 → (q7,q5) = (Y,X).</li></ol></li><li>q3 → (q2,q8), q4 → (q1,q8), q5 → (q2,q6): all (F,Y).</li><li>q6 → (q3,q1), q7 → (q5,q2), q8 → (q4,q2): all (X,F).</li><li>No split: 3 blocks.</li></ol></li></ol>
+<p class="sol">Diagram:</p>
+<div style="background:#1e4a38;color:#f4f1de;border:6px solid #8b6b3d;border-radius:8px;padding:8px 12px;margin:8px 0;overflow-x:auto"><i style="color:#ffe08a;font-style:normal">Diagram</i><div style="color:#ffe08a;font-size:19px;margin-top:6px">Original DFA_2</div><svg viewBox="0 0 600 300" style="width:100%;max-width:600px;height:auto;display:block;margin:4px auto" xmlns="http://www.w3.org/2000/svg" font-family="'Patrick Hand',sans-serif" role="img"><defs><marker id="mf4f1de" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#f4f1de"/></marker><marker id="mff9eb5" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#ff9eb5"/></marker><marker id="mffe08a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#ffe08a"/></marker><marker id="m8fd3ff" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#8fd3ff"/></marker></defs><path d="M80.0 163.5 Q127.9 147.8 155.9 109.4" fill="none" stroke="#8fd3ff" stroke-width="2" marker-end="url(#m8fd3ff)"/><text x="129.4" y="156.0" text-anchor="middle" font-size="17" fill="#8fd3ff" stroke="#1e4a38" stroke-width="3" paint-order="stroke">a</text><path d="M150.0 96.5 Q102.1 112.2 74.1 150.6" fill="none" stroke="#ff9eb5" stroke-width="2" marker-end="url(#mff9eb5)"/><text x="100.6" y="114.0" text-anchor="middle" font-size="17" fill="#ff9eb5" stroke="#1e4a38" stroke-width="3" paint-order="stroke">b</text><path d="M191.0 90.0 Q225.0 90.0 256.0 90.0" fill="none" stroke="#8fd3ff" stroke-width="2" marker-end="url(#m8fd3ff)"/><text x="224.2" y="106.0" text-anchor="middle" font-size="17" fill="#8fd3ff" stroke="#1e4a38" stroke-width="3" paint-order="stroke">a</text><path d="M297.9 101.0 Q345.0 130.0 389.6 157.4" fill="none" stroke="#8fd3ff" stroke-width="2" marker-end="url(#m8fd3ff)"/><text x="338.6" y="144.0" text-anchor="middle" font-size="17" fill="#8fd3ff" stroke="#1e4a38" stroke-width="3" paint-order="stroke">a</text><path d="M280.0 111.0 Q280.0 170.0 280.0 226.0" fill="none" stroke="#ff9eb5" stroke-width="2" marker-end="url(#mff9eb5)"/><text x="269.0" y="174.2" text-anchor="middle" font-size="17" fill="#ff9eb5" stroke="#1e4a38" stroke-width="3" paint-order="stroke">b</text><path d="M72.4 187.0 Q102.1 227.8 147.2 242.5" fill="none" stroke="#ff9eb5" stroke-width="2" marker-end="url(#mff9eb5)"/><text x="99.4" y="235.2" text-anchor="middle" font-size="17" fill="#ff9eb5" stroke="#1e4a38" stroke-width="3" paint-order="stroke">b</text><path d="M157.6 233.0 Q127.9 192.2 82.8 177.5" fill="none" stroke="#8fd3ff" stroke-width="2" marker-end="url(#m8fd3ff)"/><text x="130.6" y="194.8" text-anchor="middle" font-size="17" fill="#8fd3ff" stroke="#1e4a38" stroke-width="3" paint-order="stroke">a</text><path d="M189.5 257.8 Q225.0 272.0 257.7 258.9" fill="none" stroke="#ff9eb5" stroke-width="2" marker-end="url(#mff9eb5)"/><text x="224.3" y="281.2" text-anchor="middle" font-size="17" fill="#ff9eb5" stroke="#1e4a38" stroke-width="3" paint-order="stroke">b</text><path d="M260.5 242.2 Q225.0 228.0 192.3 241.1" fill="none" stroke="#8fd3ff" stroke-width="2" marker-end="url(#m8fd3ff)"/><text x="225.7" y="228.8" text-anchor="middle" font-size="17" fill="#8fd3ff" stroke="#1e4a38" stroke-width="3" paint-order="stroke">a</text><path d="M297.9 239.0 Q345.0 210.0 389.6 182.6" fill="none" stroke="#ff9eb5" stroke-width="2" marker-end="url(#mff9eb5)"/><text x="350.1" y="224.8" text-anchor="middle" font-size="17" fill="#ff9eb5" stroke="#1e4a38" stroke-width="3" paint-order="stroke">b</text><path d="M430.5 165.4 Q481.1 154.0 513.9 117.8" fill="none" stroke="#ff9eb5" stroke-width="2" marker-end="url(#mff9eb5)"/><text x="482.2" y="162.3" text-anchor="middle" font-size="17" fill="#ff9eb5" stroke="#1e4a38" stroke-width="3" paint-order="stroke">b</text><path d="M509.5 104.6 Q458.9 116.0 426.1 152.2" fill="none" stroke="#8fd3ff" stroke-width="2" marker-end="url(#m8fd3ff)"/><text x="457.8" y="117.7" text-anchor="middle" font-size="17" fill="#8fd3ff" stroke="#1e4a38" stroke-width="3" paint-order="stroke">a</text><path d="M512.9 87.9 Q353.3 -25.0 190.3 77.3" fill="none" stroke="#ff9eb5" stroke-width="2" marker-end="url(#mff9eb5)"/><text x="352.8" y="22.8" text-anchor="middle" font-size="17" fill="#ff9eb5" stroke="#1e4a38" stroke-width="3" paint-order="stroke">b</text><path d="M424.1 185.6 Q458.9 224.0 506.6 234.7" fill="none" stroke="#8fd3ff" stroke-width="2" marker-end="url(#m8fd3ff)"/><text x="456.6" y="231.6" text-anchor="middle" font-size="17" fill="#8fd3ff" stroke="#1e4a38" stroke-width="3" paint-order="stroke">a</text><path d="M515.9 224.4 Q481.1 186.0 433.4 175.3" fill="none" stroke="#ff9eb5" stroke-width="2" marker-end="url(#mff9eb5)"/><text x="483.4" y="188.4" text-anchor="middle" font-size="17" fill="#ff9eb5" stroke="#1e4a38" stroke-width="3" paint-order="stroke">b</text><path d="M530.0 219.0 Q530.0 170.0 530.0 124.0" fill="none" stroke="#8fd3ff" stroke-width="2" marker-end="url(#m8fd3ff)"/><text x="541.0" y="175.8" text-anchor="middle" font-size="17" fill="#8fd3ff" stroke="#1e4a38" stroke-width="3" paint-order="stroke">a</text><circle cx="60" cy="170" r="21" fill="#1e4a38" stroke="#f4f1de" stroke-width="2"/><circle cx="60" cy="170" r="16" fill="none" stroke="#8ef0a8" stroke-width="2"/><text x="60" y="175" text-anchor="middle" font-size="15" fill="#f4f1de">q1</text><circle cx="170" cy="90" r="21" fill="#1e4a38" stroke="#f4f1de" stroke-width="2"/><text x="170" y="95" text-anchor="middle" font-size="15" fill="#f4f1de">q6</text><circle cx="280" cy="90" r="21" fill="#1e4a38" stroke="#f4f1de" stroke-width="2"/><text x="280" y="95" text-anchor="middle" font-size="15" fill="#f4f1de">q3</text><circle cx="170" cy="250" r="21" fill="#1e4a38" stroke="#f4f1de" stroke-width="2"/><text x="170" y="255" text-anchor="middle" font-size="15" fill="#f4f1de">q4</text><circle cx="280" cy="250" r="21" fill="#1e4a38" stroke="#f4f1de" stroke-width="2"/><text x="280" y="255" text-anchor="middle" font-size="15" fill="#f4f1de">q8</text><circle cx="410" cy="170" r="21" fill="#1e4a38" stroke="#f4f1de" stroke-width="2"/><circle cx="410" cy="170" r="16" fill="none" stroke="#8ef0a8" stroke-width="2"/><text x="410" y="175" text-anchor="middle" font-size="15" fill="#f4f1de">q2</text><circle cx="530" cy="100" r="21" fill="#1e4a38" stroke="#f4f1de" stroke-width="2"/><text x="530" y="105" text-anchor="middle" font-size="15" fill="#f4f1de">q5</text><circle cx="530" cy="240" r="21" fill="#1e4a38" stroke="#f4f1de" stroke-width="2"/><text x="530" y="245" text-anchor="middle" font-size="15" fill="#f4f1de">q7</text><path d="M1 170 L37 170" stroke="#ffe08a" stroke-width="2" marker-end="url(#mffe08a)"/></svg><div style="color:#ffe08a;font-size:19px;margin-top:6px">Minimal DFA_2 (3 states)</div><svg viewBox="0 0 520 300" style="width:100%;max-width:520px;height:auto;display:block;margin:4px auto" xmlns="http://www.w3.org/2000/svg" font-family="'Patrick Hand',sans-serif" role="img"><defs><marker id="mf4f1de" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#f4f1de"/></marker><marker id="mff9eb5" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#ff9eb5"/></marker><marker id="mffe08a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#ffe08a"/></marker><marker id="m8fd3ff" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#8fd3ff"/></marker></defs><path d="M123.5 215.9 Q260.0 240.0 393.6 216.4" fill="none" stroke="#8fd3ff" stroke-width="2" marker-end="url(#m8fd3ff)"/><text x="259.3" y="244.1" text-anchor="middle" font-size="17" fill="#8fd3ff" stroke="#1e4a38" stroke-width="3" paint-order="stroke">a</text><path d="M396.5 204.1 Q260.0 180.0 126.4 203.6" fill="none" stroke="#ff9eb5" stroke-width="2" marker-end="url(#mff9eb5)"/><text x="260.7" y="185.9" text-anchor="middle" font-size="17" fill="#ff9eb5" stroke="#1e4a38" stroke-width="3" paint-order="stroke">b</text><path d="M411.1 181.7 Q364.8 112.5 293.1 76.6" fill="none" stroke="#8fd3ff" stroke-width="2" marker-end="url(#m8fd3ff)"/><text x="365.8" y="117.6" text-anchor="middle" font-size="17" fill="#8fd3ff" stroke="#1e4a38" stroke-width="3" paint-order="stroke">a</text><path d="M278.9 88.3 Q325.2 157.5 396.9 193.4" fill="none" stroke="#ff9eb5" stroke-width="2" marker-end="url(#mff9eb5)"/><text x="324.2" y="162.4" text-anchor="middle" font-size="17" fill="#ff9eb5" stroke="#1e4a38" stroke-width="3" paint-order="stroke">b</text><path d="M229.6 75.2 Q155.2 112.5 110.6 179.2" fill="none" stroke="#8fd3ff" stroke-width="2" marker-end="url(#m8fd3ff)"/><text x="155.3" y="116.6" text-anchor="middle" font-size="17" fill="#8fd3ff" stroke="#1e4a38" stroke-width="3" paint-order="stroke">a</text><path d="M120.4 194.8 Q194.8 157.5 239.4 90.8" fill="none" stroke="#ff9eb5" stroke-width="2" marker-end="url(#mff9eb5)"/><text x="194.7" y="163.4" text-anchor="middle" font-size="17" fill="#ff9eb5" stroke="#1e4a38" stroke-width="3" paint-order="stroke">b</text><circle cx="90" cy="210" r="34" fill="#1e4a38" stroke="#f4f1de" stroke-width="2"/><circle cx="90" cy="210" r="29" fill="none" stroke="#8ef0a8" stroke-width="2"/><text x="90" y="215" text-anchor="middle" font-size="12" fill="#f4f1de">q1,q2</text><circle cx="430" cy="210" r="34" fill="#1e4a38" stroke="#f4f1de" stroke-width="2"/><text x="430" y="215" text-anchor="middle" font-size="11" fill="#f4f1de">q6,q7,q8</text><circle cx="260" cy="60" r="34" fill="#1e4a38" stroke="#f4f1de" stroke-width="2"/><text x="260" y="65" text-anchor="middle" font-size="11" fill="#f4f1de">q3,q4,q5</text><path d="M18 210 L54 210" stroke="#ffe08a" stroke-width="2" marker-end="url(#mffe08a)"/></svg><div style="font-size:15px;line-height:22px;color:#f4f1de">Double ring = accepting. Chalk colours: <span style="color:#8fd3ff">a / 0</span>, <span style="color:#ff9eb5">b / 1</span>, <span style="color:#ffe08a">both symbols</span>. Arrow from the left = start.</div></div>
+<p><b class="l lc">Check</b> Reading F = 0, Y = 1, X = 2: a adds 1 and b subtracts 1 (mod 3), so the language is #a − #b ≡ 0 (mod 3), which needs exactly 3 states ✓ (program also agrees).</p>
+<div class="ans"><b>Final answer: DFA_2 → 3 states</b></div>
+</section>
+<section class="q" id="q2c" style="--pen:var(--p3)">
+<h2>Q2(c) DFA_3</h2>
+<div class="note"><b>Notes:</b> two arrows in the paper’s figure have no label: q2 → q3 and q3 → q6. The machine is deterministic, so they must be q2 –0→ q3 (q2 already has 1 → q6) and q3 –1→ q6 (q3 already has the 0 loop).</div>
+<p class="qt">Using the procedure described in the class, determine the number of states in the minimal DFA corresponding to each of the following DFA: DFA 3 (figure in the paper).</p>
+<p><b class="l">Type</b> DFA minimization (partition refinement)</p>
+<p><b class="l lg">Given</b> 6 states q1…q6, start q1, F = {q2, q3, q5}.<br><table><tr><th>state</th><th>0</th><th>1</th></tr><tr><td>→ q1</td><td>q4</td><td>q2</td></tr><tr><td>* q2</td><td>q3</td><td>q6</td></tr><tr><td>* q3</td><td>q3</td><td>q6</td></tr><tr><td>q4</td><td>q1</td><td>q5</td></tr><tr><td>* q5</td><td>q3</td><td>q6</td></tr><tr><td>q6</td><td>q6</td><td>q6</td></tr></table></p>
+<p><b class="l lf">Formula</b> Partition refinement: states p, q stay in one block while no string separates them (δ*(p,w) ∈ F ⇔ δ*(q,w) ∈ F). Steps: drop unreachable states; P₀ = {accepting}|{non-accepting}; split a block when its states go to different blocks; repeat. Blocks = states of the minimal DFA.</p>
+<p class="why"><b class="l">Why</b> two states are merged only if no string can tell them apart.</p>
+<p class="sol">Solution:</p>
+<ol><li>Reachable: q1 → q4, q2 → q1, q5, q3, q6: all 6.</li><li>P₀ = {q2,q3,q5} | {q1,q4,q6}.</li><li>Round 1:<ol class="sub"><li>q2 → (q3,q6), q3 → (q3,q6), q5 → (q3,q6): all (F,N), no split.</li><li>q1 → (q4,q2) = (N,F);<ol class="sub"><li>q4 → (q1,q5) = (N,F);</li><li>q6 → (q6,q6) = (N,N).</li></ol></li><li>So q6 splits off.</li><li>P₁ = {q2,q3,q5} | {q1,q4} | {q6}.</li></ol></li><li>Round 2:<ol class="sub"><li>q1 → (q4,q2) and q4 → (q1,q5): both go to ({q1,q4}, {q2,q3,q5}).</li><li>q2, q3, q5 → ({q2,q3,q5}, {q6}).</li><li>No split: 3 blocks.</li></ol></li></ol>
+<p class="sol">Diagram:</p>
+<div style="background:#1e4a38;color:#f4f1de;border:6px solid #8b6b3d;border-radius:8px;padding:8px 12px;margin:8px 0;overflow-x:auto"><i style="color:#ffe08a;font-style:normal">Diagram</i><div style="color:#ffe08a;font-size:19px;margin-top:6px">Original DFA_3</div><svg viewBox="0 0 520 300" style="width:100%;max-width:520px;height:auto;display:block;margin:4px auto" xmlns="http://www.w3.org/2000/svg" font-family="'Patrick Hand',sans-serif" role="img"><defs><marker id="mf4f1de" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#f4f1de"/></marker><marker id="mff9eb5" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#ff9eb5"/></marker><marker id="mffe08a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#ffe08a"/></marker><marker id="m8fd3ff" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#8fd3ff"/></marker></defs><path d="M111.0 210.0 Q180.0 210.0 246.0 210.0" fill="none" stroke="#ff9eb5" stroke-width="2" marker-end="url(#mff9eb5)"/><text x="179.2" y="226.0" text-anchor="middle" font-size="17" fill="#ff9eb5" stroke="#1e4a38" stroke-width="3" paint-order="stroke">1</text><path d="M96.2 189.9 Q110.0 145.0 97.1 102.9" fill="none" stroke="#8fd3ff" stroke-width="2" marker-end="url(#m8fd3ff)"/><text x="114.3" y="150.7" text-anchor="middle" font-size="17" fill="#8fd3ff" stroke="#1e4a38" stroke-width="3" paint-order="stroke">0</text><path d="M83.8 100.1 Q70.0 145.0 82.9 187.1" fill="none" stroke="#8fd3ff" stroke-width="2" marker-end="url(#m8fd3ff)"/><text x="65.7" y="149.3" text-anchor="middle" font-size="17" fill="#8fd3ff" stroke="#1e4a38" stroke-width="3" paint-order="stroke">0</text><path d="M111.0 80.0 Q180.0 80.0 246.0 80.0" fill="none" stroke="#ff9eb5" stroke-width="2" marker-end="url(#mff9eb5)"/><text x="179.2" y="96.0" text-anchor="middle" font-size="17" fill="#ff9eb5" stroke="#1e4a38" stroke-width="3" paint-order="stroke">1</text><path d="M291.0 80.0 Q360.0 80.0 426.0 80.0" fill="none" stroke="#ff9eb5" stroke-width="2" marker-end="url(#mff9eb5)"/><text x="359.2" y="96.0" text-anchor="middle" font-size="17" fill="#ff9eb5" stroke="#1e4a38" stroke-width="3" paint-order="stroke">1</text><path d="M287.0 92.3 Q360.0 145.0 430.5 195.9" fill="none" stroke="#8fd3ff" stroke-width="2" marker-end="url(#m8fd3ff)"/><text x="324.2" y="137.7" text-anchor="middle" font-size="17" fill="#8fd3ff" stroke="#1e4a38" stroke-width="3" paint-order="stroke">0</text><path d="M287.0 197.7 Q360.0 145.0 430.5 94.1" fill="none" stroke="#ff9eb5" stroke-width="2" marker-end="url(#mff9eb5)"/><text x="337.0" y="180.2" text-anchor="middle" font-size="17" fill="#ff9eb5" stroke="#1e4a38" stroke-width="3" paint-order="stroke">1</text><path d="M291.0 210.0 Q360.0 210.0 426.0 210.0" fill="none" stroke="#8fd3ff" stroke-width="2" marker-end="url(#m8fd3ff)"/><text x="359.2" y="226.0" text-anchor="middle" font-size="17" fill="#8fd3ff" stroke="#1e4a38" stroke-width="3" paint-order="stroke">0</text><path d="M439 229 C416 269 484 269 461 229" fill="none" stroke="#8fd3ff" stroke-width="2" marker-end="url(#m8fd3ff)"/><text x="450" y="269" text-anchor="middle" font-size="17" fill="#8fd3ff" stroke="#1e4a38" stroke-width="3" paint-order="stroke">0</text><path d="M450.0 189.0 Q450.0 145.0 450.0 104.0" fill="none" stroke="#ff9eb5" stroke-width="2" marker-end="url(#mff9eb5)"/><text x="461.0" y="150.8" text-anchor="middle" font-size="17" fill="#ff9eb5" stroke="#1e4a38" stroke-width="3" paint-order="stroke">1</text><path d="M439 61 C416 21 484 21 461 61" fill="none" stroke="#ffe08a" stroke-width="2" marker-end="url(#mffe08a)"/><text x="450" y="29" text-anchor="middle" font-size="17" fill="#ffe08a" stroke="#1e4a38" stroke-width="3" paint-order="stroke">0,1</text><circle cx="90" cy="80" r="21" fill="#1e4a38" stroke="#f4f1de" stroke-width="2"/><text x="90" y="85" text-anchor="middle" font-size="15" fill="#f4f1de">q4</text><circle cx="270" cy="80" r="21" fill="#1e4a38" stroke="#f4f1de" stroke-width="2"/><circle cx="270" cy="80" r="16" fill="none" stroke="#8ef0a8" stroke-width="2"/><text x="270" y="85" text-anchor="middle" font-size="15" fill="#f4f1de">q5</text><circle cx="450" cy="80" r="21" fill="#1e4a38" stroke="#f4f1de" stroke-width="2"/><text x="450" y="85" text-anchor="middle" font-size="15" fill="#f4f1de">q6</text><circle cx="90" cy="210" r="21" fill="#1e4a38" stroke="#f4f1de" stroke-width="2"/><text x="90" y="215" text-anchor="middle" font-size="15" fill="#f4f1de">q1</text><circle cx="270" cy="210" r="21" fill="#1e4a38" stroke="#f4f1de" stroke-width="2"/><circle cx="270" cy="210" r="16" fill="none" stroke="#8ef0a8" stroke-width="2"/><text x="270" y="215" text-anchor="middle" font-size="15" fill="#f4f1de">q2</text><circle cx="450" cy="210" r="21" fill="#1e4a38" stroke="#f4f1de" stroke-width="2"/><circle cx="450" cy="210" r="16" fill="none" stroke="#8ef0a8" stroke-width="2"/><text x="450" y="215" text-anchor="middle" font-size="15" fill="#f4f1de">q3</text><path d="M31 210 L67 210" stroke="#ffe08a" stroke-width="2" marker-end="url(#mffe08a)"/></svg><div style="color:#ffe08a;font-size:19px;margin-top:6px">Minimal DFA_3 (3 states)</div><svg viewBox="0 0 540 200" style="width:100%;max-width:540px;height:auto;display:block;margin:4px auto" xmlns="http://www.w3.org/2000/svg" font-family="'Patrick Hand',sans-serif" role="img"><defs><marker id="mf4f1de" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#f4f1de"/></marker><marker id="mff9eb5" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#ff9eb5"/></marker><marker id="mffe08a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#ffe08a"/></marker><marker id="m8fd3ff" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#8fd3ff"/></marker></defs><path d="M126.0 110.0 Q180.0 110.0 227.0 110.0" fill="none" stroke="#ff9eb5" stroke-width="2" marker-end="url(#mff9eb5)"/><text x="178.2" y="126.0" text-anchor="middle" font-size="17" fill="#ff9eb5" stroke="#1e4a38" stroke-width="3" paint-order="stroke">1</text><path d="M79 76 C56 36 124 36 101 76" fill="none" stroke="#8fd3ff" stroke-width="2" marker-end="url(#m8fd3ff)"/><text x="90" y="44" text-anchor="middle" font-size="17" fill="#8fd3ff" stroke="#1e4a38" stroke-width="3" paint-order="stroke">0</text><path d="M259 72 C236 32 304 32 281 72" fill="none" stroke="#8fd3ff" stroke-width="2" marker-end="url(#m8fd3ff)"/><text x="270" y="40" text-anchor="middle" font-size="17" fill="#8fd3ff" stroke="#1e4a38" stroke-width="3" paint-order="stroke">0</text><path d="M310.0 110.0 Q360.0 110.0 422.0 110.0" fill="none" stroke="#ff9eb5" stroke-width="2" marker-end="url(#mff9eb5)"/><text x="363.0" y="126.0" text-anchor="middle" font-size="17" fill="#ff9eb5" stroke="#1e4a38" stroke-width="3" paint-order="stroke">1</text><path d="M439 87 C416 47 484 47 461 87" fill="none" stroke="#ffe08a" stroke-width="2" marker-end="url(#mffe08a)"/><text x="450" y="55" text-anchor="middle" font-size="17" fill="#ffe08a" stroke="#1e4a38" stroke-width="3" paint-order="stroke">0,1</text><circle cx="90" cy="110" r="36" fill="#1e4a38" stroke="#f4f1de" stroke-width="2"/><text x="90" y="115" text-anchor="middle" font-size="12" fill="#f4f1de">q1,q4</text><circle cx="270" cy="110" r="40" fill="#1e4a38" stroke="#f4f1de" stroke-width="2"/><circle cx="270" cy="110" r="35" fill="none" stroke="#8ef0a8" stroke-width="2"/><text x="270" y="115" text-anchor="middle" font-size="11" fill="#f4f1de">q2,q3,q5</text><circle cx="450" cy="110" r="25" fill="#1e4a38" stroke="#f4f1de" stroke-width="2"/><text x="450" y="115" text-anchor="middle" font-size="15" fill="#f4f1de">q6</text><path d="M16 110 L52 110" stroke="#ffe08a" stroke-width="2" marker-end="url(#mffe08a)"/></svg><div style="font-size:15px;line-height:22px;color:#f4f1de">Double ring = accepting. Chalk colours: <span style="color:#8fd3ff">a / 0</span>, <span style="color:#ff9eb5">b / 1</span>, <span style="color:#ffe08a">both symbols</span>. Arrow from the left = start.</div></div>
+<p><b class="l lc">Check</b> Language 0*10* (exactly one 1): states “no 1 yet”, “one 1”, “dead” = 3 ✓ (verified on all strings up to length 10).</p>
+<div class="ans"><b>Final answer: DFA_3 → 3 states</b></div>
+</section>
+<section class="q" id="q3a" style="--pen:var(--p4)">
+<h2>Q3(a) S → 0S1 | ε</h2>
+<p class="qt">Determine what languages are generated for each of the following context-free grammars: (a) Terminals: {0, 1}; Variables: {S}; Production rules: S → 0S1 | ϵ; Start variable: S.</p>
+<p><b class="l">Type</b> language of a CFG (matching pair)</p>
+<p><b class="l lg">Given</b> S → 0S1 | ε. S = start variable; ε = empty string.</p>
+<p><b class="l lf">Formula</b> Find the language: see what one use of each rule adds, then what the ending rule leaves. Rule names: S → … replaces S.</p>
+<p class="why"><b class="l">Why</b> S → 0S1 adds a 0 on the left and a 1 on the right each time.</p>
+<p class="sol">Solution:</p>
+<ol><li>Use S → 0S1 n times: S ⇒* 0ⁿS1ⁿ.</li><li>Finish with S → ε: 0ⁿ1ⁿ.</li><li>No other string is derivable, so L = {0ⁿ1ⁿ | n ≥ 0}.</li></ol>
+<p><b class="l lc">Check</b> n = 2: S ⇒ 0S1 ⇒ 00S11 ⇒ 0011 ✓; n = 0 gives ε ✓.</p>
+<div class="ans"><b>Final answer: L = {0ⁿ1ⁿ | n ≥ 0}</b></div>
+</section>
+<section class="q" id="q3b" style="--pen:var(--p5)">
+<h2>Q3(b) S → ASB | ε, A → 0, B → 11</h2>
+<p class="qt">Determine what languages are generated for each of the following context-free grammars: (b) Terminals: {0, 1}; Variables: {S, A, B}; Production rules: S → ASB | ϵ, A → 0, B → 11; Start variable: S.</p>
+<p><b class="l">Type</b> language of a CFG</p>
+<p><b class="l lg">Given</b> S → ASB | ε; A → 0; B → 11.</p>
+<p><b class="l lf">Formula</b> Find the language: see what one use of each rule adds, then what the ending rule leaves. Rule names: S → … replaces S.</p>
+<p class="why"><b class="l">Why</b> each S → ASB puts one A (= 0) on the left and one B (= 11) on the right.</p>
+<p class="sol">Solution:</p>
+<ol><li>S ⇒* AⁿSBⁿ (n uses of S → ASB).</li><li>S → ε: AⁿBⁿ.</li><li>A = 0, B = 11: 0ⁿ(11)ⁿ = 0ⁿ1²ⁿ.</li></ol>
+<p><b class="l lc">Check</b> n = 2: S ⇒ ASB ⇒ AASBB ⇒ AABB ⇒ 00 1111 = 001111 ✓.</p>
+<div class="ans"><b>Final answer: L = {0ⁿ1²ⁿ | n ≥ 0}</b></div>
+</section>
+<section class="q" id="q3c" style="--pen:var(--p1)">
+<h2>Q3(c) S → TT | U, T → 0T | T0 | #, U → 0U00 | #</h2>
+<p class="qt">Determine what languages are generated for each of the following context-free grammars: (c) Terminals: {0, #}; Variables: {S, T, U}; Production rules: S → T T | U, T → 0T | T0 | #, U → 0U00 | #; Start variable: S.</p>
+<p><b class="l">Type</b> language of a CFG (union of two parts)</p>
+<p><b class="l lg">Given</b> S → TT | U; T → 0T | T0 | #; U → 0U00 | #. “#” is a terminal symbol.</p>
+<p><b class="l lf">Formula</b> Find the language: see what one use of each rule adds, then what the ending rule leaves. Rule names: S → … replaces S.</p>
+<p class="why"><b class="l">Why</b> T puts 0’s on both sides of one #; each U → 0U00 adds one 0 on the left and two 0’s on the right of the #.</p>
+<p class="sol">Solution:</p>
+<ol><li>T: 0T and T0 add 0’s either side, T → # stops, so L(T) = 0*#0*.</li><li>Language of TT:<ol class="sub"><li>Join 0ⁱ#0ʲ and 0ᵏ#0ˡ: 0ⁱ#0ʲ⁺ᵏ#0ˡ.</li><li>j + k can be any m ≥ 0.</li><li>So L(TT) = 0*#0*#0* (exactly two #).</li></ol></li><li>U: each U → 0U00 adds one 0 left and two 0’s right;<ol class="sub"><li>U → # stops: 0ⁿ#0²ⁿ (exactly one #).</li></ol></li><li>Different numbers of #, so the two parts do not overlap.</li></ol>
+<p><b class="l lc">Check</b> “##” ∈ L (TT, both T → #); “0#00” ∈ L (U, n = 1) ✓.</p>
+<div class="ans"><b>Final answer: L = {0ⁱ#0ʲ#0ᵏ | i, j, k ≥ 0} ∪ {0ⁿ#0²ⁿ | n ≥ 0}</b></div>
+</section>
+<section class="q" id="q4a" style="--pen:var(--p2)">
+<h2>Q4(a) {aⁿbᵐ | n ≤ m ≤ 2n}</h2>
+<p class="qt">Design context-free grammars that generate the following languages: (a) L1 = {aⁿbᵐ | n ≥ 0, n ≤ m ≤ 2n}.</p>
+<p><b class="l">Type</b> CFG design, each a matched with 1 or 2 b’s</p>
+<p><b class="l lg">Given</b> n a’s then m b’s, m between n and 2n.</p>
+<p><b class="l lf">Formula</b> Design a context-free grammar for the language. Method: match the pairs that must stay together and use recursion in between.</p>
+<p class="why"><b class="l">Why</b> each a is paid by one b or two b’s on the right.</p>
+<p class="sol">Solution:</p>
+<ol><li>Rule S → aSb gives one a, one b; rule S → aSbb gives one a, two b’s;<ol class="sub"><li>S → ε ends.</li></ol></li><li>After n steps with r of them “bb”: aⁿbⁿ⁺ʳ, 0 ≤ r ≤ n, i.e. n ≤ m ≤ 2n.</li></ol>
+<p><b class="l lc">Check</b> aabbb: S ⇒ aSb ⇒ aaSbbb ⇒ aabbb ✓ (n = 2, m = 3); also tested by program up to length 9.</p>
+<div class="ans"><b>Final answer: S → aSb | aSbb | ε</b></div>
+</section>
+<section class="q" id="q4b" style="--pen:var(--p3)">
+<h2>Q4(b) equal 0’s and 1’s</h2>
+<p class="qt">Design context-free grammars that generate the following languages: (b) L2 = {w ∈ {0, 1}* | no. of 0’s in w = no. of 1’s in w}.</p>
+<p><b class="l">Type</b> CFG design, split at the first balance point</p>
+<p><b class="l lg">Given</b> strings with #0 = #1 (ε allowed).</p>
+<p><b class="l lf">Formula</b> Design a context-free grammar for the language. Method: match the pairs that must stay together and use recursion in between.</p>
+<p class="why"><b class="l">Why</b> if w starts with 0, the first place the counts become equal splits w = 0 u 1 v with u, v balanced (same for a leading 1).</p>
+<p class="sol">Solution:</p>
+<ol><li>Balanced string is ε, or 0 (balanced) 1 (balanced), or 1 (balanced) 0 (balanced).</li><li>Write “balanced” as S: S → 0S1S | 1S0S | ε.</li></ol>
+<p><b class="l lc">Check</b> 0110: S ⇒ 0S1S ⇒ 01S ⇒ 011S0S ⇒ 0110 ✓ (program check up to length 9).</p>
+<div class="ans"><b>Final answer: S → 0S1S | 1S0S | ε</b></div>
+</section>
+<section class="q" id="q4c" style="--pen:var(--p4)">
+<h2>Q4(c) balanced parentheses</h2>
+<p class="qt">Design context-free grammars that generate the following languages: (c) Language of balanced parenthesis: String over ‘(’ and ‘)’ such that they are balanced and well matched. i.e. L3 = {w ∈ {(, )}* | w is matched}.</p>
+<p><b class="l">Type</b> CFG design (Dyck language)</p>
+<p><b class="l lg">Given</b> strings of ( and ) that match properly.</p>
+<p><b class="l lf">Formula</b> Design a context-free grammar for the language. Method: match the pairs that must stay together and use recursion in between.</p>
+<p class="why"><b class="l">Why</b> a non-empty balanced string starts with ( which closes at some point: ( u ) v.</p>
+<p class="sol">Solution:</p>
+<ol><li>Non-empty balanced string = ( u ) v with u, v balanced.</li><li>So S → (S)S | ε.</li></ol>
+<p><b class="l lc">Check</b> (()): S ⇒ (S)S ⇒ ((S)S)S ⇒ (()) ✓.</p>
+<div class="ans"><b>Final answer: S → (S)S | ε</b></div>
+</section>
+<section class="q" id="q4d" style="--pen:var(--p5)">
+<h2>Q4(d) same first and last symbol</h2>
+<div class="note"><b>Notes:</b> the paper gives no alphabet. I assume {a, b} and exclude ε, since the empty string has no first symbol.</div>
+<p class="qt">Design context-free grammars that generate the following languages: (d) L4 = {w | w starts and ends with the same symbol}.</p>
+<p><b class="l">Type</b> CFG design, fix the ends, free middle</p>
+<p><b class="l lg">Given</b> alphabet {a,b}; ε is not included (it has no first symbol).</p>
+<p><b class="l lf">Formula</b> Design a context-free grammar for the language. Method: match the pairs that must stay together and use recursion in between.</p>
+<p class="why"><b class="l">Why</b> the two ends are fixed and the middle is any string.</p>
+<p class="sol">Solution:</p>
+<ol><li>One symbol: S → a | b.</li><li>Two or more: S → aTa | bTb with T = any string.</li><li>T → aT | bT | ε.</li></ol>
+<p><b class="l lc">Check</b> aba: S ⇒ aTa ⇒ abTa ⇒ aba ✓; ab is not generated (different ends) ✓.</p>
+<div class="ans"><b>Final answer: S → aTa | bTb | a | b,  T → aT | bT | ε</b></div>
+</section>
+<section class="q" id="q4e" style="--pen:var(--p1)">
+<h2>Q4(e) more a’s than b’s</h2>
+<p class="qt">Design context-free grammars that generate the following languages: (e) The set of strings over the alphabet {a, b} with more a’s than b’s.</p>
+<p><b class="l">Type</b> CFG design, running total (a = +1, b = −1)</p>
+<p><b class="l lg">Given</b> E = balanced strings (equal a and b).</p>
+<p><b class="l lf">Formula</b> Design a context-free grammar for the language. Method: match the pairs that must stay together and use recursion in between.</p>
+<p class="why"><b class="l">Why</b> cut at the first time the running total reaches +1, +2, … +d: each piece is E a E.</p>
+<p class="sol">Solution:</p>
+<ol><li>E → aEbE | bEaE | ε (as in (b)).</li><li>A string with total +1 is E a E; total d ≥ 1 is d such pieces: (EaE)⁺.</li><li>P → EaE, S → PS | P.</li></ol>
+<p><b class="l lc">Check</b> aab ∈ L: ε a (ab), with ab ∈ E ✓; program check up to length 9.</p>
+<div class="ans"><b>Final answer: S → PS | P,  P → EaE,  E → aEbE | bEaE | ε</b></div>
+</section>
+<section class="q" id="q5" style="--pen:var(--p2)">
+<h2>Q5 Regular languages are context-free</h2>
+<p class="qt">Show that regular languages are also context-free languages using formal definitions.</p>
+<p><b class="l">Type</b> proof by construction + induction on |w|</p>
+<p><b class="l lg">Given</b> L regular: L = L(M), M = (Q, Σ, δ, q₀, F) a DFA (states, alphabet, transition, start, final). Aim: a CFG G with L(G) = L.</p>
+<p><b class="l lf">Formula</b> Construction: variables R_q for q ∈ Q, S = R_{q₀}; rules R_q → aR_r when δ(q,a) = r; R_q → ε when q ∈ F. Claim: R_q ⇒* w ⇔ δ*(q,w) ∈ F.</p>
+<p class="why"><b class="l">Why</b> each derivation step reads one symbol, just as the DFA does.</p>
+<p class="sol">Solution:</p>
+<ol><li>Claim (all q, w): R_q ⇒* w iff δ*(q,w) ∈ F.<ol class="sub"><li>Method: induction on |w|.</li></ol></li><li>Base w = ε: only rule R_q → ε gives ε, which exists iff q ∈ F iff δ*(q,ε) = q ∈ F.</li><li>Hypothesis: true for all strings of length k.</li><li>Step, w = aw′:<ol class="sub"><li>Only R_q → aR_r begins with a, where r = δ(q,a) (unique, M is deterministic).</li><li>So R_q ⇒* aw′ iff R_r ⇒* w′.</li><li>By the hypothesis this holds iff δ*(r,w′) ∈ F.</li><li>Since δ*(r,w′) = δ*(q,aw′), this is iff δ*(q,aw′) ∈ F.</li></ol></li><li>Take q = q₀: S ⇒* w iff w ∈ L(M) = L.<ol class="sub"><li>So L(G) = L.</li></ol></li></ol>
+<p><b class="l lc">Check</b> DFA “even number of 1’s”: R₀ → 0R₀ | 1R₁ | ε, R₁ → 0R₁ | 1R₀; 11: R₀ ⇒ 1R₁ ⇒ 11R₀ ⇒ 11 ✓.</p>
+<div class="ans"><b>Proved – every regular language is context-free. ∎</b></div>
+</section>
+<section class="q" id="q6a" style="--pen:var(--p3)">
+<h2>Q6(a) Parse tree of 0³1³</h2>
+<p class="qt">(a) Consider the CFG, G1: S → 0S1 | ϵ. Represent the parse tree of w = 0³1³ with respect to G1.</p>
+<p><b class="l">Type</b> parse tree / derivation</p>
+<p><b class="l lg">Given</b> G₁: S → 0S1 | ε; w = 000111.</p>
+<p><b class="l lf">Formula</b> Parse tree: root = start variable, each node is expanded by one rule, leaves read left to right = the string (the yield).</p>
+<p class="why"><b class="l">Why</b> the tree records which rule was used at each node.</p>
+<p class="sol">Solution:</p>
+<ol><li>S ⇒ 0S1 (rule 1).</li><li>⇒ 00S11 (rule 1).</li><li>⇒ 000S111 (rule 1).</li><li>⇒ 000111 (S → ε).</li></ol>
+<p class="sol">Diagram:</p>
+<pre class="board">S
+├─ 0
+├─ S
+│  ├─ 0
+│  ├─ S
+│  │  ├─ 0
+│  │  ├─ S ─ ε
+│  │  └─ 1
+│  └─ 1
+└─ 1</pre>
+<p><b class="l lc">Check</b> leaves 0 0 0 ε 1 1 1 read 000111 ✓.</p>
+<div class="ans"><b>Final answer: tree as drawn; yield = 000111</b></div>
+</section>
+<section class="q" id="q6b" style="--pen:var(--p4)">
+<h2>Q6(b) Parse tree of 010110</h2>
+<p class="qt">(b) Let CFG, G2: S → 0S1S | 1S0S | ϵ. Represent the parse tree for the string w = 010110.</p>
+<p><b class="l">Type</b> parse tree / derivation</p>
+<p><b class="l lg">Given</b> G₂: S → 0S1S | 1S0S | ε; w = 010110.</p>
+<p><b class="l lf">Formula</b> Parse tree: root = start variable, each node is expanded by one rule, leaves read left to right = the string (the yield).</p>
+<p class="why"><b class="l">Why</b> split at the first point where the counts are equal.</p>
+<p class="sol">Solution:</p>
+<ol><li>010110 = 0·ε·1·(0110) so S → 0S1S with first S → ε.</li><li>0110 = 0·ε·1·(10) so the next S → 0S1S with first S → ε.</li><li>10 = 1·ε·0·ε so the last S → 1S0S with both S → ε.</li><li>S ⇒ 0S1S ⇒ 01S ⇒ 010S1S ⇒ 0101S ⇒ 01011S0S ⇒ 010110S ⇒ 010110.</li></ol>
+<p class="sol">Diagram:</p>
+<pre class="board">S
+├─ 0
+├─ S ─ ε
+├─ 1
+└─ S
+   ├─ 0
+   ├─ S ─ ε
+   ├─ 1
+   └─ S
+      ├─ 1
+      ├─ S ─ ε
+      ├─ 0
+      └─ S ─ ε</pre>
+<p><b class="l lc">Check</b> leaves: 0 ε 1 · 0 ε 1 · 1 ε 0 ε = 010110 ✓.</p>
+<div class="ans"><b>Final answer: tree as drawn; yield = 010110</b></div>
+</section>
+<section class="q" id="q7" style="--pen:var(--p5)">
+<h2>Q7 A = {aⁱbʲcᵏ | i = j or j = k}</h2>
+<div class="note"><b>Notes:</b> A is the classic <b>inherently ambiguous</b> language (a known theorem), so no rewriting of the grammar can remove the ambiguity. I cite it and do not prove it.</div>
+<p class="qt">Give a context-free grammar that generates the language: A = {aⁱbʲcᵏ | i = j or j = k where i, j, k ≥ 0}. Is your grammar ambiguous? Why or why not?</p>
+<p><b class="l">Type</b> CFG for a union; ambiguity test</p>
+<p><b class="l lg">Given</b> A₁ = {aⁿbⁿcᵏ} (i = j), A₂ = {aⁱbⁿcⁿ} (j = k), A = A₁ ∪ A₂.</p>
+<p><b class="l lf">Formula</b> Union rule: S → S₁ | S₂. A grammar is ambiguous if some string has two different parse trees (two leftmost derivations).</p>
+<p class="why"><b class="l">Why</b> a string in both A₁ and A₂ can be generated by either branch.</p>
+<p class="sol">Solution:</p>
+<ol><li>S → S₁ | S₂.</li><li>S₁ → XC, X → aXb | ε, C → cC | ε (aⁿbⁿ then any c’s).</li><li>S₂ → A′Y, A′ → aA′ | ε, Y → bYc | ε (any a’s then bⁿcⁿ).</li><li>Test w = abc (i = j = k = 1): in A₁ and in A₂.</li><li>Via S₁: S ⇒ S₁ ⇒ XC ⇒ aXbC ⇒ abC ⇒ abcC ⇒ abc.</li><li>Via S₂: S ⇒ S₂ ⇒ A′Y ⇒ aA′Y ⇒ aY ⇒ abYc ⇒ abc.<ol class="sub"><li>Two different trees, so ambiguous.</li></ol></li></ol>
+<p class="sol">Diagram:</p>
+<pre class="board">S                 S
+└─ S₁             └─ S₂
+   ├─ X ⇒ aXb ⇒ ab    ├─ A′ ⇒ aA′ ⇒ a
+   └─ C ⇒ cC ⇒ c      └─ Y ⇒ bYc ⇒ bc</pre>
+<p><b class="l lc">Check</b> ε (i = j = k = 0) and aabbcc also have two trees ✓; grammar tested by program up to length 9.</p>
+<div class="ans"><b>Final answer: S → S₁ | S₂ (rules above); the grammar is ambiguous</b></div>
+</section>
+<section class="q" id="q8a" style="--pen:var(--p1)">
+<h2>Q8(a) CNF of S → ASB …</h2>
+<div class="note"><b>Notes:</b> the paper prints S → ASB as the only rule for S, so S never ends and L(G) = ∅. I convert it as printed. If the sheet meant S → ASB | ϵ, S becomes nullable and the language is no longer empty; I can add that full CNF on request. A CNF grammar is not unique.</div>
+<p class="qt">Convert each of the following CFGs into an equivalent CFG in Chomsky normal form, using the procedure described in the class. (a) S → ASB; A → aASA | a | ϵ; B → SbS | A | bb.</p>
+<p><b class="l">Type</b> CNF conversion</p>
+<p><b class="l lg">Given</b> Rules: S → ASB; A → aASA | a | ε; B → SbS | A | bb.</p>
+<p><b class="l lf">Formula</b> CNF = every rule is A → BC or A → a (start symbol may have S → ε). Steps: (1) new start S₀ → S; (2) remove ε-rules; (3) remove unit rules A → B; (4) split long right sides and replace terminals by variables.</p>
+<p class="why"><b class="l">Why</b> each step keeps the same language while moving toward the A → BC | a shape.</p>
+<p class="sol">Solution:</p>
+<ol><li>New start: S₀ → S.</li><li>Remove ε-rules:<ol class="sub"><li>Nullable: A (A → ε) and B (B → A).<ol class="sub"><li>S is not nullable.</li></ol></li><li>S → ASB: drop A, drop B, or both: S → ASB | SB | AS | S.</li><li>A → aASA: drop either or both A’s: aASA | aSA | aAS | aS; keep A → a.</li><li>B stays: B → SbS | A | bb.</li></ol></li><li>Remove unit rules:<ol class="sub"><li>Delete S → S.</li><li>S₀ → S: copy S’s right sides: S₀ → ASB | SB | AS.</li><li>B → A: copy A’s right sides: B → SbS | aASA | aSA | aAS | aS | a | bb.</li></ol></li><li>Proper form (name the pieces):<ol class="sub"><li>Uₐ → a and U_b → b replace terminals inside long rules.</li><li>W₁ → SB, so ASB = AW₁.</li><li>W₂ → SA and W₃ → AW₂, so ASA = W₃ (aASA = UₐW₃).</li><li>W₄ → AS and W₅ → U_bS (for aAS and SbS).</li></ol></li><li>S₀ → AW₁ | SB | AS;<ol class="sub"><li>S → AW₁ | SB | AS;</li><li>A → UₐW₃ | UₐW₂ | UₐW₄ | UₐS | a;</li><li>B → SW₅ | UₐW₃ | UₐW₂ | UₐW₄ | UₐS | a | U_bU_b;</li><li>W₁ → SB;</li><li>W₂ → SA;</li><li>W₃ → AW₂;</li><li>W₄ → AS;</li><li>W₅ → U_bS;</li><li>Uₐ → a;</li><li>U_b → b.</li></ol></li></ol>
+<p><b class="l lc">Check</b> program: original and CNF both generate no string up to length 9 ✓.</p>
+<div class="ans"><b>Final answer: CNF as listed in Step 5</b></div>
+</section>
+<section class="q" id="q8b" style="--pen:var(--p2)">
+<h2>Q8(b) CNF of A → BAB | B | ε, B → 00 | ε</h2>
+<p class="qt">Convert each of the following CFGs into an equivalent CFG in Chomsky normal form, using the procedure described in the class. (b) A → BAB | B | ϵ; B → 00 | ϵ.</p>
+<p><b class="l">Type</b> CNF conversion</p>
+<p><b class="l lg">Given</b> Rules: A → BAB | B | ε; B → 00 | ε.</p>
+<p><b class="l lf">Formula</b> CNF = every rule is A → BC or A → a (start symbol may have S → ε). Steps: (1) new start S₀ → S; (2) remove ε-rules; (3) remove unit rules A → B; (4) split long right sides and replace terminals by variables.</p>
+<p class="why"><b class="l">Why</b> each step keeps the same language while moving toward the A → BC | a shape.</p>
+<p class="sol">Solution:</p>
+<ol><li>New start: A₀ → A.</li><li>Remove ε-rules:<ol class="sub"><li>Nullable: B (B → ε) and A (A → ε), so A₀ → A | ε.</li><li>A → BAB: drop A and/or B’s: BAB | AB | BA | BB | A | B (not plain ε).</li><li>B → 00.</li></ol></li><li>Remove unit rules:<ol class="sub"><li>Delete A → A.</li><li>A → B: replace by B’s right side 00.</li><li>A₀ → A: copy A’s rules: A₀ → BAB | AB | BA | BB | 00 | ε.</li><li>A → BAB | AB | BA | BB | 00;<ol class="sub"><li>B → 00.</li></ol></li></ol></li><li>Proper form:<ol class="sub"><li>Z → 0, so 00 = ZZ.</li><li>C → AB, so BAB = BC.</li></ol></li><li>A₀ → BC | AB | BA | BB | ZZ | ε;<ol class="sub"><li>A → BC | AB | BA | BB | ZZ;</li><li>B → ZZ;</li><li>C → AB;</li><li>Z → 0.</li></ol></li></ol>
+<p><b class="l lc">Check</b> program: original and CNF give the same strings (ε, 00, 0000, …) up to length 9 ✓.</p>
+<div class="ans"><b>Final answer: CNF as listed in Step 5</b></div>
+</section>
+<section class="q" id="q8c" style="--pen:var(--p3)">
+<h2>Q8(c) CNF of S → ASA | aB, A → B | S, B → b | ε</h2>
+<p class="qt">Convert each of the following CFGs into an equivalent CFG in Chomsky normal form, using the procedure described in the class. (c) S → ASA | aB; A → B | S; B → b | ϵ.</p>
+<p><b class="l">Type</b> CNF conversion</p>
+<p><b class="l lg">Given</b> Rules: S → ASA | aB; A → B | S; B → b | ε.</p>
+<p><b class="l lf">Formula</b> CNF = every rule is A → BC or A → a (start symbol may have S → ε). Steps: (1) new start S₀ → S; (2) remove ε-rules; (3) remove unit rules A → B; (4) split long right sides and replace terminals by variables.</p>
+<p class="why"><b class="l">Why</b> each step keeps the same language while moving toward the A → BC | a shape.</p>
+<p class="sol">Solution:</p>
+<ol><li>New start: S₀ → S.</li><li>Remove ε-rules:<ol class="sub"><li>Nullable: B (B → ε), then A (A → B).<ol class="sub"><li>S is not nullable.</li></ol></li><li>S → ASA: drop A’s: ASA | SA | AS | S.</li><li>S → aB: drop B: aB | a.</li><li>A → B | S and B → b stay.</li></ol></li><li>Remove unit rules:<ol class="sub"><li>Delete S → S.</li><li>S₀ → S: copy: S₀ → ASA | SA | AS | aB | a.</li><li>A → B: add b.<ol class="sub"><li>A → S: copy S’s rules.</li></ol></li><li>A → b | ASA | SA | AS | aB | a;<ol class="sub"><li>B → b.</li></ol></li></ol></li><li>Proper form:<ol class="sub"><li>U → a, so aB = UB.</li><li>A₁ → SA, so ASA = AA₁.</li></ol></li><li>S₀ → AA₁ | UB | a | SA | AS;<ol class="sub"><li>S → AA₁ | UB | a | SA | AS;</li><li>A → b | AA₁ | UB | a | SA | AS;</li><li>A₁ → SA;</li><li>U → a;</li><li>B → b.</li></ol></li></ol>
+<p><b class="l lc">Check</b> program: original and CNF agree on all 1,013 strings up to length 9 ✓. A CNF grammar is not unique.</p>
+<div class="ans"><b>Final answer: CNF as listed in Step 5</b></div>
+</section>
+<section class="q" id="sum" style="--pen:var(--p4)">
+<h2>Summary of final answers</h2>
+<div class="wide"><table><tr><th>Q</th><th>Final answer</th></tr><tr><td>1(a)–(e)</td><td>All five languages are not regular (pumping lemma; (c) also by closure)</td></tr><tr><td>2</td><td>DFA_1 → 4 states; DFA_2 → 3 states; DFA_3 → 3 states</td></tr><tr><td>3</td><td>(a) {0ⁿ1ⁿ}; (b) {0ⁿ1²ⁿ}; (c) {0ⁱ#0ʲ#0ᵏ} ∪ {0ⁿ#0²ⁿ}</td></tr><tr><td>4</td><td>(a) S → aSb | aSbb | ε; (b) S → 0S1S | 1S0S | ε; (c) S → (S)S | ε; (d) S → aTa | bTb | a | b; (e) S → PS | P, P → EaE</td></tr><tr><td>5</td><td>Proved: R_q → aR_r | ε construction</td></tr><tr><td>6</td><td>Trees for 000111 (G₁) and 010110 (G₂)</td></tr><tr><td>7</td><td>S → S₁ | S₂; ambiguous (abc has two trees)</td></tr><tr><td>8</td><td>CNF grammars in (a), (b), (c)</td></tr></table></div>
+</section>
+</main>
+</body>
+</html>

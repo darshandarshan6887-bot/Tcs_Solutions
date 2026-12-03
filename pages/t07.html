@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Tutorial 7 – Relations (COMP202)</title>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@700&family=Patrick+Hand&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#e9e4d6;--paper:#fffef6;--ln:#cfe3f5;--ink:#1d2b6b;--red:#e0556b;--given:#1f6fd1;--form:#d9730d;--chk:#168a4a;--why:#e8f2ff;--finbg:#e6f8ee;--mist:#fff3b0;--mistx:#4a3b00;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#15151f;--paper:#22232f;--ln:#33384f;--ink:#e6e8ff;--red:#ff7b90;--given:#6fb1ff;--form:#ffb066;--chk:#59d98e;--why:#2a3550;--finbg:#133a2a}}
+html{scroll-padding-top:calc(env(safe-area-inset-top,0px) + 60px)}
+body{margin:0;background:var(--bg);color:var(--ink);font:20px/32px "Patrick Hand","Segoe Print",cursive,sans-serif}
+.wrap{max-width:860px;margin:0 auto;padding:10px 12px 40px}
+h1{font:700 40px/48px Caveat,"Segoe Script",cursive;text-align:center;color:var(--red);margin:10px 0 0}
+.sub{text-align:center;font-size:16px;margin:0 0 8px}
+nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--bg);padding:6px 0;display:flex;flex-wrap:wrap;gap:6px;justify-content:center}
+nav a{padding:0 14px;border:2px dashed var(--red);border-radius:16px;color:var(--ink);text-decoration:none;background:var(--paper)}
+.q{--pen:var(--red);background:var(--paper) repeating-linear-gradient(transparent 0 31px,var(--ln) 31px 32px);border-left:6px double var(--pen);border-radius:6px;box-shadow:0 3px 10px #0003;margin:26px 0;padding:6px 14px 10px}
+.q:nth-of-type(5n+2){--pen:#2f7de1}.q:nth-of-type(5n+3){--pen:#14a07d}.q:nth-of-type(5n+4){--pen:#e59a0b}.q:nth-of-type(5n+5){--pen:#8b5cf6}
+h2{font:700 32px/40px Caveat,"Segoe Script",cursive;margin:0 0 6px;color:var(--pen);text-decoration:underline wavy var(--pen);text-underline-offset:6px}
+.qb{background:color-mix(in srgb,var(--pen) 14%,var(--paper));border-left:4px solid var(--pen);padding:2px 10px;margin:6px 0}
+.note{background:var(--mist);color:var(--mistx);border:2px dashed #c9a400;border-radius:8px;padding:2px 10px;margin:6px 0}
+.why{background:var(--why);border-radius:6px;padding:0 10px;margin:6px 0}
+.g{color:var(--given);font-weight:bold}.f{color:var(--form);font-weight:bold}.c{color:var(--chk);font-weight:bold}.s{color:var(--pen);font-weight:bold}
+.st{border-left:4px dashed var(--pen);padding-left:10px;margin:4px 0;break-inside:avoid}
+.bd{background:#1e4a38;color:#f4f1de;border:6px solid #8b6b3d;border-radius:8px;padding:6px 10px;margin:8px 0;overflow-x:auto;break-inside:avoid}
+.bd pre{margin:0;font:18px/24px "Patrick Hand",monospace;color:#f4f1de}
+.bd svg{max-width:100%;width:560px;height:auto;display:block;margin:auto}
+.y{color:#ffe08a}.b{color:#8fd3ff}.p{color:#ff9eb5}.gr{color:#8ef0a8}
+.cm{background:var(--mist);color:var(--mistx);border-radius:8px;padding:2px 10px;margin:8px 0;break-inside:avoid}
+.fin{border:3px solid #168a4a;background:var(--finbg);border-radius:10px;box-shadow:3px 3px 0 #168a4a;font-weight:bold;padding:2px 12px;margin:12px 3px;break-inside:avoid}
+.tw{overflow-x:auto}table{border-collapse:collapse;width:100%}th,td{border:2px solid var(--red);padding:0 8px;text-align:left;line-height:30px}
+@media print{nav{display:none}body{background:#fff}.q{box-shadow:none}}
+</style></head><body><div class="wrap">
+<h1>Tutorial 7 – Relations: Introduction &amp; Representation</h1>
+<p class="sub">Question → Given → Formula → Why → Solution → Diagram → Check → Answer</p>
+<nav><a href="#q1">Q1</a><a href="#q2">Q2</a><a href="#q3">Q3</a><a href="#q4">Q4</a><a href="#q5">Q5</a><a href="#q6">Q6</a><a href="#q7">Q7</a><a href="#sum">Summary</a></nav>
+
+<section class="q" id="q1"><h2>Q1 Divisibility on {1,…,6}</h2>
+<div class="qb">List all the ordered pairs in the relation ℛ = {(a, b) | a divides b} on the set {1, 2, 3, 4, 5, 6}. Write the relation in graphical, matrix, and set theoretic form.</div>
+<div><b>Type:</b> writing one relation as a set, a matrix and a digraph.</div>
+<div><span class="g">Given:</span> A = {1,…,6}. (a,b) ∈ R ⇔ a | b, i.e. b = a·k for a whole number k. “|” means “divides”.</div>
+<div><span class="f">Formula:</span> M[i][j] = 1 if (i,j) ∈ R, else 0. Digraph: arrow i → j for each pair; a loop for (i,i).</div>
+<div class="why"><b>Why:</b> a relation is a set of ordered pairs, so each pair is one 1 and one arrow.</div>
+<div><span class="s">Solution:</span></div>
+<div class="st"><b>Step 1:</b> a = 1.</div>
+<div class="st" style="margin-left:22px">1 divides every number from 1 to 6.</div>
+<div class="st" style="margin-left:22px">Pairs: (1,1), (1,2), (1,3), (1,4), (1,5), (1,6).</div>
+<div class="st" style="margin-left:22px">Count: 6.</div>
+<div class="st"><b>Step 2:</b> a = 2.</div>
+<div class="st" style="margin-left:22px">Multiples of 2 in A: 2, 4, 6.</div>
+<div class="st" style="margin-left:22px">Pairs: (2,2), (2,4), (2,6). Count: 3.</div>
+<div class="st"><b>Step 3:</b> a = 3.</div>
+<div class="st" style="margin-left:22px">Multiples of 3 in A: 3, 6.</div>
+<div class="st" style="margin-left:22px">Pairs: (3,3), (3,6). Count: 2.</div>
+<div class="st"><b>Step 4:</b> a = 4.</div>
+<div class="st" style="margin-left:22px">Multiples of 4 in A: only 4 (8 is outside A).</div>
+<div class="st" style="margin-left:22px">Pair: (4,4). Count: 1.</div>
+<div class="st"><b>Step 5:</b> a = 5.</div>
+<div class="st" style="margin-left:22px">Multiples of 5 in A: only 5 (10 is outside A).</div>
+<div class="st" style="margin-left:22px">Pair: (5,5). Count: 1.</div>
+<div class="st"><b>Step 6:</b> a = 6.</div>
+<div class="st" style="margin-left:22px">Multiples of 6 in A: only 6.</div>
+<div class="st" style="margin-left:22px">Pair: (6,6). Count: 1.</div>
+<div class="st"><b>Step 7:</b> Total.</div>
+<div class="st" style="margin-left:22px">6 + 3 = 9.</div>
+<div class="st" style="margin-left:22px">9 + 2 = 11.</div>
+<div class="st" style="margin-left:22px">11 + 1 = 12, then 12 + 1 = 13, then 13 + 1 = 14.</div>
+<div class="st"><b>Step 8:</b> Set form.</div>
+<div class="st" style="margin-left:22px">R = {(1,1),(1,2),(1,3),(1,4),(1,5),(1,6),(2,2),(2,4),(2,6),(3,3),(3,6),(4,4),(5,5),(6,6)}.</div>
+<div class="bd"><pre><span class="b">      1 2 3 4 5 6</span>
+<span class="b">  1</span> [ <span class="y">1 1 1 1 1 1</span> ]
+<span class="b">  2</span> [ 0 <span class="y">1</span> 0 <span class="y">1</span> 0 <span class="y">1</span> ]
+<span class="b">  3</span> [ 0 0 <span class="y">1</span> 0 0 <span class="y">1</span> ]
+<span class="b">  4</span> [ 0 0 0 <span class="y">1</span> 0 0 ]
+<span class="b">  5</span> [ 0 0 0 0 <span class="y">1</span> 0 ]
+<span class="b">  6</span> [ 0 0 0 0 0 <span class="y">1</span> ]</pre>
+<svg viewBox="0 0 300 250" role="img" aria-label="Digraph of divisibility on 1 to 6" fill="none" stroke="#8fd3ff" stroke-width="1.6">
+<defs><marker id="ah" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L8 4L0 8z" fill="#ffe08a" stroke="none"/></marker></defs>
+<g stroke="#ffe08a" marker-end="url(#ah)"><path d="M52 140L108 100"/><path d="M52 150L108 150"/><path d="M50 160L108 200"/><path d="M40 128C60 40 150 20 214 40"/><path d="M38 170C70 280 220 260 240 160"/><path d="M142 85L214 50"/><path d="M142 100L218 140"/><path d="M142 150L214 150"/></g>
+<g stroke="#ff9eb5"><path d="M22 138C0 100 40 100 32 133"/><path d="M118 70C100 30 150 30 140 66"/><path d="M118 130C100 90 150 90 140 126"/><path d="M118 220C100 180 150 180 140 216"/><path d="M222 26C205 -2 250 -2 238 24"/><path d="M222 136C205 94 250 94 238 133"/></g>
+<g fill="#1e4a38" stroke="#8ef0a8"><circle cx="40" cy="150" r="14"/><circle cx="125" cy="85" r="14"/><circle cx="125" cy="150" r="14"/><circle cx="125" cy="215" r="14"/><circle cx="230" cy="40" r="14"/><circle cx="230" cy="150" r="14"/></g>
+<g fill="#f4f1de" stroke="none" font-size="15" text-anchor="middle"><text x="40" y="155">1</text><text x="125" y="90">2</text><text x="125" y="155">3</text><text x="125" y="220">5</text><text x="230" y="45">4</text><text x="230" y="155">6</text></g></svg>
+<pre><span class="y">yellow = arrows (a | b, a ≠ b)</span>   <span class="p">pink = loops (a | a)</span></pre></div>
+<div><span class="c">Check:</span> count the 1s by row: 6+3+2+1+1+1 = 14 = pairs. Diagonal all 1s; below the diagonal all 0s (a bigger a cannot divide a smaller b). The digraph matches your image.</div>
+<div class="cm"><b>Common mistake:</b> forgetting the loops (a | a), or writing (4,8) although 8 ∉ A.</div>
+<div class="fin">Final answer: 14 ordered pairs, given as a set, a 6×6 matrix and a digraph.</div></section>
+
+<section class="q" id="q2"><h2>Q2 Digraphs to relations</h2>
+<div class="qb">List the ordered pairs in the relations represented by each of the digraphs below. Also, write the relation in a matrix form.<br>(i) (ii) (iii) (iv) <i>(four digraphs, shown in the original figure)</i></div>
+<div class="note"><b>Notes:</b> I read the four digraphs from the original figure and checked every pair list against it. Rows and columns follow alphabetical order.</div>
+<div><b>Type:</b> reading a digraph as a relation, then as a 0/1 matrix.</div>
+<div><span class="g">Given:</span> (i) vertices a,b,c. (ii)–(iv) vertices a,b,c,d.</div>
+<div><span class="f">Formula:</span> arrow x → y gives (x,y); loop at x gives (x,x); M[x][y] = 1 iff (x,y) ∈ R.</div>
+<div class="why"><b>Why:</b> the arrow tail is the first element and the head the second, so rows are tails, columns are heads.</div>
+<div><span class="s">Solution:</span></div>
+<div class="st"><b>Step 1:</b> (i) vertices a, b, c.</div>
+<div class="st" style="margin-left:22px">Arrow a → b gives (a,b).</div>
+<div class="st" style="margin-left:22px">Arrow a → c gives (a,c).</div>
+<div class="st" style="margin-left:22px">Arrow b → c gives (b,c).</div>
+<div class="st" style="margin-left:22px">Arrow c → b gives (c,b).</div>
+<div class="st" style="margin-left:22px">R = {(a,b),(a,c),(b,c),(c,b)}.</div>
+<div class="st" style="margin-left:22px">Row a points to b, c: 0 1 1.</div>
+<div class="st" style="margin-left:22px">Row b points to c: 0 0 1.</div>
+<div class="st" style="margin-left:22px">Row c points to b: 0 1 0.</div>
+<div class="st"><b>Step 2:</b> (ii) vertices a, b, c, d.</div>
+<div class="st" style="margin-left:22px">Loops at a, b, c, d: (a,a), (b,b), (c,c), (d,d).</div>
+<div class="st" style="margin-left:22px">Arrows between a and b both ways: (a,b), (b,a).</div>
+<div class="st" style="margin-left:22px">Arrow c → a: (c,a).</div>
+<div class="st" style="margin-left:22px">Arrow c → d: (c,d).</div>
+<div class="st" style="margin-left:22px">R has 4 + 2 + 1 + 1 = 8 pairs (listed above).</div>
+<div class="st" style="margin-left:22px">Row a points to a, b: 1 1 0 0.</div>
+<div class="st" style="margin-left:22px">Row b points to a, b: 1 1 0 0.</div>
+<div class="st" style="margin-left:22px">Row c points to a, c, d: 1 0 1 1.</div>
+<div class="st" style="margin-left:22px">Row d points to d: 0 0 0 1.</div>
+<div class="st"><b>Step 3:</b> (iii) vertices a, b, c, d.</div>
+<div class="st" style="margin-left:22px">Loops at a, b, c, d.</div>
+<div class="st" style="margin-left:22px">Arrows between a and b both ways: (a,b), (b,a).</div>
+<div class="st" style="margin-left:22px">Arrows between c and d both ways: (c,d), (d,c).</div>
+<div class="st" style="margin-left:22px">R has 4 + 2 + 2 = 8 pairs (listed above).</div>
+<div class="st" style="margin-left:22px">Rows: a: 1 1 0 0. b: 1 1 0 0. c: 0 0 1 1. d: 0 0 1 1.</div>
+<div class="st"><b>Step 4:</b> (iv) vertices a, b, c, d.</div>
+<div class="st" style="margin-left:22px">Loops at a, b, d only (c has no loop): (a,a), (b,b), (d,d).</div>
+<div class="st" style="margin-left:22px">a and b both ways: (a,b), (b,a).</div>
+<div class="st" style="margin-left:22px">a and c both ways: (a,c), (c,a).</div>
+<div class="st" style="margin-left:22px">b and c both ways: (b,c), (c,b).</div>
+<div class="st" style="margin-left:22px">R has 3 + 2 + 2 + 2 = 9 pairs (listed above).</div>
+<div class="st" style="margin-left:22px">Rows: a: 1 1 1 0. b: 1 1 1 0. c: 1 1 0 0. d: 0 0 0 1.</div>
+<div class="bd"><pre><span class="b">(i)  a b c</span>     <span class="b">(ii)  a b c d</span>
+ a [<span class="y">0 1 1</span>]       a [<span class="y">1 1 0 0</span>]
+ b [<span class="y">0 0 1</span>]       b [<span class="y">1 1 0 0</span>]
+ c [<span class="y">0 1 0</span>]       c [<span class="y">1 0 1 1</span>]
+                  d [<span class="y">0 0 0 1</span>]
+<span class="b">(iii) a b c d</span>   <span class="b">(iv)  a b c d</span>
+ a [<span class="y">1 1 0 0</span>]     a [<span class="y">1 1 1 0</span>]
+ b [<span class="y">1 1 0 0</span>]     b [<span class="y">1 1 1 0</span>]
+ c [<span class="y">0 0 1 1</span>]     c [<span class="y">1 1 0 0</span>]
+ d [<span class="y">0 0 1 1</span>]     d [<span class="y">0 0 0 1</span>]</pre></div>
+<div class="bd"><div style="display:flex;flex-wrap:wrap;gap:6px;justify-content:center"><svg viewBox="0 0 250 140" width="250" role="img" aria-label="Digraph i" fill="none" stroke-width="1.6"><defs><marker id="mi" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L8 4L0 8z" fill="#ffe08a" stroke="none"/></marker></defs><path d="M54 65Q95 53 135 40" stroke="#ffe08a" marker-end="url(#mi)"/><path d="M54 75Q95 87 135 100" stroke="#ffe08a" marker-end="url(#mi)"/><path d="M150 50Q136 70 150 89" stroke="#ffe08a" marker-end="url(#mi)"/><path d="M150 90Q164 70 150 51" stroke="#ffe08a" marker-end="url(#mi)"/><circle cx="40" cy="70" r="14" fill="#1e4a38" stroke="#8ef0a8"/><text x="40" y="75" fill="#f4f1de" stroke="none" font-size="15" text-anchor="middle">a</text><circle cx="150" cy="35" r="14" fill="#1e4a38" stroke="#8ef0a8"/><text x="150" y="40" fill="#f4f1de" stroke="none" font-size="15" text-anchor="middle">b</text><circle cx="150" cy="105" r="14" fill="#1e4a38" stroke="#8ef0a8"/><text x="150" y="110" fill="#f4f1de" stroke="none" font-size="15" text-anchor="middle">c</text><text x="125" y="136" fill="#8fd3ff" stroke="none" font-size="14" text-anchor="middle">(i)</text></svg><svg viewBox="0 0 250 140" width="250" role="img" aria-label="Digraph ii" fill="none" stroke-width="1.6"><defs><marker id="mii" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L8 4L0 8z" fill="#ffe08a" stroke="none"/></marker></defs><path d="M65 40Q100 54 134 40" stroke="#ffe08a" marker-end="url(#mii)"/><path d="M135 40Q100 26 66 40" stroke="#ffe08a" marker-end="url(#mii)"/><path d="M50 85Q50 70 50 56" stroke="#ffe08a" marker-end="url(#mii)"/><path d="M65 100Q100 100 134 100" stroke="#ffe08a" marker-end="url(#mii)"/><path d="M42 27C30 -2 70 -2 58 27" stroke="#ff9eb5"/><path d="M142 27C130 -2 170 -2 158 27" stroke="#ff9eb5"/><path d="M42 113C30 142 70 142 58 113" stroke="#ff9eb5"/><path d="M142 113C130 142 170 142 158 113" stroke="#ff9eb5"/><circle cx="50" cy="40" r="14" fill="#1e4a38" stroke="#8ef0a8"/><text x="50" y="45" fill="#f4f1de" stroke="none" font-size="15" text-anchor="middle">a</text><circle cx="150" cy="40" r="14" fill="#1e4a38" stroke="#8ef0a8"/><text x="150" y="45" fill="#f4f1de" stroke="none" font-size="15" text-anchor="middle">b</text><circle cx="50" cy="100" r="14" fill="#1e4a38" stroke="#8ef0a8"/><text x="50" y="105" fill="#f4f1de" stroke="none" font-size="15" text-anchor="middle">c</text><circle cx="150" cy="100" r="14" fill="#1e4a38" stroke="#8ef0a8"/><text x="150" y="105" fill="#f4f1de" stroke="none" font-size="15" text-anchor="middle">d</text><text x="125" y="136" fill="#8fd3ff" stroke="none" font-size="14" text-anchor="middle">(ii)</text></svg><svg viewBox="0 0 250 140" width="250" role="img" aria-label="Digraph iii" fill="none" stroke-width="1.6"><defs><marker id="miii" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L8 4L0 8z" fill="#ffe08a" stroke="none"/></marker></defs><path d="M65 40Q100 54 134 40" stroke="#ffe08a" marker-end="url(#miii)"/><path d="M135 40Q100 26 66 40" stroke="#ffe08a" marker-end="url(#miii)"/><path d="M65 100Q100 114 134 100" stroke="#ffe08a" marker-end="url(#miii)"/><path d="M135 100Q100 86 66 100" stroke="#ffe08a" marker-end="url(#miii)"/><path d="M42 27C30 -2 70 -2 58 27" stroke="#ff9eb5"/><path d="M142 27C130 -2 170 -2 158 27" stroke="#ff9eb5"/><path d="M42 113C30 142 70 142 58 113" stroke="#ff9eb5"/><path d="M142 113C130 142 170 142 158 113" stroke="#ff9eb5"/><circle cx="50" cy="40" r="14" fill="#1e4a38" stroke="#8ef0a8"/><text x="50" y="45" fill="#f4f1de" stroke="none" font-size="15" text-anchor="middle">a</text><circle cx="150" cy="40" r="14" fill="#1e4a38" stroke="#8ef0a8"/><text x="150" y="45" fill="#f4f1de" stroke="none" font-size="15" text-anchor="middle">b</text><circle cx="50" cy="100" r="14" fill="#1e4a38" stroke="#8ef0a8"/><text x="50" y="105" fill="#f4f1de" stroke="none" font-size="15" text-anchor="middle">c</text><circle cx="150" cy="100" r="14" fill="#1e4a38" stroke="#8ef0a8"/><text x="150" y="105" fill="#f4f1de" stroke="none" font-size="15" text-anchor="middle">d</text><text x="125" y="136" fill="#8fd3ff" stroke="none" font-size="14" text-anchor="middle">(iii)</text></svg><svg viewBox="0 0 250 140" width="250" role="img" aria-label="Digraph iv" fill="none" stroke-width="1.6"><defs><marker id="miv" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L8 4L0 8z" fill="#ffe08a" stroke="none"/></marker></defs><path d="M55 40Q84 54 114 40" stroke="#ffe08a" marker-end="url(#miv)"/><path d="M115 40Q86 26 56 40" stroke="#ffe08a" marker-end="url(#miv)"/><path d="M49 52Q51 80 76 92" stroke="#ffe08a" marker-end="url(#miv)"/><path d="M76 93Q74 65 49 53" stroke="#ffe08a" marker-end="url(#miv)"/><path d="M121 52Q96 64 94 92" stroke="#ffe08a" marker-end="url(#miv)"/><path d="M94 93Q119 81 121 53" stroke="#ffe08a" marker-end="url(#miv)"/><path d="M32 27C20 -2 60 -2 48 27" stroke="#ff9eb5"/><path d="M122 27C110 -2 150 -2 138 27" stroke="#ff9eb5"/><path d="M192 62C180 33 220 33 208 62" stroke="#ff9eb5"/><circle cx="40" cy="40" r="14" fill="#1e4a38" stroke="#8ef0a8"/><text x="40" y="45" fill="#f4f1de" stroke="none" font-size="15" text-anchor="middle">a</text><circle cx="130" cy="40" r="14" fill="#1e4a38" stroke="#8ef0a8"/><text x="130" y="45" fill="#f4f1de" stroke="none" font-size="15" text-anchor="middle">b</text><circle cx="85" cy="105" r="14" fill="#1e4a38" stroke="#8ef0a8"/><text x="85" y="110" fill="#f4f1de" stroke="none" font-size="15" text-anchor="middle">c</text><circle cx="200" cy="75" r="14" fill="#1e4a38" stroke="#8ef0a8"/><text x="200" y="80" fill="#f4f1de" stroke="none" font-size="15" text-anchor="middle">d</text><text x="125" y="136" fill="#8fd3ff" stroke="none" font-size="14" text-anchor="middle">(iv)</text></svg></div><pre><span class="y">yellow = arrows</span>  <span class="p">pink = loops</span>  redrawn from the original figure</pre></div>
+<div><span class="c">Check:</span> number of 1s = number of pairs: (i) 2+1+1 = 4, (ii) 2+2+3+1 = 8, (iii) 2+2+2+2 = 8, (iv) 3+3+2+1 = 9. All match the lists.</div>
+<div class="fin">Final answer: (i) 4 pairs, (ii) 8 pairs, (iii) 8 pairs, (iv) 9 pairs, with the matrices above.</div></section>
+
+<section class="q" id="q3"><h2>Q3 Non-zero entries of a 100 × 100 matrix</h2>
+<div class="qb">How many nonzero entries does the matrix representing the relation ℛ on A = {1, 2, 3, . . . . . . , 100} consisting of the first 100 positive integers have if ℛ is<br>(a) {(a, b) | a &gt; b}?<br>(b) {(a, b) | a ≠ b}?<br>(c) {(a, b) | a = b ± 1}?<br>(d) {(a, b) | a = 1}?<br>(e) {(a, b) | a + b = 100}?</div>
+<div><b>Type:</b> counting ordered pairs; order matters, a value may repeat in a pair.</div>
+<div><span class="g">Given:</span> n = 100. Non-zero entries = |R| (number of pairs).</div>
+<div><span class="f">Formula:</span> pairs with a &gt; b: C(n,2) = n(n−1)/2. All pairs: n². Product and sum rules.</div>
+<div class="why"><b>Why:</b> each 1 in the matrix is exactly one pair of R.</div>
+<div><span class="s">Solution:</span></div>
+<div class="st"><b>Step 1:</b> (a) a &gt; b.</div>
+<div class="st" style="margin-left:22px">Choose 2 different numbers; the larger one is a, the smaller is b.</div>
+<div class="st" style="margin-left:22px">Count = C(100, 2).</div>
+<div class="st" style="margin-left:22px">= 100 × 99 / 2 = 9900 / 2 = 4950.</div>
+<div class="st"><b>Step 2:</b> (b) a ≠ b.</div>
+<div class="st" style="margin-left:22px">All pairs: 100 × 100 = 10000.</div>
+<div class="st" style="margin-left:22px">Pairs with a = b (the diagonal): 100.</div>
+<div class="st" style="margin-left:22px">10000 − 100 = 9900.</div>
+<div class="st"><b>Step 3:</b> (c) a = b ± 1.</div>
+<div class="st" style="margin-left:22px">b = a + 1 needs a = 1, …, 99: 99 pairs.</div>
+<div class="st" style="margin-left:22px">b = a − 1 needs a = 2, …, 100: 99 pairs.</div>
+<div class="st" style="margin-left:22px">No pair is in both lists (b cannot be both a+1 and a−1).</div>
+<div class="st" style="margin-left:22px">99 + 99 = 198.</div>
+<div class="st"><b>Step 4:</b> (d) a = 1.</div>
+<div class="st" style="margin-left:22px">a is fixed at 1.</div>
+<div class="st" style="margin-left:22px">b is free in 1, …, 100: 100 pairs.</div>
+<div class="st"><b>Step 5:</b> (e) a + b = 100.</div>
+<div class="st" style="margin-left:22px">b = 100 − a.</div>
+<div class="st" style="margin-left:22px">a = 1 gives b = 99 ✓. a = 99 gives b = 1 ✓.</div>
+<div class="st" style="margin-left:22px">a = 100 gives b = 0, not in A ✗.</div>
+<div class="st" style="margin-left:22px">Valid a = 1, …, 99: 99 pairs.</div>
+<div><span class="c">Check:</span> 4950 + 4950 + 100 (diagonal) = 10000 = 100² ✓, and (b) = 2 × 4950 = 9900 ✓.</div>
+<div class="cm"><b>Exam tip:</b> in (e) check the end values a = 1 and a = 100 before writing 100.</div>
+<div class="fin">Final answer: (a) 4950 (b) 9900 (c) 198 (d) 100 (e) 99</div></section>
+
+<section class="q" id="q4"><h2>Q4 Relations on Web pages</h2>
+<div class="qb">Determine whether the relation ℛ on the set of all Web pages is reflexive, symmetric, antisymmetric, and/or transitive, where (a, b) ∈ ℛ if and only if<br>(a) everyone who has visited Web page a has also visited Web page b.<br>(b) there are no common links found on both Web page a and Web page b.<br>(c) there is at least one common link on Web page a and Web page b.<br>(d) there is a Web page that includes links to both Web page a and Web page b.</div>
+<div><b>Type:</b> testing the four relation properties, proof or counterexample for each.</div>
+<div><span class="g">Given:</span> V(a) = visitors of a. Assumptions: some page has no links; two different pages may have identical visitors.</div>
+<div><span class="f">Formula:</span> Reflexive (a,a) ∈ R ∀a. Symmetric (a,b) ∈ R ⇒ (b,a) ∈ R. Antisymmetric (a,b),(b,a) ∈ R ⇒ a = b. Transitive (a,b),(b,c) ∈ R ⇒ (a,c) ∈ R.</div>
+<div class="why"><b>Why:</b> a property holds only if no counterexample exists, so one counterexample kills it.</div>
+<div><span class="s">Solution:</span></div>
+<div class="st"><b>Step 1:</b> (a) V(a) ⊆ V(b).</div>
+<div class="st" style="margin-left:22px">Reflexive: V(a) ⊆ V(a) is true ✓.</div>
+<div class="st" style="margin-left:22px">Symmetric: V(a) = {u}, V(b) = {u, w}. (a,b) ∈ R but (b,a) ∉ R ✗.</div>
+<div class="st" style="margin-left:22px">Antisymmetric: two different pages with the same visitors are related both ways ✗.</div>
+<div class="st" style="margin-left:22px">Transitive: V(a) ⊆ V(b) and V(b) ⊆ V(c) give V(a) ⊆ V(c) ✓.</div>
+<div class="st"><b>Step 2:</b> (b) no common links.</div>
+<div class="st" style="margin-left:22px">Reflexive: page a has a link x, so it shares x with itself and (a,a) ∉ R ✗.</div>
+<div class="st" style="margin-left:22px">Symmetric: “no common links” reads the same both ways ✓.</div>
+<div class="st" style="margin-left:22px">Antisymmetric: two different pages with no links are related both ways ✗.</div>
+<div class="st" style="margin-left:22px">Transitive: a and c both link to x, b has no links. (a,b), (b,c) ∈ R but (a,c) ∉ R ✗.</div>
+<div class="st"><b>Step 3:</b> (c) at least one common link.</div>
+<div class="st" style="margin-left:22px">Reflexive: a page with no links has no link in common with itself ✗.</div>
+<div class="st" style="margin-left:22px">Symmetric: common links are the same both ways ✓.</div>
+<div class="st" style="margin-left:22px">Antisymmetric: two different pages sharing a link are related both ways ✗.</div>
+<div class="st" style="margin-left:22px">Transitive: a, b share x; b, c share y; a, c share nothing ✗.</div>
+<div class="st"><b>Step 4:</b> (d) some page links to both.</div>
+<div class="st" style="margin-left:22px">Reflexive: a page nobody links to has (a,a) ∉ R ✗.</div>
+<div class="st" style="margin-left:22px">Symmetric: “links to both a and b” is the same as “both b and a” ✓.</div>
+<div class="st" style="margin-left:22px">Antisymmetric: p links to a and b gives (a,b) and (b,a) ✗.</div>
+<div class="st" style="margin-left:22px">Transitive: p links to a, b; q links to b, c. (a,b), (b,c) ∈ R but nothing links to both a and c ✗.</div>
+<div class="bd"><pre><span class="b">      Refl  Sym  Anti  Trans</span>
+ (a)   <span class="gr">✓</span>     <span class="p">✗</span>    <span class="p">✗</span>     <span class="gr">✓</span>
+ (b)   <span class="p">✗</span>     <span class="gr">✓</span>    <span class="p">✗</span>     <span class="p">✗</span>
+ (c)   <span class="p">✗</span>     <span class="gr">✓</span>    <span class="p">✗</span>     <span class="p">✗</span>
+ (d)   <span class="p">✗</span>     <span class="gr">✓</span>    <span class="p">✗</span>     <span class="p">✗</span></pre></div>
+<div><span class="c">Check:</span> every ✗ has a named counterexample above. (b) and (c) are opposites, and both are symmetric.</div>
+<div class="cm"><b>Common mistake:</b> calling (a) antisymmetric; that needs pages with different visitor sets, which is not guaranteed.</div>
+<div class="fin">Final answer: (a) reflexive, transitive (b) symmetric (c) symmetric (d) symmetric</div></section>
+
+<section class="q" id="q5"><h2>Q5 Relations on the integers</h2>
+<div class="qb">Verify whether the relation ℛ on the set of all integers is reflexive, symmetric, antisymmetric, and/or transitive,<br>(a) ℛ = {(x, y) | x ≠ y with x, y ∈ ℝ}<br>(b) ℛ = {(x, y) | xy ≥ 1 with x, y ∈ ℝ}<br>(c) ℛ = {(x, y) | x = y + 1 or y = x + 1 with x, y ∈ ℝ}<br>(d) ℛ = {(x, y) | x ≡ y(mod 7) with x, y ∈ ℝ}</div><div class="note"><b>Notes:</b> Typo in the question: it says “the set of all integers” but writes x, y ∈ ℝ. I solved it for integers. Over ℝ only (b) changes: it is not transitive (x = 1, y = 10, z = 0.1 give xy = 10, yz = 1, xz = 0.1 &lt; 1). (a), (c), (d) keep the same properties.</div>
+<div><b>Type:</b> testing the four relation properties on ℤ.</div>
+<div><span class="g">Given:</span> ℤ = integers. x ≡ y (mod 7) means 7 divides x − y.</div>
+<div><span class="f">Formula:</span> same four definitions as Q4.</div>
+<div class="why"><b>Why:</b> each property is a ∀ statement, so one counterexample disproves it and a general argument proves it.</div>
+<div><span class="s">Solution:</span></div>
+<div class="st"><b>Step 1:</b> (a) x ≠ y.</div>
+<div class="st" style="margin-left:22px">Reflexive: x ≠ x is false ✗.</div>
+<div class="st" style="margin-left:22px">Symmetric: x ≠ y gives y ≠ x ✓.</div>
+<div class="st" style="margin-left:22px">Antisymmetric: (1,2), (2,1) ∈ R and 1 ≠ 2 ✗.</div>
+<div class="st" style="margin-left:22px">Transitive: (1,2), (2,1) ∈ R but (1,1) ∉ R ✗.</div>
+<div class="st"><b>Step 2:</b> (b) xy ≥ 1.</div>
+<div class="st" style="margin-left:22px">Reflexive: x = 0 gives 0 ≥ 1, false ✗.</div>
+<div class="st" style="margin-left:22px">Symmetric: xy = yx ✓.</div>
+<div class="st" style="margin-left:22px">Antisymmetric: (1,2), (2,1) both have product 2 ≥ 1 ✗.</div>
+<div class="st" style="margin-left:22px">Transitive: assume xy ≥ 1 and yz ≥ 1.</div>
+<div class="st" style="margin-left:22px">If y = 0 then xy = 0, contradiction, so y ≠ 0.</div>
+<div class="st" style="margin-left:22px">xy &gt; 0 gives x the sign of y; yz &gt; 0 gives z the sign of y.</div>
+<div class="st" style="margin-left:22px">So x and z have the same sign and are non-zero: xz &gt; 0.</div>
+<div class="st" style="margin-left:22px">xz is an integer greater than 0, so xz ≥ 1 ✓.</div>
+<div class="st"><b>Step 3:</b> (c) |x − y| = 1.</div>
+<div class="st" style="margin-left:22px">Reflexive: |x − x| = 0 ≠ 1 ✗.</div>
+<div class="st" style="margin-left:22px">Symmetric: |x − y| = |y − x| ✓.</div>
+<div class="st" style="margin-left:22px">Antisymmetric: (1,2), (2,1) ✗.</div>
+<div class="st" style="margin-left:22px">Transitive: (1,2), (2,3) ∈ R but |1 − 3| = 2 so (1,3) ∉ R ✗.</div>
+<div class="st"><b>Step 4:</b> (d) x ≡ y (mod 7).</div>
+<div class="st" style="margin-left:22px">Reflexive: x − x = 0 = 7·0 ✓.</div>
+<div class="st" style="margin-left:22px">Symmetric: x − y = 7k gives y − x = 7(−k) ✓.</div>
+<div class="st" style="margin-left:22px">Transitive: x − y = 7k and y − z = 7m.</div>
+<div class="st" style="margin-left:22px">Add: x − z = 7(k + m) ✓.</div>
+<div class="st" style="margin-left:22px">Antisymmetric: (0,7), (7,0) ∈ R since 0 − 7 = −7, but 0 ≠ 7 ✗.</div>
+<div class="st" style="margin-left:22px">Reflexive, symmetric and transitive: an equivalence relation.</div>
+<div><span class="c">Check:</span> on the reals (b) fails transitivity: x = 1, y = 10, z = 0.1 gives xy = 10, yz = 1, xz = 0.1 &lt; 1. So “integers” matters.</div>
+<div class="fin">Final answer: (a) symmetric (b) symmetric, transitive (c) symmetric (d) reflexive, symmetric, transitive</div></section>
+
+<section class="q" id="q6"><h2>Q6 Combining relations on ℝ</h2>
+<div class="qb">Consider the following set of relations:<br>R1 = {(a, b) | a &gt; b, with a, b ∈ ℝ}<br>R2 = {(a, b) | a ≥ b, with a, b ∈ ℝ}<br>R3 = {(a, b) | a &lt; b, with a, b ∈ ℝ}<br>R4 = {(a, b) | a ≤ b, with a, b ∈ ℝ}<br>Find (a) R1 ∪ R3 (b) R2 ∩ R4 (c) R2 − R1 (d) R2 ⊕ R4 (e) R1 ∘ R3</div>
+<div><b>Type:</b> set operations and composition of relations.</div>
+<div><span class="g">Given:</span> ∪ union, ∩ intersection, − difference, ⊕ symmetric difference, ∘ composition, ℝ = real numbers.</div>
+<div><span class="f">Formula:</span> R ⊕ S = (R ∪ S) − (R ∩ S). S ∘ R = {(a,c) | ∃b: (a,b) ∈ R and (b,c) ∈ S} (the convention in the file).</div>
+<div class="why"><b>Why:</b> relations are sets of pairs, so set laws apply; composition chains two steps through a middle b.</div>
+<div><span class="s">Solution:</span></div>
+<div class="st"><b>Step 1:</b> (a) R1 ∪ R3.</div>
+<div class="st" style="margin-left:22px">R1 has pairs with a &gt; b; R3 has pairs with a &lt; b.</div>
+<div class="st" style="margin-left:22px">Union: a &gt; b or a &lt; b.</div>
+<div class="st" style="margin-left:22px">That is a ≠ b.</div>
+<div class="st"><b>Step 2:</b> (b) R2 ∩ R4.</div>
+<div class="st" style="margin-left:22px">Need a ≥ b and a ≤ b.</div>
+<div class="st" style="margin-left:22px">Only a = b satisfies both.</div>
+<div class="st"><b>Step 3:</b> (c) R2 − R1.</div>
+<div class="st" style="margin-left:22px">R2 is a ≥ b.</div>
+<div class="st" style="margin-left:22px">Remove the pairs with a &gt; b.</div>
+<div class="st" style="margin-left:22px">What is left: a = b.</div>
+<div class="st"><b>Step 4:</b> (d) R2 ⊕ R4.</div>
+<div class="st" style="margin-left:22px">R2 ∪ R4: a ≥ b or a ≤ b. One is always true, so every pair.</div>
+<div class="st" style="margin-left:22px">R2 ∩ R4: a = b.</div>
+<div class="st" style="margin-left:22px">Remove a = b from all pairs: a ≠ b.</div>
+<div class="st"><b>Step 5:</b> (e) R1 ∘ R3 (S = R1, R = R3).</div>
+<div class="st" style="margin-left:22px">Need b with a &lt; b (from R3) and b &gt; c (from R1).</div>
+<div class="st" style="margin-left:22px">Take b = max(a, c) + 1.</div>
+<div class="st" style="margin-left:22px">Then b &gt; a and b &gt; c, so both conditions hold.</div>
+<div class="st" style="margin-left:22px">This works for every a, c: the answer is ℝ × ℝ.</div>
+<div class="st"><b>Step 6:</b> (e) other order, R3 ∘ R1.</div>
+<div class="st" style="margin-left:22px">Need a &gt; b and b &lt; c.</div>
+<div class="st" style="margin-left:22px">Take b = min(a, c) − 1. Same result.</div>
+<div class="bd"><pre><span class="b">number line, a=2, c=5:</span>   <span class="y">a</span>—<span class="y">2</span>———<span class="gr">c</span>—<span class="gr">5</span>———<span class="p">b = 6</span>
+2 &lt; 6 (R3) and 6 &gt; 5 (R1)  ✓</pre></div>
+<div><span class="c">Check:</span> (e) a = 5, c = 2: b = 6 gives 5 &lt; 6 and 6 &gt; 2 ✓. (d) a = 3, b = 3 lies in R2 and R4, so it is removed ✓.</div>
+<div class="fin">Final answer: (a) a ≠ b (b) a = b (c) a = b (d) a ≠ b (e) all of ℝ × ℝ</div></section>
+
+<section class="q" id="q7"><h2>Q7 Server rule sets</h2>
+<div class="qb">A data center has 5 servers. A rule set is a relation R, where (a, b) ∈ R means a may open connections to b. Self-connections are not considered.<br>(a) How many rule sets exist in total?<br>(b) Policy 1 says traffic is two-way or not at all. How many rule sets satisfy this?<br>(c) Policy 2 says that if a may reach b, then b may not reach a. How many rule sets satisfy this?<br>(d) A test harness checks one rule set per millisecond. How long would it take to test all rule sets for (a), (b) and (c)?</div>
+<div><b>Type:</b> word problem. Model: relations on 5 points with no loops. (a) any, (b) symmetric, (c) asymmetric. Product rule.</div>
+<div><span class="g">Given:</span> ordered pairs a ≠ b: 5 × 4 = 20. Unordered pairs: C(5,2) = 10.</div>
+<div><span class="f">Formula:</span> product rule: (choices per item)^(number of items).</div>
+<div class="why"><b>Why:</b> each pair is decided independently, so the choices multiply.</div>
+<div><span class="s">Solution:</span></div>
+<div class="st"><b>Step 1:</b> (a) Count of rule sets.</div>
+<div class="st" style="margin-left:22px">Ordered pairs with a ≠ b: 5 × 4 = 20.</div>
+<div class="st" style="margin-left:22px">Each pair is in R or not: 2 choices.</div>
+<div class="st" style="margin-left:22px">Product rule: 2²⁰.</div>
+<div class="st" style="margin-left:22px">2¹⁰ = 1024.</div>
+<div class="st" style="margin-left:22px">2²⁰ = 1024 × 1024 = 1,048,576.</div>
+<div class="st"><b>Step 2:</b> (b) Two-way or not at all.</div>
+<div class="st" style="margin-left:22px">Unordered pairs: C(5,2) = 5 × 4 / 2 = 10.</div>
+<div class="st" style="margin-left:22px">Each pair: both directions or none: 2 choices.</div>
+<div class="st" style="margin-left:22px">2¹⁰ = 1024.</div>
+<div class="st"><b>Step 3:</b> (c) If a reaches b, b may not reach a.</div>
+<div class="st" style="margin-left:22px">Each pair: none, a → b only, or b → a only: 3 choices.</div>
+<div class="st" style="margin-left:22px">3¹⁰ = (3⁵)² = 243².</div>
+<div class="st" style="margin-left:22px">243 × 200 = 48,600 and 243 × 43 = 10,449.</div>
+<div class="st" style="margin-left:22px">48,600 + 10,449 = 59,049.</div>
+<div class="st"><b>Step 4:</b> (d) Testing time at 1 ms each.</div>
+<div class="st" style="margin-left:22px">(a): 1,048,576 ms ÷ 1000 = 1048.576 s.</div>
+<div class="st" style="margin-left:22px">1048.576 ÷ 60 ≈ 17.5 minutes.</div>
+<div class="st" style="margin-left:22px">(b): 1024 ms = 1.024 s ≈ 1.02 s.</div>
+<div class="st" style="margin-left:22px">(c): 59,049 ms = 59.049 s ≈ 59.0 s.</div>
+<div><span class="c">Check:</span> 1024² = 1,048,576 = 2²⁰ ✓. 3⁵ = 243 and 243² = 59,049 ✓.</div>
+<div class="cm"><b>Common mistake:</b> using 2 choices in (c); “not both ways” allows three options per pair.</div>
+<div class="fin">Final answer: (a) 1,048,576 (b) 1024 (c) 59,049; testing takes about 17.5 min, 1.02 s and 59 s.</div></section>
+
+<section class="q" id="sum"><h2>Summary of final answers</h2>
+<div class="tw"><table><tr><th>Q</th><th>Final answer</th></tr>
+<tr><td>1</td><td>14 pairs: set, matrix, digraph</td></tr>
+<tr><td>2</td><td>(i) 4, (ii) 8, (iii) 8, (iv) 9 pairs, with matrices</td></tr>
+<tr><td>3</td><td>4950, 9900, 198, 100, 99</td></tr>
+<tr><td>4</td><td>(a) refl., trans. (b) sym. (c) sym. (d) sym.</td></tr>
+<tr><td>5</td><td>(a) sym. (b) sym., trans. (c) sym. (d) refl., sym., trans.</td></tr>
+<tr><td>6</td><td>a ≠ b; a = b; a = b; a ≠ b; ℝ × ℝ</td></tr>
+<tr><td>7</td><td>1,048,576; 1024; 59,049; about 17.5 min, 1.02 s, 59 s</td></tr></table></div></section>
+</div></body></html>

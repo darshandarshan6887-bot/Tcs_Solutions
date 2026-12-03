@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>COMP202 End Term Exam, December 2025 – Notebook Solutions</title>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@700&family=Patrick+Hand&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#e9e4d6;--paper:#fffef6;--lines:#cfe3f5;--ink:#1d2b6b;--mar:#e0556b;--given:#1f6fd1;--formula:#d9730d;--check:#168a4a;--why:#e3f0ff;--fin:#e6f8ee;--pen:#e0556b;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#15151f;--paper:#22232f;--lines:#33384f;--ink:#e6e8ff;--mar:#ff7b90;--given:#6fb1ff;--formula:#ffb066;--check:#59d98e;--why:#1d3250;--fin:#133a2a}}
+html{color-scheme:light dark;scroll-padding-top:70px}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:'Patrick Hand','Comic Sans MS',cursive,sans-serif;font-size:20px;line-height:32px;padding:12px}
+.wrap{max-width:880px;margin:0 auto}
+h1{font-family:'Caveat','Brush Script MT',cursive;font-weight:700;color:var(--mar);text-align:center;font-size:44px;line-height:52px;margin:8px 0 0}
+.sub{text-align:center;font-size:17px;margin:0 0 10px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;border:2px dashed var(--mar);border-radius:14px;padding:6px 10px;margin:0 0 26px;position:sticky;top:env(safe-area-inset-top,0px);background:var(--paper);z-index:5}
+.chips a{color:var(--ink);text-decoration:none;border:2px solid var(--mar);border-radius:16px;padding:0 10px;font-size:17px}
+section{--tint:color-mix(in srgb,var(--pen) 14%,var(--paper));background:var(--paper) repeating-linear-gradient(transparent 0 31px,var(--lines) 31px 32px);border-left:6px double var(--pen);border-radius:6px;box-shadow:0 4px 14px rgba(0,0,0,.18);padding:6px 16px 14px 20px;margin-bottom:26px;overflow-wrap:anywhere}
+#q2,#q7,#q12{--pen:#2f7de1}#q3,#q8,#q13{--pen:#14a07d}#q4,#q9,#q14{--pen:#e59a0b}#q5,#q10{--pen:#8b5cf6}
+h2{font-family:'Caveat','Brush Script MT',cursive;font-weight:700;font-size:33px;line-height:40px;color:var(--pen);margin:6px 0;text-decoration:underline wavy var(--pen);text-underline-offset:6px}
+h3{margin:12px 0 0;color:var(--pen);font-size:22px}
+p{margin:0}.p{break-inside:avoid;page-break-inside:avoid}
+.qb{background:var(--tint);border-left:4px solid var(--pen);padding:2px 12px;margin:6px 0}
+.gv{color:var(--given);font-weight:bold}.fm{color:var(--formula);font-weight:bold}.ck{color:var(--check);font-weight:bold}.sl{color:var(--pen);font-weight:bold}
+.why{background:var(--why);border-radius:6px;padding:2px 12px;margin:4px 0}
+.s{border-left:4px dashed var(--pen);padding-left:10px;margin:2px 0}.s b{color:var(--pen)}.s .s{margin:2px 0 2px 14px;border-left:3px dotted var(--pen)}
+.note,.mist,.tip{background:#fff3b0;color:#4a3b00;border-radius:8px;padding:2px 12px;margin:6px 0;line-height:28px}
+.note{background:#ffe0e4}.tip{background:#d9f2ff;color:#0b3550}
+.fin{background:var(--fin);border:3px solid #168a4a;border-radius:10px;box-shadow:3px 3px 0 #168a4a;font-weight:bold;padding:2px 12px;margin:10px 4px 6px 0}
+.bd{background:#1e4a38;color:#f4f1de;border:6px solid #8b6b3d;border-radius:8px;padding:6px 14px;margin:8px 0;font-family:monospace;font-size:16px;line-height:26px;overflow-x:auto;white-space:pre}
+.y{color:#ffe08a}.b{color:#8fd3ff}.pk{color:#ff9eb5}.g{color:#8ef0a8}
+svg{display:block;margin:8px auto;max-width:600px;width:100%;height:auto;background:#1e4a38;border:6px solid #8b6b3d;border-radius:8px;box-sizing:border-box;font-family:'Patrick Hand',sans-serif}
+table.t{border-collapse:collapse;background:#1e4a38;color:#f4f1de;border:4px solid #8b6b3d;font-family:monospace;font-size:15px;margin:6px 0}
+.t td,.t th{border:1px solid #8b6b3d;padding:0 8px;text-align:center;line-height:26px}
+.sc{overflow-x:auto}table.sm{border-collapse:collapse;width:100%;background:var(--paper);font-size:18px}.sm td,.sm th{border:2px solid var(--ink);padding:0 8px;text-align:left}
+@media print{.chips{display:none}section{box-shadow:none}.qb,.fin,.why,.note,.mist,.tip{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+</style></head><body><div class="wrap">
+<h1>COMP202 · End Term Exam, 11 December 2025</h1>
+<p class="sub">Max marks 40 · Q1–Q10: 2 marks each · Q11–Q14: 5 marks each · Question → Given → Formula → Why → Solution → Diagram → Check → Answer</p>
+<div class="chips"><a href="#q1">Q1</a><a href="#q2">Q2</a><a href="#q3">Q3</a><a href="#q4">Q4</a><a href="#q5">Q5</a><a href="#q6">Q6</a><a href="#q7">Q7</a><a href="#q8">Q8</a><a href="#q9">Q9</a><a href="#q10">Q10</a><a href="#q11">Q11</a><a href="#q12">Q12</a><a href="#q13">Q13</a><a href="#q14">Q14</a><a href="#sum">Summary</a></div>
+<div class="note" style="margin-bottom:26px"><b>Notes:</b> This page solves only the December 2025 paper. The paper has no optional questions. The mark split inside Q2 (options), Q11, Q12, Q13 and Q14 is not printed, so I give each part full working. Symbols: ∀ = “for all”, ∃ = “there exists”, ¬ = not, ∧ = and, → = implies, ε = empty string, ∈ = “belongs to”, ⌈ ⌉ = round up.</div>
+
+<section id="q1"><h2>Q1 · Converse and contrapositive [2 M]</h2>
+<div class="qb">Give the converse and the contrapositive of the conditional statement: “If |x| = x, then x ≥ 0”.</div>
+<p><b>Type:</b> forms of a conditional statement.</p>
+<p><span class="gv">Given:</span> p: |x| = x, q: x ≥ 0, so the statement is p → q.</p>
+<p><span class="fm">Formula:</span> converse: q → p. Contrapositive: ¬q → ¬p (equivalent to p → q).</p>
+<div class="why"><b>Why:</b> the contrapositive swaps and negates, so it says the same thing; the converse only swaps, so it can say something different.</div>
+<p class="sl">Solution:</p>
+<div class="s"><b>Step 1:</b> Converse q → p.<div class="s">Swap the parts: “If x ≥ 0, then |x| = x”.</div></div>
+<div class="s"><b>Step 2:</b> Contrapositive ¬q → ¬p.<div class="s">¬q is “x &lt; 0” and ¬p is “|x| ≠ x”.</div><div class="s">So: “If x &lt; 0, then |x| ≠ x”.</div></div>
+<p><span class="ck">Check:</span> x = −3 gives |x| = 3 ≠ −3 ✓, so the contrapositive holds, matching the original statement.</p>
+<div class="fin">Final answer: Converse: if x ≥ 0 then |x| = x. Contrapositive: if x &lt; 0 then |x| ≠ x.</div></section>
+
+<section id="q2"><h2>Q2 · Translation into logic [2 M]</h2>
+<div class="qb">Identify the correct translation of “Some boys in the class are taller than all the girls” (taller(x, y): x is taller than y). (a) (∃x)(boy(x) → (∀y)(girl(y) ∧ taller(x, y))) (b) (∃x)(boy(x) ∧ (∀y)(girl(y) ∧ taller(x, y))) (c) (∃x)(boy(x) → (∀y)(girl(y) → taller(x, y))) (d) (∃x)(boy(x) ∧ (∀y)(girl(y) → taller(x, y)))</div>
+<p><b>Type:</b> quantifier translation, multiple choice.</p>
+<p><span class="fm">Formula:</span> “some A are B” is ∃x(A(x) ∧ B(x)); “all A are B” is ∀y(A(y) → B(y)).</p>
+<div class="why"><b>Why:</b> ∃ pairs with ∧ (such an x really exists), while ∀ pairs with → (it only talks about the girls).</div>
+<p class="sl">Solution:</p>
+<div class="s"><b>Step 1:</b> Translate in pieces.<div class="s">“x is a boy”: boy(x).</div><div class="s">“taller than all the girls”: ∀y(girl(y) → taller(x, y)).</div><div class="s">“some boy …”: ∃x(boy(x) ∧ …).</div></div>
+<div class="s"><b>Step 2:</b> Join them: (∃x)(boy(x) ∧ (∀y)(girl(y) → taller(x, y))), which is option (d).</div>
+<div class="s"><b>Step 3:</b> Why the others are wrong.<div class="s">(a): the → after ∃ is true for any x who is not a boy, and the ∀y(girl(y) ∧ …) says everyone is a girl.</div><div class="s">(b): ∀y(girl(y) ∧ …) says every y is a girl, which is false in a class with a boy.</div><div class="s">(c): the → after ∃ is true as soon as one non-boy exists, so it proves nothing about boys.</div></div>
+<p><span class="ck">Check:</span> class with boys Ram (taller than every girl) and Sam (shorter than some girl): (d) is true because of Ram ✓.</p>
+<div class="mist"><b>Common mistake:</b> using → with ∃, which makes the statement true for non-boys.</div>
+<div class="fin">Final answer: (d)</div></section>
+
+<section id="q3"><h2>Q3 · Pigeonhole [2 M]</h2>
+<div class="qb">A team of 5 members is to be formed out of 10 students. The names are written in chits of paper and put into 6 boxes. How many chits will go into the same box?</div>
+<div class="note"><b>Notes:</b> I read this as 10 chits (one per student) going into 6 boxes. If only the 5 team members’ chits are meant, ⌈5/6⌉ = 1 and nothing is guaranteed.</div>
+<p><b>Type:</b> pigeonhole principle.</p>
+<p><span class="gv">Given:</span> N = 10 chits (pigeons), k = 6 boxes (holes).</p>
+<p><span class="fm">Formula:</span> generalised pigeonhole principle: some box holds at least ⌈N/k⌉ chits.</p>
+<div class="why"><b>Why:</b> if every box held fewer than ⌈N/k⌉, the total would be below N.</div>
+<p class="sl">Solution:</p>
+<div class="s"><b>Step 1:</b> N/k = 10/6 = 1.67.</div>
+<div class="s"><b>Step 2:</b> ⌈1.67⌉ = 2.</div>
+<p><span class="ck">Check:</span> with at most 1 chit per box we could place only 6 × 1 = 6 chits, but we have 10, so some box must hold at least 2 ✓.</p>
+<div class="fin">Final answer: at least 2 chits go into the same box.</div></section>
+
+<section id="q4"><h2>Q4 · Term independent of x [2 M]</h2>
+<div class="qb">If (x + 1 + 1/x)⁴ is fully expanded and like terms are collected, one term is independent of x. Find its value.</div>
+<p><b>Type:</b> multinomial expansion, counting.</p>
+<p><span class="gv">Given:</span> choose x from a factors, 1 from b factors, 1/x from c factors with a + b + c = 4.</p>
+<p><span class="fm">Formula:</span> term = 4!/(a! b! c!) · xᵃ · 1ᵇ · x⁻ᶜ; independent of x when a = c.</p>
+<div class="why"><b>Why:</b> the power of x is a − c, so it is x⁰ only when a = c.</div>
+<p class="sl">Solution:</p>
+<div class="s"><b>Step 1:</b> List (a, b, c) with a = c and a + b + c = 4.<div class="s">(0, 4, 0), (1, 2, 1), (2, 0, 2).</div></div>
+<div class="s"><b>Step 2:</b> Coefficients.<div class="s">(0, 4, 0): 4!/(0! 4! 0!) = 24/24 = 1.</div><div class="s">(1, 2, 1): 4!/(1! 2! 1!) = 24/2 = 12.</div><div class="s">(2, 0, 2): 4!/(2! 0! 2!) = 24/4 = 6.</div></div>
+<div class="s"><b>Step 3:</b> Add: 1 + 12 + 6 = 19.</div>
+<p><span class="ck">Check:</span> (x + 1 + 1/x)⁴ = (x² + x + 1)⁴ / x⁴, so the constant term is the coefficient of x⁴ in (1 + x + x²)⁴, the central trinomial coefficient, which a computer algebra check also gave as 19 ✓.</p>
+<div class="fin">Final answer: 19</div></section>
+
+<section id="q5"><h2>Q5 · Language operations [2 M]</h2>
+<div class="qb">L = {b, ca, acb} over Σ = {a, b, c}. Which strings belong to M = L⁺(Lᴿ)*: (1) cacab (2) acbbca (3) bcacb (4) caacbb? (a) 1, 2 and 3 (b) 1 and 4 only (c) 1, 2 and 4 (d) 2 and 3 only</div>
+<p><b>Type:</b> language operations (reversal, +, *), multiple choice.</p>
+<p><span class="gv">Given:</span> Lᴿ = {b, ac, bca} (each word reversed). A string is in M if it is u·v with u ∈ L⁺ (one or more words of L) and v ∈ (Lᴿ)* (zero or more words of Lᴿ).</p>
+<p><span class="fm">Formula:</span> try to split the string into a first part from L, L, … and a last part from Lᴿ, Lᴿ, ….</p>
+<div class="why"><b>Why:</b> concatenation puts the L⁺ part first and the (Lᴿ)* part after it.</div>
+<p class="sl">Solution:</p>
+<div class="s"><b>Step 1:</b> cacab.<div class="s">u = ca · ca = caca ∈ L⁺, v = b ∈ Lᴿ.</div><div class="s">caca · b = cacab ✓ in M.</div></div>
+<div class="s"><b>Step 2:</b> acbbca.<div class="s">u = acb ∈ L⁺, v = bca ∈ Lᴿ.</div><div class="s">acb · bca = acbbca ✓ in M.</div></div>
+<div class="s"><b>Step 3:</b> bcacb.<div class="s">Prefixes in L⁺: b, and b·ca = bca.</div><div class="s">Leftover after b is cacb; after bca it is cb.</div><div class="s">Words of Lᴿ start with b, a or b, never c, so neither leftover is in (Lᴿ)*. Not in M ✗.</div></div>
+<div class="s"><b>Step 4:</b> caacbb.<div class="s">ca · acb · b = caacbb, all words of L, so u = caacbb ∈ L⁺ and v = ε ✓ in M.</div></div>
+<div class="s"><b>Step 5:</b> Members are 1, 2 and 4, which is option (c). Option (a) wrongly includes 3, (b) misses 2, (d) misses 1 and 4.</div>
+<p><span class="ck">Check:</span> a program listing all strings of M up to length 8 confirmed 1, 2, 4 in M and 3 not in M ✓.</p>
+<div class="fin">Final answer: (c) 1, 2 and 4</div></section>
+
+<section id="q6"><h2>Q6 · DFA and grammar [2 M]</h2>
+<div class="qb">Consider the DFA shown (q0 –a→ q1 –b→ q2, q2 accepting with a self-loop on a, b). Which CFG generates the same language? (a) S → aA | ε, A → bB, B → aB | Bb (b) S → aA, A → bB, B → aB | bB | ε (c) S → bA, A → aB, B → aB | bB | ε (d) S → aS | bS | ε</div>
+<div class="note"><b>Notes:</b> the DFA has no dead state, so a wrong first letter simply has no move (the string is rejected).</div>
+<p><b>Type:</b> DFA to regular grammar, multiple choice.</p>
+<p><span class="gv">Given:</span> start q0, accepting q2. Each edge δ(p, x) = r becomes the rule P → xR; an accepting state also gets R → ε.</p>
+<p><span class="fm">Formula:</span> language of the DFA = ab(a+b)*.</p>
+<div class="why"><b>Why:</b> read a, then b, and then anything is allowed at q2.</div>
+<svg viewBox="0 -15 480 165" role="img" aria-label="DFA for ab(a+b)*"><defs><marker id="m6" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0L8,4L0,8z" fill="#f4f1de"/></marker></defs><g fill="none" stroke="#f4f1de" stroke-width="2" marker-end="url(#m6)"><line x1="10" y1="85" x2="58" y2="85"/><line x1="102" y1="85" x2="178" y2="85"/><line x1="222" y1="85" x2="298" y2="85"/><path d="M332,60 C310,10 370,10 348,60"/></g><g fill="#1e4a38" stroke="#ffe08a" stroke-width="2"><circle cx="80" cy="85" r="22"/><circle cx="200" cy="85" r="22"/><circle cx="320" cy="85" r="22"/><circle cx="320" cy="85" r="17"/></g><g fill="#ffe08a" font-size="18" text-anchor="middle"><text x="80" y="91">q0</text><text x="200" y="91">q1</text><text x="320" y="91">q2</text></g><g fill="#8fd3ff" font-size="17" text-anchor="middle"><text x="140" y="76">a</text><text x="260" y="76">b</text><text x="340" y="6">a, b</text></g></svg>
+<p class="sl">Solution:</p>
+<div class="s"><b>Step 1:</b> Name S = q0, A = q1, B = q2.</div>
+<div class="s"><b>Step 2:</b> Write rules from the edges.<div class="s">q0 –a→ q1: S → aA.</div><div class="s">q1 –b→ q2: A → bB.</div><div class="s">q2 loops on a, b: B → aB | bB.</div><div class="s">q2 is accepting: B → ε.</div></div>
+<div class="s"><b>Step 3:</b> This is exactly option (b).</div>
+<div class="s"><b>Step 4:</b> Why the others are wrong.<div class="s">(a): B → aB | Bb has no rule ending the recursion, so B derives nothing and the language is just {ε}.</div><div class="s">(c): starts with b, but the DFA starts with a.</div><div class="s">(d): accepts every string, including ε and bb.</div></div>
+<p><span class="ck">Check:</span> aba: S ⇒ aA ⇒ abB ⇒ abaB ⇒ aba ✓ accepted by the DFA (q0, q1, q2, q2).</p>
+<div class="fin">Final answer: (b)</div></section>
+
+<section id="q7"><h2>Q7 · Deterministic Turing machine [2 M]</h2>
+<div class="qb">Which one of the following statements is NOT TRUE about a deterministic Turing Machine? (a) Equivalent to a nondeterministic Turing Machine in terms of computability. (b) Can have multiple accept configurations. (c) Can go to multiple configurations from a given configuration. (d) Accepts a decidable language.</div>
+<div class="note"><b>Notes:</b> (d) is also not true in general, because a deterministic machine can loop and may recognise a language that is not decidable. Option (c) is the one that is false for every deterministic machine, so I give (c) as the intended answer.</div>
+<p><b>Type:</b> properties of Turing machines, multiple choice.</p>
+<p><span class="fm">Formula:</span> deterministic: δ(q, a) has exactly one value (q′, b, L/R).</p>
+<div class="why"><b>Why:</b> one transition per (state, symbol) gives exactly one next configuration.</div>
+<p class="sl">Solution:</p>
+<div class="s"><b>Step 1:</b> (a) is true: a deterministic machine can simulate a nondeterministic one by trying all branches breadth-first.</div>
+<div class="s"><b>Step 2:</b> (b) is true: different inputs can halt in the accept state with different tape contents, which are different accepting configurations.</div>
+<div class="s"><b>Step 3:</b> (c) is NOT true: from any configuration a deterministic machine has only one next configuration.</div>
+<div class="s"><b>Step 4:</b> (d) is only true for deciders. A general machine may loop, e.g. the machine recognising A_TM.</div>
+<p><span class="ck">Check:</span> “multiple next configurations” is the definition of nondeterminism, so (c) cannot hold for a deterministic machine ✓.</p>
+<div class="fin">Final answer: (c)</div></section>
+
+<section id="q8"><h2>Q8 · Decidability of step-count languages [2 M]</h2>
+<div class="qb">L₁ = {⟨M⟩ | M takes more than 2025 steps on all inputs}. L₂ = {⟨M⟩ | M takes more than 2025 steps on some input}. Comment on the decidability and undecidability of L₁ and L₂.</div>
+<div class="note"><b>Notes:</b> I assume a finite input alphabet, and a machine that never halts counts as taking more than 2025 steps.</div>
+<p><b>Type:</b> decidability by bounded simulation.</p>
+<p><span class="gv">Given:</span> s = 2025; Σ = the input alphabet of M (finite).</p>
+<p><span class="fm">Formula:</span> in s steps the head moves at most s cells, so the first s steps depend only on the first s + 1 tape cells.</p>
+<div class="why"><b>Why:</b> only finitely many inputs (length ≤ s + 1) can behave differently in the first s steps.</div>
+<p class="sl">Solution:</p>
+<div class="s"><b>Step 1:</b> Reduce to finitely many inputs.<div class="s">Any longer input behaves in its first s steps exactly like its prefix of length s + 1.</div><div class="s">So only the |Σ|⁰ + … + |Σ|^(s+1) strings of length ≤ s + 1 need checking: a finite set.</div></div>
+<div class="s"><b>Step 2:</b> Decider for L₁.<div class="s">On ⟨M⟩, simulate M for s steps on every string of length ≤ s + 1.</div><div class="s">If any run halts (accepts or rejects) within s steps, reject; otherwise accept.</div></div>
+<div class="s"><b>Step 3:</b> Decider for L₂.<div class="s">Same simulation; accept if some run has not halted within s steps, otherwise reject.</div></div>
+<div class="s"><b>Step 4:</b> Both deciders always halt (finite inputs, finite steps), so both languages are decidable.</div>
+<p><span class="ck">Check:</span> Rice’s theorem does not apply, since these properties concern the number of steps of M, not the language L(M). The two conditions are also opposite in form: L₁ fails exactly when some short run halts in time ✓.</p>
+<div class="fin">Final answer: Both L₁ and L₂ are decidable, by simulating M for 2025 steps on all strings of length ≤ 2026.</div></section>
+
+<section id="q9"><h2>Q9 · Undecidable problem [2 M]</h2>
+<div class="qb">Which one of the following problems is undecidable? (a) {⟨M₁, M₂⟩ | M₁, M₂ finite automata, L(M₁) = L(M₂)} (b) {⟨G, w⟩ | G a CFG, w ∈ L(G)} (c) {⟨D, w⟩ | D a DFA that accepts w} (d) {⟨G₁, G₂⟩ | G₁, G₂ CFGs, L(G₁) = L(G₂)}</div>
+<p><b>Type:</b> recognising known decidable and undecidable problems.</p>
+<p><span class="fm">Formula:</span> E_DFA, EQ_DFA, A_DFA, A_CFG are decidable. EQ_CFG is undecidable.</p>
+<div class="why"><b>Why:</b> equivalence of two CFGs would let us decide whether a CFG generates every string, which is undecidable.</div>
+<p class="sl">Solution:</p>
+<div class="s"><b>Step 1:</b> (a) decidable: build the automaton for the symmetric difference L(M₁) ⊕ L(M₂) and test emptiness.</div>
+<div class="s"><b>Step 2:</b> (b) decidable: convert G to Chomsky normal form and run CYK on w.</div>
+<div class="s"><b>Step 3:</b> (c) decidable: simulate the DFA on w.</div>
+<div class="s"><b>Step 4:</b> (d) undecidable: ALL_CFG = {⟨G⟩ | L(G) = Σ*} is undecidable, and it reduces to (d) by taking G₂ with L(G₂) = Σ*.</div>
+<p><span class="ck">Check:</span> the three decidable ones all have an algorithm that always halts ✓.</p>
+<div class="fin">Final answer: (d)</div></section>
+
+<section id="q10"><h2>Q10 · NP-complete [2 M]</h2>
+<div class="qb">The class NP-complete is defined as the set of (a) problems to which only coNP problems reduce in polynomial time (b) all problems reducible to SAT (c) problems in NP to which every problem in NP can be reduced in polynomial time (d) all problems decidable in polynomial space.</div>
+<p><b>Type:</b> definition, multiple choice.</p>
+<p><span class="fm">Formula:</span> NP-complete = NP ∩ NP-hard. L is NP-complete if L ∈ NP and every A ∈ NP satisfies A ≤ₚ L.</p>
+<div class="why"><b>Why:</b> it needs both membership in NP and hardness for all of NP.</div>
+<p class="sl">Solution:</p>
+<div class="s"><b>Step 1:</b> (c) states both parts: “problems in NP” and “every problem in NP reduces to it”.</div>
+<div class="s"><b>Step 2:</b> Others.<div class="s">(a): mentions only coNP problems, which is not the definition.</div><div class="s">(b): problems reducible to SAT form NP, and include easy problems in P that are not NP-hard.</div><div class="s">(d): the class PSPACE, which is much bigger.</div></div>
+<p><span class="ck">Check:</span> SAT satisfies (c) by the Cook–Levin theorem ✓.</p>
+<div class="fin">Final answer: (c)</div></section>
+
+<section id="q11"><h2>Q11 · Pulse messages recurrence [5 M]</h2>
+<div class="qb">A probe sends pulses of 1, 2 or 3 microseconds, one right after the other. n is the total time available. (a) Write a recurrence for the number of different messages in exactly n microseconds. (b) State the initial conditions. (c) In 10 microseconds, how many different messages can the probe send?</div>
+<div class="note"><b>Notes:</b> I treat a message as an ordered sequence of pulses, so short-long and long-short are different messages. I use a₀ = 1 for the empty message.</div>
+<p><b>Type:</b> counting compositions with a recurrence (order matters, repetition allowed).</p>
+<p><span class="gv">Given:</span> aₙ = number of messages taking exactly n microseconds.</p>
+<p><span class="fm">Formula:</span> condition on the first pulse (sum rule): aₙ = aₙ₋₁ + aₙ₋₂ + aₙ₋₃.</p>
+<div class="why"><b>Why:</b> after a first pulse of 1, 2 or 3 µs, the rest is a message of n − 1, n − 2 or n − 3 µs.</div>
+<div class="p"><h3>Q11(a) Recurrence</h3>
+<div class="s"><b>Step 1:</b> First pulse short (1 µs): aₙ₋₁ ways to finish.</div>
+<div class="s"><b>Step 2:</b> First pulse medium (2 µs): aₙ₋₂ ways.</div>
+<div class="s"><b>Step 3:</b> First pulse long (3 µs): aₙ₋₃ ways.</div>
+<div class="s"><b>Step 4:</b> Add (the three cases do not overlap): aₙ = aₙ₋₁ + aₙ₋₂ + aₙ₋₃ for n ≥ 3.</div>
+<div class="fin">Final answer (a): aₙ = aₙ₋₁ + aₙ₋₂ + aₙ₋₃, n ≥ 3</div></div>
+<div class="p"><h3>Q11(b) Initial conditions</h3>
+<div class="s"><b>Step 1:</b> a₀ = 1 (the empty message, nothing to send).</div>
+<div class="s"><b>Step 2:</b> a₁ = 1 (only the 1 µs pulse).</div>
+<div class="s"><b>Step 3:</b> a₂ = 2 (1 + 1, or 2).</div>
+<div class="fin">Final answer (b): a₀ = 1, a₁ = 1, a₂ = 2</div></div>
+<div class="p"><h3>Q11(c) Messages in 10 µs</h3>
+<div class="s"><b>Step 1:</b> Compute term by term.<div class="s">a₃ = a₂ + a₁ + a₀ = 2 + 1 + 1 = 4</div><div class="s">a₄ = 4 + 2 + 1 = 7</div><div class="s">a₅ = 7 + 4 + 2 = 13</div><div class="s">a₆ = 13 + 7 + 4 = 24</div><div class="s">a₇ = 24 + 13 + 7 = 44</div><div class="s">a₈ = 44 + 24 + 13 = 81</div><div class="s">a₉ = 81 + 44 + 24 = 149</div><div class="s">a₁₀ = 149 + 81 + 44 = 274</div></div>
+<table class="t"><tr><th>n</th><td>0</td><td>1</td><td>2</td><td>3</td><td>4</td><td>5</td><td>6</td><td>7</td><td>8</td><td>9</td><td>10</td></tr><tr><th>aₙ</th><td>1</td><td>1</td><td>2</td><td>4</td><td>7</td><td>13</td><td>24</td><td>44</td><td>81</td><td>149</td><td class="y">274</td></tr></table>
+<p><span class="ck">Check:</span> a₃ by listing: 1+1+1, 1+2, 2+1, 3 gives 4 ✓. A direct count of all ordered splits of 10 into 1s, 2s and 3s by program also gave 274 ✓.</p>
+<div class="fin">Final answer (c): 274 different messages.</div></div></section>
+
+<section id="q12"><h2>Q12 · Amphitheater seats [5 M]</h2>
+<div class="qb">Rows have 1, 3, 5, … seats. (a) Conjecture a formula for the total seats in n rows. (b) Prove it by mathematical induction. (c) How many seats with 10 rows?</div>
+<p><b>Type:</b> pattern guessing, then induction (sum of a sequence).</p>
+<p><span class="gv">Given:</span> row i has 2i − 1 seats; T(n) = 1 + 3 + … + (2n − 1).</p>
+<p><span class="fm">Formula:</span> T(k + 1) = T(k) + (2(k + 1) − 1).</p>
+<div class="why"><b>Why:</b> adding a row adds exactly that row’s seats.</div>
+<div class="p"><h3>Q12(a) Conjecture</h3>
+<div class="s"><b>Step 1:</b> Totals for small n.<div class="s">T(1) = 1, T(2) = 1 + 3 = 4, T(3) = 4 + 5 = 9, T(4) = 9 + 7 = 16, T(5) = 16 + 9 = 25.</div></div>
+<div class="s"><b>Step 2:</b> These are 1², 2², 3², 4², 5², so conjecture T(n) = n².</div>
+<p><span class="ck">Check:</span> arithmetic series: T(n) = n(first + last)/2 = n(1 + 2n − 1)/2 = n² ✓.</p>
+<div class="fin">Final answer (a): T(n) = n²</div></div>
+<div class="p"><h3>Q12(b) Proof</h3>
+<div class="s"><b>Step 1 (claim):</b> T(n) = n² for all n ≥ 1, by induction.</div>
+<div class="s"><b>Step 2 (base n = 1):</b> T(1) = 1 = 1² ✓</div>
+<div class="s"><b>Step 3 (hypothesis):</b> assume T(k) = k² for some k ≥ 1.</div>
+<div class="s"><b>Step 4 (step):</b> show T(k + 1) = (k + 1)².<div class="s">T(k + 1) = T(k) + (2(k + 1) − 1).</div><div class="s">Put in the hypothesis: k² + (2k + 2 − 1).</div><div class="s">= k² + 2k + 1.</div><div class="s">= (k + 1)² ✓</div></div>
+<div class="s"><b>Step 5 (conclusion):</b> by induction T(n) = n² for every n ≥ 1.</div>
+<div class="fin">Final answer (b): Proved.</div></div>
+<div class="p"><h3>Q12(c) Ten rows</h3>
+<div class="s"><b>Step 1:</b> T(10) = 10² = 100.</div>
+<p><span class="ck">Check:</span> last row has 2·10 − 1 = 19 seats, so T(10) = 10(1 + 19)/2 = 100 ✓.</p>
+<div class="fin">Final answer (c): 100 seats.</div></div></section>
+
+<section id="q13"><h2>Q13 · DFA minimization [5 M]</h2>
+<div class="qb">For the given DFA (states q0 to q7): (a) Sketch the minimal DFA. (b) How many accepting states are there in the minimal DFA so obtained?</div>
+<div class="note"><b>Notes:</b> I read the scan as follows: accepting states q0, q1, q2, q3; start q0. Please check this table against the figure.</div>
+<p><b>Type:</b> DFA minimization by partition refinement (table-filling equivalent).</p>
+<p><span class="gv">Given:</span> transition table (state: on 0, on 1).</p>
+<table class="t"><tr><th>state</th><td>q0*</td><td>q1*</td><td>q2*</td><td>q3*</td><td>q4</td><td>q5</td><td>q6</td><td>q7</td></tr><tr><th>on 0</th><td>q0</td><td>q2</td><td>q3</td><td>q0</td><td>q6</td><td>q2</td><td>q3</td><td>q6</td></tr><tr><th>on 1</th><td>q1</td><td>q4</td><td>q5</td><td>q1</td><td>q7</td><td>q4</td><td>q5</td><td>q7</td></tr></table>
+<p><span class="fm">Formula:</span> two states are equivalent if no string leads one to an accepting state and the other to a rejecting state. Refine: split a block when its states send a symbol into different blocks, until nothing splits.</p>
+<div class="why"><b>Why:</b> states that stay together in every round behave identically, so they can be merged.</div>
+<p class="sl">Solution:</p>
+<div class="s"><b>Step 1:</b> P₀ = accepting vs rejecting.<div class="s">{q0, q1, q2, q3} and {q4, q5, q6, q7}. Call them Acc and Rej.</div></div>
+<div class="s"><b>Step 2:</b> Refine to P₁ (look at the blocks reached on 0 and 1).<div class="s">q0: (Acc, Acc). q3: (Acc, Acc). q1: (Acc, Rej). q2: (Acc, Rej). So {q0, q3} and {q1, q2}.</div><div class="s">q4: (Rej, Rej). q7: (Rej, Rej). q5: (Acc, Rej). q6: (Acc, Rej). So {q4, q7} and {q5, q6}.</div><div class="s">P₁ = {q0, q3}, {q1, q2}, {q4, q7}, {q5, q6}.</div></div>
+<div class="s"><b>Step 3:</b> Refine to P₂.<div class="s">q1: on 0 → q2 in {q1, q2}, on 1 → q4 in {q4, q7}.</div><div class="s">q2: on 0 → q3 in {q0, q3}, on 1 → q5 in {q5, q6}. Different, so q1 and q2 split.</div><div class="s">q5: on 1 → q4 in {q4, q7}. q6: on 1 → q5 in {q5, q6}. Different, so q5 and q6 split.</div><div class="s">q0, q3: both go to ({q0, q3}, {q1, q2}); q4, q7: both go to ({q5, q6}, {q4, q7}). They stay together.</div><div class="s">P₂ = {q0, q3}, {q1}, {q2}, {q4, q7}, {q5}, {q6}.</div></div>
+<div class="s"><b>Step 4:</b> Check P₃: q0, q3 still agree and q4, q7 still agree, so the partition is stable. Minimal DFA has 6 states.</div>
+<div class="s"><b>Step 5:</b> Name the blocks and build the table.<div class="s">A = {q0, q3}, B = {q1}, C = {q2}, D = {q4, q7}, E = {q5}, F = {q6}.</div></div>
+<table class="t"><tr><th>state</th><td>A*</td><td>B*</td><td>C*</td><td>D</td><td>E</td><td>F</td></tr><tr><th>on 0</th><td>A</td><td>C</td><td>A</td><td>F</td><td>C</td><td>A</td></tr><tr><th>on 1</th><td>B</td><td>D</td><td>E</td><td>D</td><td>D</td><td>E</td></tr></table>
+<svg viewBox="0 -20 480 380" role="img" aria-label="Minimal DFA with 6 states"><defs><marker id="m13" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0L8,4L0,8z" fill="#f4f1de"/></marker></defs><g fill="none" stroke="#f4f1de" stroke-width="2" marker-end="url(#m13)"><line x1="8" y1="130" x2="34" y2="130"/><path d="M42,108 C20,60 80,60 58,108"/><line x1="78" y1="130" x2="132" y2="130"/><line x1="170" y1="112" x2="224" y2="78"/><line x1="170" y1="148" x2="224" y2="182"/><line x1="258" y1="70" x2="342" y2="70"/><path d="M345,45 C325,10 275,10 258,45"/><path d="M240,52 Q150,5 58,112"/><line x1="258" y1="190" x2="342" y2="190"/><path d="M232,208 C214,250 276,250 258,208"/><line x1="360" y1="160" x2="360" y2="92"/><line x1="346" y1="88" x2="274" y2="172"/><path d="M345,208 Q200,350 60,152"/></g><g fill="#1e4a38" stroke="#ffe08a" stroke-width="2"><circle cx="56" cy="130" r="22"/><circle cx="56" cy="130" r="17"/><circle cx="150" cy="130" r="22"/><circle cx="150" cy="130" r="17"/><circle cx="240" cy="70" r="22"/><circle cx="240" cy="70" r="17"/><circle cx="240" cy="190" r="22"/><circle cx="360" cy="70" r="22"/><circle cx="360" cy="190" r="22"/></g><g fill="#ffe08a" font-size="18" text-anchor="middle"><text x="56" y="136">A</text><text x="150" y="136">B</text><text x="240" y="76">C</text><text x="240" y="196">D</text><text x="360" y="76">E</text><text x="360" y="196">F</text></g><g fill="#8fd3ff" font-size="15" text-anchor="middle"><text x="50" y="62">0</text><text x="105" y="122">1</text><text x="190" y="80">0</text><text x="184" y="176">1</text><text x="300" y="62">1</text><text x="300" y="4">0 (E→C)</text><text x="140" y="24">0 (C→A)</text><text x="300" y="182">0</text><text x="214" y="228">1</text><text x="372" y="132">1</text><text x="330" y="140">1</text><text x="200" y="296">0 (F→A)</text></g></svg>
+<p><span class="ck">Check:</span> a program ran the original 8-state DFA and this 6-state DFA on every string over {0, 1} up to length 12: same accept/reject answer each time ✓. C and F have the same targets (A on 0, E on 1) but C accepts and F rejects, so they cannot merge ✓.</p>
+<div class="tip"><b>Exam tip:</b> never merge states just because their outgoing transitions look alike; compare the blocks reached, and always start with accepting vs rejecting.</div>
+<div class="fin">Final answer: (a) the minimal DFA above, with 6 states (A–F). (b) 3 accepting states: A, B and C.</div></section>
+
+<section id="q14"><h2>Q14 · Deterministic PDAs [5 M]</h2>
+<div class="qb">Design a deterministic pushdown automaton (PDA), if one exists, for each language: (a) aⁿbⁿcᵐdᵐ, n, m ≥ 1. (b) aⁿbᵐcᵐdⁿ, n, m ≥ 1. (c) aᵐbⁿcᵖd^q with m = p or n = q.</div>
+<p><b>Type:</b> PDA design with a counter on the stack.</p>
+<p><span class="gv">Given:</span> stack alphabet Γ with bottom marker $; moves are written (input, pop → push), top of stack first. The start state q1 has stack $. Input must be fully read and the machine in q6.</p>
+<p><span class="fm">Formula:</span> push one symbol for each letter of the first block, pop one for each letter of the matching block, and test the stack for the marker.</p>
+<div class="why"><b>Why:</b> the changes of letter (a→b→c→d) tell the machine which phase it is in, so no guessing is needed in (a) and (b).</div>
+<div class="p"><h3>Q14(a) aⁿbⁿcᵐdᵐ, n, m ≥ 1</h3>
+<div class="s"><b>Step 1:</b> Stack alphabet Γ = {$, A, C}. States q1 … q6, accepting state q6.</div>
+<div class="s"><b>Step 2:</b> Transitions.<div class="s">q1 → q2: (a, $ → A$) (first a, so n ≥ 1).</div><div class="s">q2 loops: (a, A → AA). q2 → q3: (b, A → ε).</div><div class="s">q3 loops: (b, A → ε).</div><div class="s">q3 → q4: (c, $ → C$): this works only when all A’s are popped, so #b = #a.</div><div class="s">q4 loops: (c, C → CC). q4 → q5: (d, C → ε).</div><div class="s">q5 loops: (d, C → ε). q5 → q6: (ε, $ → $): all C’s popped, so #d = #c.</div></div>
+<svg viewBox="0 0 600 150" role="img" aria-label="DPDA for a^n b^n c^m d^m"><defs><marker id="m14" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0L8,4L0,8z" fill="#f4f1de"/></marker></defs><g fill="none" stroke="#f4f1de" stroke-width="2" marker-end="url(#m14)"><line x1="49" y1="85" x2="131" y2="85"/><line x1="169" y1="85" x2="251" y2="85"/><line x1="289" y1="85" x2="371" y2="85"/><line x1="409" y1="85" x2="491" y2="85"/><line x1="529" y1="85" x2="551" y2="85"/><path d="M140,63 C118,20 182,20 160,63"/><path d="M260,63 C238,20 302,20 280,63"/><path d="M380,63 C358,20 422,20 400,63"/></g><g fill="#1e4a38" stroke="#ffe08a" stroke-width="2"><circle cx="30" cy="85" r="0"/><circle cx="108" cy="85" r="0"/></g><g fill="#1e4a38" stroke="#ffe08a" stroke-width="2"><circle cx="30" cy="85" r="19"/><circle cx="150" cy="85" r="19"/><circle cx="270" cy="85" r="19"/><circle cx="390" cy="85" r="19"/><circle cx="510" cy="85" r="19"/><circle cx="570" cy="85" r="19"/><circle cx="570" cy="85" r="15"/></g><g fill="#ffe08a" font-size="15" text-anchor="middle"><text x="30" y="90">q1</text><text x="150" y="90">q2</text><text x="270" y="90">q3</text><text x="390" y="90">q4</text><text x="510" y="90">q5</text><text x="570" y="90">q6</text></g><g fill="#8fd3ff" font-size="11" text-anchor="middle"><text x="90" y="78">a,$→A$</text><text x="210" y="78">b,A→ε</text><text x="330" y="78">c,$→C$</text><text x="450" y="78">d,C→ε</text><text x="540" y="116" fill="#8ef0a8">ε,$→$</text><text x="150" y="16" fill="#ff9eb5">a,A→AA</text><text x="270" y="16" fill="#ff9eb5">b,A→ε</text><text x="390" y="16" fill="#ff9eb5">c,C→CC</text></g></svg>
+<p><span class="ck">Check:</span> a program running this PDA on every string over {a, b, c, d} up to length 9 matched the language exactly ✓. Example aabbcd: stack $ → A$ → AA$ → A$ → $ → C$ → $ and accepted ✓.</p>
+<div class="fin">Final answer (a): a DPDA exists (design above).</div></div>
+<div class="p"><h3>Q14(b) aⁿbᵐcᵐdⁿ, n, m ≥ 1</h3>
+<div class="s"><b>Step 1:</b> Stack alphabet Γ = {$, A, B}. States q1 … q6, accepting state q6.</div>
+<div class="s"><b>Step 2:</b> Transitions (the b’s are stacked on top of the a’s).<div class="s">q1 → q2: (a, $ → A$) (n ≥ 1). q2 loops: (a, A → AA).</div><div class="s">q2 → q3: (b, A → BA) (first b, so m ≥ 1). q3 loops: (b, B → BB).</div><div class="s">q3 → q4: (c, B → ε). q4 loops: (c, B → ε).</div><div class="s">q4 → q5: (d, A → ε): works only when all B’s are popped, so #c = #b.</div><div class="s">q5 loops: (d, A → ε). q5 → q6: (ε, $ → $): all A’s popped, so #d = #a.</div></div>
+<svg viewBox="0 0 602 150" role="img" aria-label="DPDA for a^n b^m c^m d^n"><defs><marker id="m14b" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0L8,4L0,8z" fill="#f4f1de"/></marker></defs><g fill="none" stroke="#f4f1de" stroke-width="2" marker-end="url(#m14b)"><line x1="49" y1="85" x2="131" y2="85"/><line x1="169" y1="85" x2="251" y2="85"/><line x1="289" y1="85" x2="371" y2="85"/><line x1="409" y1="85" x2="491" y2="85"/><line x1="529" y1="85" x2="551" y2="85"/><path d="M140,63 C118,20 182,20 160,63"/><path d="M260,63 C238,20 302,20 280,63"/><path d="M380,63 C358,20 422,20 400,63"/><path d="M500,63 C478,20 542,20 520,63"/></g><g fill="#1e4a38" stroke="#ffe08a" stroke-width="2"><circle cx="30" cy="85" r="19"/><circle cx="150" cy="85" r="19"/><circle cx="270" cy="85" r="19"/><circle cx="390" cy="85" r="19"/><circle cx="510" cy="85" r="19"/><circle cx="574" cy="85" r="19"/><circle cx="574" cy="85" r="15"/></g><g fill="#ffe08a" font-size="15" text-anchor="middle"><text x="30" y="90">q1</text><text x="150" y="90">q2</text><text x="270" y="90">q3</text><text x="390" y="90">q4</text><text x="510" y="90">q5</text><text x="574" y="90">q6</text></g><g fill="#8fd3ff" font-size="11" text-anchor="middle"><text x="90" y="78">a,$→A$</text><text x="210" y="78">b,A→BA</text><text x="330" y="78">c,B→ε</text><text x="450" y="78">d,A→ε</text><text x="540" y="116" fill="#8ef0a8">ε,$→$</text><text x="150" y="16" fill="#ff9eb5">a,A→AA</text><text x="270" y="16" fill="#ff9eb5">b,B→BB</text><text x="390" y="16" fill="#ff9eb5">c,B→ε</text><text x="510" y="16" fill="#ff9eb5">d,A→ε</text></g></svg>
+<p><span class="ck">Check:</span> a program running this PDA on every string over {a, b, c, d} up to length 9 matched the language exactly ✓. Example abcd: $ → A$ → BA$ → A$ → $ and accepted ✓.</p>
+<div class="fin">Final answer (b): a DPDA exists (design above).</div></div>
+<div class="p"><h3>Q14(c) aᵐbⁿcᵖd^q with m = p or n = q</h3>
+<div class="s"><b>Step 1:</b> The language is context-free.<div class="s">Case m = p: a^m b^n c^m d^q (nested a…c, with b* and d* free).</div><div class="s">Case n = q: a^m b^n c^p d^n (nested b…d, with a* and c* free).</div><div class="s">A nondeterministic PDA guesses the case at the start, then checks it as in (a) or (b).</div></div>
+<div class="s"><b>Step 2:</b> A deterministic PDA cannot do this.<div class="s">To check m = p it must keep the a’s on the stack while reading all the b’s.</div><div class="s">To check n = q it needs the b’s kept on the stack too, but by then the a’s are underneath and cannot be re-read.</div><div class="s">It cannot decide at the first b which check to run, so it would need to guess.</div></div>
+<div class="s"><b>Step 3:</b> Formal argument.<div class="s">If a DPDA existed, the language would be a deterministic CFL, and these are closed under complement.</div><div class="s">The complement intersected with the regular set a*b*c*d* would be {aᵐbⁿcᵖd^q | m ≠ p and n ≠ q}, which would then be context-free.</div><div class="s">That language is not context-free (standard pumping-lemma result; the same style of argument that shows {aⁱbʲcᵏ | i = j or j = k} is not deterministic). So no DPDA exists.</div></div>
+<p><span class="ck">Check:</span> the sibling language {aⁱbʲcᵏ | i = j or j = k} is the textbook example of a context-free language that is not a deterministic one, and (c) has the same “two overlapping checks” structure ✓.</p>
+<div class="mist"><b>Common mistake:</b> reusing the stack from (a) or (b). It cannot test two different equalities on the same input.</div>
+<div class="fin">Final answer (c): no deterministic PDA exists (a nondeterministic one does).</div></div></section>
+
+<section id="sum" style="--pen:#e0556b"><h2>Summary of final answers</h2>
+<div class="sc"><table class="sm"><tr><th>Q</th><th>Final answer</th></tr>
+<tr><td>1 [2]</td><td>Converse: x ≥ 0 → |x| = x. Contrapositive: x &lt; 0 → |x| ≠ x</td></tr>
+<tr><td>2 [2]</td><td>(d)</td></tr>
+<tr><td>3 [2]</td><td>⌈10/6⌉ = 2 chits in some box</td></tr>
+<tr><td>4 [2]</td><td>19</td></tr>
+<tr><td>5 [2]</td><td>(c) 1, 2 and 4</td></tr>
+<tr><td>6 [2]</td><td>(b)</td></tr>
+<tr><td>7 [2]</td><td>(c) (note that (d) is also not generally true)</td></tr>
+<tr><td>8 [2]</td><td>L₁ and L₂ are both decidable (bounded simulation)</td></tr>
+<tr><td>9 [2]</td><td>(d)</td></tr>
+<tr><td>10 [2]</td><td>(c)</td></tr>
+<tr><td>11 [5]</td><td>aₙ = aₙ₋₁ + aₙ₋₂ + aₙ₋₃; a₀ = 1, a₁ = 1, a₂ = 2; a₁₀ = 274</td></tr>
+<tr><td>12 [5]</td><td>T(n) = n²; proved; 10 rows give 100 seats</td></tr>
+<tr><td>13 [5]</td><td>Minimal DFA has 6 states; 3 accepting</td></tr>
+<tr><td>14 [5]</td><td>(a) DPDA exists; (b) DPDA exists; (c) no DPDA exists</td></tr></table></div></section>
+</div></body></html>

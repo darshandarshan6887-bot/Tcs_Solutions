@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@700&family=Patrick+Hand&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+<title>COMP202 – Section</title>
+</head>
+<body>
+<header class="hero">
+  <button class="theme-toggle" id="theme" type="button">Dark</button>
+  <a class="back" href="index.html">← All sections</a>
+  <h1 id="title">Loading…</h1>
+  <p id="sub">Theoretical Computer Science [COMP202]</p>
+</header>
+<main>
+  <div class="toolbar">
+    <input class="search" id="q" type="search" placeholder="Search this section…" aria-label="Search this section" autocomplete="off">
+    <span class="counter" id="count" aria-live="polite"></span>
+    <span class="spacer"></span>
+    <button class="btn small ghost" id="add" type="button">+ Add page</button>
+  </div>
+  <div id="out" class="grid"><p>Loading…</p></div>
+  <div class="toolbar" style="margin-top:1.5rem"><button class="btn small ghost" id="add2" type="button">+ Add page</button></div>
+</main>
+<footer id="foot"></footer>
+<script src="assets/app.js"></script>
+<script>
+(function(){
+  var out=document.getElementById('out'), q=document.getElementById('q'), count=document.getElementById('count'), M, G, list=[];
+  var gid=new URLSearchParams(location.search).get('g');
+  TCS.initTheme(document.getElementById('theme')); TCS.initOwner();
+  function render(){
+    out.textContent='';
+    var hits=TCS.filter(list,q.value);
+    hits.forEach(function(p,i){out.append(TCS.pageCard(p,i));});
+    if(!list.length)out.append(TCS.el('div',{class:'empty',text:'No pages here yet. Press "+ Add page" to add the first one.'}));
+    else if(!hits.length)out.append(TCS.el('div',{class:'empty',text:'No page matches "'+q.value.trim()+'". Clear the search to see all.'}));
+    count.textContent=(q.value.trim()?hits.length+' of '+list.length:list.length)+(list.length===1?' page':' pages');
+  }
+  function add(){TCS.addPage(M,gid);}
+  document.getElementById('add').onclick=add; document.getElementById('add2').onclick=add;
+  q.addEventListener('input',render);
+  TCS.loadManifest().then(function(m){
+    M=m; G=m.groups.filter(function(g){return g.id===gid;})[0];
+    if(!G){
+      document.getElementById('title').textContent='Section not found';
+      document.getElementById('sub').textContent='That section is not in manifest.json.';
+      out.textContent='';out.append(TCS.el('div',{class:'msg'},[TCS.el('p',{text:'Go back to the home page and pick a section.'}),TCS.el('a',{class:'btn small',href:'index.html',text:'Home'})]));
+      return;
+    }
+    document.title=G.title+' – COMP202';
+    document.getElementById('title').textContent=G.title;
+    document.getElementById('sub').textContent=G.desc||'Theoretical Computer Science [COMP202]';
+    list=TCS.sortPages(M.pages.filter(function(p){return p.group===gid;}));
+    render(); TCS.footer(document.getElementById('foot'),M);
+  }).catch(function(e){TCS.showLoadError(out,e);document.getElementById('title').textContent='COMP202';});
+})();
+</script>
+</body>
+</html>

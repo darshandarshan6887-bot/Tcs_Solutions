@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>COMP202 Tutorial 1 – New Order Trial</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Patrick+Hand&family=Caveat:wght@600;700&display=swap">
+<style>
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
+--bg:#e9e4d6;--paper:#fffef6;--line:#cfe3f5;--ink:#1d2b6b;--mar:#e0556b;--mut:#6b6f8a;--gv:#1f6fd1;--tf:#8a3fc7;--fm:#d9730d;--ck:#168a4a;--ab:#fff6c8}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#15151f;--paper:#22232f;--line:#33384f;--ink:#e6e8ff;--mar:#ff7b90;--mut:#a3a8cf;--gv:#6fb1ff;--tf:#c79bff;--fm:#ffb066;--ck:#59d98e;--ab:#3a3515}}
+:root[data-theme="dark"]{--bg:#15151f;--paper:#22232f;--line:#33384f;--ink:#e6e8ff;--mar:#ff7b90;--mut:#a3a8cf;--gv:#6fb1ff;--tf:#c79bff;--fm:#ffb066;--ck:#59d98e;--ab:#3a3515}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:20px/32px "Patrick Hand","Segoe Print","Comic Sans MS",cursive,sans-serif}
+h1{font:700 2.1rem/1.2 Caveat,"Segoe Print",cursive;text-align:center;margin:0;padding:34px 14px 6px;color:var(--mar)}
+.sub{text-align:center;color:var(--mut);margin:0 0 6px}
+nav{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;padding:6px 12px}
+nav a{background:var(--paper);color:var(--ink);border:2px dashed var(--mar);border-radius:99px;padding:0 12px;text-decoration:none;font-size:.9rem}
+main{max-width:820px;margin:0 auto;padding:10px 12px 60px}
+section{--c:var(--mar);background:var(--paper);background-image:repeating-linear-gradient(transparent 0 31px,var(--line) 31px 32px);border-radius:6px;border-left:4px double var(--c);box-shadow:0 3px 14px rgba(0,0,0,.18);margin:26px 0;padding:6px 18px 14px 26px;overflow-x:auto}
+section:nth-of-type(5n+2){--c:#2f7de1}section:nth-of-type(5n+3){--c:#14a07d}section:nth-of-type(5n+4){--c:#e59a0b}section:nth-of-type(5n+5){--c:#8b5cf6}
+h2{font:700 1.7rem/32px Caveat,cursive;color:var(--c);margin:0;text-decoration:underline wavy;text-decoration-thickness:1px}
+.l{margin:0}.l b{font-weight:400;text-decoration:underline}
+.g b{color:var(--gv)}.t b{color:var(--tf)}.f b{color:var(--fm)}.w b{color:var(--c)}.c b{color:var(--ck)}
+.f{color:var(--fm)}.c{color:var(--ck)}.qs{margin:0 0 4px;background:color-mix(in srgb,var(--c) 12%,transparent);border-left:4px solid var(--c);padding:0 10px;border-radius:4px}.qs b{color:var(--c);text-decoration:none}
+.ab{display:inline-block;margin-top:6px;padding:0 14px;border:3px solid var(--ck);border-radius:8px;background:var(--ab);font-weight:700;color:var(--ink);box-shadow:3px 3px 0 var(--ck)}
+.ss{margin:2px 0 2px 30px;padding:0 10px;border-left:4px dashed var(--c)}.note{background:#fff3b0;color:#4a3b00;border:2px dashed #c9a400;border-radius:8px;padding:0 10px;margin:6px 0}table{border-collapse:collapse;width:100%}th,td{border:2px solid var(--mar);padding:0 8px;text-align:left;line-height:30px}.tw{overflow-x:auto}@media print{nav{display:none}section{break-inside:avoid-page}}</style></head><body>
+<style>
+.board{background:#1e4a38;color:#f4f1de;border:6px solid #8b6b3d;border-radius:8px;padding:10px;margin:8px 0;font:17px/24px "Patrick Hand",monospace;white-space:pre;overflow-x:auto}
+svg.board{display:block;width:100%;max-width:560px;height:auto;padding:0;white-space:normal}
+.st{margin:8px 0;padding:2px 10px;border-left:4px dashed var(--c)}
+.st b{color:var(--c)}.st i{color:var(--ck);font-style:normal}
+.tip{background:#fff3b0;color:#4a3b00;border-radius:8px;padding:2px 12px;margin:8px 0}
+.plain{background:color-mix(in srgb,var(--gv) 12%,transparent);border-radius:8px;padding:2px 12px;margin:6px 0}
+</style>
+</head><body>
+<h1>Tutorial 1 – Counting</h1>
+<p class="sub">Question → Type → Given → Formula → Why → Solution → Diagram → Check → Answer</p>
+<nav><a href="#q1a">Q1a</a><a href="#q1b">Q1b</a><a href="#q2">Q2</a><a href="#q3">Q3</a><a href="#q4">Q4</a><a href="#q5">Q5</a><a href="#q6">Q6</a><a href="#q7">Q7</a><a href="#q8">Q8</a><a href="#q9">Q9</a><a href="#q10">Q10</a><a href="#q11">Q11</a><a href="#q12">Q12</a><a href="#q13">Q13</a><a href="#q14">Q14</a><a href="#q15">Q15</a><a href="#sum">Summary</a></nav>
+<main>
+
+<section id="q1a"><h2>Q1(a)</h2>
+<p class="qs"><b>Question:</b> A computer company receives 350 applications from college graduates for a job planning a line of new web servers. Suppose that 220 of these applicants majored in computer science, 147 majored in business, and 51 majored both in computer science and in business. How many of these applicants majored neither in computer science nor in business?</p>
+<p class="l"><b>Type of problem:</b> counting, two overlapping sets: inclusion–exclusion for 2 sets</p>
+<p class="l g"><b>Given:</b> Total = 350, n(CS) = 220, n(B) = 147, n(CS ∩ B) = 51</p>
+<p class="l f"><b>Formulas:</b><br>n(CS ∪ B) = n(CS) + n(B) − n(CS ∩ B)<br>Neither = Total − n(CS ∪ B)</p>
+<div class="plain"><b>Why:</b> Students in both are counted twice when we add, so subtract them once.</div>
+<p class="l w"><b>Solution:</b></p>
+<div class="st"><b>Step 1:</b> Substitute into n(CS ∪ B) = n(CS) + n(B) − n(CS ∩ B).</div><div class="ss">n(CS ∪ B) = 220 + 147 − 51</div><div class="ss">220 + 147 = 367</div>
+<div class="st"><b>Step 2:</b> 367 − 51 = 316 (at least one major)</div>
+<div class="st"><b>Step 3:</b> Neither = Total − n(CS ∪ B) = 350 − 316 = 34</div>
+<svg class="board" viewBox="0 0 400 220"><rect x="4" y="4" width="392" height="212" fill="none" stroke="#f4f1de" stroke-width="2"/><circle cx="150" cy="105" r="75" fill="none" stroke="#ffe08a" stroke-width="3"/><circle cx="250" cy="105" r="75" fill="none" stroke="#8fd3ff" stroke-width="3"/><g fill="#f4f1de" font-size="20" text-anchor="middle"><text x="110" y="112">169</text><text x="200" y="112">51</text><text x="290" y="112">96</text><text x="365" y="200">34</text><text x="110" y="40" fill="#ffe08a">CS only</text><text x="290" y="40" fill="#8fd3ff">B only</text><text x="45" y="28">U = 350</text></g></svg>
+<p class="l c"><b>Check:</b> 169 + 51 + 96 + 34 = 350 ✓</p>
+<span class="ab">Final answer: 34</span></section>
+
+
+
+<section id="q1b"><h2>Q1(b)</h2>
+<p class="qs"><b>Question:</b> Suppose, we have 100 students in an institute using various social-media applications. Say 44 use Facebook, 50 use Instagram and 56 use Whatsapp. It is also known that how many of them use multiple apps. 27 use Facebook and Instagram, 31 are on Facebook and Whatsapp, also 34 use Whatsapp and Instagram. There are 19 who use all three websites. How many students are there who do not use any app?</p>
+<p class="l"><b>Type of problem:</b> counting, three overlapping sets: inclusion–exclusion for 3 sets</p>
+<div class="note"><b>Notes:</b> Typo in the question: “It is also known that how many of them use multiple apps.” I read it as “it is also known how many of them use multiple apps” and solved as printed.</div>
+<p class="l g"><b>Given:</b> Total = 100; n(F) = 44, n(I) = 50, n(W) = 56; n(F∩I) = 27, n(F∩W) = 31, n(W∩I) = 34; n(F∩I∩W) = 19</p>
+<p class="l f"><b>Formulas:</b><br>n(F ∪ I ∪ W) = n(F) + n(I) + n(W) − n(F∩I) − n(F∩W) − n(W∩I) + n(F∩I∩W)<br>(in words: singles − pairs + centre)<br>No app = Total − n(F ∪ I ∪ W)</p>
+<div class="plain"><b>Why:</b> Adding singles counts overlaps extra; subtracting pairs removes the centre too many times, so add it back once.</div>
+<p class="l w"><b>Solution:</b></p>
+<div class="st"><b>Step 1:</b> Singles: 44 + 50 + 56 = 150</div>
+<div class="st"><b>Step 2:</b> Pairs: 27 + 31 + 34 = 92</div>
+<div class="st"><b>Step 3:</b> n(F ∪ I ∪ W) = 150 − 92 + 19 = 77 (use at least one app)</div>
+<div class="st"><b>Step 4:</b> No app = Total − n(F ∪ I ∪ W) = 100 − 77 = 23</div>
+<p class="l">Board (fill from the centre): 19; 27−19 = 8, 31−19 = 12, 34−19 = 15; 44−8−12−19 = 5, 50−8−15−19 = 8, 56−12−15−19 = 10</p>
+<svg class="board" viewBox="0 0 400 290"><rect x="4" y="4" width="392" height="282" fill="none" stroke="#f4f1de" stroke-width="2"/><circle cx="150" cy="110" r="80" fill="none" stroke="#ffe08a" stroke-width="3"/><circle cx="250" cy="110" r="80" fill="none" stroke="#8fd3ff" stroke-width="3"/><circle cx="200" cy="185" r="80" fill="none" stroke="#ff9eb5" stroke-width="3"/><g fill="#f4f1de" font-size="20" text-anchor="middle"><text x="110" y="95">5</text><text x="290" y="95">8</text><text x="200" y="250">10</text><text x="200" y="85">8</text><text x="150" y="170">12</text><text x="250" y="170">15</text><text x="200" y="145">19</text><text x="365" y="270">23</text><text x="60" y="30" fill="#ffe08a">F</text><text x="345" y="30" fill="#8fd3ff">I</text><text x="55" y="270" fill="#ff9eb5">W</text></g></svg>
+<p class="l c"><b>Check:</b> 5 + 8 + 10 + 8 + 12 + 15 + 19 = 77 ✓</p>
+<div class="tip"><b>Common mistake:</b> forgetting to add the centre 19 back gives 58, so “no app” = 42 (wrong).</div>
+<span class="ab">Final answer: 23</span></section>
+
+
+
+<section id="q2"><h2>Q2</h2>
+<p class="qs"><b>Question:</b> A backend engineer is designing a secure routing system for an application. The API gateway receives network requests and must route them through a chain of exactly 3 security filters chosen from three available options: A (Authentication Filter), B (Bot Detection Filter), and C (Compliance Filter). To keep the system running efficiently and securely, the chain must follow two simple rules: you cannot use the same filter twice in a row (such as AA or BB), and the Authentication filter (A) must be included at least once somewhere in the three steps. How many different valid three-filter chains can the system create?</p>
+<p class="l"><b>Type of problem:</b> counting with restrictions: adjacent filters differ, “at least one A” by complement</p>
+<div class="note"><b>Notes:</b> Typo in the question: “It is also known that how many of them use multiple apps.” I read it as “it is also known how many of them use multiple apps” and solved as printed.</div>
+<p class="l g"><b>Given:</b> 3 slots; symbols A, B, C; adjacent slots must differ; at least one A</p>
+<p class="l f"><b>Formulas:</b><br>No two adjacent equal, n slots, k symbols: N(n, k) = k × (k − 1)^(n−1)<br>At least one A = N(n, 3) − N(n, 2)  (all valid − no A)</p>
+<div class="plain"><b>Why:</b> “At least one” has many cases; counting the opposite (no A) is one easy case.</div>
+<p class="l w"><b>Solution:</b></p>
+<div class="st"><b>Step 1:</b> n = 3 slots, k = 3 symbols: slot 1 has k = 3 choices, each later slot has k − 1 = 2 choices</div>
+<div class="st"><b>Step 2:</b> N(3, 3) = 3 × (3 − 1)^(3−1) = 3 × 2² = 12</div>
+<div class="st"><b>Step 3:</b> No A means k = 2 (B, C): N(3, 2) = 2 × (2 − 1)^(3−1) = 2 × 1² = 2 (BCB, CBC)</div>
+<div class="st"><b>Step 4:</b> 12 − 2 = 10</div>
+<div class="board">A → B → A, C      (ABA, ABC)
+  → C → A, B      (ACA, ACB)
+B → A → B, C      (BAB, BAC)
+  → C → A ✓ BCA, B ✗ BCB
+C → A → B, C      (CAB, CAC)
+  → B → A ✓ CBA, C ✗ CBC</div>
+<p class="l c"><b>Check:</b> A-first 4 + B-first 3 + C-first 3 = 10 ✓</p>
+<span class="ab">Final answer: 10</span></section>
+
+
+
+<section id="q3"><h2>Q3</h2>
+<p class="qs"><b>Question:</b> In the Internet, which is made up of interconnected physical networks of computers, each computer (or more precisely, each network connection of a computer) is assigned an Internet address. In Version 4 of the Internet Protocol (IPv4), still in use today, an address is a string of 32 bits. It begins with a network number (netid ). The netid is followed by a host number (hostid), which identifies a computer as a member of a particular network.<br>Three forms of addresses are used, with different numbers of bits used for netids and hostids. Class A addresses, used for the largest networks, consist of 0, followed by a 7-bit netid and a 24-bit hostid. Class B addresses, used for medium-sized networks, consist of 10, followed by a 14-bit netid and a 16-bit hostid. Class C addresses, used for the smallest networks, consist of 110, followed by a 21-bit netid and an 8-bit hostid. There are several restrictions on addresses because of special uses: 1111111 is not available as the netid of a Class A network, and the hostids consisting of all 0s and all 1s are not available for use in any network. A computer on the Internet has either a Class A, a Class B, or a Class C address.<br>How many different IPv4 addresses are available for computers on the Internet?</p>
+<p class="l"><b>Type of problem:</b> counting: sum rule over the 3 classes, product rule (netid × hostid) inside each class</p>
+<p class="l g"><b>Given:</b> Class A: net 7 bits (minus 1111111), host 24 bits; Class B: net 14, host 16; Class C: net 21, host 8; host all-0s and all-1s not allowed</p>
+<p class="l f"><b>Formulas:</b><br>Sum rule: Total = A + B + C<br>Product rule: class count = (number of netids) × (number of hostids)<br>b bits give 2^b patterns; usable hostids = 2^b − 2</p>
+<div class="plain"><b>Why:</b> An address is a (net, host) pair, so multiply; the classes start with different bits, so just add.</div>
+<p class="l w"><b>Solution:</b></p>
+<div class="st"><b>Step 1 – A:</b> Class A: (2⁷ − 1) × (2²⁴ − 2).</div><div class="ss">Netids: 2⁷ − 1 = 128 − 1 = 127</div><div class="ss">Hostids: 2²⁴ − 2 = 16,777,216 − 2 = 16,777,214</div><div class="ss">127 × 16,777,214 = 16,777,214 × 128 − 16,777,214</div><div class="ss">16,777,214 × 128 = 2,147,483,392</div><div class="ss">2,147,483,392 − 16,777,214 = 2,130,706,178</div>
+<div class="st"><b>Step 2 – B:</b> Class B: 2¹⁴ × (2¹⁶ − 2).</div><div class="ss">Netids: 2¹⁴ = 16,384</div><div class="ss">Hostids: 2¹⁶ − 2 = 65,536 − 2 = 65,534</div><div class="ss">16,384 × 65,534 = 16,384 × 65,536 − 16,384 × 2</div><div class="ss">= 1,073,741,824 − 32,768 = 1,073,709,056</div>
+<div class="st"><b>Step 3 – C:</b> Class C: 2²¹ × (2⁸ − 2).</div><div class="ss">Netids: 2²¹ = 2,097,152</div><div class="ss">Hostids: 2⁸ − 2 = 256 − 2 = 254</div><div class="ss">2,097,152 × 254 = 2,097,152 × 256 − 2,097,152 × 2</div><div class="ss">= 536,870,912 − 4,194,304 = 532,676,608</div>
+<div class="st"><b>Step 4:</b> Sum rule: A + B + C.</div><div class="ss">2,130,706,178 + 1,073,709,056 = 3,204,415,234</div><div class="ss">3,204,415,234 + 532,676,608 = 3,737,091,842</div>
+<div class="board">A:  0  | net 7  | host 24
+B:  10 | net 14 | host 16
+C:  110| net 21 | host 8</div>
+<p class="l c"><b>Check:</b> 3,204,415,234 (A + B) + 532,676,608 = 3,737,091,842 ✓</p>
+<div class="tip"><b>Common mistake:</b> only hostids lose “−2”; only Class A’s netid loses 1111111.</div>
+<span class="ab">Final answer: 3,737,091,842</span></section>
+
+
+
+<section id="q4"><h2>Q4</h2>
+<p class="qs"><b>Question:</b> Let (xᵢ, yᵢ), i = 1, 2, 3, 4, 5, be a set of five distinct points with integer coordinates in the xy plane. Show that the midpoint of the line joining at least one pair of these points has integer coordinates.</p>
+<p class="l"><b>Type of problem:</b> proof by pigeonhole principle (parity classes of the points)</p>
+<p class="l g"><b>Given:</b> 5 points (xᵢ, yᵢ) with integer coordinates</p>
+<p class="l f"><b>Formulas:</b><br>Midpoint = ((x₁+x₂)/2, (y₁+y₂)/2)<br>even + even = even, odd + odd = even, even + odd = odd<br>Pigeonhole: n boxes, more than n objects ⇒ two objects share a box</p>
+<div class="plain"><b>Why:</b> The midpoint is an integer when both sums are even, which happens when the two numbers have the same parity.</div>
+<p class="l w"><b>Solution:</b></p>
+<div class="st"><b>Step 1:</b> Parity of (x, y) gives 4 boxes: (e,e), (e,o), (o,e), (o,o)</div>
+<div class="st"><b>Step 2:</b> 5 points in 4 boxes ⇒ two points share a box</div>
+<div class="st"><b>Step 3:</b> Same parity ⇒ x₁ + x₂ and y₁ + y₂ even ⇒ integer midpoint</div>
+<div class="board">(e,e)  (e,o)  (o,e)  (o,o)    ← 4 boxes
+5 points → some box holds 2</div>
+<p class="l c"><b>Check:</b> (2,4) and (6,8) share parity (e,e): midpoint (4,6) ✓</p>
+<span class="ab">Proved</span></section>
+
+
+
+<section id="q5"><h2>Q5</h2>
+<p class="qs"><b>Question:</b> How many numbers must be selected from the set {1, 3, 5, 7, 9, 11, 13, 15} to guarantee that at least one pair of these numbers add up to 16?</p>
+<p class="l"><b>Type of problem:</b> pigeonhole: pairs that add to 16, minimum picks that guarantee a pair</p>
+<p class="l g"><b>Given:</b> Set of 8 odd numbers 1 to 15; target sum 16</p>
+<p class="l f"><b>Formula:</b> Pigeonhole: k boxes ⇒ any k + 1 picks put two in one box<br>Picks needed = (number of pair-boxes) + 1</p>
+<div class="plain"><b>Why:</b> Put numbers that add to 16 into the same box; once you pick 2 from one box you win.</div>
+<p class="l w"><b>Solution:</b></p>
+<div class="st"><b>Step 1:</b> Boxes: (1,15), (3,13), (5,11), (7,9) = 4</div>
+<div class="st"><b>Step 2:</b> Worst case: one from each box, e.g., 1, 3, 5, 7 (no pair)</div>
+<div class="st"><b>Step 3:</b> Picks needed = boxes + 1 = 4 + 1 = 5 (the 5th pick completes a pair)</div>
+<svg class="board" viewBox="0 0 400 130" role="img" aria-label="pigeonhole boxes for Q5" font-family="Patrick Hand,cursive" font-size="17"><rect x="12" y="20" width="84" height="46" rx="8" fill="none" stroke="#8fd3ff" stroke-width="2.5"/><text x="54" y="49" fill="#f4f1de" text-anchor="middle">1 + 15</text><rect x="108" y="20" width="84" height="46" rx="8" fill="none" stroke="#8fd3ff" stroke-width="2.5"/><text x="150" y="49" fill="#f4f1de" text-anchor="middle">3 + 13</text><rect x="204" y="20" width="84" height="46" rx="8" fill="none" stroke="#8fd3ff" stroke-width="2.5"/><text x="246" y="49" fill="#f4f1de" text-anchor="middle">5 + 11</text><rect x="300" y="20" width="84" height="46" rx="8" fill="none" stroke="#8fd3ff" stroke-width="2.5"/><text x="342" y="49" fill="#f4f1de" text-anchor="middle">7 + 9</text><text x="200" y="14" fill="#8fd3ff" text-anchor="middle">4 boxes, each pair adds to 16</text><circle cx="30" cy="92" r="11" fill="#ffe08a"/><text x="30" y="98" fill="#1e4a38" text-anchor="middle">1</text><circle cx="126" cy="92" r="11" fill="#ffe08a"/><text x="126" y="98" fill="#1e4a38" text-anchor="middle">3</text><circle cx="222" cy="92" r="11" fill="#ffe08a"/><text x="222" y="98" fill="#1e4a38" text-anchor="middle">5</text><circle cx="318" cy="92" r="11" fill="#ffe08a"/><text x="318" y="98" fill="#1e4a38" text-anchor="middle">7</text><text x="200" y="124" fill="#8ef0a8" text-anchor="middle">worst case 1, 3, 5, 7 (one per box): the 5th pick must complete a pair</text></svg><div class="board">[1,15] [3,13] [5,11] [7,9]    ← 4 boxes
+worst case 1, 3, 5, 7  → 5th pick makes a pair</div>
+<p class="l c"><b>Check:</b> 4 picks can avoid a pair (1, 3, 5, 7), so 4 is not enough ✓</p>
+<span class="ab">Final answer: 5</span></section>
+
+
+
+<section id="q6"><h2>Q6</h2>
+<p class="qs"><b>Question:</b> Show that given any integer n there exists a number, containing only 0 and 1 in its decimal expansion, divisible by n.</p>
+<p class="l"><b>Type of problem:</b> proof by pigeonhole principle (remainders mod n)</p>
+<div class="note"><b>Notes:</b> Assumption: for any integer n I take n to be a positive integer (for a negative n use |n|).</div>
+<p class="l g"><b>Given:</b> any positive integer n</p>
+<p class="l f"><b>Formulas:</b><br>Remainders mod n are 0, 1, …, n − 1 (n possible values)<br>Pigeonhole: n + 1 numbers, n remainders ⇒ two numbers have the same remainder<br>Same remainder ⇒ n divides their difference</p>
+<div class="plain"><b>Why:</b> If two numbers leave the same remainder, subtracting them cancels the remainder, so n divides the difference.</div>
+<p class="l w"><b>Solution:</b></p>
+<div class="st"><b>Step 1:</b> Take the n + 1 numbers 1, 11, 111, …, (n + 1 ones)</div>
+<div class="st"><b>Step 2:</b> Only n remainders exist, so two of them, a<sub>i</sub> and a<sub>j</sub> (i &lt; j), have the same remainder</div>
+<div class="st"><b>Step 3:</b> Then n divides a<sub>j</sub> − a<sub>i</sub></div>
+<div class="st"><b>Step 4:</b> a<sub>j</sub> − a<sub>i</sub> = (j − i) ones followed by i zeros, so it has only digits 1 and 0</div>
+<div class="board">n = 4:   1   → remainder 1
+         11  → remainder 3
+         111 → remainder 3   ← same as 11
+111 − 11 = 100  and  100 = 25 × 4 ✓</div>
+<p class="l c"><b>Check:</b> 100 uses only 0 and 1 and 4 × 25 = 100 ✓</p>
+<span class="ab">Proved</span></section>
+
+
+
+<section id="q7"><h2>Q7</h2>
+<p class="qs"><b>Question:</b> A software engineer creates a new “lossless” compression program. She claims that this algorithm is so revolutionary that it can take any file of any size and compress it so that the new file is at least 1 megabyte smaller, without losing a single pixel or word of data. Using the Pigeonhole Principle, explain why this programmer’s claim is mathematically impossible.</p>
+<p class="l"><b>Type of problem:</b> pigeonhole: impossibility argument (counting files and outputs)</p>
+<p class="l g"><b>Given:</b> 1 MB = 2²⁰ bytes = 8 × 2²⁰ = 8,388,608 bits = s; lossless means two different files never give the same output</p>
+<p class="l f"><b>Formulas:</b><br>Bit strings of exactly N bits: 2^N<br>Bit strings of at most M bits: 2⁰ + 2¹ + … + 2^M = 2^(M+1) − 1<br>Pigeonhole: more objects than boxes ⇒ two share a box</p>
+<div class="plain"><b>Why:</b> There are more long files than short outputs, so two files must collide, and then decompression cannot tell them apart.</div>
+<p class="l w"><b>Solution:</b></p>
+<div class="st"><b>Step 1:</b> Take all files of exactly N bits (N &gt; s): 2^N files</div>
+<div class="st"><b>Step 2:</b> Outputs have at most N − s bits: 2^(N−s+1) − 1 &lt; 2^N possible outputs</div>
+<div class="st"><b>Step 3:</b> Pigeonhole: two different files get the same output, so the compressor is not lossless. Contradiction</div>
+<div class="board">Small version: shrink every 3-bit file by 1 bit
+3-bit files: 8     outputs of ≤ 2 bits: 1 + 2 + 4 = 7
+8 files into 7 boxes → two files collide</div>
+<p class="l c"><b>Check:</b> A file smaller than 1 MB cannot lose 1 MB at all ✓</p>
+<span class="ab">Final answer: Impossible</span></section>
+
+
+
+<section id="q8"><h2>Q8</h2>
+<p class="qs"><b>Question:</b> A corporate network security system monitors an isolated enterprise subnet. The system uses a specialized packet analyzer that maps incoming device network signatures to an internal table of 7-bit binary identifiers (sequences of exactly 7 digits containing only 0s and 1s, such as 1011001). Due to a firmware glitch, when multiple employees connect their mobile devices to the corporate Wi-Fi at the start of the day, the system begins assigning these 7-bit identifiers sequentially. If two devices are assigned the exact same 7-bit identifier, an IP address conflict occurs, instantly triggering a silent security alert in the IT department.<br>What is the exact minimum number of devices that must connect to the corporate Wi-Fi network to mathematically guarantee that the IT department receives at least one security alert?</p>
+<p class="l"><b>Type of problem:</b> pigeonhole: minimum number of devices that forces a repeated identifier</p>
+<p class="l g"><b>Given:</b> 7-bit identifiers (0s and 1s)</p>
+<p class="l f"><b>Formulas:</b><br>n-bit strings = 2^n<br>Pigeonhole: k boxes ⇒ k + 1 objects guarantee a shared box</p>
+<div class="plain"><b>Why:</b> Each identifier is a box; once all boxes have one device, the next device must repeat.</div>
+<p class="l w"><b>Solution:</b></p>
+<div class="st"><b>Step 1:</b> k = 2⁷ = 128 identifiers</div>
+<div class="st"><b>Step 2:</b> Worst case: the first 128 devices all differ</div>
+<div class="st"><b>Step 3:</b> Devices needed = 128 + 1 = 129</div>
+<p class="l c"><b>Check:</b> 128 devices can all be different, so 128 is not enough ✓</p>
+<span class="ab">Final answer: 129</span></section>
+
+
+
+<section id="q9"><h2>Q9</h2>
+<p class="qs"><b>Question:</b> Given 6 vertices of a hexagon, join all pairs of vertices by a line. Color every line segment between two vertices by either red or blue. Show that there is at least one monochromatic triangle formed (all lines of the triangle have the same color).</p>
+<p class="l"><b>Type of problem:</b> proof by pigeonhole (a vertex with 5 edges in 2 colours), Ramsey R(3,3) = 6</p>
+<p class="l g"><b>Given:</b> 6 vertices, every pair joined, each edge red or blue</p>
+<p class="l f"><b>Formula:</b> Generalized pigeonhole: N objects in k boxes ⇒ some box has at least ⌈N/k⌉</p>
+<div class="plain"><b>Why:</b> One vertex has 5 edges in 2 colours, so 3 of them share a colour; then look at the triangle those 3 neighbours form.</div>
+<p class="l w"><b>Solution:</b></p>
+<div class="st"><b>Step 1:</b> Fix a vertex v: it has 5 edges, 2 colours</div>
+<div class="st"><b>Step 2:</b> ⌈5/2⌉ = 3, so 3 edges have the same colour, say red to a, b, c</div>
+<div class="st"><b>Step 3:</b> If any of ab, bc, ca is red, it forms a red triangle with v</div>
+<div class="st"><b>Step 4:</b> Otherwise ab, bc, ca are all blue, so abc is a blue triangle</div>
+<svg class="board" viewBox="0 0 400 220" role="img" aria-label="K6 colouring argument" font-family="Patrick Hand,cursive" font-size="17"><line x1="200" y1="24" x2="280" y2="66" stroke="#ff9eb5" stroke-width="3" /><line x1="200" y1="24" x2="280" y2="152" stroke="#ff9eb5" stroke-width="3" /><line x1="200" y1="24" x2="200" y2="194" stroke="#ff9eb5" stroke-width="3" /><line x1="200" y1="24" x2="120" y2="152" stroke="#8fd3ff" stroke-width="2" /><line x1="200" y1="24" x2="120" y2="66" stroke="#8fd3ff" stroke-width="2" /><line x1="280" y1="66" x2="280" y2="152" stroke="#8fd3ff" stroke-width="2.5" stroke-dasharray="6 4"/><line x1="280" y1="152" x2="200" y2="194" stroke="#8fd3ff" stroke-width="2.5" stroke-dasharray="6 4"/><line x1="280" y1="66" x2="200" y2="194" stroke="#8fd3ff" stroke-width="2.5" stroke-dasharray="6 4"/><circle cx="200" cy="24" r="16" fill="#1e4a38" stroke="#f4f1de" stroke-width="2"/><text x="200" y="30" fill="#f4f1de" text-anchor="middle">v</text><circle cx="280" cy="66" r="16" fill="#1e4a38" stroke="#f4f1de" stroke-width="2"/><text x="280" y="72" fill="#f4f1de" text-anchor="middle">a</text><circle cx="280" cy="152" r="16" fill="#1e4a38" stroke="#f4f1de" stroke-width="2"/><text x="280" y="158" fill="#f4f1de" text-anchor="middle">b</text><circle cx="200" cy="194" r="16" fill="#1e4a38" stroke="#f4f1de" stroke-width="2"/><text x="200" y="200" fill="#f4f1de" text-anchor="middle">c</text><circle cx="120" cy="152" r="16" fill="#1e4a38" stroke="#f4f1de" stroke-width="2"/><text x="120" y="158" fill="#f4f1de" text-anchor="middle">d</text><circle cx="120" cy="66" r="16" fill="#1e4a38" stroke="#f4f1de" stroke-width="2"/><text x="120" y="72" fill="#f4f1de" text-anchor="middle">e</text><text x="12" y="30" fill="#ff9eb5">3 red edges</text><text x="12" y="48" fill="#ff9eb5">from v to a, b, c</text><text x="12" y="212" fill="#8fd3ff">a b, b c, c a all blue → blue triangle abc</text><text x="300" y="30" fill="#ffe08a">any red → red triangle</text></svg><div class="board">v ──red── a        Case 1: ab red → triangle v a b red
+v ──red── b        Case 2: ab, bc, ca all blue
+v ──red── c                → triangle a b c blue</div>
+<p class="l c"><b>Check:</b> Both cases give a one-colour triangle ✓</p>
+<span class="ab">Proved</span></section>
+
+
+
+<section id="q10"><h2>Q10</h2>
+<p class="qs"><b>Question:</b> A cloud data center utilizes a centralized load balancer to distribute incoming HTTP requests across a cluster of 45 stateless web servers. During a sudden traffic spike, the load balancer receives a burst of 2,161 concurrent requests. What is the minimum number of requests that the most heavily loaded server must process simultaneously during this burst?</p>
+<p class="l"><b>Type of problem:</b> generalized pigeonhole: busiest box has at least ⌈N/k⌉</p>
+<p class="l g"><b>Given:</b> N = 2161 requests, k = 45 servers</p>
+<p class="l f"><b>Formula:</b> Busiest server has at least ⌈N/k⌉ requests</p>
+<div class="plain"><b>Why:</b> If everyone had fewer than the average, the total would be too small.</div>
+<p class="l w"><b>Solution:</b></p>
+<div class="st"><b>Step 1:</b> N/k = 2161/45 = 48.02…</div>
+<div class="st"><b>Step 2:</b> ⌈48.02⌉ = 49</div>
+<p class="l c"><b>Check:</b> 45 × 48 = 2160 &lt; 2161, so 48 each cannot hold all requests ✓</p>
+<span class="ab">Final answer: 49</span></section>
+
+
+
+<section id="q11"><h2>Q11</h2>
+<p class="qs"><b>Question:</b> A specialized industrial router manages a localized subnet of Internet of Things (IoT) devices. Due to a manufacturing configuration error, a batch of smart sensors has been shipped where the final byte of their MAC addresses is not entirely unique. The router identifies that the final byte of the MAC address for every active sensor maps to one of only 128 possible hexadecimal values. What is the minimum number of smart sensors that must be active on this subnet to mathematically guarantee that at least five sensors share the exact same final byte in their MAC addresses?</p>
+<p class="l"><b>Type of problem:</b> generalized pigeonhole: k(r − 1) + 1 forces r in one box</p>
+<p class="l g"><b>Given:</b> k = 128 values, r = 5 sensors wanted in one value</p>
+<p class="l f"><b>Formula:</b> To force r objects in one of k boxes: N = k(r − 1) + 1</p>
+<div class="plain"><b>Why:</b> The worst case puts r − 1 = 4 in every box; one more sensor makes some box reach 5.</div>
+<p class="l w"><b>Solution:</b></p>
+<div class="st"><b>Step 1:</b> Worst case: 128 × 4 = 512 sensors, no value has 5</div>
+<div class="st"><b>Step 2:</b> N = 128 × (5 − 1) + 1 = 513</div>
+<p class="l c"><b>Check:</b> 512 sensors can have exactly 4 per value, so 512 is not enough ✓</p>
+<span class="ab">Final answer: 513</span></section>
+
+
+
+<section id="q12"><h2>Q12</h2>
+<p class="qs"><b>Question:</b> A CPU needs to schedule 6 distinct processes (P1, P2, . . . , P6) sequentially. However, process P1 is highly critical and must be executed completely before process P2 can start (though they don’t have to be immediately next to each other). In how many different valid linear orders can the CPU schedule these 6 processes?</p>
+<p class="l"><b>Type of problem:</b> counting, linear order, one precedence rule: symmetry (half of all orders)</p>
+<div class="note"><b>Notes:</b> A real byte has 256 values, but the question says 128 possible values; solved with 128 as stated. With 256 the answer would be 256 × 4 + 1 = 1025.</div>
+<p class="l g"><b>Given:</b> 6 distinct processes; P1 must come before P2 (not necessarily next to it)</p>
+<p class="l f"><b>Formulas:</b><br>Orders of n distinct objects = n!<br>Exactly half of all orders have P1 before P2</p>
+<div class="plain"><b>Why:</b> Swapping P1 and P2 turns every “P1 first” order into a “P2 first” order, so the two groups are equal.</div>
+<p class="l w"><b>Solution:</b></p>
+<div class="st"><b>Step 1:</b> Total = 6! = 720</div>
+<div class="st"><b>Step 2:</b> Valid = 720 / 2 = 360</div>
+<p class="l c"><b>Check:</b> Choose 2 positions for P1, P2: C(6, 2) = 15, arrange the other 4: 4! = 24, and 15 × 24 = 360 ✓</p>
+<span class="ab">Final answer: 360</span></section>
+
+
+
+<section id="q13"><h2>Q13</h2>
+<p class="qs"><b>Question:</b> An enterprise network uses a pool of 6 distinct authentication servers (S1, S2, S3, S4, S5, S6) configured in a logical ring topology to rotate a master encryption token. To maximize security, the network architecture enforces two rules:<br>• Server S1 is the primary security gateway, so all valid circular configurations are defined relative to its position.<br>• Server S2 and Server S3 contain highly sensitive user data and cannot be placed adjacent to each other in the ring, preventing a single point of failure if that segment of the ring is intercepted.<br>How many unique, secure circular routing paths can the security team configure?</p>
+<p class="l"><b>Type of problem:</b> counting, circular arrangement with one object fixed, two objects not adjacent: complement</p>
+<div class="note"><b>Notes:</b> Assumption: rotations of the ring are the same arrangement and a reflection counts as different (the ring has a direction); S1 is fixed.</div>
+<p class="l g"><b>Given:</b> 6 servers S1 to S6 in a ring; S1 fixed; S2, S3 not neighbours</p>
+<p class="l f"><b>Formulas:</b><br>Fix one object in a circle: remaining (n − 1)! arrangements<br>Valid = Total − (S2, S3 adjacent)</p>
+<div class="plain"><b>Why:</b> Fixing S1 removes rotations, and counting the bad cases (adjacent) is easier than the good ones.</div>
+<p class="l w"><b>Solution:</b></p>
+<div class="st"><b>Step 1:</b> Total = (6 − 1)! = 5! = 120</div>
+<div class="st"><b>Step 2:</b> Neighbouring seat pairs among seats 1 to 5: 4 (seats 1 and 5 are split by S1)</div>
+<div class="st"><b>Step 3:</b> Count the bad arrangements (S2, S3 adjacent).</div><div class="ss">4 neighbouring seat pairs</div><div class="ss">2 orders in each pair: S2S3 or S3S2</div><div class="ss">the other 3 servers fill the remaining 3 seats: 3! = 6</div><div class="ss">4 × 2 × 6 = 48</div>
+<div class="st"><b>Step 4:</b> Valid = 120 − 48 = 72</div>
+<svg class="board" viewBox="0 0 400 220" role="img" aria-label="ring of six servers" font-family="Patrick Hand,cursive" font-size="17"><line x1="200" y1="28" x2="285" y2="70" stroke="#f4f1de" stroke-width="2" /><line x1="115" y1="70" x2="200" y2="28" stroke="#f4f1de" stroke-width="2" /><line x1="285" y1="70" x2="285" y2="150" stroke="#ffe08a" stroke-width="3" /><line x1="285" y1="150" x2="200" y2="192" stroke="#ffe08a" stroke-width="3" /><line x1="200" y1="192" x2="115" y2="150" stroke="#ffe08a" stroke-width="3" /><line x1="115" y1="150" x2="115" y2="70" stroke="#ffe08a" stroke-width="3" /><circle cx="200" cy="28" r="16" fill="#1e4a38" stroke="#ff9eb5" stroke-width="2"/><text x="200" y="34" fill="#f4f1de" text-anchor="middle">S1</text><circle cx="285" cy="70" r="16" fill="#1e4a38" stroke="#f4f1de" stroke-width="2"/><text x="285" y="76" fill="#f4f1de" text-anchor="middle">1</text><circle cx="285" cy="150" r="16" fill="#1e4a38" stroke="#f4f1de" stroke-width="2"/><text x="285" y="156" fill="#f4f1de" text-anchor="middle">2</text><circle cx="200" cy="192" r="16" fill="#1e4a38" stroke="#f4f1de" stroke-width="2"/><text x="200" y="198" fill="#f4f1de" text-anchor="middle">3</text><circle cx="115" cy="150" r="16" fill="#1e4a38" stroke="#f4f1de" stroke-width="2"/><text x="115" y="156" fill="#f4f1de" text-anchor="middle">4</text><circle cx="115" cy="70" r="16" fill="#1e4a38" stroke="#f4f1de" stroke-width="2"/><text x="115" y="76" fill="#f4f1de" text-anchor="middle">5</text><text x="12" y="212" fill="#ffe08a">yellow = 4 neighbour pairs among seats 1 to 5</text><text x="12" y="20" fill="#ff9eb5">S1 fixed</text><text x="300" y="30" fill="#f4f1de">seat 1 and 5 are split by S1</text></svg><div class="board">S1 | seat1 seat2 seat3 seat4 seat5 | back to S1
+neighbour pairs: (1,2) (2,3) (3,4) (4,5) = 4
+(seat1, seat5) are NOT neighbours: S1 sits between</div>
+<p class="l c"><b>Check:</b> Glue S2S3 as one block: (5 − 1)! × 2 = 24 × 2 = 48 ✓</p>
+<span class="ab">Final answer: 72</span></section>
+
+
+
+<section id="q14"><h2>Q14</h2>
+<p class="qs"><b>Question:</b> A cryptographic protocol generates 12-bit security keys (strings made entirely of 0s and 1s). To ensure the keys have a high enough binary entropy, a valid key must satisfy two conditions:<br>• It must contain exactly five 1s and seven 0s.<br>• It cannot contain any consecutive 1s (no two 1s can be right next to each other).<br>How many unique, valid security keys can this cryptographic protocol generate?</p>
+<p class="l"><b>Type of problem:</b> counting, binary strings with no two adjacent 1s: gaps method with combinations</p>
+<p class="l g"><b>Given:</b> length 12, seven 0s, five 1s, no “11”</p>
+<p class="l f"><b>Formulas:</b><br>m zeros make m + 1 gaps<br>Choose r gaps for the 1s: C(m + 1, r), same as C(n − r + 1, r)</p>
+<div class="plain"><b>Why:</b> Put the zeros down first; each gap between or around them can hold at most one 1, so no two 1s touch.</div>
+<p class="l w"><b>Solution:</b></p>
+<div class="st"><b>Step 1:</b> 7 zeros make 7 + 1 = 8 gaps</div>
+<div class="st"><b>Step 2:</b> Choose 5 of the 8 gaps: C(8, 5) = C(8, 3)</div>
+<div class="st"><b>Step 3:</b> C(8, 3) = (8 × 7 × 6)/(3 × 2 × 1) = 336/6 = 56</div>
+<div class="board"> _ 0 _ 0 _ 0 _ 0 _ 0 _ 0 _ 0 _
+ 8 gaps (underscores), put at most one 1 in each</div>
+<p class="l c"><b>Check:</b> C(12 − 5 + 1, 5) = C(8, 5) = 56 ✓</p>
+<span class="ab">Final answer: 56</span></section>
+
+
+
+<section id="q15"><h2>Q15</h2>
+<p class="qs"><b>Question:</b> You are designing a network switchboard panel. On the left side of the panel, there is a vertical column of a incoming data ports. On the right side, there is a parallel vertical column of b outgoing data ports. Every incoming port must be physically linked to every outgoing port using a straight fiber-optic cable. To estimate the potential data loss caused by cable interference (happens when two data cables cross over one another), calculate the exact number of physical cable crossover points that will occur in the space between the two columns.</p>
+<p class="l"><b>Type of problem:</b> counting, geometry: one crossing for every 2 left ports and 2 right ports (combinations)</p>
+<p class="l g"><b>Given:</b> a left ports, b right ports, every left port joined to every right port</p>
+<p class="l f"><b>Formulas:</b><br>C(n, 2) = n(n − 1)/2<br>Crossings = C(a, 2) × C(b, 2)</p>
+<div class="plain"><b>Why:</b> Any 2 left ports and 2 right ports give 4 cables, and exactly one pair of them crosses.</div>
+<p class="l w"><b>Solution:</b></p>
+<div class="st"><b>Step 1:</b> Pick 2 left ports and 2 right ports: exactly 1 crossing</div>
+<div class="st"><b>Step 2:</b> Crossings = C(a, 2) × C(b, 2)</div>
+<div class="st"><b>Step 3:</b> = [a(a − 1)/2] × [b(b − 1)/2] = a(a − 1)b(b − 1)/4</div>
+<svg class="board" viewBox="0 0 400 190" role="img" aria-label="two left ports and two right ports" font-family="Patrick Hand,cursive" font-size="17"><line x1="70" y1="40" x2="330" y2="40" stroke="#8fd3ff" stroke-width="2.5"/><line x1="70" y1="150" x2="330" y2="150" stroke="#8fd3ff" stroke-width="2.5"/><line x1="70" y1="40" x2="330" y2="150" stroke="#ffe08a" stroke-width="3"/><line x1="70" y1="150" x2="330" y2="40" stroke="#ffe08a" stroke-width="3"/><circle cx="200" cy="95" r="7" fill="#ff9eb5"/><circle cx="54" cy="40" r="16" fill="#1e4a38" stroke="#f4f1de" stroke-width="2"/><text x="54" y="46" fill="#f4f1de" text-anchor="middle">L1</text><circle cx="54" cy="150" r="16" fill="#1e4a38" stroke="#f4f1de" stroke-width="2"/><text x="54" y="156" fill="#f4f1de" text-anchor="middle">L2</text><circle cx="346" cy="40" r="16" fill="#1e4a38" stroke="#f4f1de" stroke-width="2"/><text x="346" y="46" fill="#f4f1de" text-anchor="middle">R1</text><circle cx="346" cy="150" r="16" fill="#1e4a38" stroke="#f4f1de" stroke-width="2"/><text x="346" y="156" fill="#f4f1de" text-anchor="middle">R2</text><text x="205" y="80" fill="#ff9eb5">1 crossing</text><text x="200" y="182" fill="#8ef0a8" text-anchor="middle">every 2 left + 2 right ports give exactly 1 crossing</text></svg><div class="board">L1 ────╲╱──── R1      L1–R2 and L2–R1 cross once
+L2 ────╱╲──── R2      L1–R1 and L2–R2 do not cross</div>
+<p class="l c"><b>Check:</b> a = b = 2 gives 1 (an X); a = b = 3 gives 3 × 3 = 9 ✓</p>
+<span class="ab">Final answer: a(a − 1)b(b − 1)/4</span></section>
+
+<section id="sum"><h2>Summary of final answers</h2><div class="tw"><table><tr><th>Q</th><th>Final answer</th></tr><tr><td>Q1a</td><td>34</td></tr><tr><td>Q1b</td><td>23</td></tr><tr><td>Q2</td><td>10</td></tr><tr><td>Q3</td><td>3,737,091,842</td></tr><tr><td>Q4</td><td>Proved (pigeonhole on parity classes)</td></tr><tr><td>Q5</td><td>5</td></tr><tr><td>Q6</td><td>Proved (pigeonhole on remainders)</td></tr><tr><td>Q7</td><td>Impossible</td></tr><tr><td>Q8</td><td>129</td></tr><tr><td>Q9</td><td>Proved (monochromatic triangle exists)</td></tr><tr><td>Q10</td><td>49</td></tr><tr><td>Q11</td><td>513</td></tr><tr><td>Q12</td><td>360</td></tr><tr><td>Q13</td><td>72</td></tr><tr><td>Q14</td><td>56</td></tr><tr><td>Q15</td><td>a(a − 1)b(b − 1)/4</td></tr></table></div></section>
+
+
+</main></body></html>

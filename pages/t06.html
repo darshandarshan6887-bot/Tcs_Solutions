@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Tutorial 6 – Predicates, Quantifiers &amp; Proofs</title>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@700&amp;family=Patrick+Hand&amp;display=swap" rel="stylesheet">
+<style>
+:root{--bg:#e9e4d6;--paper:#fffef6;--ln:#cfe3f5;--ink:#1d2b6b;--mg:#e0556b;--gl:#1f6fd1;--fl:#d9730d;--ck:#168a4a;--fin:#e6f8ee;--why:#e4f0ff}
+@media (prefers-color-scheme:dark){:root{--bg:#15151f;--paper:#22232f;--ln:#33384f;--ink:#e6e8ff;--mg:#ff7b90;--gl:#6fb1ff;--fl:#ffb066;--ck:#59d98e;--fin:#133a2a;--why:#1f2f4a}}
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+html{scroll-padding-top:12px}
+*,*::before,*::after{box-sizing:inherit}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:'Patrick Hand','Segoe Print','Comic Sans MS',cursive;font-size:20px;line-height:32px}
+main{max-width:860px;margin:0 auto;padding:12px 12px 40px}
+h1{font-family:Caveat,'Segoe Script',cursive;font-weight:700;font-size:42px;line-height:48px;text-align:center;color:var(--mg);margin:8px 0 0}
+.sub{text-align:center;font-size:16px;line-height:24px;margin:0 0 10px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;border:2px dashed var(--mg);border-radius:14px;padding:8px;line-height:22px}
+.chips a{padding:2px 10px;border:1.5px solid var(--mg);border-radius:12px;color:var(--ink);text-decoration:none;font-size:17px}
+.chips a:focus-visible{outline:3px solid var(--ink)}
+section.q{--pen:#e0556b;background:var(--paper) repeating-linear-gradient(to bottom,transparent 0 31px,var(--ln) 31px 32px);border-left:6px double var(--pen);border-radius:6px;box-shadow:0 3px 10px rgba(0,0,0,.18);margin:26px 0 0;padding:8px 14px 10px 18px;break-inside:avoid;page-break-inside:avoid}
+section.q:nth-of-type(5n+2){--pen:#2f7de1}section.q:nth-of-type(5n+3){--pen:#14a07d}section.q:nth-of-type(5n+4){--pen:#e59a0b}section.q:nth-of-type(5n+5){--pen:#8b5cf6}
+h2{font-family:Caveat,'Segoe Script',cursive;font-weight:700;font-size:32px;line-height:40px;margin:0 0 6px;color:var(--pen);text-decoration:underline wavy var(--pen);text-underline-offset:6px}
+.qb{background:color-mix(in srgb,var(--pen) 14%,var(--paper));border-left:4px solid var(--pen);padding:2px 10px;border-radius:4px}
+.qb::before{content:"Question: ";font-weight:bold}
+p{margin:0}
+.t::before{content:"Type: ";font-weight:bold}
+.g::before{content:"Given: ";font-weight:bold;color:var(--gl)}
+.f::before{content:"Formula: ";font-weight:bold;color:var(--fl)}
+.c::before{content:"Check: ";font-weight:bold;color:var(--ck)}
+.w{background:var(--why);border-radius:6px;padding:0 10px;margin:4px 0}
+.w::before{content:"Why: ";font-weight:bold}
+.sl{font-weight:bold;color:var(--pen)}
+ol{list-style:none;margin:0;padding:0;counter-reset:s}
+ol li{counter-increment:s;border-left:4px dashed var(--pen);padding-left:10px;margin:2px 0}
+ol li::before{content:"Step " counter(s) ": ";font-weight:bold;color:var(--pen)}
+ol ol{counter-reset:u;margin:2px 0 4px 6px}ol ol li{counter-increment:u;border-left:0;margin:1px 0;padding-left:8px}ol ol li::before{content:none}
+.board{background:#1e4a38;color:#f4f1de;border:6px solid #8b6b3d;border-radius:8px;font-family:'Patrick Hand','Segoe Print',monospace;font-size:17px;line-height:24px;padding:8px 12px;margin:8px 0;overflow-x:auto;white-space:pre;max-width:100%}
+.y{color:#ffe08a}.b{color:#8fd3ff}.p{color:#ff9eb5}.gr{color:#8ef0a8}
+.note,.mist,.tip{border-radius:8px;padding:2px 10px;margin:6px 0;line-height:28px}
+.note{border:2px dashed var(--gl)}.note::before{content:"Notes: ";font-weight:bold}
+.mist{background:#fff3b0;color:#4a3b00}.mist::before{content:"Common mistake: ";font-weight:bold}
+.tip{background:#ffe3c7;color:#4a2300}.tip::before{content:"Exam tip: ";font-weight:bold}
+.fin{border:3px solid var(--ck);background:var(--fin);font-weight:bold;border-radius:10px;box-shadow:3px 3px 0 var(--ck);padding:4px 12px;margin:10px 4px 4px 0}
+.fin::before{content:"Final answer: "}
+.wrap{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:18px;line-height:26px}
+th,td{border:1.5px solid var(--ink);padding:2px 8px;text-align:left;vertical-align:top}
+.bsvg{background:#1e4a38;border:6px solid #8b6b3d;border-radius:8px;padding:6px;margin:8px 0;overflow-x:auto}.bsvg svg{display:block;width:100%;height:auto;margin:0 auto}
+@media (max-width:560px){body{font-size:18px}section.q{padding-left:10px}}
+@media print{.chips{display:none}}
+</style></head><body><main>
+<h1>Tutorial 6 – Predicates, Quantifiers &amp; Proofs</h1>
+<p class="sub">Course: Theoretical Computer Science [COMP202] · Course Instructor: Dr Subrahmanya K N, School of Computational and Data Sciences · Topics Covered: Predicates and Quantifiers, Rules of Inference and Proof Strategies.</p>
+<p class="sub">Question → Given → Formula → Why → Solution → Diagram → Check → Answer</p>
+<nav class="chips" aria-label="Jump to question"></nav>
+
+<section class="q" id="q1"><h2>Q1</h2>
+<p class="qb">Let Q(x) be the statement “x + 1 &gt; 2x” If the domain consists of all integers, determine the truth values for each of the following. (a) Q(0) (b) Q(−1) (c) Q(1) (d) ∃xP(x) (e) ∀xP(x) (f) ∃x : ¬Q(x) (g) ∀x : −¬Q(x)</p>
+<div class="note">Typos kept as printed: (d) and (e) print P(x), but only Q(x) is defined, so I read them as Q(x). (g) prints “∀x : −¬Q(x)” with a stray minus sign. I solve ∀x ¬¬Q(x) (double negation), and also give ∀x ¬Q(x); both are False.</div>
+<p class="t">Predicate evaluation, then ∃ (one witness) and ∀ (no counterexample).</p>
+<p class="g">Q(x) ⇔ x + 1 &gt; 2x ⇔ 1 &gt; x ⇔ x &lt; 1. ∃ = “there exists”, ∀ = “for all”, ¬ = not.</p>
+<p class="f">Double negation: ¬¬A ≡ A. ∃xQ true if one x works; ∀xQ true if all x work.</p>
+<p class="w">One witness proves ∃; one counterexample kills ∀.</p>
+<p class="sl">Solution:</p><ol>
+<li>(a) Q(0)<ol><li>Put x = 0: left side x + 1 = 0 + 1 = 1.</li><li>Right side 2x = 2 × 0 = 0.</li><li>Compare: 1 &gt; 0 is true → True.</li></ol></li><li>(b) Q(−1)<ol><li>Put x = −1: left side −1 + 1 = 0.</li><li>Right side 2 × (−1) = −2.</li><li>Compare: 0 &gt; −2 is true → True.</li></ol></li><li>(c) Q(1)<ol><li>Put x = 1: left side 1 + 1 = 2.</li><li>Right side 2 × 1 = 2.</li><li>Compare: 2 &gt; 2 is false (equal, not greater) → False.</li></ol></li><li>(d) x = 0 is a witness → True.</li><li>(e) x = 1 is a counterexample → False.</li><li>(f) ¬Q(1) is true → True.</li><li>(g) ∀x ¬¬Q(x)<ol><li>Double negation: ¬¬Q(x) ≡ Q(x).</li><li>So the statement is ∀xQ(x), which is False by (e).</li><li>Other reading ∀x¬Q(x): Q(0) is true, so ¬Q(0) is false, so it is also False.</li></ol></li></ol>
+<div class="bsvg"><svg id="g1" role="img" aria-label="Number line showing Q(x) true for integers below 1" style="max-width:440px"></svg></div>
+<p class="c">Test x = −5: −4 &gt; −10 true, matches the line. x = 5: 6 &gt; 10 false, matches.</p>
+<div class="fin">(a) T (b) T (c) F (d) T (e) F (f) T (g) F</div></section>
+
+<section class="q" id="q2"><h2>Q2</h2>
+<p class="qb">Consider the domain of the propositional function P(x) consists of −5, −3, −1, 1, 3, and 5. Express the following statements without using quantifiers, instead using only negations, disjunctions, and conjunctions. (a) ∃xP(x) (b) ∀xP(x) (c) ∀x : ((x ≠ 1) → P(x)) (d) ∃x : ((x ≥ 0) ∧ P(x)) (e) ∃x : (¬P(x)) ∧ ∀x : ((x &lt; 0) → P(x))</p>
+<div class="note">(e) is printed without brackets: ∃x : (¬P(x)) ∧ ∀x : (…). I read it as (∃x ¬P(x)) ∧ (∀x((x &lt; 0) → P(x))).</div>
+<p class="t">Finite domain: ∃ becomes a big OR, ∀ a big AND.</p>
+<p class="g">Six elements. ∨ = or, ∧ = and.</p>
+<p class="f">∃xP ≡ P(a₁)∨…∨P(aₙ); ∀xP ≡ P(a₁)∧…∧P(aₙ); A → B ≡ ¬A ∨ B.</p>
+<p class="w">“Some” = at least one term true; “all” = every term true.</p>
+<p class="sl">Solution:</p><ol>
+<li>(a) P(−5) ∨ P(−3) ∨ P(−1) ∨ P(1) ∨ P(3) ∨ P(5)</li>
+<li>(b) P(−5) ∧ P(−3) ∧ P(−1) ∧ P(1) ∧ P(3) ∧ P(5)</li>
+<li>(c) Expand ∀x((x ≠ 1) → P(x)) as an AND over all six x<ol><li>x = −5, −3, −1, 3, 5: hypothesis x ≠ 1 is true, so each term is P(x).</li><li>x = 1: hypothesis is false, so (false → P(1)) is true and the term drops out of the AND.</li><li>Join the remaining terms: P(−5) ∧ P(−3) ∧ P(−1) ∧ P(3) ∧ P(5).</li></ol></li>
+<li>(d) Only 1, 3, 5 have x ≥ 0: P(1) ∨ P(3) ∨ P(5)</li>
+<li>(e) Direct expansion<ol><li>First part ∃x(¬P(x)): OR over all six: ¬P(−5) ∨ ¬P(−3) ∨ ¬P(−1) ∨ ¬P(1) ∨ ¬P(3) ∨ ¬P(5).</li><li>Second part ∀x((x &lt; 0) → P(x)): only −5, −3, −1 have x &lt; 0.</li><li>For x = 1, 3, 5 the hypothesis is false, so those terms drop out.</li><li>Second part = P(−5) ∧ P(−3) ∧ P(−1).</li><li>Join the two parts with ∧.</li></ol></li>
+<li>Simplify (e)<ol><li>The second part forces P(−5), P(−3), P(−1) to be true.</li><li>So ¬P(−5), ¬P(−3), ¬P(−1) are false and vanish from the OR.</li><li>Only ¬P(1) ∨ ¬P(3) ∨ ¬P(5) can be true.</li></ol></li></ol>
+<p class="c">Let P be true only at the negatives: direct (e) = F, simplified = F. Make P(1) false as well: both T.</p>
+<div class="tip">Dropping a term from (c) is only right because a false hypothesis makes “→” true.</div>
+<div class="fin">(e) (¬P(1) ∨ ¬P(3) ∨ ¬P(5)) ∧ P(−5) ∧ P(−3) ∧ P(−1); (a)–(d) as in the steps.</div></section>
+
+<section class="q" id="q3"><h2>Q3</h2>
+<p class="qb">Suppose that the domain of Q(x, y, z) consists of triples x, y, z, where x = 0, 1, or 2, y = 0 or 1, and z = 0 or 1. Write out these propositions using disjunctions and conjunctions. (a) ∀yQ(0, y, 0) (b) ∃xQ(x, 1, 1) (c) ∃z¬Q(0, 0, z) (d) ∃x¬Q(x, 0, 1)</p>
+<p class="t">Expand only the quantified variable.</p>
+<p class="g">The other variables keep their printed values.</p>
+<p class="f">∀ → AND over its domain; ∃ → OR over its domain.</p>
+<p class="w">Same rule as Q2, on one variable.</p>
+<p class="sl">Solution:</p><ol>
+<li>(a) y ∈ {0,1}: Q(0,0,0) ∧ Q(0,1,0)</li><li>(b) x ∈ {0,1,2}: Q(0,1,1) ∨ Q(1,1,1) ∨ Q(2,1,1)</li><li>(c) z ∈ {0,1}: ¬Q(0,0,0) ∨ ¬Q(0,0,1)</li><li>(d) x ∈ {0,1,2}: ¬Q(0,0,1) ∨ ¬Q(1,0,1) ∨ ¬Q(2,0,1)</li></ol>
+<p class="c">Term counts 2, 3, 2, 3 equal the sizes of the y, x, z, x domains.</p>
+<div class="fin">(a) Q(0,0,0) ∧ Q(0,1,0) (b) Q(0,1,1) ∨ Q(1,1,1) ∨ Q(2,1,1) (c) ¬Q(0,0,0) ∨ ¬Q(0,0,1) (d) ¬Q(0,0,1) ∨ ¬Q(1,0,1) ∨ ¬Q(2,0,1)</div></section>
+
+<section class="q" id="q4"><h2>Q4</h2>
+<p class="qb">Express the negation of each of these statements in terms of quantifiers without using the negation symbol. (a) ∀x : (x &gt; 1) (b) ∀x : (x ≤ 2) (c) ∃x : (x ≥ 4) (d) ∃x : (x &lt; 0) (e) ∀x : ((x &lt; −1) ∨ (x &gt; 2)) (f) ∃x : ((x &lt; 4) ∨ (x &gt; 7))</p>
+<p class="t">Quantifier negation plus De Morgan.</p>
+<p class="g">Assumption: x is an integer or real, so ¬(x &gt; 1) means x ≤ 1.</p>
+<p class="f">¬∀xP ≡ ∃x¬P; ¬∃xP ≡ ∀x¬P; De Morgan: ¬(A ∨ B) ≡ ¬A ∧ ¬B.</p>
+<p class="w">“Not all” = “some fail”; “none” = “all fail”.</p>
+<p class="sl">Solution:</p><ol>
+<li>(a) ∃x ¬(x &gt; 1) = ∃x(x ≤ 1)</li><li>(b) ∃x ¬(x ≤ 2) = ∃x(x &gt; 2)</li><li>(c) ∀x ¬(x ≥ 4) = ∀x(x &lt; 4)</li><li>(d) ∀x ¬(x &lt; 0) = ∀x(x ≥ 0)</li>
+<li>(e) Negate ∀x((x &lt; −1) ∨ (x &gt; 2))<ol><li>Change ∀ to ∃ and put ¬ on the inside: ∃x ¬((x &lt; −1) ∨ (x &gt; 2)).</li><li>De Morgan: ¬(A ∨ B) ≡ ¬A ∧ ¬B, so ∃x(¬(x &lt; −1) ∧ ¬(x &gt; 2)).</li><li>Flip each inequality: ∃x((x ≥ −1) ∧ (x ≤ 2)).</li><li>Combine: ∃x(−1 ≤ x ≤ 2).</li></ol></li><li>(f) Negate ∃x((x &lt; 4) ∨ (x &gt; 7))<ol><li>Change ∃ to ∀ and put ¬ on the inside: ∀x ¬((x &lt; 4) ∨ (x &gt; 7)).</li><li>De Morgan: ∀x(¬(x &lt; 4) ∧ ¬(x &gt; 7)).</li><li>Flip each inequality: ∀x((x ≥ 4) ∧ (x ≤ 7)).</li><li>Combine: ∀x(4 ≤ x ≤ 7).</li></ol></li></ol>
+<p class="c">(a) on integers: original false (x = 1); new statement true (x = 1). A negation always has the opposite value.</p>
+<div class="mist">Changing the quantifier but forgetting to flip ∨ to ∧ in (e) and (f).</div>
+<div class="fin">(a) ∃x(x ≤ 1) (b) ∃x(x &gt; 2) (c) ∀x(x &lt; 4) (d) ∀x(x ≥ 0) (e) ∃x(−1 ≤ x ≤ 2) (f) ∀x(4 ≤ x ≤ 7)</div></section>
+
+<section class="q" id="q5"><h2>Q5</h2>
+<p class="qb">Determine whether the following pairs are logical equivalent or not: (a) ∀x(P(x) → Q(x)) and ∀xP(x) → ∀xQ(x) (b) ∀x(P(x) ↔ Q(x)) and ∀xP(x) ↔ ∀xQ(x) (c) ∀xP(x) ∨ ∀xQ(x) and ∀x(P(x) ∨ Q(x)) (d) ∃xP(x) ∧ ∃xQ(x)) and ∃x(P(x) ∧ Q(x))</p>
+<div class="note">(d) is printed with an extra closing bracket, “∃xP(x) ∧ ∃xQ(x))”; I read it as ∃xP(x) ∧ ∃xQ(x). In the steps below, P and Q stand for P(x) and Q(x).</div>
+<p class="t">Disprove equivalence with one counter-interpretation.</p>
+<p class="g">Domain {1, 2}: P(1) = T, P(2) = F, Q(1) = F, Q(2) = T. ↔ = if and only if.</p>
+<p class="f">Equivalent only if the values agree in every interpretation; one mismatch is enough.</p>
+<p class="w">Quantifiers do not distribute over → , ↔ , ∨ (for ∀) or ∧ (for ∃).</p>
+<p class="sl">Solution:</p><ol>
+<li>(a) ∀x(P→Q) versus ∀xP → ∀xQ<ol><li>Left, x = 1: P(1) → Q(1) = T → F = F.</li><li>One failing x makes ∀x(P→Q) = F.</li><li>Right: ∀xP = F (P(2) is F), so F → anything is T.</li><li>F ≠ T, so they differ.</li></ol></li>
+<li>(b) ∀x(P↔Q) versus ∀xP ↔ ∀xQ<ol><li>Left, x = 1: P(1) ↔ Q(1) = T ↔ F = F, so ∀x(P↔Q) = F.</li><li>Right: ∀xP = F and ∀xQ = F (Q(1) is F).</li><li>F ↔ F = T.</li><li>F ≠ T, so they differ.</li></ol></li>
+<li>(c) ∀xP ∨ ∀xQ versus ∀x(P∨Q)<ol><li>Left: ∀xP = F and ∀xQ = F, so F ∨ F = F.</li><li>Right, x = 1: P(1) ∨ Q(1) = T ∨ F = T.</li><li>Right, x = 2: P(2) ∨ Q(2) = F ∨ T = T.</li><li>Both x give T, so ∀x(P∨Q) = T.</li><li>F ≠ T, so they differ.</li></ol></li>
+<li>(d) ∃xP ∧ ∃xQ versus ∃x(P∧Q)<ol><li>Left: ∃xP = T (x = 1) and ∃xQ = T (x = 2), so T ∧ T = T.</li><li>Right, x = 1: P ∧ Q = T ∧ F = F.</li><li>Right, x = 2: P ∧ Q = F ∧ T = F.</li><li>No x makes both true, so ∃x(P∧Q) = F.</li><li>T ≠ F, so they differ.</li></ol></li></ol>
+<div class="board"> x | <span class="y">P</span> | <span class="b">Q</span> | P→Q | P↔Q | P∨Q | P∧Q
+ 1 | <span class="y">T</span> | <span class="b">F</span> |  F   |  F   |  T   |  F
+ 2 | <span class="y">F</span> | <span class="b">T</span> |  T   |  F   |  T   |  F
+ ∀P = F  ∀Q = F  ∃P = T  ∃Q = T</div>
+<p class="c">Left/right pairs: (F,T), (F,T), (F,T), (T,F), all different.</p>
+<div class="note">One direction does hold: ∀x(P→Q) ⊨ (∀xP→∀xQ); ∀x(P↔Q) ⊨ (∀xP↔∀xQ); ∀xP∨∀xQ ⊨ ∀x(P∨Q); ∃x(P∧Q) ⊨ ∃xP∧∃xQ. The converses fail.</div>
+<div class="fin">None of the four pairs is logically equivalent.</div></section>
+
+<section class="q" id="q6"><h2>Q6</h2>
+<p class="qb">If the domain consists of all integers, what are the truth values of these statements? (a) ∃!x(x &gt; 1) (b) ∃!x(x² = 1) (c) ∃₁x(x + 3 = 2x) (d) ∃₁x(x = x + 1)</p>
+<div class="note">“∃₁x” in (c) and (d) means the same as “∃!x”: there exists exactly one x.</div>
+<p class="t">Count solutions; ∃! needs exactly one.</p>
+<p class="g">∃! = “there exists exactly one”.</p>
+<p class="f">∃!xP ≡ ∃x(P(x) ∧ ∀y(P(y) → y = x)).</p>
+<p class="w">Zero solutions or two or more both make it false.</p>
+<p class="sl">Solution:</p><ol>
+<li>(a) 2, 3, 4, … all work (infinitely many) → False.</li><li>(b) x = 1 and x = −1 (two) → False.</li><li>(c) x + 3 = 2x ⇒ x = 3; check 6 = 6. Only one → True.</li><li>(d) x = x + 1 ⇒ 0 = 1, no solution → False.</li></ol>
+<p class="c">(c) x = 4: 7 ≠ 8, so 3 is the only root.</p>
+<div class="fin">(a) F (b) F (c) T (d) F</div></section>
+
+<section class="q" id="q7"><h2>Q7</h2>
+<p class="qb">For each of these arguments determine whether the argument is correct or incorrect and explain why. (a) All students in this class understand logic. Ram is a student in this class. Therefore, Ram understands logic. (b) Every computer science major takes discrete mathematics. Seeta is taking discrete mathematics. Therefore, Seeta is a computer science major. (c) All parrots like fruit. My pet bird is not a parrot. Therefore, my pet bird does not like fruit. (d) Everyone who eats apple every day is healthy. Linda is not healthy. Therefore, Linda does not eat apple every day.</p>
+<p class="t">Translate to ∀x(A → B), then match to a valid or invalid form.</p>
+<p class="g">Valid: modus ponens (p→q, p ⊢ q); modus tollens (p→q, ¬q ⊢ ¬p). Invalid: affirming the conclusion, denying the hypothesis. ⊢ = “therefore”.</p>
+<p class="f">Universal instantiation: ∀xP(x) ⊢ P(c).</p>
+<p class="w">Only these two forms guarantee the conclusion.</p>
+<p class="sl">Solution:</p><ol>
+<li>(a) Ram argument<ol><li>Premise 1: ∀x(S(x) → L(x)); premise 2: S(Ram).</li><li>Instantiate premise 1 at Ram: S(Ram) → L(Ram).</li><li>Modus ponens with S(Ram) gives L(Ram).</li><li>Conclusion follows → correct.</li></ol></li>
+<li>(b) Seeta argument<ol><li>Premise 1: ∀x(C(x) → D(x)); premise 2: D(Seeta).</li><li>Needed conclusion C(Seeta) would come from D(Seeta), which is the converse direction.</li><li>This is affirming the conclusion (q, p→q ⊢ p) → incorrect.</li><li>Counter-model: Seeta takes discrete maths but is not a CS major.</li></ol></li>
+<li>(c) Bird argument<ol><li>Premise 1: ∀x(P(x) → F(x)); premise 2: ¬P(bird).</li><li>Needed conclusion ¬F(bird) would come from ¬P(bird), which is the inverse direction.</li><li>This is denying the hypothesis (¬p, p→q ⊢ ¬q) → incorrect.</li><li>Counter-model: the bird likes fruit but is not a parrot.</li></ol></li>
+<li>(d) Linda argument<ol><li>Premise 1: ∀x(A(x) → H(x)); premise 2: ¬H(Linda).</li><li>Instantiate premise 1 at Linda: A(Linda) → H(Linda).</li><li>Modus tollens with ¬H(Linda) gives ¬A(Linda).</li><li>Conclusion follows → correct.</li></ol></li></ol>
+<p class="c">Counter-models: (b) Seeta takes maths, not CS; (c) bird likes fruit, not a parrot. Premises true, conclusion false.</p>
+<div class="mist">Treating “if p then q” as “p if and only if q”.</div>
+<div class="fin">(a) correct (b) incorrect (c) incorrect (d) correct</div></section>
+
+<section class="q" id="q8"><h2>Q8</h2>
+<p class="qb">Determine whether each of these arguments is valid. If it is not, what logical error occurs? (a) If n is a real number such that n &gt; 1, then n² &gt; 1. Suppose that n² &gt; 1, then n &gt; 1. (b) If n is a real number with n &gt; 3, then n² &gt; 9. Suppose that n² ≤ 9. Then n ≤ 3. (c) If n is a real number with n &gt; 2, then n² &gt; 4. Suppose that n ≤ 2. Then n² ≤ 4.</p>
+<p class="t">Match each argument to p → q plus a second premise.</p>
+<p class="g">Second premise is q in (a), ¬q in (b), ¬p in (c).</p>
+<p class="f">Valid forms: (p→q, p ⊢ q) and (p→q, ¬q ⊢ ¬p).</p>
+<p class="w">Any other pattern can have true premises and a false conclusion.</p>
+<p class="sl">Solution:</p><ol>
+<li>(a) Pattern check<ol><li>p: n &gt; 1; q: n² &gt; 1. Premises: p→q and q.</li><li>Concluding p from q is affirming the conclusion → invalid.</li><li>Counter-example n = −2.</li><li>n² = (−2)² = 4 &gt; 1, so q is true.</li><li>n = −2 is not &gt; 1, so p is false.</li></ol></li>
+<li>(b) Pattern check<ol><li>p: n &gt; 3; q: n² &gt; 9. Premises: p→q and ¬q (n² ≤ 9).</li><li>Concluding ¬p (n ≤ 3) is modus tollens → valid.</li></ol></li>
+<li>(c) Pattern check<ol><li>p: n &gt; 2; q: n² &gt; 4. Premises: p→q and ¬p (n ≤ 2).</li><li>Concluding ¬q from ¬p is denying the hypothesis → invalid.</li><li>Counter-example n = −3.</li><li>n = −3 ≤ 2, so ¬p is true.</li><li>n² = 9 &gt; 4, so ¬q is false.</li></ol></li></ol>
+<p class="c">(−2)² = 4 &gt; 1 ✓; (−3)² = 9 &gt; 4 ✓.</p>
+<div class="fin">(a) invalid – affirming the conclusion (b) valid – modus tollens (c) invalid – denying the hypothesis</div></section>
+
+<section class="q" id="q9"><h2>Q9</h2>
+<p class="qb">Use rules of inference to show that if ∀x(P(x) ∨ Q(x)) and ∀x((¬P(x) ∧ Q(x)) → R(x)) are true, then ∀x(¬R(x) → P(x)) is also true, where the domains of all quantifiers are the same.</p>
+<p class="t">Proof from premises: instantiate, conditional proof, generalise.</p>
+<p class="g">Premises 1 and 2 as printed; c is an arbitrary element.</p>
+<p class="f">Universal instantiation; modus tollens; De Morgan ¬(A∧B) ≡ ¬A∨¬B; resolution (P∨Q, P∨¬Q ⊢ P); universal generalisation.</p>
+<p class="w">Proved for an arbitrary c means proved for every x.</p>
+<p class="sl">Solution:</p><ol>
+<li>P(c) ∨ Q(c) — instantiation of premise 1.</li><li>(¬P(c) ∧ Q(c)) → R(c) — instantiation of premise 2.</li><li>¬R(c) — assumption for conditional proof.</li><li>¬(¬P(c) ∧ Q(c)) — modus tollens, 2 and 3.</li><li>P(c) ∨ ¬Q(c) — De Morgan on 4.</li><li>P(c) — resolution, 1 and 5. (If ¬P(c): Q(c) from 1 and ¬Q(c) from 5, a contradiction.)</li><li>¬R(c) → P(c) — discharge 3.</li><li>∀x(¬R(x) → P(x)) — generalisation, c arbitrary.</li></ol>
+<div class="bsvg"><svg id="g9" role="img" aria-label="Flow chart of the proof in Q9" style="max-width:400px"></svg></div>
+<p class="c">If some x had ¬R and ¬P, premise 1 gives Q, and premise 2 gives R. Contradiction, so no such x.</p>
+<div class="fin">Proved</div></section>
+
+<section class="q" id="q10"><h2>Q10</h2>
+<p class="qb">Use direct proof to show that (a) the product of two odd numbers is odd. (b) every odd integer is the difference of two squares.</p>
+<p class="t">Direct proof from the definition of odd.</p>
+<p class="g">Odd means 2k + 1 for some integer k.</p>
+<p class="f">n odd ⇔ n = 2k + 1.</p>
+<p class="w">Write the objects in definition form, then do algebra.</p>
+<p class="sl">Solution:</p><ol>
+<li>(a) m = 2a + 1, n = 2b + 1.</li><li>Multiply and factor<ol><li>mn = (2a + 1)(2b + 1) = 4ab + 2a + 2b + 1.</li><li>Take 2 out of the first three terms: 2(2ab + a + b) + 1.</li><li>2ab + a + b is an integer, so mn = 2(integer) + 1, which is odd.</li></ol></li><li>(b) n = 2k + 1<ol><li>Expand (k + 1)² = k² + 2k + 1.</li><li>Subtract k²: k² + 2k + 1 − k² = 2k + 1.</li><li>2k + 1 = n, so n = (k + 1)² − k².</li></ol></li></ol>
+<p class="c">7 = 4² − 3² = 16 − 9 ✓ (k = 3).</p>
+<div class="fin">Proved</div></section>
+
+<section class="q" id="q11"><h2>Q11</h2>
+<p class="qb">Show that if n is an integer and n³ + 5 is odd, then n is even using (a) a proof by contraposition. (b) a proof by contradiction.</p>
+<p class="t">Contraposition and proof by contradiction.</p>
+<p class="g">p: n³ + 5 is odd. q: n is even.</p>
+<p class="f">p → q ≡ ¬q → ¬p. Contradiction: assume p ∧ ¬q and derive a falsehood.</p>
+<p class="w">“n odd” is easier to compute with than “n³ + 5 odd”.</p>
+<p class="sl">Solution:</p><ol>
+<li>(a) Prove: n odd ⇒ n³ + 5 even. Let n = 2k + 1.</li><li>Expand n³ = (2k + 1)³<ol><li>(2k)³ = 8k³.</li><li>3 · (2k)² · 1 = 12k².</li><li>3 · (2k) · 1 = 6k.</li><li>1³ = 1.</li><li>n³ = 8k³ + 12k² + 6k + 1 = 2(4k³ + 6k² + 3k) + 1, odd.</li></ol></li><li>n³ + 5 = odd + odd = even. Contrapositive proved, so the statement holds.</li><li>(b) Assume n³ + 5 odd and n odd. By Steps 1–3, n³ + 5 is even. Contradiction, so n is even.</li></ol>
+<p class="c">n = 2: 8 + 5 = 13 odd, n even ✓. n = 3: 27 + 5 = 32 even ✓.</p>
+<div class="fin">Proved</div></section>
+
+<section class="q" id="q12"><h2>Q12</h2>
+<p class="qb">Are these steps for finding the solutions of √(x+3) = 3 − x correct? (1) √(x+3) = 3 − x is given; (2) x + 3 = x² − 6x + 9, obtained by squaring both sides of (1); (3) 0 = x² − 7x + 6, obtained by subtracting x + 3 from both sides of (2); (4) 0 = (x − 1)(x − 6), obtained by factoring the right-hand side of (3); (5) x = 1 or x = 6, which follows from (4) because ab = 0 implies that a = 0 or b = 0.</p>
+<div class="note">Printed as “√(x+3)” with the root over x + 3 only. The justifications in steps (2)–(5) are part of the question.</div>
+<p class="t">Spot the flaw: squaring is not reversible.</p>
+<p class="g">a = b ⇒ a² = b², but a² = b² does not give a = b (a = −b also works).</p>
+<p class="f">Each step gives only a necessary condition; check candidates in the original equation.</p>
+<p class="w">Squaring can add roots where 3 − x &lt; 0.</p>
+<p class="sl">Solution:</p><ol>
+<li>Check the algebra of steps (2)–(5)<ol><li>Square both sides: x + 3 = (3 − x)².</li><li>Expand (3 − x)² = 9 − 6x + x².</li><li>Move x + 3 across: 0 = x² − 6x + 9 − x − 3 = x² − 7x + 6.</li><li>Factor check: (x − 1)(x − 6) = x² − 6x − x + 6 = x² − 7x + 6 ✓.</li><li>So any solution must be x = 1 or x = 6.</li></ol></li><li>Test x = 1 in the original equation<ol><li>Left: √(1 + 3) = √4 = 2.</li><li>Right: 3 − 1 = 2.</li><li>2 = 2 ✓.</li></ol></li><li>Test x = 6 in the original equation<ol><li>Left: √(6 + 3) = √9 = 3.</li><li>Right: 3 − 6 = −3.</li><li>3 ≠ −3 ✗, so 6 is extraneous.</li></ol></li></ol>
+<div class="bsvg"><svg id="g12" role="img" aria-label="Graph of the curve and the line meeting at x = 1" style="max-width:440px"></svg></div>
+<div class="tip">After squaring, always substitute back into the original equation.</div>
+<p class="c">Done in Step 2 and Step 3 above by direct substitution.</p>
+<div class="fin">Steps valid but incomplete. Only x = 1 is a solution; x = 6 is extraneous.</div></section>
+
+<section class="q" id="q13"><h2>Q13</h2>
+<p class="qb">Prove that these statements about the integer n are equivalent: (i) n² is odd, (ii) 1 − n is even, (iii) n³ is odd, (iv) n² + 1 is even.</p>
+<p class="t">Chain of biconditionals through a common statement.</p>
+<p class="g">Show each statement ⇔ “n is odd”.</p>
+<p class="f">If A ⇔ E, B ⇔ E, C ⇔ E, D ⇔ E, then A ⇔ B ⇔ C ⇔ D (transitivity).</p>
+<p class="w">Equivalence to one common statement links all four.</p>
+<p class="sl">Solution:</p><ol>
+<li>(i) n² odd ⇔ n odd<ol><li>If n = 2k + 1: n² = 4k² + 4k + 1 = 2(2k² + 2k) + 1, odd.</li><li>If n = 2k: n² = 4k² = 2(2k²), even.</li><li>So n² odd forces n odd, and n odd gives n² odd.</li></ol></li>
+<li>(ii) 1 − n even ⇔ n ≡ 1 (mod 2) ⇔ n odd.</li>
+<li>(iii) n³ odd ⇔ n odd<ol><li>If n = 2k + 1: n³ = 8k³ + 12k² + 6k + 1 = 2(4k³ + 6k² + 3k) + 1, odd (expansion in Q11).</li><li>If n = 2k: n³ = 8k³ = 2(4k³), even.</li><li>So n³ odd forces n odd, and n odd gives n³ odd.</li></ol></li>
+<li>(iv) n² + 1 even ⇔ n² odd ⇔ n odd (by (i)).</li></ol>
+<div class="bsvg"><svg id="g13" role="img" aria-label="Four statements each equivalent to n is odd" style="max-width:440px"></svg></div>
+<p class="c">n = 3: 9 odd, −2 even, 27 odd, 10 even ✓. n = 4: all four false ✓.</p>
+<div class="fin">Proved</div></section>
+
+<section class="q" id="q14"><h2>Q14</h2>
+<p class="qb">Use a proof by cases for the following: (a) Show that 100 is not the cube of a positive integer. (b) Prove that if x and y are real numbers, then max(x, y) + min(x, y) = x + y. (c) Show that min(a, min(b, c)) = min(min(a, b), c) whenever a, b, and c are real numbers.</p>
+<p class="t">Proof by exhaustive cases.</p>
+<p class="g">max, min = larger, smaller of two numbers.</p>
+<p class="f">The cases must cover every possibility.</p>
+<p class="w">Each case is easy, and together they leave no gap.</p>
+<p class="sl">Solution:</p><ol>
+<li>(a) Bracket 100 between two cubes<ol><li>4³ = 4 × 4 × 4 = 64.</li><li>5³ = 5 × 5 × 5 = 125.</li><li>Case n ≤ 4: n³ ≤ 64 &lt; 100.</li><li>Case n ≥ 5: n³ ≥ 125 &gt; 100.</li><li>Every positive integer is in one case, so none has cube 100.</li></ol></li>
+<li>(b) Two cases<ol><li>Case x ≥ y: max = x and min = y.</li><li>Sum: max + min = x + y.</li><li>Case x &lt; y: max = y and min = x.</li><li>Sum: max + min = y + x = x + y.</li></ol></li>
+<li>(c) Case a is smallest<ol><li>LHS: min(b, c) ≥ a, so min(a, min(b, c)) = a.</li><li>RHS: min(a, b) = a, then min(a, c) = a.</li><li>LHS = RHS = a.</li></ol></li>
+<li>Case b is smallest<ol><li>LHS: min(b, c) = b, then min(a, b) = b.</li><li>RHS: min(a, b) = b, then min(b, c) = b.</li><li>LHS = RHS = b.</li></ol></li>
+<li>Case c is smallest<ol><li>LHS: min(b, c) = c, then min(a, c) = c.</li><li>RHS: min(a, b) ≥ c, so min(min(a, b), c) = c.</li><li>LHS = RHS = c.</li><li>With ties, pick any one smallest value as the case.</li></ol></li></ol>
+<p class="c">(c) a = 5, b = 2, c = 9: LHS = min(5, 2) = 2; RHS = min(2, 9) = 2 ✓.</p>
+<div class="fin">Proved</div></section>
+
+<section class="q" id="q15"><h2>Q15</h2>
+<p class="qb">Prove using the notion of without loss of generality that 5x + 5y is an odd integer when x and y are integers of opposite parity.</p>
+<p class="t">Direct proof with “without loss of generality”.</p>
+<p class="g">One of x, y is even and the other odd.</p>
+<p class="f">Even = 2k; odd = 2m + 1.</p>
+<p class="w">5x + 5y is symmetric in x and y, so one case covers both.</p>
+<p class="sl">Solution:</p><ol><li>WLOG x = 2k and y = 2m + 1.</li><li>Compute 5x + 5y<ol><li>5x = 5(2k) = 10k.</li><li>5y = 5(2m + 1) = 10m + 5.</li><li>Sum = 10k + 10m + 5.</li><li>Write 10k + 10m + 4 = 2(5k + 5m + 2), so the sum = 2(5k + 5m + 2) + 1, odd.</li></ol></li></ol>
+<p class="c">x = 2, y = 3: 10 + 15 = 25 odd ✓.</p>
+<div class="fin">Proved</div></section>
+
+<section class="q" id="q16"><h2>Q16</h2>
+<p class="qb">Suppose that a and b are odd integers with a ≠ b. Show there is a unique integer c such that |a − c| = |b − c|.</p>
+<p class="t">Existence and uniqueness.</p>
+<p class="g">|u| = |v| ⇔ u = v or u = −v.</p>
+<p class="f">Existence: give c. Uniqueness: any solution equals it.</p>
+<p class="w">Equal distances from c means c is the midpoint.</p>
+<p class="sl">Solution:</p><ol><li>a − c = b − c ⇒ a = b, impossible.</li><li>a − c = −(b − c) ⇒ c = (a + b)/2.</li><li>Existence<ol><li>Write a = 2p + 1 and b = 2q + 1.</li><li>a + b = 2(p + q + 1), which is even.</li><li>So c = (a + b)/2 = p + q + 1 is an integer.</li><li>a − c = a − (a + b)/2 = (a − b)/2.</li><li>b − c = b − (a + b)/2 = (b − a)/2.</li><li>Absolute values are both |a − b|/2, so |a − c| = |b − c|.</li></ol></li><li>Uniqueness: any c that works must equal (a + b)/2.</li></ol>
+<p class="c">a = 3, b = 9: c = 6; |3 − 6| = 3 = |9 − 6| ✓.</p>
+<div class="fin">Proved: c = (a + b)/2</div></section>
+
+<section class="q" id="q17"><h2>Q17</h2>
+<p class="qb">Prove that √32 is irrational.</p>
+<p class="t">Proof by contradiction.</p>
+<p class="g">√32 = √(16 · 2) = 4√2.</p>
+<p class="f">Rational means a/b in lowest terms, b ≠ 0.</p>
+<p class="w">Both a and b even contradicts lowest terms.</p>
+<p class="sl">Solution:</p><ol><li>Suppose √2 = a/b in lowest terms (positive integers). Then a² = 2b², so a² is even.</li><li>Lemma: a² even ⇒ a even. Its contrapositive “a odd ⇒ a² odd” is Q13(i).</li><li>Show b is even too<ol><li>Put a = 2k into a² = 2b²: (2k)² = 2b².</li><li>4k² = 2b².</li><li>Divide by 2: b² = 2k².</li><li>So b² is even, and by the lemma b is even.</li><li>a and b both even contradicts lowest terms, so √2 is irrational.</li></ol></li><li>If √32 were rational, √2 = √32/4 would be rational. Contradiction.</li></ol>
+<p class="c">4√2 ≈ 4 × 1.41421 = 5.65685 and √32 ≈ 5.65685 ✓.</p>
+<div class="fin">Proved</div></section>
+
+<section class="q" id="q18"><h2>Q18</h2>
+<p class="qb">Prove that between every two rational numbers there is an irrational number.</p>
+<p class="t">Construction plus contradiction.</p>
+<p class="g">r &lt; s rational; uses √2 irrational (Q17).</p>
+<p class="f">Sums, differences, and quotients (nonzero divisor) of rationals are rational.</p>
+<p class="w">Add to r an irrational amount smaller than s − r.</p>
+<p class="sl">Solution:</p><ol><li>Let t = r + (s − r)/√2.</li><li>0 &lt; 1/√2 &lt; 1 and s − r &gt; 0, so r &lt; t &lt; s.</li><li>Suppose t were rational<ol><li>Then t − r is rational, and non-zero since t &gt; r.</li><li>s − r is rational.</li><li>From t − r = (s − r)/√2 we get √2 = (s − r)/(t − r).</li><li>A rational divided by a non-zero rational is rational, so √2 would be rational.</li><li>This contradicts Q17, so t is irrational.</li></ol></li></ol>
+<p class="c">r = 0, s = 1: t = 1/1.41421 ≈ 0.7071, between 0 and 1 ✓.</p>
+<div class="fin">Proved</div></section>
+
+<section class="q" id="q19"><h2>Q19</h2>
+<p class="qb">Using backward reasoning, show that for two distinct real numbers, quadratic mean is greater than their arithmetic mean. Note: Quadratic mean of two distinct real numbers x and y is √((x² + y²)/2)</p>
+<p class="t">Backward reasoning with reversible steps.</p>
+<p class="g">x ≠ y; the square root is ≥ 0.</p>
+<p class="f">For A, B ≥ 0: A &gt; B ⇔ A² &gt; B².</p>
+<p class="w">Squaring is reversible only when both sides are non-negative.</p>
+<p class="sl">Solution:</p><ol><li>If x + y &lt; 0, the right side is negative, the left side ≥ 0: done.</li><li>Case x + y ≥ 0<ol><li>Both sides of the claim are ≥ 0.</li><li>So squaring is reversible.</li><li>The claim ⇐ (x² + y²)/2 &gt; ((x + y)/2)² = (x + y)²/4.</li></ol></li><li>Simplify the squared inequality<ol><li>Multiply by 4: 2(x² + y²) &gt; (x + y)², i.e. 2x² + 2y² &gt; x² + 2xy + y².</li><li>Subtract x² + 2xy + y²: x² − 2xy + y² &gt; 0.</li><li>Factor: (x − y)² &gt; 0.</li></ol></li><li>True since x ≠ y; every step reverses.</li></ol>
+<p class="c">x = 1, y = 3: √5 ≈ 2.236 &gt; 2 ✓.</p>
+<div class="fin">Proved</div></section>
+
+<section class="q" id="q20"><h2>Q20</h2>
+<p class="qb">(a) Prove that at least one of the real numbers a₁, a₂, …, aₙ is greater than or equal to the average of these numbers. (b) Use the previous exercise to show that if the first 10 positive integers are placed around a circle, in any order, there exist three integers in consecutive locations around the circle that have a sum greater than or equal to 17.</p>
+<p class="t">(a) Contradiction; (b) averaging argument.</p>
+<p class="g">A = (a₁ + … + aₙ)/n. A circle of 10 numbers has 10 triples of neighbours.</p>
+<p class="f">Σaᵢ = nA. Each number lies in exactly 3 triples.</p>
+<p class="w">Not every value can be below the average.</p>
+<p class="sl">Solution:</p><ol><li>(a) Suppose every aᵢ &lt; A. Adding: Σaᵢ &lt; nA = Σaᵢ. Contradiction.</li><li>(b) Total of all triple sums<ol><li>Each number lies in exactly 3 of the 10 triples.</li><li>1 + 2 + … + 10 = 10 × 11/2 = 55.</li><li>Total = 3 × 55 = 165.</li></ol></li><li>Average triple sum<ol><li>165/10 = 16.5.</li><li>By (a) with n = 10, some triple has sum ≥ 16.5.</li></ol></li><li>Sums are integers, so that sum is ≥ 17.</li></ol>
+<div class="board"> 10 triples × average <span class="y">16.5</span> = <span class="b">165</span> = 3 × <span class="b">55</span>
+ some triple ≥ 16.5  ⇒  <span class="gr">≥ 17</span> (integers)</div>
+<p class="c">1 + … + 10 = 10 × 11/2 = 55 ✓. Order 1 … 10 around the circle: 8 + 9 + 10 = 27 ≥ 17 ✓.</p>
+<div class="fin">Proved</div></section>
+
+<h2 style="margin-top:28px;text-align:center">Summary of final answers</h2>
+<div class="wrap"><table>
+<tr><th>Q</th><th>Final answer</th></tr>
+<tr><td>1</td><td>T, T, F, T, F, T, F</td></tr>
+<tr><td>2</td><td>(e) (¬P(1) ∨ ¬P(3) ∨ ¬P(5)) ∧ P(−5) ∧ P(−3) ∧ P(−1); (a)–(d) as shown</td></tr>
+<tr><td>3</td><td>Expansions (a)–(d) as shown</td></tr>
+<tr><td>4</td><td>∃x(x ≤ 1); ∃x(x &gt; 2); ∀x(x &lt; 4); ∀x(x ≥ 0); ∃x(−1 ≤ x ≤ 2); ∀x(4 ≤ x ≤ 7)</td></tr>
+<tr><td>5</td><td>None equivalent</td></tr>
+<tr><td>6</td><td>F, F, T, F</td></tr>
+<tr><td>7</td><td>correct, incorrect, incorrect, correct</td></tr>
+<tr><td>8</td><td>invalid, valid, invalid</td></tr>
+<tr><td>9, 10, 11</td><td>Proved</td></tr>
+<tr><td>12</td><td>x = 1 only; x = 6 is extraneous</td></tr>
+<tr><td>13–20</td><td>Proved</td></tr>
+</table></div>
+</main>
+<script>
+(function(){var n=document.querySelector('.chips');for(var i=1;i<=20;i++){var a=document.createElement('a');a.href='#q'+i;a.textContent='Q'+i;n.appendChild(a);}})();
+</script>
+<script>
+(function(){
+var NS='http://www.w3.org/2000/svg',F="'Patrick Hand','Segoe Print',cursive",CR='#f4f1de',Y='#ffe08a',B='#8fd3ff',P='#ff9eb5',G='#8ef0a8';
+function el(p,t,a,x){var e=document.createElementNS(NS,t);for(var k in a)e.setAttribute(k,a[k]);if(x!==undefined)e.textContent=x;p.appendChild(e);return e}
+function mk(id,w,h){var s=document.getElementById(id);if(!s)return null;s.setAttribute('viewBox','0 0 '+w+' '+h);var d=el(s,'defs',{});
+ var m=el(d,'marker',{id:id+'e',viewBox:'0 0 10 10',refX:'9',refY:'5',markerWidth:'7',markerHeight:'7',orient:'auto-start-reverse'});el(m,'path',{d:'M0 0L10 5L0 10z',fill:CR});return s}
+function T(s,x,y,t,c,sz,an){return el(s,'text',{x:x,y:y,fill:c||CR,'font-size':sz||15,'font-family':F,'text-anchor':an||'middle'},t)}
+function L(s,x1,y1,x2,y2,c,w,dash,mid,both){var a={x1:x1,y1:y1,x2:x2,y2:y2,stroke:c,'stroke-width':w||2};if(dash)a['stroke-dasharray']=dash;if(mid)a['marker-end']='url(#'+mid+')';if(both)a['marker-start']='url(#'+mid+')';return el(s,'line',a)}
+
+/* Q1 number line */
+var s=mk('g1',420,120);
+if(s){var ox=210,sp=52;function X(x){return ox+sp*x}
+L(s,X(-3.8),60,X(3.8),60,CR,2,0,'g1e');
+el(s,'rect',{x:X(-3.8),y:50,width:X(1)-X(-3.8),height:20,fill:B,opacity:.25});
+for(var x=-3;x<=3;x++){var t=x<1;L(s,X(x),52,X(x),68,CR,1.5);
+ el(s,'circle',{cx:X(x),cy:60,r:8,fill:t?B:'#1e4a38',stroke:t?B:P,'stroke-width':2.5});
+ T(s,X(x),92,x,CR,16);T(s,X(x),32,t?'T':'F',t?B:P,17)}
+L(s,X(1),44,X(1),76,Y,2.5,'5 4');T(s,X(1),112,'x < 1  (Q(x) is true)',Y,15)}
+
+/* Q9 flow chart */
+s=mk('g9',360,440);
+if(s){function box(x,y,l1,l2,c){el(s,'rect',{x:x,y:y,width:150,height:44,rx:8,fill:'none',stroke:c,'stroke-width':2.2});T(s,x+75,y+19,l1,c,15);T(s,x+75,y+36,l2,CR,12)}
+ function ar(x1,y1,x2,y2){L(s,x1,y1,x2,y2,CR,1.6,0,'g9e')}
+ box(15,10,'2. (¬P∧Q) → R','premise 2, instantiate',Y);box(195,10,'3. assume ¬R(c)','for conditional proof',B);
+ box(105,84,'4. ¬(¬P(c)∧Q(c))','modus tollens: 2, 3',B);
+ box(15,158,'5. P(c) ∨ ¬Q(c)','De Morgan on 4',B);box(195,158,'1. P(c) ∨ Q(c)','premise 1, instantiate',Y);
+ box(105,232,'6. P(c)','resolution: 1, 5',G);
+ box(105,306,'7. ¬R(c) → P(c)','discharge assumption 3',P);
+ box(105,380,'8. ∀x(¬R(x)→P(x))','generalise (c arbitrary)',P);
+ ar(90,54,145,84);ar(270,54,215,84);ar(160,128,90,158);ar(90,202,145,232);ar(270,202,215,232);ar(180,276,180,306);ar(180,350,180,380)}
+
+/* Q12 graph */
+s=mk('g12',420,270);
+if(s){function PX(x){return 30+(x+3)*37}function PY(y){return 232-(y+4)*22}
+ L(s,PX(-3),PY(0),PX(7)+8,PY(0),CR,1.5,0,'g12e');L(s,PX(0),PY(-4),PX(0),PY(6)-6,CR,1.5,0,'g12e');
+ for(var x=-3;x<=7;x++){L(s,PX(x),PY(0)-4,PX(x),PY(0)+4,CR,1);if(x!=0)T(s,PX(x),PY(0)+18,x,CR,13)}
+ var d='';for(var x=-3;x<=7.001;x+=.25){d+=(d?'L':'M')+PX(x).toFixed(1)+' '+PY(Math.sqrt(x+3)).toFixed(1)}
+ el(s,'path',{d:d,fill:'none',stroke:B,'stroke-width':2.5});
+ L(s,PX(-3),PY(6),PX(7),PY(-4),Y,2.5);
+ T(s,PX(4.6),PY(3.6),'y = √(x+3)',B,15,'start');T(s,PX(-2.8),PY(6)+4,'y = 3 − x',Y,15,'start');
+ el(s,'circle',{cx:PX(1),cy:PY(2),r:6,fill:G});T(s,PX(1)+10,PY(2)-8,'x = 1: both = 2 ✓',G,15,'start');
+ L(s,PX(6),PY(3),PX(6),PY(-3),P,1.8,'4 4');el(s,'circle',{cx:PX(6),cy:PY(3),r:5,fill:B});el(s,'circle',{cx:PX(6),cy:PY(-3),r:5,fill:Y});
+ T(s,PX(6)-6,PY(-3)+18,'x = 6: 3 ≠ −3 ✗',P,15,'end')}
+
+/* Q13 equivalence diagram */
+s=mk('g13',420,230);
+if(s){var ls=['(i) n² is odd','(ii) 1 − n is even','(iii) n³ is odd','(iv) n² + 1 is even'];
+ el(s,'rect',{x:260,y:84,width:150,height:56,rx:10,fill:'none',stroke:Y,'stroke-width':3});T(s,335,118,'n is odd',Y,22);
+ ls.forEach(function(t,i){var y=10+i*56;el(s,'rect',{x:10,y:y,width:180,height:38,rx:8,fill:'none',stroke:B,'stroke-width':2});T(s,100,y+25,t,B,16);
+  L(s,192,y+19,258,112,CR,1.8,0,'g13e',true)});
+ T(s,225,222,'each statement ⇔ n is odd, so all four are equivalent',G,13)}
+})();
+</script>
+</body></html>

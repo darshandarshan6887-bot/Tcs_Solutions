@@ -1,0 +1,122 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>Major Quiz 1 – Sets A and B</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link href="https://fonts.googleapis.com/css2?family=Patrick+Hand&amp;family=Caveat:wght@700&amp;display=swap" rel="stylesheet">
+<style>
+:root{--bg:#e9e4d6;--paper:#fffef6;--line:#cfe3f5;--ink:#1d2b6b;--red:#e0556b;--g:#1f6fd1;--f:#d9730d;--c:#168a4a;--fin:#e6f8ee;--why:#e3f0ff;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root{--bg:#15151f;--paper:#22232f;--line:#33384f;--ink:#e6e8ff;--red:#ff7b90;--g:#6fb1ff;--f:#ffb066;--c:#59d98e;--fin:#133a2a;--why:#1d2b45}}
+html{height:100%;scroll-padding-top:70px}
+body{margin:0;background:var(--bg);color:var(--ink);font:20px/32px "Patrick Hand","Segoe Print","Comic Sans MS",cursive}
+main{max-width:860px;margin:0 auto;padding:0 12px 60px}
+h1{font:700 40px/48px Caveat,"Segoe Script",cursive;text-align:center;color:var(--red);margin:18px 0 0}
+h3{font:700 34px/44px Caveat,"Segoe Script",cursive;color:var(--red);text-align:center;margin:30px 0 0}
+.sub{text-align:center;font-size:17px;margin:0}
+nav{position:sticky;top:0;z-index:5;background:var(--bg);padding:6px 0}
+nav div{border:2px dashed var(--red);border-radius:12px;padding:4px 8px;display:flex;flex-wrap:wrap;gap:6px;justify-content:center;background:var(--paper)}
+nav a{color:var(--ink);text-decoration:none;border:1.5px solid var(--red);border-radius:14px;padding:0 10px;font-size:17px;line-height:26px}
+section{--pen:var(--red);background:var(--paper) repeating-linear-gradient(transparent 0 31px,var(--line) 31px 32px);border-left:8px double var(--pen);border-radius:6px;box-shadow:0 3px 10px rgba(0,0,0,.18);padding:6px 16px 10px 22px;margin:26px 0;break-inside:avoid;page-break-inside:avoid}
+h2{font:700 32px/42px Caveat,"Segoe Script",cursive;color:var(--pen);margin:0;text-decoration:underline wavy var(--pen);text-underline-offset:6px}
+p{margin:0}.qb{background:color-mix(in srgb,var(--pen) 14%,transparent);border-left:4px solid var(--pen);padding:2px 12px;margin:6px 0}
+.lb{font-weight:700}.G{color:var(--g)}.F{color:var(--f)}.C{color:var(--c)}.S{color:var(--pen)}
+.why{background:var(--why);padding:2px 10px;border-radius:6px;margin:4px 0}
+.st{border-left:4px dashed var(--pen);padding-left:10px;margin:2px 0}.sub{margin-left:22px}
+.board{background:#1e4a38;color:#f4f1de;border:6px solid #8b6b3d;border-radius:8px;padding:6px 12px;margin:8px 0;font:17px/24px "Patrick Hand",monospace;overflow-x:auto;white-space:pre;max-width:560px}.board svg{display:block;white-space:normal}
+.y{color:#ffe08a}.b{color:#8fd3ff}.p{color:#ff9eb5}.gr{color:#8ef0a8}
+.mis{background:#fff3b0;color:#4a3b00;border-radius:8px;padding:2px 12px;margin:8px 0}
+.fin{border:3px solid #168a4a;background:var(--fin);font-weight:700;border-radius:10px;box-shadow:3px 3px 0 #168a4a;padding:2px 12px;margin:10px 0 6px}
+table{border-collapse:collapse;width:100%;font-size:18px;line-height:28px;background:var(--paper)}th,td{border:1.5px solid var(--ink);padding:0 8px;text-align:left}.w{overflow-x:auto}
+@media print{nav{display:none}}
+</style></head><body><main>
+<h1>Major Quiz 1 – Solutions</h1>
+<p class="sub">Question → Given → Formula → Why → Solution → Diagram → Check → Answer</p>
+<nav><div id="chips"></div></nav><div id="qs"></div>
+<section id="sum"><h2>Summary of final answers</h2><div class="w"><table id="st"></table></div></section></main>
+<script>
+const Y=t=>`<span class=y>${t}</span>`,B=t=>`<span class=b>${t}</span>`,P=t=>`<span class=p>${t}</span>`,Gr=t=>`<span class=gr>${t}</span>`;
+const mk=(k,id,q,t,g,f,w,s,c,fin,x={})=>({k,id,q,t,g,f,w,s,c,fin,...x});
+const SV=(w,h,b)=>`<svg viewBox='0 0 ${w} ${h}' width='100%' style='max-width:${w}px' xmlns='http://www.w3.org/2000/svg' font-family='Patrick Hand,cursive' font-size='15' fill='#f4f1de'>${b}</svg>`;
+const TX=(x,y,t,c,a)=>`<text x='${x}' y='${y}' fill='${c||'#f4f1de'}' text-anchor='${a||'start'}'>${t}</text>`;
+const gridSvg=(m,n,md)=>{const c=44,W=70+m*c,H=84+n*c,X=i=>35+i*c,V=j=>H-35-j*c;let s='';
+for(let i=0;i<=m;i++)for(let j=0;j<=n;j++)s+=`<circle cx='${X(i)}' cy='${V(j)}' r='3' fill='#8fd3ff'/>`;
+const L=(a,b,d,e,col)=>`<line x1='${X(a)}' y1='${V(b)}' x2='${X(d)}' y2='${V(e)}' stroke='${col}' stroke-width='2.5' stroke-dasharray='6 4'/>`;
+const k=Math.min(m,n);
+if(md>0)s+=L(0,0,k,k,'#8ef0a8')+TX(X(k)+6,V(k)-4,'y = x','#8ef0a8');
+if(md==2)s+=L(0,1,n-1,n,'#ff9eb5')+TX(X(0)+6,V(1)-8,'y = x + 1 (bad)','#ff9eb5');
+let p=md==0?[[0,0],[m,0],[m,n]]:md==2?[[0,0]]:[];
+if(md==2){for(let i=0;i<n;i++)p.push([i+1,i],[i+1,i+1]);if(m>n)p.push([m,n])}
+if(p.length)s+=`<polyline points='${p.map(q=>X(q[0])+','+V(q[1])).join(' ')}' fill='none' stroke='#ffe08a' stroke-width='3'/>`;
+s+=TX(X(0)-6,V(0)+20,'(0,0)')+TX(X(m)-10,V(n)-10,`(${m},${n})`,md==1?'#ff9eb5':'#ffe08a');
+s+=TX(W/2,18,md==0?'126 paths = C(9,4)':md==1?'0 paths: end point is above y = x':'good 42 = 126 - 84','#8ef0a8','middle');
+return SV(W,H,s)};
+const circSvg=(n,md)=>{const R=100,cx=165,cy=120;const P=i=>{const a=(-90+360*i/n)*Math.PI/180;return[cx+R*Math.cos(a),cy+R*Math.sin(a)]};let s=`<circle cx='${cx}' cy='${cy}' r='${R}' fill='none' stroke='#8fd3ff' stroke-opacity='.4'/>`;
+const ch=md==1?Array.from({length:7},(_,i)=>[1+2*i,2+2*i]):[[0,1],[2,5],[3,4],[6,7],[8,11],[9,10]];
+ch.forEach(q=>{const a=P(q[0]),b=P(q[1]);s+=`<line x1='${a[0]}' y1='${a[1]}' x2='${b[0]}' y2='${b[1]}' stroke='#ffe08a' stroke-width='2.5'/>`});
+for(let i=0;i<n;i++){const a=P(i);s+=`<circle cx='${a[0]}' cy='${a[1]}' r='5' fill='${md==1&&i==0?'#ff9eb5':'#8fd3ff'}'/>`}
+s+=TX(cx,245,md==1?'15 odd: 0 pairings; one unused: 6435':'12 points, no crossings: C6 = 132','#8ef0a8','middle');
+return SV(330,255,s)};
+const boxSvg=(m,bx)=>{const h=m/2,T=['{0}','{'+h+'}','{1,'+(m-1)+'}','{2,'+(m-2)+'}','...','{'+(h-1)+','+(h+1)+'}'];let s='';
+T.forEach((t,i)=>{const x=8+i*82,col=i<2?'#ffe08a':i==4?'#f4f1de':'#8fd3ff';s+=`<rect x='${x}' y='20' width='74' height='40' rx='6' fill='none' stroke='${col}' stroke-width='2.5'/>`+TX(x+37,46,t,col,'middle')});
+s+=TX(250,90,`${bx} boxes -> ${bx+1} integers: two share a box`,'#8ef0a8','middle');return SV(500,105,s)};
+const numSvg=()=>{const X=v=>20+(v-1)*5,b=(a,c,y,col)=>`<rect x='${X(a)}' y='${y}' width='${X(c)-X(a)}' height='14' fill='${col}'/>`;
+let s=b(1,77,34,'#ffe08a')+b(21,97,58,'#8fd3ff')+TX(X(1),28,'S: 1..77','#ffe08a')+TX(X(97),52,'T = S + 20: 21..97','#8fd3ff','end');
+[1,21,77,97].forEach(v=>{s+=TX(X(v),92,String(v),'#f4f1de','middle')});
+s+=TX(260,116,'98 numbers in 97 slots: two are equal','#8ef0a8','middle');return SV(520,128,s)};
+const q1=(k,S,P1,P2,P3,nq,a,b)=>mk(k,S+"-Q1 [2 M]",`p: “${P1}”, q: “${P2}”, r: “${P3}”. Represent: “${nq}”`,"translating English into propositional logic",
+["p, q, r as stated; ∧ = and, ∨ = or, ¬ = not, → = implies"],"“X and Y” = X ∧ Y; “not X” = ¬X; “X only if Y” = X → Y.","“Only if” gives the condition that must follow, so it points from X to Y.",
+[`Part 1: ${a[0]}`,`Part 2: ${a[1]}`,"Join the two parts with “and”.","Simplify the whole statement.§Part 1 already makes "+a[2]+" true.§So ¬"+a[2]+" is false and the implication in part 2 is automatically true.§Hence the whole statement is equivalent to "+a[3]+"."],
+"Truth check by code: the full formula and "+a[3]+" agree on all 8 rows ✓.",a[4],{d:`${Y("part 1")}  ${a[0].split(": ")[0]}\n${B("part 2")}  ${a[1].split(": ")[0]}\n${Gr("whole")}  ${a[3]}`});
+const q2=(k,S,m)=>{const h=m/2,bx=h+1;return mk(k,S+"-Q2 [2 M]",`Determine the minimum number of integers required to guarantee that two of them have a sum or a difference divisible by ${m}.`,"pigeonhole, remainders mod "+m,[`Work with remainders mod ${m}; ∣ means “divides”`],`Same remainder ⇒ difference ≡ 0. Remainders r and ${m} − r ⇒ sum ≡ 0 (mod ${m}). Pigeonhole: n + 1 objects in n boxes ⇒ two share a box.`,"Each box holds remainders that force a sum or difference divisible by "+m+".",
+[`Boxes: {0}, {${h}} and the pairs {r, ${m}−r} for r = 1..${h-1}.`,`Number of boxes = 2 + ${h-1} = ${bx}.`,`Enough: ${bx+1} integers.§Two of them share a box.§Same remainder ⇒ difference divisible by ${m}; remainders r and ${m}−r ⇒ sum divisible by ${m}.`,`Not enough: ${bx} integers.§Take remainders 0, 1, …, ${h}, all different.§Every sum of two lies between 1 and ${m-1}, so none is divisible by ${m}.`],
+`Brute force on the same pattern for mod 10 gives 7 = 5 + 2 ✓ (here ${h}+2 = ${bx+1}).`,`Final answer: ${bx+1} integers`,{d:boxSvg(m,bx)})};
+const T3=mk(0,"Q3 [2 M]","p, q are propositions. S₁ : (¬p ∧ (p ∨ q)) → q and S₂ : q → (¬p ∧ (p ∨ q)). Decide whether each is a tautology, contradiction or contingency.","logic: classify by laws and truth table",["Tautology = always T; contradiction = always F; contingency = both"],"Distributive law; complement ¬p ∧ p ≡ F; identity F ∨ x ≡ x; implication A → B ≡ ¬A ∨ B; De Morgan; domination.","Simplify first, then confirm every row of the table.",
+["Simplify ¬p ∧ (p ∨ q).§Distribute: (¬p ∧ p) ∨ (¬p ∧ q).§Complement: F ∨ (¬p ∧ q).§Identity: ¬p ∧ q.","Simplify S₁.§Implication law: ¬(¬p ∧ q) ∨ q.§De Morgan: (p ∨ ¬q) ∨ q.§Complement and domination: p ∨ T ≡ T.","Simplify S₂.§Implication law: ¬q ∨ (¬p ∧ q).§Distribute: (¬q ∨ ¬p) ∧ (¬q ∨ q).§Complement: ¬q ∨ ¬p ≡ ¬(p ∧ q)."],"All four table rows agree with the laws ✓.","S₁ is a tautology; S₂ ≡ ¬(p ∧ q) is a contingency (false only when p = q = T)",
+{d:` p q | ¬p∧(p∨q) | ${Y("S₁")} | ${B("S₂")}\n T T |     F      |  ${Y("T")}  |  ${P("F")}\n T F |     F      |  ${Y("T")}  |  ${B("T")}\n F T |     T      |  ${Y("T")}  |  ${B("T")}\n F F |     F      |  ${Y("T")}  |  ${B("T")}`});
+const T4=mk(0,"Q4 [3 M]","Let a, b, c, d be propositions with a ↔ (b ∨ ¬b) and b ↔ c. Simplify (a ∧ b) → (a ∧ c) ∨ d.","logic: simplify with named laws",["a ↔ (b ∨ ¬b), b ↔ c (these are assumptions)"],"Complement b ∨ ¬b ≡ T; identity T ∧ x ≡ x; implication law; associative law; domination T ∨ x ≡ T.","Substitute what the assumptions force, then simplify.",
+["Use the assumptions.§b ∨ ¬b ≡ T (complement), so a ↔ T, i.e. a ≡ T.§b ↔ c gives c ≡ b.","Substitute and simplify.§(T ∧ b) → ((T ∧ b) ∨ d).§Identity law: b → (b ∨ d).§Implication law: ¬b ∨ (b ∨ d).§Associative law: (¬b ∨ b) ∨ d.§Complement and domination: T ∨ d ≡ T."],"Other reading ((a∧b) → (a∧c)) ∨ d gives (b → b) ∨ d ≡ T too; checked by code ✓.","Final answer: T (true under the given conditions)",{n:"Notes: the bracket order is ambiguous. Solved as (a∧b) → ((a∧c)∨d); the other reading also gives T. The result holds under the conditions a ↔ (b ∨ ¬b) and b ↔ c, so it is not a tautology of a, b, c, d on its own.",e:"Name every law you use; each one carries a mark."});
+const T5=mk(0,"Q5 [3 M]","Whole hours are logged. For 7 weeks you exercise at least 1 hour every day and never more than 11 hours in a week. Prove that some streak of consecutive days has exactly 20 hours.","proof by the pigeonhole principle",["49 days; hᵢ ≥ 1 integer; each week ≤ 11 hours","Sᵢ = h₁ + … + hᵢ is the total after day i"],"Pigeonhole: n + 1 objects in n boxes ⇒ two share a box.","If Sⱼ − Sᵢ = 20 then days i+1 … j total 20 hours.",
+["Claim: some streak has exactly 20 hours. Method: pigeonhole on Sᵢ and Sᵢ + 20.","Since hᵢ ≥ 1: 1 ≤ S₁ < S₂ < … < S₄₉, all distinct.","S₄₉ ≤ 7 × 11 = 77, so every Sᵢ ∈ {1, …, 77}.","Tᵢ = Sᵢ + 20 are distinct and lie in {21, …, 97}.","Apply pigeonhole.§The 98 numbers S₁..S₄₉, T₁..T₄₉ lie in {1, …, 97}.§That is only 97 values, so two are equal.","Find which two are equal.§The Sᵢ are distinct and the Tᵢ are distinct, so Sⱼ = Tᵢ = Sᵢ + 20.§Sⱼ > Sᵢ gives j > i.","Read off the streak.§Sⱼ − Sᵢ = hᵢ₊₁ + … + hⱼ = 20."],"20,000 random valid logs: every one had a 20-hour streak ✓.","Proved",{d:numSvg()});
+const q6=(k,S,tasks,hi)=>{const a=tasks==10;return mk(k,S+"-Q6 [2+2 M]",`${tasks} identical tasks on 3 distinct servers; each server gets at least 2 and at most ${hi} tasks. (a) Model as the coefficient of a term using the multinomial theorem. (b) Count the allocations.`,"counting, identical tasks, bounded parts, generating function",[`x₁ + x₂ + x₃ = ${tasks}, 2 ≤ xᵢ ≤ ${hi}`],"Each server gives a factor (x² + … + x"+hi+"); multinomial: (a+b+c)ⁿ = Σ n!/(k₁!k₂!k₃!) a^k₁ b^k₂ c^k₃.","The exponent of x records the total tasks, so count the x^"+tasks+" term.",
+a?["(a) Model.§Allocations = [x¹⁰] (x² + x³ + x⁴)³.§Multinomial: Σ over k₂+k₃+k₄ = 3 of 3!/(k₂!k₃!k₄!) · x^(2k₂+3k₃+4k₄).","(b) Set up the equations.§k₂ + k₃ + k₄ = 3.§2k₂ + 3k₃ + 4k₄ = 10.§Subtract 2·3 = 6: k₃ + 2k₄ = 4.","(b) Find the solutions.§(k₂,k₃,k₄) = (1,0,2): 3!/(1!0!2!) = 3 (allocations 2,4,4).§(0,2,1): 3!/(0!2!1!) = 3 (allocations 3,3,4).§(0,4,0) fails since k₂+k₃+k₄ = 4 ≠ 3.","Total = 3 + 3 = 6."]:
+["(a) Model.§Allocations = [x¹¹] (x² + x³ + x⁴ + x⁵)³.§Multinomial: Σ over k₂+k₃+k₄+k₅ = 3 of 3!/(k₂!k₃!k₄!k₅!) · x^(2k₂+3k₃+4k₄+5k₅).","(b) Set up the equations.§k₂ + k₃ + k₄ + k₅ = 3.§2k₂ + 3k₃ + 4k₄ + 5k₅ = 11.§Subtract 6: k₃ + 2k₄ + 3k₅ = 5.","(b) Find the solutions.§(1,0,1,1): 3!/(1!0!1!1!) = 6 (allocations 2,4,5).§(0,2,0,1): 3!/(2!·1!) = 3 (allocations 3,3,5).§(0,1,2,0): 3!/(1!·2!) = 3 (allocations 3,4,4).","No other solution has k-sum 3. Total = 6 + 3 + 3 = 12."],
+a?"Second method: x⁶(1+x+x²)³, (1+x+x²)³ = 1+3x+6x²+7x³+…, coefficient of x⁴ = 6 ✓ (brute force 6).":"Second method: yᵢ = xᵢ − 2 ∈ [0,3], y₁+y₂+y₃ = 5: C(7,2) − 3·C(3,2) = 21 − 9 = 12 ✓ (brute force 12).",
+a?"(a) [x¹⁰](x²+x³+x⁴)³; (b) 6 allocations":"(a) [x¹¹](x²+x³+x⁴+x⁵)³; (b) 12 allocations",{d:a?`${Y("2,4,4")}×3  ${B("3,3,4")}×3  = ${Gr("6")}`:`${Y("2,4,5")}×6  ${B("3,3,5")}×3  ${P("3,4,4")}×3  = ${Gr("12")}`})};
+const q7a=(k,S)=>[
+mk(k,S+"-Q7(a) [2 M]","aₙ = 3aₙ₋₁ + 4ⁿ⁻¹ for n ≥ 1, a₀ = 1. Find a closed form using a generating function.","recurrence solved by a generating function",["A(x) = Σ aₙxⁿ; a₀ = 1"],"Σ rⁿxⁿ = 1/(1 − rx) (geometric series).","Turning the recurrence into one equation for A(x) solves every term at once.",["Turn the recurrence into an equation.§Multiply by xⁿ and sum for n ≥ 1.§A(x) − 1 = 3x·A(x) + x/(1 − 4x).","Solve for A(x).§(1 − 3x)A(x) = 1 + x/(1 − 4x).§= (1 − 4x + x)/(1 − 4x) = (1 − 3x)/(1 − 4x).§A(x) = 1/(1 − 4x) = Σ 4ⁿxⁿ."],"a₁ = 3 + 1 = 4, a₂ = 12 + 4 = 16 ✓ (15 terms tested by code).","aₙ = 4ⁿ",{n:"Notes: the story says “an additional 4ⁿ points” but the given recurrence is aₙ = 3aₙ₋₁ + 4ⁿ⁻¹. I solved the recurrence as given. Under the story’s wording (aₙ = aₙ₋₁ + 4ⁿ) the form is (4ⁿ⁺¹ − 1)/3, giving a₁₅ = 1,431,655,765 and again n ≤ 31.",d:`${Y("n")} 0 1  2   3\n${B("aₙ")} 1 4 16  64   (= 4ⁿ)`}),
+mk(k,S+"-Q7(b) [1 M]","Prove the closed form by induction.","proof by induction",["Claim: aₙ = 4ⁿ for n ≥ 1"],"Induction: base case, then P(k) ⇒ P(k+1).","The recurrence uses only the previous term.",["Base n = 1: a₁ = 3a₀ + 4⁰ = 3 + 1 = 4 = 4¹ ✓.","Hypothesis: aₖ = 4ᵏ.","aₖ₊₁ = 3aₖ + 4ᵏ = 3·4ᵏ + 4ᵏ = 4·4ᵏ = 4ᵏ⁺¹ ✓.","∴ true for all n ≥ 1 (and n = 0 too)."],"n = 2: 3·4 + 4 = 16 = 4² ✓.","Proved"),
+mk(k,S+"-Q7(c) [1 M]","XP after 15 levels.","evaluate a closed form",["a₁₅ = 4¹⁵"],"4¹⁵ = (2¹⁵)² = 32768².","Squaring is easier than 15 multiplications.",["Split 32768² = 32768·30000 + 32768·2768.§32768·30000 = 983,040,000.§32768·2768 = 90,701,824.","Add: 983,040,000 + 90,701,824 = 1,073,741,824."],"4¹⁵ = 2³⁰ = 1,073,741,824 (code) ✓.","Final answer: 1,073,741,824 XP"),
+mk(k,S+"-Q7(d) [2 M bonus]","Largest n that fits in a signed 64-bit integer (max 2⁶³ − 1).","bound on a power of 2",["4ⁿ = 2²ⁿ ≤ 2⁶³ − 1"],"A power of 2 is ≤ 2⁶³ − 1 exactly when its exponent is ≤ 62.","2⁶³ itself is too big, and the next power below it is 2⁶².",["2²ⁿ ≤ 2⁶³ − 1 ⇔ 2n ≤ 62 ⇔ n ≤ 31.","n = 31: 4³¹ = 2⁶² ≈ 4.61 × 10¹⁸ ≤ 9.22 × 10¹⁸ fits.","n = 32: 4³² = 2⁶⁴ ≈ 1.84 × 10¹⁹ overflows."],"Code: 4³¹ < 2⁶³ − 1 < 4³² ✓.","Final answer: n = 31")];
+const q7b=(k,S)=>[
+mk(k,S+"-Q7(a) [2 M]","aₙ = aₙ₋₁ + 2ⁿ for n ≥ 1, a₀ = 1. Find a closed form using a generating function.","recurrence solved by a generating function and partial fractions",["A(x) = Σ aₙxⁿ; a₀ = 1"],"Σ rⁿxⁿ = 1/(1 − rx); partial fractions.","One equation for A(x) solves every term at once.",["Turn the recurrence into an equation.§A(x) − 1 = x·A(x) + 2x/(1 − 2x).","Solve for A(x).§(1 − x)A(x) = 1 + 2x/(1 − 2x) = 1/(1 − 2x).§A(x) = 1/((1 − x)(1 − 2x)).","Partial fractions.§Write A(x) = α/(1 − x) + β/(1 − 2x).§Then 1 = α(1 − 2x) + β(1 − x).§x = 1: 1 = −α, so α = −1.§x = ½: 1 = β/2, so β = 2.","Read off aₙ.§A(x) = 2/(1 − 2x) − 1/(1 − x).§So aₙ = 2·2ⁿ − 1."],"a₁ = 1 + 2 = 3, a₂ = 3 + 4 = 7 ✓ (15 terms tested by code).","aₙ = 2ⁿ⁺¹ − 1",{d:`${Y("n")} 0 1 2 3\n${B("aₙ")} 1 3 7 15  (= 2ⁿ⁺¹ − 1)`}),
+mk(k,S+"-Q7(b) [1 M]","Prove the closed form by induction.","proof by induction",["Claim: aₙ = 2ⁿ⁺¹ − 1 for n ≥ 1"],"Induction: base case, then P(k) ⇒ P(k+1).","The recurrence uses only the previous term.",["Base n = 1: a₁ = a₀ + 2 = 3 = 2² − 1 ✓.","Hypothesis: aₖ = 2ᵏ⁺¹ − 1.","aₖ₊₁ = aₖ + 2ᵏ⁺¹ = 2ᵏ⁺¹ − 1 + 2ᵏ⁺¹ = 2ᵏ⁺² − 1 ✓.","∴ true for all n ≥ 1 (and n = 0 too)."],"n = 2: 3 + 4 = 7 = 2³ − 1 ✓.","Proved"),
+mk(k,S+"-Q7(c) [1 M]","XP after 15 levels.","evaluate a closed form",["a₁₅ = 2¹⁶ − 1"],"aₙ = 2ⁿ⁺¹ − 1.","Substitute n = 15.",["2¹⁶ = 65,536.","65,536 − 1 = 65,535."],"Recurrence run by code gives 65,535 ✓.","Final answer: 65,535 XP"),
+mk(k,S+"-Q7(d) [2 M bonus]","Largest n that fits in a signed 64-bit integer (max 2⁶³ − 1).","bound on a power of 2",["2ⁿ⁺¹ − 1 ≤ 2⁶³ − 1"],"Compare exponents.","The −1 cancels on both sides.",["2ⁿ⁺¹ − 1 ≤ 2⁶³ − 1 ⇔ n + 1 ≤ 63 ⇔ n ≤ 62.","n = 62: a₆₂ = 2⁶³ − 1 = 9,223,372,036,854,775,807, exactly the maximum, so it fits.","n = 63: 2⁶⁴ − 1 is too big."],"Code: 2⁶³ − 1 = 9,223,372,036,854,775,807 ✓.","Final answer: n = 62")];
+const A=true;
+const q8=(k,S,m,n,pts,tasks,rob)=>{const a=S=="A";return[
+mk(k,S+`-Q8(a) [1 M]`,`Right/up paths from (0,0) to (${m},${n}).`,"lattice paths, order of moves matters","["+m+" rights, "+n+" ups]".replace(/^\[|\]$/g,"")?[m+" rights and "+n+" ups, 9 moves in total"]:[],"Paths = C(m + n, n).","Choose which of the 9 moves are ups.",[`Count the arrangements.§C(9, 4) = 9·8·7·6/(4·3·2·1).§= 3024/24 = 126.`],"C(9,5) = 126 too, and a grid count by code gives 126 ✓.","Final answer: 126 paths",{d:gridSvg(m,n,0)}),
+mk(k,S+"-Q8(b) [1 M]",`Same trip staying on or below the main diagonal.`,"ballot / reflection paths",["Allowed: y ≤ x at every point"],"For m ≥ n: C(m+n, n) − C(m+n, n−1) (reflect bad paths across y = x + 1).","Bad paths touch y = x + 1; reflecting the end point gives a path count.",
+a?["Locate the end point.§(4,5) has y = 5 > x = 4, so it is above the diagonal.§No allowed path can end there, so count = 0.","The reflection formula needs m ≥ n; here m < n, so it applies only by coincidence (C(9,5) − C(9,4) = 0)."]:["Count the bad paths.§They touch y = x + 1.§Reflecting them matches paths to (3,6): C(9,3) = 84.","Subtract.§Good = C(9,4) − C(9,3).§= 126 − 84 = 42."],
+a?"Grid count by code with y ≤ x gives 0 ✓.":"Ballot formula (m−n+1)/(m+1)·C(m+n,n) = 2/6 · 126 = 42 ✓; code gives 42.",a?"Final answer: 0 paths (as stated)":"Final answer: 42 paths",
+a?{n:"Notes: as stated, impossible. If “on or above y = x” was meant, count = C(9,4) − C(9,3) = 126 − 84 = 42.",d:gridSvg(4,5,1)}:{d:gridSvg(5,4,2)}),
+mk(k,S+"-Q8(c) [1 M]",`${pts} charging points on a circle paired by non-crossing cables.`,"non-crossing pairings, Catalan numbers",[`${pts} points on a circle; each cable joins 2 points`],"Non-crossing pairings of 2n points: Cₙ = C(2n, n)/(n + 1).","Cable from point 1 splits the rest into two independent arcs, giving the Catalan recurrence.",
+a?["15 points is odd, so not all can be paired. Count = 0."]:["12 = 2·6 points, so n = 6.","C₆ = C(12, 6)/7 = 924/7 = 132."],
+a?"Brute force on 15 points gives 0 ✓.":"Brute-force recursion gives 132 ✓.",a?"Final answer: 0 pairings (as stated)":"Final answer: 132 pairings",
+a?{n:"Notes: 15 is odd. If one point may stay unused: 15 × C₇ = 15 × 429 = 6435 (C₇ = C(14,7)/8 = 3432/8 = 429).",d:circSvg(15,1)}:{d:circSvg(12,0)}),
+mk(k,S+"-Q8(d) [1 M]",`${tasks} diagnostic tasks in a row, two of them consecutive.`,"permutations with two items glued together",[`${tasks} distinct tasks; battery check and sensor check must be adjacent; I count either order (assumption)`],"Glue the pair: (n − 1)! × 2!.","The block counts as one object; its 2 inside orders multiply.",[`${tasks-1}! × 2! = ${a?"720":"5040"} × 2 = ${a?"1440":"10,080"}.`],`Adjacent positions: ${tasks-1} slots × 2 orders × ${tasks-2}! = ${a?"6 × 2 × 120":"7 × 2 × 720"} = ${a?"1440":"10,080"} ✓.`,`Final answer: ${a?"1440":"10,080"} orders`,{n:"Notes: the two tasks are named (battery check and sensor check) but their order is not fixed, so both orders count (2!). If battery check must come first, the answer is "+(a?"720":"5040")+"."}),
+mk(k,S+"-Q8(e) [1 M]",`${rob} robots around a circular dock (rotations identical).`,"circular arrangement, distinct objects",[`${rob} distinct robots; rotations are the same, reflections differ`],"Circular arrangements of n objects: (n − 1)!","Fix one robot to remove rotations, arrange the rest in a line.",[`(${rob} − 1)! = ${rob-1}! = ${a?"5040":"720"}.`],`${rob}!/${rob} = ${a?"40320/8":"5040/7"} = ${a?"5040":"720"} ✓.`,`Final answer: ${a?"5040":"720"} arrangements`)]};
+const L=[{hd:"SET A (mod 100 · 10 tasks · grid (4,5) · 15 points)"},
+q1(1,"A","The server memory is exhausted","The service response time is normal","The CPU temperature exceeds the safety threshold","The server memory is not exhausted and the service response time is normal, and the service response time is not normal only if the server memory is exhausted and the CPU temperature exceeds the safety threshold",["(¬p ∧ q): memory not exhausted and response time normal.","¬q → (p ∧ r): response time not normal only if memory exhausted and CPU too hot.","q","¬p ∧ q","Final answer: (¬p ∧ q) ∧ (¬q → (p ∧ r)), equivalent to ¬p ∧ q"]),
+q2(2,"A",100),{...T3,k:3,id:"A-"+T3.id},{...T4,k:4,id:"A-"+T4.id},{...T5,k:5,id:"A-"+T5.id},q6(6,"A",10,4),...q7a(7,"A"),...q8(8,"A",4,5,15,7,8),
+{hd:"SET B (mod 50 · 11 tasks · grid (5,4) · 12 points)"},
+q1(1,"B","The access token is expired","The request origin is untrusted","The database query is authorized","The access token is not expired and the database query is authorized, and the database query is not authorized only if the access token is expired and the request origin is untrusted",["(¬p ∧ r): token not expired and query authorized.","¬r → (p ∧ q): query not authorized only if token expired and origin untrusted.","r","¬p ∧ r","Final answer: (¬p ∧ r) ∧ (¬r → (p ∧ q)), equivalent to ¬p ∧ r"]),
+q2(2,"B",50),{...T3,k:3,id:"B-"+T3.id,n:"Notes: identical to Set A Q3."},{...T4,k:4,id:"B-"+T4.id,n:"Notes: identical to Set A Q4; same bracket ambiguity."},{...T5,k:5,id:"B-"+T5.id,n:"Notes: identical to Set A Q5."},q6(6,"B",11,5),...q7b(7,"B"),...q8(8,"B",5,4,12,8,7)];
+const pens=["#e0556b","#2f7de1","#14a07d","#e59a0b","#8b5cf6"],Lb=(c,t)=>`<span class="lb ${c}">${t}</span>`;
+let h="",chips="",sum="<tr><th>Part</th><th>Final answer</th></tr>",seen={};
+L.forEach((o,i)=>{if(o.hd){h+=`<h3>${o.hd}</h3>`;return}
+const id="s"+i,fin=o.fin.replace(/^Final answer: /,""),pre=o.id.slice(0,1),qn=o.id.match(/Q\d/)[0];
+if(!seen[pre+qn]){seen[pre+qn]=1;chips+=`<a href="#${id}">${pre}${qn.slice(1)}</a>`}
+h+=`<section id="${id}" style="--pen:${pens[(o.k-1)%5]}"><h2>${o.id}</h2><div class="qb"><b>Question:</b> ${o.q}</div>${o.n?`<div class="mis">${o.n}</div>`:""}
+<p><b>Type:</b> ${o.t}</p><p>${Lb("G","Given:")} ${o.g.join("<br>")}</p><p>${Lb("F","Formula:")} ${o.f}</p><div class="why"><b>Why:</b> ${o.w}</div><p>${Lb("S","Solution:")}</p>`+
+o.s.map((s,k)=>`<div class="st"><b>Step ${k+1}:</b> ${s.split("§").map((u,j)=>j?`<div class="sub">${u}</div>`:u).join("")}</div>`).join("")+(o.d?`<div class="board">${o.d}</div>`:"")+`<p>${Lb("C","Check:")} ${o.c}</p>`+
+(o.e?`<div class="mis"><b>Exam tip:</b> ${o.e}</div>`:"")+`<div class="fin">${/^(Proved|Final answer)/.test(o.fin)?o.fin:"Final answer: "+o.fin}</div></section>`;
+sum+=`<tr><td>${o.id.replace(/ \[.*/,"")}</td><td>${fin}</td></tr>`});
+document.getElementById("chips").innerHTML=chips;document.getElementById("qs").innerHTML=h;document.getElementById("st").innerHTML=sum;
+</script></body></html>

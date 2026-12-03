@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>COMP202 Tutorial 8 – Notebook Solutions</title>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@700&family=Patrick+Hand&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#e9e4d6;--paper:#fffef6;--lines:#cfe3f5;--ink:#1d2b6b;--mar:#e0556b;--given:#1f6fd1;--formula:#d9730d;--check:#168a4a;--why:#e3f0ff;--fin:#e6f8ee;--pen:#e0556b;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#15151f;--paper:#22232f;--lines:#33384f;--ink:#e6e8ff;--mar:#ff7b90;--given:#6fb1ff;--formula:#ffb066;--check:#59d98e;--why:#1d3250;--fin:#133a2a}}
+html{color-scheme:light dark;scroll-padding-top:70px}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:'Patrick Hand','Comic Sans MS',cursive,sans-serif;font-size:20px;line-height:32px;padding:12px}
+.wrap{max-width:860px;margin:0 auto}
+h1{font-family:'Caveat','Brush Script MT',cursive;font-weight:700;color:var(--mar);text-align:center;font-size:46px;line-height:52px;margin:8px 0 0}
+.sub{text-align:center;font-size:17px;margin:0 0 10px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;border:2px dashed var(--mar);border-radius:14px;padding:6px 10px;margin:0 0 26px;position:sticky;top:env(safe-area-inset-top,0px);background:var(--paper);z-index:5}
+.chips a{color:var(--ink);text-decoration:none;border:2px solid var(--mar);border-radius:16px;padding:0 12px;font-size:18px}
+section{--tint:color-mix(in srgb,var(--pen) 14%,var(--paper));background:var(--paper) repeating-linear-gradient(transparent 0 31px,var(--lines) 31px 32px);border-left:6px double var(--pen);border-radius:6px;box-shadow:0 4px 14px rgba(0,0,0,.18);padding:6px 16px 14px 20px;margin-bottom:26px}
+#q2{--pen:#2f7de1}#q3{--pen:#14a07d}#q4a{--pen:#e59a0b}#q4b{--pen:#8b5cf6}
+h2{font-family:'Caveat','Brush Script MT',cursive;font-weight:700;font-size:34px;line-height:40px;color:var(--pen);margin:6px 0;text-decoration:underline wavy var(--pen);text-underline-offset:6px}
+h3{margin:12px 0 0;color:var(--pen);font-size:22px}
+p{margin:0}.p{break-inside:avoid;page-break-inside:avoid}
+.qb{background:var(--tint);border-left:4px solid var(--pen);padding:2px 12px;margin:6px 0}
+.gv{color:var(--given);font-weight:bold}.fm{color:var(--formula);font-weight:bold}.ck{color:var(--check);font-weight:bold}.sl{color:var(--pen);font-weight:bold}
+.why{background:var(--why);border-radius:6px;padding:2px 12px;margin:4px 0}
+.s{border-left:4px dashed var(--pen);padding-left:10px;margin:2px 0}.s b{color:var(--pen)}
+.note,.mist{background:#fff3b0;color:#4a3b00;border-radius:8px;padding:2px 12px;margin:6px 0;line-height:28px}
+.note{background:#ffe0e4}.s .s{margin:2px 0 2px 14px;border-left:3px dotted var(--pen)}
+.fin{background:var(--fin);border:3px solid #168a4a;border-radius:10px;box-shadow:3px 3px 0 #168a4a;font-weight:bold;padding:2px 12px;margin:10px 4px 6px 0}
+svg{display:block;margin:8px auto;max-width:560px;width:100%;height:auto;background:#1e4a38;border:6px solid #8b6b3d;border-radius:8px;box-sizing:border-box;font-family:'Patrick Hand',sans-serif}
+.mx{border-collapse:collapse;margin:6px 0;background:#1e4a38;color:#f4f1de;border:4px solid #8b6b3d;font-family:monospace}
+.mx td{padding:0 14px;text-align:center;line-height:30px}
+table.sm{border-collapse:collapse;width:100%;background:var(--paper)}.sm td,.sm th{border:2px solid var(--ink);padding:0 10px;text-align:left}
+.sc{overflow-x:auto}
+@media print{.chips{display:none}section{box-shadow:none}.qb,.fin,.why,.note,.mist{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+</style></head><body><div class="wrap">
+<h1>COMP202 · Tutorial 8</h1>
+<p class="sub">Question → Given → Formula → Why → Solution → Diagram → Check → Answer</p>
+<div class="chips"><a href="#q1">Q1</a><a href="#q2">Q2</a><a href="#q3">Q3</a><a href="#q4a">Q4(a)</a><a href="#q4b">Q4(b)</a><a href="#sum">Summary</a></div>
+
+<section id="q1"><h2>Q1 · Equivalence relations</h2>
+<div class="qb">Verify each of the following relations are equivalence relations or not. (a) R1 = {(a, b) | a ≡ b (mod m) with m &gt; 1, a, b ∈ ℤ}. (b) R2 = {(x, y) | |x − y| &lt; 1 with x, y ∈ ℝ}. (c) R3 = {(f, g) | f(0) = g(1) and f(1) = g(0)}. (d) the digraph in the figure. (e) the 4×4 matrix with rows 1010, 0101, 1010, 0101.</div>
+<div class="note"><b>Notes:</b> Checked against the original Tutorial PDF (its printed header says “Tutorial - 7”). The domain of f and g in (c) is not stated, so I assume f, g : ℝ → ℝ.</div>
+<p><b>Type:</b> testing a relation for the three equivalence properties.</p>
+<p><span class="gv">Given:</span> R = relation, ℝ = reals, ∣ = “divides”, ⇒ = “implies”.</p>
+<p><span class="fm">Formula:</span> Equivalence = reflexive (xRx) + symmetric (xRy ⇒ yRx) + transitive (xRy, yRz ⇒ xRz).</p>
+<div class="why"><b>Why:</b> these three rules are exactly what lets a relation split a set into “same-type” classes.</div>
+
+<div class="p"><h3>Q1(a) a ≡ b (mod m)</h3>
+<p><span class="gv">Given:</span> a ≡ b (mod m) means m ∣ (a − b).</p>
+<p class="sl">Solution:</p>
+<div class="s"><b>Step 1:</b> Reflexive: show aRa.<div class="s">aRa means m ∣ (a − a).</div><div class="s">a − a = 0.</div><div class="s">m ∣ 0 because 0 = m·0 ✓</div></div>
+<div class="s"><b>Step 2:</b> Symmetric: show aRb ⇒ bRa.<div class="s">assume m ∣ (a − b), so a − b = m·t for some integer t.</div><div class="s">then b − a = −(a − b) = m·(−t).</div><div class="s">so m ∣ (b − a) ✓</div></div>
+<div class="s"><b>Step 3:</b> Transitive: show aRb and bRc ⇒ aRc.<div class="s">assume a − b = m·s and b − c = m·t for integers s, t.</div><div class="s">add: (a − b) + (b − c) = a − c.</div><div class="s">so a − c = m·s + m·t = m(s + t).</div><div class="s">hence m ∣ (a − c) ✓</div></div>
+<p><span class="ck">Check:</span> m = 3: 7 ≡ 1 and 1 ≡ −2, and 7 − (−2) = 9 = 3 × 3 ✓</p>
+<div class="fin">Final answer: (a) is an equivalence relation.</div></div>
+
+<div class="p"><h3>Q1(b) |x − y| &lt; 1 on ℝ</h3>
+<p><span class="gv">Given:</span> x R y when the distance between x and y is less than 1.</p>
+<p class="sl">Solution:</p>
+<div class="s"><b>Step 1:</b> Reflexive: |x − x| = 0 &lt; 1 ✓</div>
+<div class="s"><b>Step 2:</b> Symmetric: |x − y| = |y − x| ✓</div>
+<div class="s"><b>Step 3:</b> Transitive: try x = 0, y = 0.7, z = 1.4.</div>
+<div class="s"><b>Step 4:</b> check the two given pairs.<div class="s">|x − y| = |0 − 0.7| = 0.7 &lt; 1 ✓</div><div class="s">|y − z| = |0.7 − 1.4| = 0.7 &lt; 1 ✓</div></div>
+<div class="s"><b>Step 5:</b> check the third pair.<div class="s">|x − z| = |0 − 1.4| = 1.4.</div><div class="s">1.4 ≥ 1, so it is not &lt; 1.</div><div class="s">so (x, z) ∉ R although (x, y), (y, z) ∈ R ✗</div></div>
+<p><span class="ck">Check:</span> 0.7 + 0.7 = 1.4, so two small steps make a big one ✓</p>
+<div class="fin">Final answer: (b) is not an equivalence relation (transitive fails).</div></div>
+
+<div class="p"><h3>Q1(c) R3 = {(f, g) | f(0) = g(1) and f(1) = g(0)}</h3>
+<p><span class="gv">Given:</span> f and g are functions; (f, g) ∈ R3 needs both conditions.</p>
+<p class="sl">Solution:</p>
+<div class="s"><b>Step 1:</b> Reflexive: test (f, f).<div class="s">(f, f) ∈ R3 needs f(0) = f(1) and f(1) = f(0).</div><div class="s">pick f(x) = x.</div><div class="s">f(0) = 0 and f(1) = 1.</div><div class="s">0 ≠ 1, so (f, f) ∉ R3 ✗</div></div>
+<div class="s"><b>Step 2:</b> Symmetric (holds).<div class="s">assume (f, g) ∈ R3: f(0) = g(1) and f(1) = g(0).</div><div class="s">(g, f) ∈ R3 needs g(0) = f(1) and g(1) = f(0).</div><div class="s">these are the same two equations written the other way round ✓</div></div>
+<div class="s"><b>Step 3:</b> Transitive: take f = h = identity (h(x) = x) and g(x) = 1 − x.</div>
+<div class="s"><b>Step 4:</b> check (f, g).<div class="s">g(1) = 1 − 1 = 0 and f(0) = 0 ✓</div><div class="s">g(0) = 1 − 0 = 1 and f(1) = 1 ✓</div></div>
+<div class="s"><b>Step 5:</b> check (g, h).<div class="s">g(0) = 1 and h(1) = 1 ✓</div><div class="s">g(1) = 0 and h(0) = 0 ✓</div></div>
+<div class="s"><b>Step 6:</b> check (f, h).<div class="s">(f, h) ∈ R3 needs f(0) = h(1).</div><div class="s">f(0) = 0 and h(1) = 1.</div><div class="s">0 ≠ 1, so (f, h) ∉ R3 ✗</div></div>
+<div class="mist"><b>Common mistake:</b> proving symmetry and stopping. One failed property is enough, so give a counterexample for each failure.</div>
+<div class="fin">Final answer: (c) is not an equivalence relation (reflexive and transitive fail).</div></div>
+
+<div class="p"><h3>Q1(d) The digraph</h3>
+<p><span class="gv">Given:</span> vertices a, b, c, d; loops at all four; arrows a ↔ c and a ↔ d.</p>
+<p class="sl">Solution:</p>
+<div class="s"><b>Step 1:</b> Reflexive: all four loops are present ✓</div>
+<div class="s"><b>Step 2:</b> Symmetric: every arrow has its reverse ✓</div>
+<div class="s"><b>Step 3:</b> Transitive: look for a chain.<div class="s">a ↔ c gives (c, a) ∈ R.</div><div class="s">a ↔ d gives (a, d) ∈ R.</div><div class="s">transitivity then requires (c, d) ∈ R.</div></div>
+<div class="s"><b>Step 4:</b> There is no c → d arrow ✗</div>
+<svg viewBox="0 0 480 230" role="img" aria-label="Digraph on a, b, c, d with loops, a-c and a-d arrows, and the missing c to d arrow"><defs><marker id="ah" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto-start-reverse"><path d="M0,0L8,4L0,8z" fill="#f4f1de"/></marker><marker id="ap" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0L8,4L0,8z" fill="#ff9eb5"/></marker></defs><g stroke="#f4f1de" stroke-width="2" fill="none"><line x1="186" y1="74" x2="104" y2="156" marker-start="url(#ah)" marker-end="url(#ah)"/><line x1="214" y1="74" x2="296" y2="156" marker-start="url(#ah)" marker-end="url(#ah)"/><path d="M192,41 C170,0 230,0 208,41" marker-end="url(#ah)"/><path d="M82,151 C60,110 120,110 98,151" marker-end="url(#ah)"/><path d="M302,151 C280,110 340,110 318,151" marker-end="url(#ah)"/><path d="M392,41 C370,0 430,0 408,41" marker-end="url(#ah)"/></g><line x1="112" y1="170" x2="288" y2="170" stroke="#ff9eb5" stroke-width="2.5" stroke-dasharray="7 6" marker-end="url(#ap)"/><text x="200" y="205" fill="#ff9eb5" font-size="17" text-anchor="middle">c → d needed for transitivity, but missing ✗</text><g fill="#1e4a38" stroke="#ffe08a" stroke-width="2"><circle cx="200" cy="60" r="20"/><circle cx="90" cy="170" r="20"/><circle cx="310" cy="170" r="20"/><circle cx="400" cy="60" r="20"/></g><g fill="#ffe08a" font-size="18" text-anchor="middle"><text x="200" y="66">a</text><text x="90" y="176">c</text><text x="310" y="176">d</text><text x="400" y="66">b</text></g></svg>
+<p><span class="ck">Check:</span> c and d would both have to be in a’s class, yet they are not related to each other ✓</p>
+<div class="fin">Final answer: (d) is not an equivalence relation (transitive fails).</div></div>
+
+<div class="p"><h3>Q1(e) The matrix</h3>
+<p><span class="gv">Given:</span> the matrix from the question (diagonal all 1, rows 1 and 3 equal, rows 2 and 4 equal):</p>
+<table class="mx"><tr><td>1</td><td>0</td><td>1</td><td>0</td></tr><tr><td>0</td><td>1</td><td>0</td><td>1</td></tr><tr><td>1</td><td>0</td><td>1</td><td>0</td></tr><tr><td>0</td><td>1</td><td>0</td><td>1</td></tr></table>
+<p class="sl">Solution:</p>
+<div class="s"><b>Step 1:</b> Reflexive: diagonal all 1 ✓</div>
+<div class="s"><b>Step 2:</b> Symmetric: the matrix equals its transpose ✓</div>
+<div class="s"><b>Step 3:</b> Transitive: follow chains.<div class="s">row 1 has 1s in columns 1 and 3, so 1 relates only to 1 and 3.</div><div class="s">row 3 has 1s in columns 1 and 3, so 3 relates only to 3 and 1.</div><div class="s">a chain xRy, yRz inside {1, 3} gives (x, z) with x, z ∈ {1, 3}, and all four entries (1,1), (1,3), (3,1), (3,3) are 1 ✓</div><div class="s">rows 2 and 4 behave the same way inside {2, 4} ✓</div></div>
+<svg viewBox="0 0 480 150" role="img" aria-label="Two equivalence classes {1,3} and {2,4}"><g fill="none" stroke-width="3"><ellipse cx="130" cy="70" rx="95" ry="50" stroke="#ffe08a"/><ellipse cx="350" cy="70" rx="95" ry="50" stroke="#8fd3ff"/></g><g font-size="24" text-anchor="middle"><text x="95" y="78" fill="#ffe08a">1</text><text x="165" y="78" fill="#ffe08a">3</text><text x="315" y="78" fill="#8fd3ff">2</text><text x="385" y="78" fill="#8fd3ff">4</text></g><g font-size="17" text-anchor="middle"><text x="130" y="140" fill="#ffe08a">class {1, 3}</text><text x="350" y="140" fill="#8fd3ff">class {2, 4}</text></g></svg>
+<p><span class="ck">Check:</span> {1, 3} ∪ {2, 4} = {1, 2, 3, 4} and the two classes do not overlap ✓</p>
+<div class="fin">Final answer: (e) is an equivalence relation, with classes {1, 3} and {2, 4}.</div></div>
+</section>
+
+<section id="q2"><h2>Q2 · Partitions</h2>
+<div class="qb">Check whether each of the following subsets as described are partitions of the given set: (a) {1}, {2, 3, 6}, {4}, {5} on the set {1, 2, 3, 4, 5, 6}. (b) {−3, −2, −1, 0}, {0, 1, 2, 3} on the set {−3, −2, −1, 0, 1, 2, 3}. (c) the set of bit strings that end with 111, the set of bit strings that end with 011, and the set of bit strings that end with 00 on the set of bit strings of length 8. (d) the set of integers not divisible by 3, the set of even integers, and the set of integers that leave a remainder of 3 when divided by 6 on the set of integers.</div>
+<p><b>Type:</b> checking the three partition conditions.</p>
+<p><span class="gv">Given:</span> S = the whole set, ∅ = empty set, ∩ = intersection, ∪ = union, ℤ = integers.</p>
+<p><span class="fm">Formula:</span> {A₁, …, Aₖ} partitions S if (i) every Aᵢ ≠ ∅, (ii) Aᵢ ∩ Aⱼ = ∅ for i ≠ j, (iii) A₁ ∪ … ∪ Aₖ = S.</p>
+<div class="why"><b>Why:</b> every element must sit in exactly one block, no more and no less.</div>
+
+<div class="p"><h3>Q2(a)</h3>
+<p class="sl">Solution:</p>
+<div class="s"><b>Step 1:</b> All blocks are non-empty, and no number appears twice ✓</div>
+<div class="s"><b>Step 2:</b> Union = {1, 2, 3, 4, 5, 6} ✓</div>
+<p><span class="ck">Check:</span> sizes 1 + 3 + 1 + 1 = 6 = |S| ✓</p>
+<div class="fin">Final answer: (a) is a partition.</div></div>
+
+<div class="p"><h3>Q2(b)</h3>
+<p class="sl">Solution:</p>
+<div class="s"><b>Step 1:</b> 0 is in {−3,−2,−1,0} and also in {0,1,2,3}, so the blocks are not disjoint ✗</div>
+<p><span class="ck">Check:</span> sizes 4 + 4 = 8, but |S| = 7, so one element is counted twice ✓</p>
+<div class="fin">Final answer: (b) is not a partition.</div></div>
+
+<div class="p"><h3>Q2(c)</h3>
+<p class="sl">Solution:</p>
+<div class="s"><b>Step 1:</b> check disjointness pair by pair.<div class="s">111 vs 011: the third-from-last bit is 1 in one and 0 in the other, so no string ends in both.</div><div class="s">111 vs 00: the last bit is 1 versus 0.</div><div class="s">011 vs 00: the last bit is 1 versus 0.</div><div class="s">so the three blocks are pairwise disjoint ✓</div></div>
+<div class="s"><b>Step 2:</b> look for a missing string.<div class="s">take 00000001.</div><div class="s">its last three bits are 001 (not 111 or 011) and its last two bits are 01 (not 00).</div><div class="s">so it is in no block, and the union is not everything ✗</div></div>
+<p><span class="ck">Check (count):</span> ending 111: 2⁵ = 32; ending 011: 2⁵ = 32; ending 00: 2⁶ = 64. Total 32 + 32 + 64 = 128, but there are 2⁸ = 256 strings, so 128 are missing ✓</p>
+<div class="fin">Final answer: (c) is not a partition.</div></div>
+
+<div class="p"><h3>Q2(d)</h3>
+<p class="sl">Solution:</p>
+<div class="s"><b>Step 1:</b> test the number 4.<div class="s">4 ÷ 3 is not a whole number, so 4 is in “non-multiples of 3”.</div><div class="s">4 is even, so 4 is in “even integers”.</div><div class="s">two blocks share 4, so they are not disjoint ✗</div></div>
+<div class="s"><b>Step 2:</b> The union is all of ℤ (odd multiples of 3 are ≡ 3 mod 6), but overlap alone is enough to fail.</div>
+<div class="fin">Final answer: (d) is not a partition.</div></div>
+</section>
+
+<section id="q3"><h2>Q3 · Partial orderings</h2>
+<div class="qb">Which of these relations are partial orderings? Determine the properties of a partial ordering that the others lack. (a) {(0,0), (1,1), (1,2), (1,3), (2,0), (2,2), (2,3), (3,0), (3,3)} on {0,1,2,3}. (b) the matrix [[1,1,1],[0,1,0],[0,0,1]]. (c) the digraph in the figure.</div>
+<div class="note"><b>Notes:</b> In (c) the figure has loops on a, b, c, d and the arrows a → b and d → c. The “properties the others lack” part is answered in the final box of each part.</div>
+<p><b>Type:</b> testing a relation for reflexive, antisymmetric, transitive.</p>
+<p><span class="gv">Given:</span> a pair (x, y) ∈ R means “x is related to y”.</p>
+<p><span class="fm">Formula:</span> Partial order = reflexive + antisymmetric (xRy and yRx ⇒ x = y) + transitive.</p>
+<div class="why"><b>Why:</b> it behaves like “≤”: it ranks some pairs but never makes two different things each other’s equal.</div>
+
+<div class="p"><h3>Q3(a)</h3>
+<p class="sl">Solution:</p>
+<div class="s"><b>Step 1:</b> Reflexive: (0,0), (1,1), (2,2), (3,3) are all present ✓</div>
+<div class="s"><b>Step 2:</b> Antisymmetric: no pair appears in both directions ✓</div>
+<div class="s"><b>Step 3:</b> Transitive: look for a chain.<div class="s">(1,2) is in R.</div><div class="s">(2,0) is in R.</div><div class="s">transitivity then requires (1,0) ∈ R.</div></div>
+<div class="s"><b>Step 4:</b> look for (1,0).<div class="s">the pairs starting with 1 are (1,1), (1,2), (1,3); there is no (1,0) ✗</div><div class="s">(1,3) and (3,0) would also force (1,0), so the failure is confirmed.</div></div>
+<div class="mist"><b>Common mistake:</b> forgetting two-step paths such as 1 → 2 → 0.</div>
+<div class="fin">Final answer: (a) is not a partial order. It lacks the transitive property (reflexive and antisymmetric both hold).</div></div>
+
+<div class="p"><h3>Q3(b)</h3>
+<p><span class="gv">Given:</span> rows 1–3 are (1,1,1), (0,1,0), (0,0,1).</p>
+<p class="sl">Solution:</p>
+<div class="s"><b>Step 1:</b> Reflexive: all diagonal entries are 1 ✓</div>
+<div class="s"><b>Step 2:</b> Antisymmetric: test the off-diagonal 1s.<div class="s">the off-diagonal 1s are (1,2) and (1,3).</div><div class="s">their reverses (2,1) and (3,1) are 0.</div><div class="s">no pair of different elements is related both ways ✓</div></div>
+<div class="s"><b>Step 3:</b> Transitive: follow chains.<div class="s">the only non-loop pairs are (1,2) and (1,3), so only they can start a useful chain.</div><div class="s">after (1,2), row 2 has only (2,2): this needs (1,2), which is present ✓</div><div class="s">after (1,3), row 3 has only (3,3): this needs (1,3), which is present ✓</div></div>
+<table class="mx"><tr><td style="color:#ffe08a">1</td><td style="color:#ff9eb5">1</td><td style="color:#ff9eb5">1</td></tr><tr><td>0</td><td style="color:#ffe08a">1</td><td>0</td></tr><tr><td>0</td><td>0</td><td style="color:#ffe08a">1</td></tr></table>
+<p><span class="ck">Check:</span> yellow = diagonal (reflexive); pink = (1,2) and (1,3), whose reverses (2,1), (3,1) are 0 ✓</p>
+<div class="fin">Final answer: (b) is a partial order.</div></div>
+
+<div class="p"><h3>Q3(c)</h3>
+<p><span class="gv">Given:</span> R = {(a,a), (b,b), (c,c), (d,d), (a,b), (d,c)}.</p>
+<p class="sl">Solution:</p>
+<div class="s"><b>Step 1:</b> Reflexive: four loops ✓</div>
+<div class="s"><b>Step 2:</b> Antisymmetric: (b,a) and (c,d) are absent ✓</div>
+<div class="s"><b>Step 3:</b> Transitive: list the chains.<div class="s">with (a,b): (a,a),(a,b) needs (a,b) ✓ and (a,b),(b,b) needs (a,b) ✓</div><div class="s">with (d,c): (d,d),(d,c) needs (d,c) ✓ and (d,c),(c,c) needs (d,c) ✓</div><div class="s">no other chains exist, since b and c have no arrows leaving except loops. All needed pairs are present ✓</div></div>
+<svg viewBox="0 0 480 130" role="img" aria-label="Digraph with loops on a, b, d, c and arrows a to b and d to c"><defs><marker id="ah2" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0L8,4L0,8z" fill="#f4f1de"/></marker></defs><g stroke="#f4f1de" stroke-width="2" fill="none"><line x1="82" y1="80" x2="156" y2="80" marker-end="url(#ah2)"/><line x1="322" y1="80" x2="396" y2="80" marker-end="url(#ah2)"/><path d="M52,61 C30,20 90,20 68,61" marker-end="url(#ah2)"/><path d="M172,61 C150,20 210,20 188,61" marker-end="url(#ah2)"/><path d="M292,61 C270,20 330,20 308,61" marker-end="url(#ah2)"/><path d="M412,61 C390,20 450,20 428,61" marker-end="url(#ah2)"/></g><g fill="#1e4a38" stroke="#ffe08a" stroke-width="2"><circle cx="60" cy="80" r="20"/><circle cx="180" cy="80" r="20"/><circle cx="300" cy="80" r="20"/><circle cx="420" cy="80" r="20"/></g><g fill="#ffe08a" font-size="18" text-anchor="middle"><text x="60" y="86">a</text><text x="180" y="86">b</text><text x="300" y="86">d</text><text x="420" y="86">c</text></g></svg>
+<p><span class="ck">Check:</span> the only arrows between different vertices are a → b and d → c, and there is no arrow back, so antisymmetry holds ✓</p>
+<div class="fin">Final answer: (c) is a partial order.</div></div>
+</section>
+
+<section id="q4a"><h2>Q4(a) · Hasse diagram of ≤</h2>
+<div class="qb">Sketch the Hasse diagram for ≤ on {0, 2, 5, 10, 11, 15}.</div>
+<p><b>Type:</b> drawing a Hasse diagram of a total order.</p>
+<p><span class="gv">Given:</span> set {0, 2, 5, 10, 11, 15} ordered by ≤.</p>
+<p><span class="fm">Formula:</span> Join x below y when x &lt; y and nothing lies strictly between them (a covering pair). Omit loops and edges implied by transitivity.</p>
+<div class="why"><b>Why:</b> every other pair can be read by climbing along the lines.</div>
+<p class="sl">Solution:</p>
+<div class="s"><b>Step 1:</b> The set is totally ordered, so each element covers only its predecessor.</div>
+<div class="s"><b>Step 2:</b> Edges: 0–2, 2–5, 5–10, 10–11, 11–15.</div>
+<svg viewBox="0 0 240 330" style="max-width:220px" role="img" aria-label="Chain 0,2,5,10,11,15"><g stroke="#f4f1de" stroke-width="2"><line x1="120" y1="40" x2="120" y2="290"/></g><g fill="#1e4a38" stroke="#ffe08a" stroke-width="2"><circle cx="120" cy="290" r="19"/><circle cx="120" cy="240" r="19"/><circle cx="120" cy="190" r="19"/><circle cx="120" cy="140" r="19"/><circle cx="120" cy="90" r="19"/><circle cx="120" cy="40" r="19"/></g><g fill="#ffe08a" font-size="18" text-anchor="middle"><text x="120" y="296">0</text><text x="120" y="246">2</text><text x="120" y="196">5</text><text x="120" y="146">10</text><text x="120" y="96">11</text><text x="120" y="46">15</text></g></svg>
+<p><span class="ck">Check:</span> a chain of 6 elements needs 6 − 1 = 5 edges ✓</p>
+<div class="fin">Final answer: one chain 0 – 2 – 5 – 10 – 11 – 15.</div>
+</section>
+
+<section id="q4b"><h2>Q4(b) · Hasse diagram of divisibility</h2>
+<div class="qb">Sketch the Hasse diagram for divisibility on {1, 2, 3, 5, 7, 11, 13}.</div>
+<p><b>Type:</b> drawing a Hasse diagram of a divisibility order.</p>
+<p><span class="gv">Given:</span> x ≤ y means x ∣ y; the elements are 1 and six primes.</p>
+<p><span class="fm">Formula:</span> same covering rule: x is joined below y when x ∣ y, x ≠ y and nothing in the set lies between.</p>
+<div class="why"><b>Why:</b> a prime has no divisors except 1 and itself, so it can only sit directly above 1.</div>
+<p class="sl">Solution:</p>
+<div class="s"><b>Step 1:</b> 1 divides every element.</div>
+<div class="s"><b>Step 2:</b> 2, 3, 5, 7, 11, 13 are prime, so none divides another.</div>
+<div class="s"><b>Step 3:</b> Nothing lies between 1 and a prime, so each prime covers 1.</div>
+<svg viewBox="0 0 460 190" role="img" aria-label="1 at the bottom joined to six primes"><g stroke="#f4f1de" stroke-width="2"><line x1="230" y1="150" x2="40" y2="40"/><line x1="230" y1="150" x2="112" y2="40"/><line x1="230" y1="150" x2="184" y2="40"/><line x1="230" y1="150" x2="276" y2="40"/><line x1="230" y1="150" x2="348" y2="40"/><line x1="230" y1="150" x2="420" y2="40"/></g><g fill="#1e4a38" stroke="#ffe08a" stroke-width="2"><circle cx="230" cy="150" r="19"/><circle cx="40" cy="40" r="19"/><circle cx="112" cy="40" r="19"/><circle cx="184" cy="40" r="19"/><circle cx="276" cy="40" r="19"/><circle cx="348" cy="40" r="19"/><circle cx="420" cy="40" r="19"/></g><g fill="#ffe08a" font-size="18" text-anchor="middle"><text x="230" y="156">1</text><text x="40" y="46">2</text><text x="112" y="46">3</text><text x="184" y="46">5</text><text x="276" y="46">7</text><text x="348" y="46">11</text><text x="420" y="46">13</text></g></svg>
+<p><span class="ck">Check:</span> 7 elements and 6 edges (1 to each prime); 2 ∤ 3 and the other prime pairs are not joined ✓</p>
+<div class="fin">Final answer: 1 at the bottom, joined to each of 2, 3, 5, 7, 11, 13 above it.</div>
+</section>
+
+<section id="sum" style="--pen:#e0556b"><h2>Summary of final answers</h2>
+<div class="sc"><table class="sm"><tr><th>Q</th><th>Final answer</th></tr>
+<tr><td>1</td><td>(a) yes · (b) no · (c) no · (d) no · (e) yes</td></tr>
+<tr><td>2</td><td>Only (a) is a partition</td></tr>
+<tr><td>3</td><td>(b) and (c) are partial orders; (a) is not (it lacks transitivity)</td></tr>
+<tr><td>4(a)</td><td>Chain 0 – 2 – 5 – 10 – 11 – 15</td></tr>
+<tr><td>4(b)</td><td>1 below each of 2, 3, 5, 7, 11, 13</td></tr></table></div></section>
+</div></body></html>

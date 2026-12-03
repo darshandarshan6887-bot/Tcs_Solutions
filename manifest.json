@@ -1,0 +1,276 @@
+{
+  "groups": [
+    {
+      "id": "tutorial",
+      "title": "Tutorials",
+      "single": "Tutorial",
+      "desc": "Weekly tutorial solutions",
+      "color": "#e0556b",
+      "order": 1
+    },
+    {
+      "id": "minor",
+      "title": "Minor Quizzes",
+      "single": "Minor Quiz",
+      "desc": "Minor quiz solutions, all versions",
+      "color": "#2f7de1",
+      "order": 2
+    },
+    {
+      "id": "major",
+      "title": "Major Quizzes",
+      "single": "Major Quiz",
+      "desc": "Major quiz solutions, Sets A and B",
+      "color": "#14a07d",
+      "order": 3
+    },
+    {
+      "id": "exam",
+      "title": "Exam Papers",
+      "single": "Exam Paper",
+      "desc": "End term exam solutions",
+      "color": "#e59a0b",
+      "order": 4
+    }
+  ],
+  "pages": [
+    {
+      "id": "t01",
+      "title": "Tutorial 1",
+      "file": "pages/t01.html",
+      "group": "tutorial",
+      "order": 1,
+      "color": "#e0556b",
+      "topic": "Counting",
+      "pdf": "pdfs/t01.pdf"
+    },
+    {
+      "id": "t02",
+      "title": "Tutorial 2",
+      "file": "pages/t02.html",
+      "group": "tutorial",
+      "order": 2,
+      "color": "#2f7de1",
+      "topic": "Binomials, generating functions, recurrences",
+      "pdf": "pdfs/t02.pdf"
+    },
+    {
+      "id": "t03",
+      "title": "Tutorial 3",
+      "file": "pages/t03.html",
+      "group": "tutorial",
+      "order": 3,
+      "color": "#14a07d",
+      "topic": "Mathematical induction",
+      "pdf": "pdfs/t03.pdf"
+    },
+    {
+      "id": "t04",
+      "title": "Tutorial 4",
+      "file": "pages/t04.html",
+      "group": "tutorial",
+      "order": 4,
+      "color": "#e59a0b",
+      "topic": "Recursion and program correctness",
+      "pdf": "pdfs/t04.pdf"
+    },
+    {
+      "id": "t05",
+      "title": "Tutorial 5",
+      "file": "pages/t05.html",
+      "group": "tutorial",
+      "order": 5,
+      "color": "#8b5cf6",
+      "topic": "Mathematical logic",
+      "pdf": "pdfs/t05.pdf"
+    },
+    {
+      "id": "t06",
+      "title": "Tutorial 6",
+      "file": "pages/t06.html",
+      "group": "tutorial",
+      "order": 6,
+      "color": "#e0556b",
+      "topic": "Predicates, quantifiers and proofs",
+      "pdf": "pdfs/t06.pdf"
+    },
+    {
+      "id": "t07",
+      "title": "Tutorial 7",
+      "file": "pages/t07.html",
+      "group": "tutorial",
+      "order": 7,
+      "color": "#2f7de1",
+      "topic": "Relations",
+      "pdf": "pdfs/t07.pdf"
+    },
+    {
+      "id": "t08",
+      "title": "Tutorial 8",
+      "file": "pages/t08.html",
+      "group": "tutorial",
+      "order": 8,
+      "color": "#14a07d",
+      "topic": "Equivalence relations and partitions",
+      "pdf": "pdfs/t08.pdf"
+    },
+    {
+      "id": "t09",
+      "title": "Tutorial 9",
+      "file": "pages/t09.html",
+      "group": "tutorial",
+      "order": 9,
+      "color": "#e59a0b",
+      "topic": "Finite automata and regular languages",
+      "pdf": "pdfs/t09.pdf"
+    },
+    {
+      "id": "t10",
+      "title": "Tutorial 10",
+      "file": "pages/t10.html",
+      "group": "tutorial",
+      "order": 10,
+      "color": "#8b5cf6",
+      "topic": "Finite automata",
+      "pdf": "pdfs/t10.pdf"
+    },
+    {
+      "id": "t11",
+      "title": "Tutorial 11",
+      "file": "pages/t11.html",
+      "group": "tutorial",
+      "order": 11,
+      "color": "#e0556b",
+      "topic": "Non-regular languages, DFA minimization, CFGs, CNF",
+      "pdf": "pdfs/t11.pdf"
+    },
+    {
+      "id": "t12",
+      "title": "Tutorial 12",
+      "file": "pages/t12.html",
+      "group": "tutorial",
+      "order": 12,
+      "color": "#2f7de1",
+      "topic": "PDA and Turing machines",
+      "pdf": "pdfs/t12.pdf"
+    },
+    {
+      "id": "mq01",
+      "title": "Minor Quiz 1",
+      "file": "pages/mq01.html",
+      "group": "minor",
+      "order": 1,
+      "color": "#e0556b",
+      "topic": "Counting and pigeonhole",
+      "pdf": "pdfs/mq01.pdf"
+    },
+    {
+      "id": "mq02",
+      "title": "Minor Quiz 2",
+      "file": "pages/mq02.html",
+      "group": "minor",
+      "order": 2,
+      "color": "#2f7de1",
+      "topic": "Binomials and Catalan numbers",
+      "pdf": "pdfs/mq02.pdf"
+    },
+    {
+      "id": "mq03",
+      "title": "Minor Quiz 3",
+      "file": "pages/mq03.html",
+      "group": "minor",
+      "order": 3,
+      "color": "#14a07d",
+      "topic": "Generating functions and recurrences",
+      "pdf": "pdfs/mq03.pdf"
+    },
+    {
+      "id": "mq04",
+      "title": "Minor Quiz 4",
+      "file": "pages/mq04.html",
+      "group": "minor",
+      "order": 4,
+      "color": "#e59a0b",
+      "topic": "Induction",
+      "pdf": "pdfs/mq04.pdf"
+    },
+    {
+      "id": "mq05",
+      "title": "Minor Quiz 5",
+      "file": "pages/mq05.html",
+      "group": "minor",
+      "order": 5,
+      "color": "#8b5cf6",
+      "topic": "Logic and relations",
+      "pdf": "pdfs/mq05.pdf"
+    },
+    {
+      "id": "mq06",
+      "title": "Minor Quiz 6",
+      "file": "pages/mq06.html",
+      "group": "minor",
+      "order": 6,
+      "color": "#e0556b",
+      "topic": "DFAs, complements and regular expressions",
+      "pdf": "pdfs/mq06.pdf"
+    },
+    {
+      "id": "mq07",
+      "title": "Minor Quiz 7",
+      "file": "pages/mq07.html",
+      "group": "minor",
+      "order": 7,
+      "color": "#2f7de1",
+      "topic": "Automata and formal languages (versions 1-8)",
+      "pdf": "pdfs/mq07.pdf"
+    },
+    {
+      "id": "mq08",
+      "title": "Minor Quiz 8",
+      "file": "pages/mq08.html",
+      "group": "minor",
+      "order": 8,
+      "color": "#14a07d",
+      "topic": "All 8 versions",
+      "pdf": "pdfs/mq08.pdf"
+    },
+    {
+      "id": "major1",
+      "title": "Major Quiz 1",
+      "file": "pages/major1.html",
+      "group": "major",
+      "order": 1,
+      "color": "#e0556b",
+      "topic": "Sets A and B",
+      "pdf": "pdfs/major1.pdf"
+    },
+    {
+      "id": "major2",
+      "title": "Major Quiz 2",
+      "file": "pages/major2.html",
+      "group": "major",
+      "order": 2,
+      "color": "#2f7de1",
+      "topic": "Set 1 and Set 2",
+      "pdf": "pdfs/major2.pdf"
+    },
+    {
+      "id": "exam-dec2024",
+      "title": "End Term – Dec 2024",
+      "file": "pages/exam-dec2024.html",
+      "group": "exam",
+      "order": 1,
+      "color": "#e0556b",
+      "topic": "End term exam, 18 Dec 2024"
+    },
+    {
+      "id": "exam-dec2025",
+      "title": "End Term – Dec 2025",
+      "file": "pages/exam-dec2025.html",
+      "group": "exam",
+      "order": 2,
+      "color": "#2f7de1",
+      "topic": "End term exam, 11 Dec 2025"
+    }
+  ]
+}

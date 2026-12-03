@@ -1,0 +1,415 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Tutorial 2 – Counting (Notebook Solutions)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@700&family=Patrick+Hand&display=swap" rel="stylesheet">
+<style>
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
+--bg:#e9e4d6;--paper:#fffef6;--rule:#cfe3f5;--ink:#1d2b6b;--margin:#e0556b;--okbg:#e6f8ee;--lg:#1f6fd1;--lf:#b45a00;--lc:#117a3f;--why:#e3f0ff;--notebg:#ffe3e3;--notebd:#d04040;--tipbg:#e3efff;--tipbd:#3a6fd0;
+--p1:#e0556b;--p2:#2f7de1;--p3:#14a07d;--p4:#e59a0b;--p5:#8b5cf6;--t1:#b8324b;--t2:#1f66c9;--t3:#0b7a5c;--t4:#8a5a00;--t5:#6d3fd6}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#15151f;--paper:#22232f;--rule:#33384f;--ink:#e6e8ff;--margin:#ff7b90;--okbg:#133a2a;--lg:#6fb1ff;--lf:#ffb066;--lc:#59d98e;--why:#1d3350;--notebg:#4a1f1f;--notebd:#ff8a8a;--tipbg:#1c2f52;--tipbd:#7fb0ff;--t1:#ff8095;--t2:#6fb1ff;--t3:#4fd2ad;--t4:#ffc13d;--t5:#b69cff}}
+:root[data-theme="dark"]{--bg:#15151f;--paper:#22232f;--rule:#33384f;--ink:#e6e8ff;--margin:#ff7b90;--okbg:#133a2a;--lg:#6fb1ff;--lf:#ffb066;--lc:#59d98e;--why:#1d3350;--notebg:#4a1f1f;--notebd:#ff8a8a;--tipbg:#1c2f52;--tipbd:#7fb0ff;--t1:#ff8095;--t2:#6fb1ff;--t3:#4fd2ad;--t4:#ffc13d;--t5:#b69cff}
+html{scroll-padding-top:12px}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:20px/32px "Patrick Hand","Comic Sans MS",cursive,sans-serif}
+main{max-width:880px;margin:0 auto;padding:14px 12px 40px}
+h1,h2{font-family:Caveat,"Patrick Hand",cursive;font-weight:700;margin:0}
+h1{text-align:center;color:var(--margin);font-size:2.4rem;line-height:1.15}
+.sub{text-align:center;font-size:17px;line-height:26px;margin:4px 0 10px}
+nav{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;border:2px dashed var(--margin);border-radius:14px;padding:8px;margin-bottom:8px;background:var(--paper)}
+nav a{color:var(--ink);text-decoration:none;border:1px solid var(--margin);border-radius:999px;padding:0 12px;font-size:17px;line-height:28px}
+nav a:hover{background:var(--rule)}
+.q{color:var(--ink);margin:26px 0;padding:10px 14px 12px 54px;border-left:6px double var(--pen);border-radius:6px;box-shadow:0 3px 10px rgba(0,0,0,.18);break-inside:avoid;page-break-inside:avoid;
+background:linear-gradient(to right,transparent 40px,var(--margin) 40px,var(--margin) 42px,transparent 42px),repeating-linear-gradient(var(--paper) 0 31px,var(--rule) 31px 32px)}
+h2{font-size:2rem;line-height:40px;color:var(--pent);text-decoration:underline wavy var(--pen);text-underline-offset:6px;text-decoration-thickness:1.5px}
+.q p{margin:4px 0}
+.qt{background:color-mix(in srgb,var(--pen) 16%,var(--paper));border-left:4px solid var(--pen);padding:4px 10px;border-radius:4px;font-weight:bold}
+b.l{display:inline-block;min-width:5.2em;font-size:.82em;text-transform:uppercase;letter-spacing:.04em;color:var(--pent)}
+b.lg{color:var(--lg)}b.lf{color:var(--lf)}b.lc{color:var(--lc)}
+.why{background:var(--why);border-radius:6px;padding:2px 10px}
+.sol{color:var(--pent);font-weight:bold;font-size:1.1em;margin-top:8px}
+ol{list-style:none;margin:0;padding:0;counter-reset:s}
+li{counter-increment:s;border-left:4px dashed var(--pen);padding:2px 10px;margin:6px 0;background:color-mix(in srgb,var(--paper) 85%,transparent)}
+li::before{content:"Step " counter(s) ": ";font-weight:bold;color:var(--pent)}
+.ans,.note,.tip,.mist{border-radius:10px;padding:4px 12px;margin:10px 0;line-height:28px}
+.ans{background:var(--okbg);border:3px solid #168a4a;box-shadow:3px 3px 0 #168a4a;font-weight:bold}
+.mist{background:#fff3b0;color:#4a3b00}
+.note{background:var(--notebg);border:2px solid var(--notebd)}
+.tip{background:var(--tipbg);border:2px solid var(--tipbd)}
+pre.board{background:#1e4a38;color:#f4f1de;border:6px solid #8b6b3d;border-radius:8px;padding:10px 14px;overflow-x:auto;font:17px/1.4 "Patrick Hand",monospace;margin:8px 0}
+.board i{color:#ffe08a;font-style:normal}.board u{color:#8fd3ff;text-decoration:none}
+.wide{overflow-x:auto}
+table{border-collapse:collapse;width:100%}
+th,td{border:1px solid var(--rule);padding:2px 8px;text-align:left;vertical-align:top;background:var(--paper);line-height:26px}
+th{border-bottom:2px solid var(--pen)}
+ol.sub{margin:2px 0 4px 6px;counter-reset:t;text-align:left;font-size:inherit;line-height:inherit}ol.sub>li{counter-increment:none;border-left:0;margin:0;padding:0 0 0 4px;background:none}ol.sub>li::before{content:none}
+@media print{body{background:#fff}nav{display:none}}
+@media (max-width:520px){body{font-size:18px}.q{padding-left:46px}}
+</style>
+</head>
+<body>
+<main>
+<h1>Tutorial 2 – Counting (Binomials, Generating Functions, Recurrences)</h1>
+<p class="sub">Question → Given → Formula → Why → Solution → Diagram → Check → Answer</p>
+<nav id="top"><a href="#q1">Q1</a><a href="#q2">Q2</a><a href="#q3">Q3</a><a href="#q4">Q4</a><a href="#q5">Q5</a><a href="#q6">Q6</a><a href="#q7">Q7</a><a href="#q8">Q8</a><a href="#q9">Q9</a><a href="#q10">Q10</a><a href="#q11">Q11</a><a href="#q12">Q12</a><a href="#q13">Q13</a><a href="#q14">Q14</a><a href="#q15">Q15</a><a href="#q16">Q16</a><a href="#sum">Summary</a></nav>
+<p class="sub">COMP202 · C(n,r) = n!/(r!(n−r)!) = “n choose r”; Σ = sum; ∎ = proved.</p>
+
+<section class="q" id="q1" style="--pen:var(--p1);--pent:var(--t1)">
+<h2>Q1(a) Pascal’s identity</h2>
+<p class="qt">Prove the following identities: (a) Pascal’s Identity: Let n and k be positive integers with n ≥ k. Then C(n+1, k) = C(n, k−1) + C(n, k).</p>
+<p><b class="l">Type</b> identity proof, algebra with factorials.</p>
+<p><b class="l lg">Given</b> 1 ≤ k ≤ n (k ≥ 1 so that C(n,k−1) exists). n! = 1·2·…·n.</p>
+<p><b class="l lf">Formula</b> C(n,r) = n!/(r!(n−r)!); (n+1)! = (n+1)·n!.</p>
+<p class="why"><b class="l">Why</b> put both fractions over one denominator, then factor.</p>
+<p class="sol">Solution:</p>
+<ol>
+<li>RHS = n!/((k−1)!(n−k+1)!) + n!/(k!(n−k)!)</li>
+<li>Use k! = k·(k−1)! and (n−k+1)! = (n−k+1)·(n−k)!</li>
+<li>Make the denominators equal:<ol class="sub"><li>First term: multiply top and bottom by k: n!·k / (k!(n−k+1)!).</li><li>Second term: multiply top and bottom by (n−k+1): n!(n−k+1) / (k!(n−k+1)!).</li></ol></li>
+<li>Add and factor:<ol class="sub"><li>Add the numerators: n!·k + n!(n−k+1) = n![k + (n−k+1)].</li><li>Simplify inside: k + n − k + 1 = n + 1.</li><li>Result: n!(n+1) / (k!(n+1−k)!).</li></ol></li>
+<li>n!(n+1) = (n+1)!, so RHS = (n+1)!/(k!(n+1−k)!) = C(n+1,k) = LHS.</li>
+</ol>
+<p><b class="l lc">Check</b> n=4, k=2: C(5,2)=10 and C(4,1)+C(4,2)=4+6=10 ✓.</p>
+<div class="ans"><b>Proved</b></div>
+<div class="note"><b>Notes:</b> the sheet says n and k are positive integers, so k ≥ 1 is given and C(n, k−1) is defined.</div>
+</section>
+
+<section class="q" id="q1b" style="--pen:var(--p2);--pent:var(--t2)">
+<h2>Q1(b) Vandermonde</h2>
+<p class="qt">Prove the following identities: (b) Vandermonde’s Identity: Let m, n, and r be nonnegative integers with r not exceeding either m or n. Then C(m+n, r) = Σₖ₌₀ʳ C(m, r−k)·C(n, k).</p>
+<p><b class="l">Type</b> combinatorial proof (count one set in two ways).</p>
+<p><b class="l lg">Given</b> group A has m people, group B has n people; choose r people in total.</p>
+<p><b class="l lf">Formula</b> sum rule, product rule, C(N,r) = ways to choose r from N.</p>
+<p class="why"><b class="l">Why</b> both sides count the same r-person committees.</p>
+<p class="sol">Solution:</p>
+<ol>
+<li>Left side: choose r from all m+n people: C(m+n, r).</li>
+<li>Split by k = number chosen from group B (k = 0, 1, …, r).<ol class="sub"><li>These cases never overlap (sum rule).</li></ol></li>
+<li>Fixed k: r−k from A in C(m, r−k) ways and k from B in C(n, k) ways; multiply (product rule).</li>
+<li>Add over k = 0 … r: Σ C(m, r−k)C(n, k).<ol class="sub"><li>Same count, so equal.</li></ol></li>
+</ol>
+<p><b class="l lc">Check</b> m=n=r=2: C(4,2)=6; Σ = C(2,2)C(2,0)+C(2,1)C(2,1)+C(2,0)C(2,2) = 1+4+1 = 6 ✓.</p>
+<div class="ans"><b>Proved</b></div>
+</section>
+
+<section class="q" id="q1c" style="--pen:var(--p3);--pent:var(--t3)">
+<h2>Q1(c) Hockey stick</h2>
+<p class="qt">Prove the following identities: (c) Let n and r be nonnegative integers with r ≤ n. Then C(n+1, r+1) = Σⱼ₌ᵣⁿ C(j, r).</p>
+<p><b class="l">Type</b> combinatorial proof (classify by largest element).</p>
+<p><b class="l lg">Given</b> n ≥ r. Count (r+1)-subsets of {1, 2, …, n+1}.</p>
+<p><b class="l lf">Formula</b> sum rule + C(N,r).</p>
+<p class="why"><b class="l">Why</b> every subset has exactly one largest element, so the classes do not overlap.</p>
+<p class="sol">Solution:</p>
+<ol>
+<li>Left side: C(n+1, r+1) subsets in total.</li>
+<li>Let the largest element be j+1.<ol class="sub"><li>It needs r smaller elements, so j+1 ≥ r+1, i.e. j ≥ r; and j+1 ≤ n+1, i.e. j ≤ n.</li></ol></li>
+<li>The other r elements come from {1, …, j}: C(j, r) ways.</li>
+<li>Sum over j = r … n: Σ C(j, r).</li>
+</ol>
+<p><b class="l lc">Check</b> n=4, r=2: C(5,3)=10; C(2,2)+C(3,2)+C(4,2) = 1+3+6 = 10 ✓.</p>
+<div class="ans"><b>Proved</b></div>
+</section>
+
+<section class="q" id="q2" style="--pen:var(--p4);--pent:var(--t4)">
+<h2>Q2 Binomial coefficients</h2>
+<p class="qt">Use the binomial theorem to find the coefficient of xᵃyᵇ in the expansion of (2x³ − 4y²)⁷, where (a) a = 9, b = 8. (b) a = 8, b = 9. (c) a = 0, b = 14. (d) a = 12, b = 6. (e) a = 18, b = 2.</p>
+<p><b class="l">Type</b> binomial theorem, pick the matching term.</p>
+<p><b class="l lg">Given</b> first piece 2x³, second piece −4y², n = 7.</p>
+<p><b class="l lf">Formula</b> (u+v)ⁿ = Σ C(n,k)uⁿ⁻ᵏvᵏ, so the term is C(7,k)·2⁷⁻ᵏ·(−4)ᵏ · x^(3(7−k)) · y^(2k).</p>
+<p class="why"><b class="l">Why</b> y’s power 2k fixes k; then the x power must agree.</p>
+<p class="sol">Solution:</p>
+<ol>
+<li>Part (a), a = 9, b = 8:<ol class="sub"><li>y power: 2k = 8, so k = 4.</li><li>Check x power: 3(7 − 4) = 9 ✓.</li><li>Coefficient: C(7,4) · 2³ · (−4)⁴.</li><li>C(7,4) = 35, 2³ = 8, (−4)⁴ = 256.</li><li>35 × 8 = 280;</li><li>280 × 256 = <b>71,680</b>.</li></ol></li>
+<li>Part (b), a = 8, b = 9:<ol class="sub"><li>y power: 2k = 9, so k = 4.5, not a whole number.</li><li>No such term, so the coefficient is <b>0</b>.</li></ol></li>
+<li>Part (c), a = 0, b = 14:<ol class="sub"><li>2k = 14, so k = 7;</li><li>x power 3(7 − 7) = 0 ✓.</li><li>Coefficient: C(7,7) · 2⁰ · (−4)⁷.</li><li>C(7,7) = 1, 2⁰ = 1, (−4)⁷ = −16,384 (4⁷ = 16,384; odd power, so negative).</li><li>Product: <b>−16,384</b>.</li></ol></li>
+<li>Part (d), a = 12, b = 6:<ol class="sub"><li>2k = 6, so k = 3;</li><li>x power 3(7 − 3) = 12 ✓.</li><li>Coefficient: C(7,3) · 2⁴ · (−4)³.</li><li>C(7,3) = 35, 2⁴ = 16, (−4)³ = −64.</li><li>35 × 16 = 560; 560 × (−64) = <b>−35,840</b>.</li></ol></li>
+<li>Part (e), a = 18, b = 2:<ol class="sub"><li>2k = 2, so k = 1;</li><li>x power 3(7 − 1) = 18 ✓.</li><li>Coefficient: C(7,1) · 2⁶ · (−4).</li><li>C(7,1) = 7, 2⁶ = 64.</li><li>7 × 64 = 448; 448 × (−4) = <b>−1,792</b>.</li></ol></li>
+</ol>
+<p><b class="l lc">Check</b> each time the x exponent from k matched the one asked; 4⁷ = 16,384 so (c) is negative (odd power) ✓.</p>
+<div class="ans"><b>Final answer: (a) 71,680 · (b) 0 · (c) −16,384 · (d) −35,840 · (e) −1,792</b></div>
+<div class="mist"><b>Common mistake:</b> forgetting that the 4 is negative, so odd k gives a negative sign.</div>
+</section>
+
+<section class="q" id="q3" style="--pen:var(--p5);--pent:var(--t5)">
+<h2>Q3 Network links</h2>
+<p class="qt">A distributed system connects two data centers using 10 independent parallel network links. Each link independently has a 95% chance of being operational at any given time. The connection between the data centers stays “up” as long as at least 7 of the 10 links are operational. What is the probability that the connection is up?</p>
+<p><b class="l">Type</b> binomial probability, “at least” = add the tail.</p>
+<p><b class="l lg">Given</b> n = 10, p = 0.95, q = 0.05, need X ≥ 7.</p>
+<p><b class="l lf">Formula</b> P(X=k) = C(10,k)(0.95)ᵏ(0.05)¹⁰⁻ᵏ; P(up) = Σₖ₌₇¹⁰ P(X=k).</p>
+<p class="why"><b class="l">Why</b> independent links: choose which k work (C), multiply their probabilities.</p>
+<p class="sol">Solution:</p>
+<ol>
+<li>P(10) = 0.95¹⁰ = 0.598737</li>
+<li>P(9): exactly 9 links work:<ol class="sub"><li>C(10,9) = 10.</li><li>0.95⁹ = 0.630249 and 0.05¹ = 0.05.</li><li>10 × 0.630249 × 0.05 = 0.315125.</li></ol></li>
+<li>P(8): exactly 8 links work:<ol class="sub"><li>C(10,8) = 45.</li><li>0.95⁸ = 0.663420 and 0.05² = 0.0025.</li><li>45 × 0.663420 × 0.0025 = 0.074635.</li></ol></li>
+<li>P(7): exactly 7 links work:<ol class="sub"><li>C(10,7) = 120.</li><li>0.95⁷ = 0.698337 and 0.05³ = 0.000125.</li><li>120 × 0.698337 × 0.000125 = 0.010475.</li></ol></li>
+<li>Sum = 0.598737 + 0.315125 + 0.074635 + 0.010475 = 0.998972</li>
+</ol>
+<p><b class="l lc">Check</b> complement: P(X ≤ 6) = 0.000965 + 0.000061 + 0.000003 + … ≈ 0.001029 and 1 − 0.001029 = 0.998971 ✓ (rounding).</p>
+<div class="ans"><b>Final answer: P(up) ≈ 0.9990</b> (0.998972)</div>
+</section>
+
+<section class="q" id="q4" style="--pen:var(--p1);--pent:var(--t1)">
+<h2>Q4 Primality test</h2>
+<p class="qt">A randomized primality-testing algorithm (like Miller–Rabin) has a ≤ 25% chance of falsely reporting a composite number as “prime” on any single independent round. If the algorithm is run for n = 20 independent rounds and declares the number prime only if every single round says “prime,” what is the probability of a false positive (wrongly declaring a composite number prime on all 20 rounds)? Now generalize: what is the probability of getting at least one “composite” verdict (correctly catching the number as composite) across the 20 rounds?</p>
+<div class="note"><b>Notes:</b> “≤ 25%” gives only bounds. I use the worst case, exactly 1/4 per round. “False positive” = all 20 rounds say “prime” for a composite number.</div>
+<p><b class="l">Type</b> independent events, complement.</p>
+<p><b class="l lg">Given</b> error per round 1/4, 20 rounds.</p>
+<p><b class="l lf">Formula</b> independent: P(A∩B) = P(A)P(B); P(at least one) = 1 − P(none).</p>
+<p class="why"><b class="l">Why</b> a composite is wrongly accepted only if every round errs.</p>
+<p class="sol">Solution:</p>
+<ol>
+<li>P(false positive) ≤ (1/4)²⁰ = 1/4²⁰ = 1/2⁴⁰</li>
+<li>2⁴⁰ = 1,099,511,627,776, so P ≤ 1/1,099,511,627,776 ≈ 9.09 × 10⁻¹³</li>
+<li>P(at least one “composite”) = 1 − P(all “prime”) ≥ 1 − 9.09 × 10⁻¹³ ≈ 0.99999999999909</li>
+</ol>
+<p><b class="l lc">Check</b> 4¹⁰ = 1,048,576, squared ≈ 1.0995 × 10¹² ✓.</p>
+<div class="ans"><b>Final answer: P(false positive) ≤ 9.09 × 10⁻¹³ ; P(≥ 1 “composite”) ≥ 1 − 9.09 × 10⁻¹³</b></div>
+</section>
+
+<section class="q" id="q5" style="--pen:var(--p2);--pent:var(--t2)">
+<h2>Q5 Load balancer</h2>
+<p class="qt">A load balancer distributes incoming requests uniformly at random across 3 servers: S₁, S₂, S₃. If 12 requests arrive, what is the probability that exactly 5 go to S₁, 4 go to S₂, and 3 go to S₃?</p>
+<p><b class="l">Type</b> multinomial probability (requests are distinct, servers distinct).</p>
+<p><b class="l lg">Given</b> 12 requests, each server has chance 1/3; counts 5, 4, 3.</p>
+<p><b class="l lf">Formula</b> P = [12!/(5!4!3!)] × (1/3)¹².</p>
+<p class="why"><b class="l">Why</b> 12!/(5!4!3!) counts which requests go where; each full assignment has probability (1/3)¹².</p>
+<p class="sol">Solution:</p>
+<ol>
+<li>Count the arrangements:<ol class="sub"><li>12! = 479,001,600.</li><li>5! × 4! × 3! = 120 × 24 × 6 = 17,280.</li><li>479,001,600 ÷ 17,280 = 27,720.</li></ol></li>
+<li>3¹² = 531,441</li>
+<li>Divide:<ol class="sub"><li>P = 27,720 / 531,441.</li><li>Both are divisible by 9: 3080 / 59,049.</li><li>Decimal ≈ 0.0522.</li></ol></li>
+</ol>
+<p><b class="l lc">Check</b> C(12,5)·C(7,4)·C(3,3) = 792 × 35 × 1 = 27,720 ✓.</p>
+<div class="ans"><b>Final answer: P = 27,720/531,441 ≈ 0.0522</b></div>
+</section>
+
+<section class="q" id="q6" style="--pen:var(--p3);--pent:var(--t3)">
+<h2>Q6 Sensor fusion</h2>
+<p class="qt">A robot fuses readings from n = 5 independent sensor pairs. Each pair contributes either a high-confidence weight a or a ow-confidence weight b to the overall fusion model (a + b)⁵. Two facts are known: • The term for exactly 3 high-confidence contributions is 4 times the term for exactly 2 high-confidence contributions. • The weights satisfy a + b = 5 (a fixed total confidence budget per sensor pair). Find a and b, then compute the term corresponding to exactly 4 high-confidence contributions.</p>
+<div class="note"><b>Notes:</b> the sheet prints “ow-confidence” (a typo for “low-confidence”). It confirms that a is the high-confidence weight.</div>
+<p><b class="l">Type</b> binomial theorem with an unknown ratio.</p>
+<p><b class="l lg">Given</b> n = 5 sensor pairs; model (a + b)⁵; a = high-confidence weight, b = low-confidence weight; two facts: term ratio 4 and a + b = 5.</p>
+<p><b class="l lf">Formula</b> term with k a’s: C(5,k)aᵏb⁵⁻ᵏ.</p>
+<p class="why"><b class="l">Why</b> the ratio condition gives a link between a and b; a + b = 5 then fixes both.</p>
+<p class="sol">Solution:</p>
+<ol>
+<li>3 high: C(5,3)a³b² = 10a³b².<ol class="sub"><li>2 high: C(5,2)a²b³ = 10a²b³.</li></ol></li>
+<li>Set up the ratio:<ol class="sub"><li>10a³b² = 4 × 10a²b³.</li><li>Divide both sides by 10a²b² (a, b ≠ 0).</li><li>This gives a = 4b.</li></ol></li>
+<li>a + b = 5 ⇒ 4b + b = 5 ⇒ b = 1, a = 4.</li>
+<li>4 high: C(5,4)a⁴b = 5 × 4⁴ × 1 = 5 × 256 = 1280.</li>
+</ol>
+<p><b class="l lc">Check</b> 10·64·1 = 640 = 4 × 160 = 4 × (10·16·1) ✓; all terms 1024+1280+640+160+20+1 = 3125 = 5⁵ ✓.</p>
+<div class="ans"><b>Final answer: a = 4, b = 1, term = 1280</b></div>
+</section>
+
+<section class="q" id="q7" style="--pen:var(--p4);--pent:var(--t4)">
+<h2>Q7 Grid paths</h2>
+<p class="qt">Consider a 5 × 5 grid. In how many ways can you start from (0, 0) and reach (5, 5) if only rightward and upward movements are allowed? Also, find the number of ways provided you do not cross the diagonal joining (0, 0) and (5, 5) under the same condition.</p>
+<div class="note"><b>Notes:</b> “not crossing” read as: may touch the diagonal y = x but never go above it (Catalan). Other reading (never touching except at the ends): 2 × C₄ = 2 × 14 = 28.</div>
+<p><b class="l">Type</b> lattice paths, order matters among 10 moves; Catalan (reflection).</p>
+<p><b class="l lg">Given</b> 5 × 5 grid, from (0,0) to (5,5); only right (R) or up (U) moves, so every path has 5 R and 5 U.</p>
+<p><b class="l lf">Formula</b> all = C(2n,n); staying on/below the diagonal = C(2n,n) − C(2n,n+1) = C(2n,n)/(n+1).</p>
+<p class="why"><b class="l">Why</b> reflecting the first bad point turns every bad path into a path ending at (4,6): C(10,4) of them.</p>
+<p class="sol">Solution:</p>
+<ol>
+<li>All: 10 moves, choose which 5 are “right”: C(10,5) = 252.</li>
+<li>Bad (go above): C(10,4) = 210.</li>
+<li>Good = 252 − 210 = 42.</li>
+</ol>
+<div style="background:#1e4a38;border:6px solid #8b6b3d;border-radius:8px;padding:6px;margin:8px 0;overflow-x:auto"><svg viewBox="0 0 420 380" width="100%" style="max-width:420px;display:block;margin:auto" xmlns="http://www.w3.org/2000/svg" font-family="Patrick Hand,cursive" font-size="18"><line x1="50" y1="330" x2="50" y2="30" stroke="#6f9a86" stroke-width="1"/><line x1="50" y1="330" x2="350" y2="330" stroke="#6f9a86" stroke-width="1"/><text x="50" y="356" text-anchor="middle" fill="#f4f1de">0</text><text x="30" y="336" text-anchor="middle" fill="#f4f1de">0</text><line x1="110" y1="330" x2="110" y2="30" stroke="#6f9a86" stroke-width="1"/><line x1="50" y1="270" x2="350" y2="270" stroke="#6f9a86" stroke-width="1"/><text x="110" y="356" text-anchor="middle" fill="#f4f1de">1</text><text x="30" y="276" text-anchor="middle" fill="#f4f1de">1</text><line x1="170" y1="330" x2="170" y2="30" stroke="#6f9a86" stroke-width="1"/><line x1="50" y1="210" x2="350" y2="210" stroke="#6f9a86" stroke-width="1"/><text x="170" y="356" text-anchor="middle" fill="#f4f1de">2</text><text x="30" y="216" text-anchor="middle" fill="#f4f1de">2</text><line x1="230" y1="330" x2="230" y2="30" stroke="#6f9a86" stroke-width="1"/><line x1="50" y1="150" x2="350" y2="150" stroke="#6f9a86" stroke-width="1"/><text x="230" y="356" text-anchor="middle" fill="#f4f1de">3</text><text x="30" y="156" text-anchor="middle" fill="#f4f1de">3</text><line x1="290" y1="330" x2="290" y2="30" stroke="#6f9a86" stroke-width="1"/><line x1="50" y1="90" x2="350" y2="90" stroke="#6f9a86" stroke-width="1"/><text x="290" y="356" text-anchor="middle" fill="#f4f1de">4</text><text x="30" y="96" text-anchor="middle" fill="#f4f1de">4</text><line x1="350" y1="330" x2="350" y2="30" stroke="#6f9a86" stroke-width="1"/><line x1="50" y1="30" x2="350" y2="30" stroke="#6f9a86" stroke-width="1"/><text x="350" y="356" text-anchor="middle" fill="#f4f1de">5</text><text x="30" y="36" text-anchor="middle" fill="#f4f1de">5</text><line x1="50" y1="330" x2="350" y2="30" stroke="#ffe08a" stroke-width="2" stroke-dasharray="7 5"/><text x="270" y="258" fill="#ffe08a">dashed: y = x</text><polyline fill="none" stroke="#8ef0a8" stroke-width="4" points="50,330 110,330 170,330 170,270 230,270 230,210 230,150 290,150 290,90 350,90 350,30"/><polyline fill="none" stroke="#ff9eb5" stroke-width="4" points="50,330 50,270 50,210 110,210 170,210 230,210 230,150 230,90 230,30 290,30 350,30"/><circle cx="50" cy="330" r="6" fill="#f4f1de"/><circle cx="350" cy="30" r="6" fill="#f4f1de"/><text x="60" y="352" fill="#f4f1de">(0,0)</text><text x="342" y="20" fill="#f4f1de">(5,5)</text></svg><div style="color:#f4f1de;text-align:center;font-size:16px;line-height:22px"><span style="color:#8ef0a8">green</span> = good path (stays on or below y = x, may touch it); <span style="color:#ff9eb5">pink</span> = bad path (goes above the line)</div></div>
+<p><b class="l lc">Check</b> C(10,5)/6 = 252/6 = 42 ✓ (Catalan C₅).</p>
+<div class="ans"><b>Final answer: All = 252 ; not crossing = 42</b></div>
+</section>
+
+<section class="q" id="q8" style="--pen:var(--p5);--pent:var(--t5)">
+<h2>Q8 Matrix chain</h2>
+<p class="qt">In 3D game engines and physics simulators, computers routinely multiply long chains of matrices to calculate object transformations, camera angles, and lighting. While matrix multiplication is associative, meaning the expression A × B × C yields the same mathematical result whether you compute it as (A × B) × C or A × (B × C). The order of operations drastically changes the computational workload. For instance, multiplying a 10 × 100 matrix by a 100 × 5 matrix, and then by a 5 × 50 matrix requires only 7, 500 operations if grouped one way, but a staggering 75, 000 operations if grouped the wrong way. To prevent rendering lag, optimization compilers use a dynamic programming algorithm to find the absolute fastest execution path. Before running the optimization, the compiler must understand the search space: exactly how many different ways can a chain of n + 1 matrices be parenthesized?</p>
+<p><b class="l">Type</b> recurrence + Catalan number.</p>
+<p><b class="l lg">Given</b> A chain of n + 1 matrices; only the bracketing changes, not the order; Cₙ = number of bracketings.</p>
+<p><b class="l lf">Formula</b> Cₙ = Σᵢ₌₀ⁿ⁻¹ CᵢCₙ₋₁₋ᵢ, C₀ = 1; closed form Cₙ = C(2n,n)/(n+1).</p>
+<p class="why"><b class="l">Why</b> the last multiplication splits the chain into a left block and a right block.</p>
+<p class="sol">Solution:</p>
+<ol>
+<li>Matrices M₀ … Mₙ.<ol class="sub"><li>Let the last product be (M₀…Mᵢ)(Mᵢ₊₁…Mₙ), i = 0 … n−1.</li></ol></li>
+<li>Left block has i+1 matrices: Cᵢ ways.<ol class="sub"><li>Right block has n−i matrices: Cₙ₋₁₋ᵢ ways.</li><li>So Cₙ = Σ CᵢCₙ₋₁₋ᵢ, C₀ = 1.</li></ol></li>
+<li>Link to paths staying on or below y = x:<ol class="sub"><li>Split at the first return to the diagonal.</li><li>The part before the return uses i step-pairs, the part after uses n − 1 − i.</li><li>Same recurrence and same start (1), so Cₙ equals the number of such paths.</li></ol></li>
+<li>Count those paths by reflection:<ol class="sub"><li>Bad paths: C(2n, n+1).</li><li>Good: Cₙ = C(2n,n) − C(2n,n+1).</li><li>Use C(2n,n+1) = C(2n,n) · n/(n+1).</li><li>Cₙ = C(2n,n)[1 − n/(n+1)] = C(2n,n)/(n+1).</li></ol></li>
+</ol>
+<p><b class="l lc">Check</b> n=2 (3 matrices): C(4,2)/3 = 2 ✓ ((AB)C, A(BC)). n=3: recurrence 2+1+2 = 5 and C(6,3)/4 = 20/4 = 5 ✓.</p>
+<div class="ans"><b>Final answer: Cₙ = C(2n,n)/(n+1)</b></div>
+</section>
+
+<section class="q" id="q9" style="--pen:var(--p1);--pent:var(--t1)">
+<h2>Q9 Binary strings</h2>
+<p class="qt">How many binary-digit strings are possible of length n? How many n−bit strings are possible without consecutive zeros?</p>
+<p><b class="l">Type</b> product rule; recurrence (Fibonacci).</p>
+<p><b class="l lg">Given</b> n-bit strings over {0,1}; the restriction is “no two zeros next to each other” (no 00).</p>
+<p><b class="l lf">Formula</b> 2ⁿ; aₙ = aₙ₋₁ + aₙ₋₂, with F₁ = F₂ = 1.</p>
+<p class="why"><b class="l">Why</b> last bit 1: front part is any good (n−1)-string. Last bit 0: the bit before must be 1, so the string ends “10” and the front is any good (n−2)-string.</p>
+<p class="sol">Solution:</p>
+<ol>
+<li>All: 2 choices per bit ⇒ 2ⁿ.</li>
+<li>a₀ = 1 (empty), a₁ = 2 (0, 1), a₂ = 3 (01, 10, 11).</li>
+<li>a₃ = 3+2 = 5, a₄ = 8, a₅ = 13, a₆ = 21.</li>
+<li>These are F₃=2, F₄=3, F₅=5, … so aₙ = Fₙ₊₂.</li>
+</ol>
+<p><b class="l lc">Check</b> n=3 list: 010, 011, 101, 110, 111 = 5 ✓.</p>
+<div class="ans"><b>Final answer: 2ⁿ ; Fₙ₊₂</b></div>
+<div class="tip"><b>Exam tip:</b> say which Fibonacci indexing you use.</div>
+</section>
+
+<section class="q" id="q10" style="--pen:var(--p2);--pent:var(--t2)">
+<h2>Q10 Integer solutions</h2>
+<p class="qt">How many solutions are there to the equation x₁+x₂+x₃+x₄+x₅+x₆ = 29, where xᵢ, i = 1, 2, 3, 4, 5, 6, is a nonnegative integer such that (a) xᵢ &gt; 1 for i = 1, 2, 3, 4, 5, 6? (b) x₁ ≥ 1, x₂ ≥ 2, x₃ ≥ 3, x₄ ≥ 4, x₅ &gt; 5, and x₆ ≥ 6? (c) x₁ ≤ 5? (d) x₁ &lt; 8 and x₂ &gt; 8?</p>
+<p><b class="l">Type</b> stars and bars, identical stars, distinct bins, repetition allowed; (c),(d) use complement/subtraction.</p>
+<p><b class="l lg">Given</b> x₁ + x₂ + x₃ + x₄ + x₅ + x₆ = 29 with every xᵢ an integer ≥ 0; 6 variables, so 5 bars.</p>
+<p><b class="l lf">Formula</b> x₁+…+x₆ = s (all ≥ 0) has C(s+5, 5) solutions.</p>
+<p class="why"><b class="l">Why</b> s stars and 5 bars in a row: choose the 5 bar positions among s+5.</p>
+<p class="sol">Solution:</p>
+<ol>
+<li>Part (a), all xᵢ ≥ 2:<ol class="sub"><li>Take 2 from each of the 6 variables: 6 × 2 = 12.</li><li>Remaining sum s = 29 − 12 = 17.</li><li>Count = C(17 + 5, 5) = C(22,5) = <b>26,334</b>.</li></ol></li>
+<li>Part (b), minima 1, 2, 3, 4, 6, 6 (x₅ &gt; 5 means x₅ ≥ 6):<ol class="sub"><li>Add the minima: 1 + 2 + 3 + 4 + 6 + 6 = 22.</li><li>Remaining sum s = 29 − 22 = 7.</li><li>Count = C(7 + 5, 5) = C(12,5) = <b>792</b>.</li></ol></li>
+<li>Part (c), x₁ ≤ 5 = total − (x₁ ≥ 6):<ol class="sub"><li>Total: C(29 + 5, 5) = C(34,5) = 278,256.</li><li>Bad (x₁ ≥ 6): s = 29 − 6 = 23, count C(28,5) = 98,280.</li><li>Good = 278,256 − 98,280 = <b>179,976</b>.</li></ol></li>
+<li>Part (d), x₁ ≤ 7 and x₂ ≥ 9:<ol class="sub"><li>x₂ ≥ 9: s = 29 − 9 = 20, count C(25,5) = 53,130.</li><li>Remove those that also have x₁ ≥ 8: s = 29 − 9 − 8 = 12, count C(17,5) = 6,188.</li><li>Answer = 53,130 − 6,188 = <b>46,942</b>.</li></ol></li>
+</ol>
+<p><b class="l lc">Check</b> all four were also confirmed by computer enumeration ✓.</p>
+<div class="ans"><b>Final answer: (a) 26,334 · (b) 792 · (c) 179,976 · (d) 46,942</b></div>
+<div class="mist"><b>Common mistake:</b> “&gt; 5” means ≥ 6, “&lt; 8” means ≤ 7.</div>
+</section>
+
+<section class="q" id="q11" style="--pen:var(--p3);--pent:var(--t3)">
+<h2>Q11 Generating functions</h2>
+<p class="qt">Find a closed form for the generating function for each of these sequences. (Assume a general form for the terms of the sequence, using the most obvious choice of such a sequence.) (a) −1, −1, −1, −1, −1, −1, −1, 0, 0, 0, 0, 0, 0, … (b) 1, 3, 9, 27, 81, 243, 729, … (c) 0, 0, 3, −3, 3, −3, 3, −3, … (d) 1, 2, 1, 1, 1, 1, 1, 1, 1, … (e) C(7,0), 2·C(7,1), 2²·C(7,2), …, 2⁷·C(7,7), 0, 0, 0, 0, … (f) −3, 3, −3, 3, −3, 3, … (g) 0, 1, −2, 4, −8, 16, −32, 64, … (h) 1, 0, 1, 0, 1, 0, 1, 0, …</p>
+<p><b class="l">Type</b> closed form of Σ aₙxⁿ.</p>
+<p><b class="l lg">Given</b> Eight sequences (a)–(h) a₀, a₁, a₂, …; the generating function is G(x) = Σ aₙxⁿ.</p>
+<p><b class="l lf">Formula</b> Σxⁿ = 1/(1−x); Σ(cx)ⁿ = 1/(1−cx); 1+x+…+xᵐ⁻¹ = (1−xᵐ)/(1−x); (1+cx)ⁿ binomial theorem.</p>
+<p class="why"><b class="l">Why</b> a generating function packs a whole sequence into one expression, and the standard series (geometric, binomial) sum to closed forms.</p>
+<p class="sol">Solution:</p>
+<div class="wide"><table>
+<tr><th></th><th>Sequence</th><th>Working</th><th>G(x)</th></tr>
+<tr><td>(a)</td><td>−1 for a₀…a₆ (7 terms)</td><td>−(1+x+…+x⁶)</td><td><b>−(1−x⁷)/(1−x)</b></td></tr>
+<tr><td>(b)</td><td>3ⁿ</td><td>c = 3</td><td><b>1/(1−3x)</b></td></tr>
+<tr><td>(c)</td><td>3(−1)ⁿ, n ≥ 2</td><td>3x²(1 − x + x² − …), c = −1</td><td><b>3x²/(1+x)</b></td></tr>
+<tr><td>(d)</td><td>1, 2, 1, 1, …</td><td>(1+x+x²+…) + x</td><td><b>1/(1−x) + x</b></td></tr>
+<tr><td>(e)</td><td>C(7,k)2ᵏ, k ≤ 7</td><td>binomial theorem with 2x</td><td><b>(1+2x)⁷</b></td></tr>
+<tr><td>(f)</td><td>−3(−1)ⁿ</td><td>−3(1 − x + x² − …)</td><td><b>−3/(1+x)</b></td></tr>
+<tr><td>(g)</td><td>0, 1, −2, 4, …</td><td>x(1 − 2x + 4x² − …), c = −2</td><td><b>x/(1+2x)</b></td></tr>
+<tr><td>(h)</td><td>1, 0, 1, 0, …</td><td>1 + x² + x⁴ + …, c = x²</td><td><b>1/(1−x²)</b></td></tr>
+</table></div>
+<p><b class="l lc">Check</b> expand: (c) 3x²(1 − x + …) = 3x² − 3x³ + … ✓; (d) 1 + x + x² + … + x = 1 + 2x + x² + … ✓; (g) x − 2x² + 4x³ ✓.</p>
+<div class="ans"><b>Final answer: see the last column of the table.</b></div>
+</section>
+
+<section class="q" id="q12" style="--pen:var(--p4);--pent:var(--t4)">
+<h2>Q12 Gossip protocol</h2>
+<p class="qt">In a push-based gossip protocol (used in eventually-consistent systems like Cassandra or DynamoDB), an update starts at one node. In each round, every currently-informed node contacts exactly one new, previously-uninformed node and shares the update (assume no wasted/redundant contacts - the best case). Let I(n) be the number of informed nodes after n rounds. (a) Formulate a recurrence for I(n). (b) Solve it, then find the minimum number of rounds needed to inform all nodes in a cluster of N = 1, 000, 000 nodes.</p>
+<p><b class="l">Type</b> first-order linear recurrence (doubling). Assumption: every informed node always finds an uninformed node.</p>
+<p><b class="l lg">Given</b> One node informed at the start, so I(0) = 1; each informed node informs one new node per round; N = 1,000,000.</p>
+<p><b class="l lf">Formula</b> I(n) = r·I(n−1) ⇒ I(n) = rⁿ·I(0).</p>
+<p class="why"><b class="l">Why</b> each informed node keeps itself and adds one new one, so the count doubles.</p>
+<p class="sol">Solution:</p>
+<ol>
+<li>(a) I(n) = I(n−1) + I(n−1) = 2·I(n−1), I(0) = 1.</li>
+<li>(b) I(n) = 2ⁿ.<ol class="sub"><li>Need 2ⁿ ≥ 1,000,000.</li></ol></li>
+<li>2¹⁹ = 524,288 &lt; 10⁶ ≤ 2²⁰ = 1,048,576 ⇒ n = 20.</li>
+</ol>
+<p><b class="l lc">Check</b> log₂(10⁶) = 6 × 3.3219 = 19.93, round up to 20 ✓.</p>
+<div class="ans"><b>Final answer: I(n) = 2ⁿ ; 20 rounds</b></div>
+</section>
+
+<section class="q" id="q13" style="--pen:var(--p5);--pent:var(--t5)">
+<h2>Q13 Gradient descent</h2>
+<p class="qt">A model is trained via gradient descent on a simple quadratic loss L(w) = ½λw², with the optimum at w* = 0. The update rule is wₙ = wₙ₋₁ − ηλwₙ₋₁, where η is the learning rate and λ is the loss curvature. Let eₙ = wₙ − w* denote the error after n steps. Since the optimum is w* = 0, this simplifies to eₙ = wₙ. (a) Formulate a recurrence relation for eₙ. (b) Solve the recurrence relation, and evaluate it for η = 0.1, λ = 4, and an initial error e₀ = 10, at step n = 5.</p>
+<p><b class="l">Type</b> first-order homogeneous recurrence.</p>
+<p><b class="l lg">Given</b> η = 0.1, λ = 4, e₀ = 10, n = 5; the update is eₙ = (1 − ηλ)eₙ₋₁.</p>
+<p><b class="l lf">Formula</b> eₙ = r·eₙ₋₁ ⇒ eₙ = rⁿe₀, with r = 1 − ηλ.</p>
+<p class="why"><b class="l">Why</b> each step multiplies the error by the same factor.</p>
+<p class="sol">Solution:</p>
+<ol>
+<li>(a) eₙ = wₙ = (1 − ηλ)wₙ₋₁ = (1 − ηλ)eₙ₋₁.</li>
+<li>(b) eₙ = (1 − ηλ)ⁿe₀. ηλ = 0.1 × 4 = 0.4, r = 0.6.</li>
+<li>e₅ = 10 × 0.6⁵ = 10 × 0.07776 = 0.7776.</li>
+</ol>
+<p><b class="l lc">Check</b> step by step: 6, 3.6, 2.16, 1.296, 0.7776 ✓. |r| &lt; 1 so it converges to 0.</p>
+<div class="ans"><b>Final answer: e₅ = 0.7776</b></div>
+</section>
+
+<section class="q" id="q14" style="--pen:var(--p1);--pent:var(--t1)">
+<h2>Q14 Frame segmentation</h2>
+<p class="qt">A 5-byte payload must be transmitted as an ordered sequence of frames, where each frame carries between 1 and 3 bytes (an MTU-style size constraint). Order matters, since frames are sent sequentially. How many distinct ways can the 5-byte payload be segmented?</p>
+<p><b class="l">Type</b> compositions of 5 with parts 1–3 (order matters): tribonacci recurrence.</p>
+<p><b class="l lg">Given</b> A 5-byte payload; each frame carries 1, 2 or 3 bytes; the order of frames matters.</p>
+<p><b class="l lf">Formula</b> cₙ = cₙ₋₁ + cₙ₋₂ + cₙ₋₃, c₀ = 1.</p>
+<p class="why"><b class="l">Why</b> classify by the last frame: 1, 2 or 3 bytes leaves n−1, n−2, n−3 bytes.</p>
+<p class="sol">Solution:</p>
+<pre class="board"> n  | 0  1  2  3  4  5
+ cₙ | <i>1  1  2  4  7  13</i>
+ c₃ = 2+1+1 = 4   c₄ = 4+2+1 = 7   c₅ = 7+4+2 = 13</pre>
+<p><b class="l lc">Check</b> n=3 list: 1+1+1, 1+2, 2+1, 3 = 4 ✓.</p>
+<div class="ans"><b>Final answer: 13 ways</b></div>
+</section>
+
+<section class="q" id="q15" style="--pen:var(--p2);--pent:var(--t2)">
+<h2>Q15 Reel views</h2>
+<p class="qt">You drop an Instagram Reel about your first day in the university. The algorithm immediately picks it up, hitting 10,000 views on launch day (Day 0). But the feed moves fast. Without any new promotion, the daily viewership decays, bringing in exactly 70% of the previous day’s traffic. To analyze the long-term reach of this video, how can we encode the entire timeline of daily views into a single algebraic expression, and what does that tell us about the traffic on Day 5?</p>
+<p><b class="l">Type</b> geometric sequence, generating function.</p>
+<p><b class="l lg">Given</b> V₀ = 10,000 views on Day 0; each day brings 70% of the previous day’s views.</p>
+<p><b class="l lf">Formula</b> Vₙ = 10,000(0.7)ⁿ; G(x) = ΣVₙxⁿ = 10,000/(1 − 0.7x).</p>
+<p class="why"><b class="l">Why</b> Σ(cx)ⁿ = 1/(1−cx) with c = 0.7.</p>
+<p class="sol">Solution:</p>
+<ol>
+<li>G(x) = 10,000 Σ(0.7x)ⁿ = 10,000/(1 − 0.7x).</li>
+<li>V₅ = 10,000 × 0.7⁵ = 10,000 × 0.16807 = 1,680.7.</li>
+</ol>
+<p><b class="l lc">Check</b> 10,000 → 7,000 → 4,900 → 3,430 → 2,401 → 1,680.7 ✓.</p>
+<div class="ans"><b>Final answer: G(x) = 10,000/(1 − 0.7x) ; Day 5 ≈ 1,681 views</b></div>
+</section>
+
+<section class="q" id="q16" style="--pen:var(--p3);--pent:var(--t3)">
+<h2>Q16 Bug backlog</h2>
+<p class="qt">While refining the Python implementation for a new intelligent agent, a development team hits a bottleneck with exactly 200 open bugs in the backlog (Week 0). Through weekly, highly-focused bug-bashes, the team consistently resolves exactly 50% of all active issues. However, ongoing feature work introduces 12 new bugs into the codebase every week. How can we mathematically encode the entire trajectory of this backlog into a single framework to project the number of open issues by Week 4, and what does this reveal about the ultimate, long-term equilibrium of the codebase?</p>
+<div class="note"><b>Notes:</b> order assumed: resolve half, then 12 arrive. Other order, Bₙ = 0.5(Bₙ₋₁ + 12): Week 4 = 23.75 and equilibrium = 12.</div>
+<p><b class="l">Type</b> first-order linear recurrence with constant term; generating function.</p>
+<p><b class="l lg">Given</b> B₀ = 200 open bugs; each week half of the bugs are resolved, then 12 new ones arrive.</p>
+<p><b class="l lf">Formula</b> Bₙ = 0.5Bₙ₋₁ + 12, B₀ = 200. Equilibrium B = 0.5B + 12. Closed form Bₙ = B* + (B₀ − B*)(0.5)ⁿ.</p>
+<p class="why"><b class="l">Why</b> the equilibrium is the value that does not change; the gap to it halves every week.</p>
+<p class="sol">Solution:</p>
+<ol>
+<li>Apply Bₙ = 0.5Bₙ₋₁ + 12 week by week:<ol class="sub"><li>B₁ = 0.5 × 200 + 12 = 112.</li><li>B₂ = 0.5 × 112 + 12 = 68.</li><li>B₃ = 0.5 × 68 + 12 = 46.</li><li>B₄ = 0.5 × 46 + 12 = 35.</li></ol></li>
+<li>Equilibrium: B = 0.5B + 12 ⇒ 0.5B = 12 ⇒ B* = 24.</li>
+<li>Closed form: Bₙ = 24 + 176(0.5)ⁿ.</li>
+<li>Generating function:<ol class="sub"><li>Multiply B(x) = Σ Bₙxⁿ by (1 − 0.5x): the recurrence cancels for n ≥ 1.</li><li>What is left: 200 + 12x/(1−x).</li><li>Combine: (200(1−x) + 12x)/(1−x) = (200 − 188x)/(1−x).</li><li>So B(x) = (200 − 188x)/((1−x)(1−0.5x)).</li></ol></li>
+</ol>
+<p><b class="l lc">Check</b> B₄ = 24 + 176/16 = 24 + 11 = 35 ✓; B₀ = 24 + 176 = 200 ✓.</p>
+<div class="ans"><b>Final answer: Week 4 = 35 bugs ; long-term = 24 bugs</b></div>
+</section>
+
+<section class="q" id="sum" style="--pen:var(--p4);--pent:var(--t4)">
+<h2>Summary of final answers</h2>
+<div class="wide"><table>
+<tr><th>Q</th><th>Final answer</th></tr>
+<tr><td>1(a)(b)(c)</td><td>Proved (Pascal, Vandermonde, hockey stick)</td></tr>
+<tr><td>2</td><td>71,680 ; 0 ; −16,384 ; −35,840 ; −1,792</td></tr>
+<tr><td>3</td><td>≈ 0.9990 (0.998972)</td></tr>
+<tr><td>4</td><td>≤ 9.09 × 10⁻¹³ ; ≥ 1 − 9.09 × 10⁻¹³</td></tr>
+<tr><td>5</td><td>27,720/531,441 ≈ 0.0522</td></tr>
+<tr><td>6</td><td>a = 4, b = 1, term = 1280</td></tr>
+<tr><td>7</td><td>252 ; 42 (28 if touching not allowed)</td></tr>
+<tr><td>8</td><td>Cₙ = C(2n,n)/(n+1)</td></tr>
+<tr><td>9</td><td>2ⁿ ; Fₙ₊₂</td></tr>
+<tr><td>10</td><td>26,334 ; 792 ; 179,976 ; 46,942</td></tr>
+<tr><td>11</td><td>−(1−x⁷)/(1−x) ; 1/(1−3x) ; 3x²/(1+x) ; 1/(1−x)+x ; (1+2x)⁷ ; −3/(1+x) ; x/(1+2x) ; 1/(1−x²)</td></tr>
+<tr><td>12</td><td>I(n) = 2ⁿ ; 20 rounds</td></tr>
+<tr><td>13</td><td>e₅ = 0.7776</td></tr>
+<tr><td>14</td><td>13 ways</td></tr>
+<tr><td>15</td><td>10,000/(1−0.7x) ; ≈ 1,681 views</td></tr>
+<tr><td>16</td><td>35 bugs at Week 4 ; equilibrium 24</td></tr>
+</table></div>
+</section>
+</main>
+</body>
+</html>

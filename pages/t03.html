@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Tutorial 3 – Mathematical Induction</title>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@700&family=Patrick+Hand&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#e9e4d6;--paper:#fffef6;--line:#cfe3f5;--ink:#1d2b6b;--mar:#e0556b;--gv:#1f6fd1;--fm:#d9730d;--ck:#168a4a;--fab:#e6f8ee;--why:#e3f0ff;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root{--bg:#15151f;--paper:#22232f;--line:#33384f;--ink:#e6e8ff;--mar:#ff7b90;--gv:#6fb1ff;--fm:#ffb066;--ck:#59d98e;--fab:#133a2a;--why:#1f3350}}
+html{scroll-padding-top:70px}
+body{margin:0;background:var(--bg);color:var(--ink);font:20px/32px "Patrick Hand","Comic Sans MS",cursive,sans-serif}
+header{text-align:center;padding:10px 12px 0}
+h1{font:700 44px/52px Caveat,"Comic Sans MS",cursive;color:var(--mar);margin:0}
+.sub{font-size:16px;line-height:24px;margin:0 0 8px}
+nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--paper);border:2px dashed var(--mar);border-radius:12px;margin:6px auto;max-width:900px;padding:4px 10px;display:flex;flex-wrap:wrap;gap:2px 10px;justify-content:center}
+nav a{color:var(--ink);text-decoration:none;padding:0 6px}
+main{max-width:900px;margin:0 auto;padding:0 10px 40px}
+section{margin:26px 0;padding:8px 16px 12px 20px;background:repeating-linear-gradient(transparent 0 31px,var(--line) 31px 32px),var(--paper);border-left:6px double var(--p);box-shadow:0 3px 10px #0003;border-radius:6px}
+h2,h3{font:700 32px/40px Caveat,"Comic Sans MS",cursive;color:var(--p);margin:0 0 4px;text-decoration:underline wavy var(--p);text-underline-offset:6px}
+h3{font-size:28px;margin-top:22px}
+p,div{margin:0}
+.qb{background:color-mix(in srgb,var(--p) 14%,var(--paper));border-left:4px solid var(--p);padding:0 10px;margin:4px 0}
+.qb::before{content:"Question: ";font-weight:700}
+.ty::before{content:"Type: ";font-weight:700}
+.gv::before{content:"Given: ";font-weight:700;color:var(--gv)}
+.fm::before{content:"Formula: ";font-weight:700;color:var(--fm)}
+.ck::before{content:"Check: ";font-weight:700;color:var(--ck)}
+.wy{background:var(--why);border-radius:8px;padding:0 10px;margin:4px 0}.wy::before{content:"Why: ";font-weight:700}
+.sol::before{content:"Solution:";display:block;font-weight:700;color:var(--p)}
+.sol{counter-reset:s;margin:4px 0}
+.st{counter-increment:s;border-left:4px dashed var(--p);padding-left:10px;margin:2px 0}
+.st{counter-reset:t}.ss{counter-increment:t;border-left:4px dashed var(--p);margin:2px 0 2px 14px;padding-left:10px}.st::before{content:"Step " counter(s) ": ";font-weight:700}
+.bd{background:#1e4a38;color:#f4f1de;border:6px solid #8b6b3d;border-radius:8px;padding:6px 12px;margin:8px 0;overflow-x:auto;font-family:"Patrick Hand",monospace;line-height:28px}
+.bd svg{display:block;margin:auto;max-width:min(100%,560px);height:auto}.bd pre{margin:0;font:inherit}
+.y{color:#ffe08a}.b{color:#8fd3ff}.k{color:#ff9eb5}.g{color:#8ef0a8}
+.cm{background:#fff3b0;color:#4a3b00;border-radius:8px;padding:0 10px;margin:6px 0}.cm::before{content:"Common mistake: ";font-weight:700}
+.nt{background:color-mix(in srgb,#e59a0b 22%,var(--paper));border:2px dashed #e59a0b;border-radius:8px;padding:0 10px;margin:6px 0}.nt::before{content:"Notes: ";font-weight:700}
+.fa{border:3px solid var(--ck);background:var(--fab);font-weight:700;border-radius:10px;box-shadow:3px 3px 0 var(--ck);padding:0 12px;margin:10px 4px 6px 0}
+table{border-collapse:collapse;margin:4px 0}td,th{border:1px solid var(--ink);padding:0 8px;text-align:left}.w{overflow-x:auto}
+@media print{nav{position:static}section,.sp{break-inside:avoid}}
+@media (max-width:560px){body{font-size:18px}h1{font-size:36px}}
+</style></head><body>
+<header><h1>Tutorial 3 – Mathematical Induction</h1>
+<p class="sub">Question → Given → Formula → Why → Solution → Diagram → Check → Answer</p></header>
+<nav><a href="#q1">Q1</a><a href="#q2">Q2</a><a href="#q3">Q3</a><a href="#q4">Q4</a><a href="#q5">Q5</a><a href="#q6">Q6</a><a href="#sum">Summary</a></nav>
+<main>
+<div class="nt" style="--p:#e0556b">COMP202, Tutorial 3. No marks were given. Question text is copied from the printed sheet. Q1 reads: “Using ordinary induction, prove each of the following theorems (Assume n ∈ ℤ₊):”. ℤ₊ = positive integers; P(k) = “the claim for n = k”.</div>
+
+<section id="q1" style="--p:#e0556b"><h2>Q1 (a)–(h) Induction proofs</h2>
+
+<div class="sp"><h3>Q1(a) Triangular numbers</h3>
+<div class="qb">Tₙ² − Tₙ₋₁² = n³, where Tₙ is a n−th triangular number. Note that Tₙ = 1 + 2 + 3 + . . . + n.</div>
+<div class="ty">Induction on an identity.</div>
+<div class="gv">T₀ = 0; Tₖ₊₁ = Tₖ + (k+1).</div>
+<div class="fm">Tₙ = n(n+1)/2, so 2Tₙ = n(n+1); difference of squares a² − b² = (a−b)(a+b).</div>
+<div class="wy">Consecutive triangular numbers differ by n, so the factors are simple.</div>
+<div class="sol"><div class="st">Base n=1: T₁² − T₀² = 1 − 0 = 1 = 1³ ✓</div>
+<div class="st">Assume P(k): Tₖ² − Tₖ₋₁² = k³ (not needed below).</div>
+<div class="st">Tₖ₊₁² − Tₖ² = (Tₖ₊₁ − Tₖ)(Tₖ₊₁ + Tₖ)</div>
+<div class="st">Find both factors.<div class="ss">Tₖ₊₁ − Tₖ = (Tₖ + k+1) − Tₖ = k+1</div><div class="ss">Tₖ₊₁ + Tₖ = (Tₖ + k+1) + Tₖ = 2Tₖ + (k+1)</div><div class="ss">2Tₖ = k(k+1), so 2Tₖ + (k+1) = k(k+1) + (k+1)</div><div class="ss">Take out the common factor (k+1): k(k+1) + (k+1) = (k+1)(k+1) = (k+1)²</div></div>
+<div class="st">Product = (k+1)(k+1)² = (k+1)³ ✓</div></div>
+<div class="ck">n=4: T₄ = 10, T₃ = 6; 100 − 36 = 64 = 4³ ✓</div>
+<div class="nt">The hypothesis is never used: this is really a direct identity.</div>
+<div class="fa">Proved for all n ≥ 1.</div></div>
+
+<div class="sp"><h3>Q1(b) Telescoping-type sum</h3>
+<div class="qb">1/(1·3) + 1/(2·4) + 1/(3·5) + · + 1/(n·(n+2)) = n(3n+5) / (4(n+1)(n+2)).</div><div class="nt">The sheet prints “+ · +” before the last term; a “…” is meant.</div>
+<div class="ty">Induction on a sum identity (add the next term).</div>
+<div class="gv">Sₖ = k(3k+5)/(4(k+1)(k+2)); next term = 1/((k+1)(k+3)).</div>
+<div class="fm">Sₖ₊₁ = Sₖ + (k+1)th term.</div>
+<div class="wy">A sum grows by exactly one new term at each step.</div>
+<div class="sol"><div class="st">Base n=1: LHS = 1/3; RHS = 1·8/(4·2·3) = 8/24 = 1/3 ✓</div>
+<div class="st">Assume P(k). Add the next term: k(3k+5)/(4(k+1)(k+2)) + 1/((k+1)(k+3))</div>
+<div class="st">Add the two fractions.<div class="ss">Denominators are 4(k+1)(k+2) and (k+1)(k+3). A common one is 4(k+1)(k+2)(k+3).</div><div class="ss">First fraction: multiply top and bottom by (k+3). New top = k(3k+5)(k+3).</div><div class="ss">Second fraction: multiply top and bottom by 4(k+2). New top = 4(k+2).</div><div class="ss">Numerator = k(3k+5)(k+3) + 4(k+2)</div></div>
+<div class="st">Expand the numerator.<div class="ss">(3k+5)(k+3) = 3k² + 9k + 5k + 15 = 3k² + 14k + 15</div><div class="ss">k(3k² + 14k + 15) = 3k³ + 14k² + 15k</div><div class="ss">4(k+2) = 4k + 8</div><div class="ss">Add: 3k³ + 14k² + 15k + 4k + 8 = 3k³ + 14k² + 19k + 8</div></div>
+<div class="st">Compare with (k+1)²(3k+8).<div class="ss">(k+1)² = k² + 2k + 1</div><div class="ss">(k²+2k+1)(3k+8) = 3k³ + 8k² + 6k² + 16k + 3k + 8</div><div class="ss">= 3k³ + 14k² + 19k + 8, equal to the numerator ✓</div></div>
+<div class="st">Cancel and compare with n = k+1.<div class="ss">Sum = (k+1)²(3k+8) / (4(k+1)(k+2)(k+3))</div><div class="ss">Cancel one (k+1): (k+1)(3k+8) / (4(k+2)(k+3))</div><div class="ss">Formula with n = k+1: (k+1)(3(k+1)+5) / (4(k+2)(k+3)) = (k+1)(3k+8) / (4(k+2)(k+3)) ✓</div></div></div>
+<div class="ck">n=2: 1/3 + 1/8 = 11/24; RHS = 2·11/(4·3·4) = 22/48 = 11/24 ✓</div>
+<div class="cm">The (k+1)th term is 1/((k+1)(k+3)), not 1/((k+2)(k+4)).</div>
+<div class="fa">Proved for all n ≥ 1.</div></div>
+
+<div class="sp"><h3>Q1(c) Cosine product</h3>
+<div class="qb">cos(α) cos(2α) cos(4α) . . . cos(2ⁿα) = sin(2ⁿ⁺¹α) / (2ⁿ⁺¹ sin(α)).</div>
+<div class="ty">Induction on a trigonometric identity (double angle).</div>
+<div class="gv">Assumption (missing in the file): sin α ≠ 0, otherwise the right side is undefined.</div>
+<div class="fm">sin 2θ = 2 sin θ cos θ, so sin θ cos θ = ½ sin 2θ.</div>
+<div class="wy">Each new factor cos(2ᵏ⁺¹α) doubles the angle inside the sine.</div>
+<div class="sol"><div class="st">Base n=0: sin 2α/(2 sin α) = 2 sin α cos α/(2 sin α) = cos α ✓</div>
+<div class="st">Assume P(k). Multiply both sides by cos(2ᵏ⁺¹α).</div>
+<div class="st">LHS(k+1) = sin(2ᵏ⁺¹α) cos(2ᵏ⁺¹α) / (2ᵏ⁺¹ sin α)</div>
+<div class="st">With θ = 2ᵏ⁺¹α: sin θ cos θ = ½ sin 2θ = ½ sin(2ᵏ⁺²α)</div>
+<div class="st">Simplify.<div class="ss">LHS(k+1) = ½ sin(2ᵏ⁺²α) / (2ᵏ⁺¹ sin α)</div><div class="ss">½ × 1/2ᵏ⁺¹ = 1/2ᵏ⁺²</div><div class="ss">So LHS(k+1) = sin(2ᵏ⁺²α) / (2ᵏ⁺² sin α) ✓</div></div></div>
+<div class="ck">α = 30°, n=1: cos30°·cos60° = 0.8660 × 0.5 = 0.4330; RHS = sin120°/(4 sin30°) = 0.8660/2 = 0.4330 ✓</div>
+<div class="fa">Proved for all n ≥ 0 (when sin α ≠ 0).</div></div>
+
+<div class="sp"><h3>Q1(d) Factorial vs power</h3>
+<div class="qb">(n + 1)! &gt; 2ⁿ⁺³.</div>
+<div class="nt">False as printed for n = 0 to 4. Solved as stated (find where it starts to hold), then the corrected claim “for n ≥ 5” is proved.</div>
+<div class="ty">Induction with a shifted base case (inequality).</div>
+<div class="gv">n! = 1·2·…·n.</div>
+<div class="fm">(k+2)! = (k+2)·(k+1)!</div>
+<div class="wy">The factorial multiplies by k+2 each step; the power only multiplies by 2.</div>
+<div class="bd"><div class="w"><table><tr><th>n</th><td>0</td><td>1</td><td>2</td><td>3</td><td>4</td><td>5</td><td>6</td></tr><tr><th class="y">(n+1)!</th><td>1</td><td>2</td><td>6</td><td>24</td><td>120</td><td>720</td><td>5040</td></tr><tr><th class="b">2ⁿ⁺³</th><td>8</td><td>16</td><td>32</td><td>64</td><td>128</td><td>256</td><td>512</td></tr><tr><th>holds?</th><td class="k">✗</td><td class="k">✗</td><td class="k">✗</td><td class="k">✗</td><td class="k">✗</td><td class="g">✓</td><td class="g">✓</td></tr></table></div></div>
+<div class="sol"><div class="st">Base n=5: 6! = 720 &gt; 2⁸ = 256 ✓</div>
+<div class="st">Assume (k+1)! &gt; 2ᵏ⁺³ for some k ≥ 5.</div>
+<div class="st">(k+2)! = (k+2)(k+1)! &gt; (k+2)·2ᵏ⁺³</div>
+<div class="st">Bound the factor k+2.<div class="ss">k ≥ 5 gives k+2 ≥ 7</div><div class="ss">7 ≥ 2, so (k+2)·2ᵏ⁺³ ≥ 2·2ᵏ⁺³</div><div class="ss">2·2ᵏ⁺³ = 2ᵏ⁺⁴ ✓</div></div></div>
+<div class="ck">n=6: 7! = 5040 &gt; 2⁹ = 512 ✓ (see table)</div>
+<div class="cm">Starting the base case at n=1 and “proving” a false statement.</div>
+<div class="fa">True for all n ≥ 5. False for n = 0, 1, 2, 3, 4 (e.g. n=4: 120 &lt; 128).</div></div>
+
+<div class="sp"><h3>Q1(e) Power mean</h3>
+<div class="qb">((x + y)/2)ⁿ ≤ (xⁿ + yⁿ)/2, ∀ x, y ∈ ℤ₊ and x ≠ y.</div>
+<div class="ty">Induction on an inequality, two variables.</div>
+<div class="gv">x, y &gt; 0, so (x+y)/2 &gt; 0.</div>
+<div class="fm">(xᵏ − yᵏ)(x − y) ≥ 0 for x, y &gt; 0.</div>
+<div class="wy">If x &gt; y then xᵏ &gt; yᵏ, so both factors have the same sign.</div>
+<div class="sol"><div class="st">Base n=1: (x+y)/2 = (x+y)/2 ✓ (equality)</div>
+<div class="st">Assume P(k). Multiply by (x+y)/2 &gt; 0 (the direction of ≤ is kept).</div>
+<div class="st">((x+y)/2)ᵏ⁺¹ ≤ (xᵏ+yᵏ)/2 · (x+y)/2 = (xᵏ⁺¹ + yᵏ⁺¹ + xᵏy + yᵏx)/4</div>
+<div class="st">Show the right side is at most (xᵏ⁺¹ + yᵏ⁺¹)/2.<div class="ss">Need (xᵏ⁺¹ + yᵏ⁺¹ + xᵏy + yᵏx)/4 ≤ (xᵏ⁺¹ + yᵏ⁺¹)/2</div><div class="ss">Multiply by 4: xᵏ⁺¹ + yᵏ⁺¹ + xᵏy + yᵏx ≤ 2xᵏ⁺¹ + 2yᵏ⁺¹</div><div class="ss">Subtract xᵏ⁺¹ + yᵏ⁺¹: xᵏy + yᵏx ≤ xᵏ⁺¹ + yᵏ⁺¹</div><div class="ss">Move all to the right: 0 ≤ xᵏ⁺¹ − xᵏy − yᵏx + yᵏ⁺¹ = xᵏ(x − y) − yᵏ(x − y) = (xᵏ − yᵏ)(x − y)</div><div class="ss">If x &gt; y both factors are positive; if x &lt; y both are negative; the product is ≥ 0 ✓</div></div></div>
+<div class="ck">x=1, y=3, n=2: ((1+3)/2)² = 4 ≤ (1+9)/2 = 5 ✓</div>
+<div class="cm">Multiplying an inequality by something that might be negative.</div>
+<div class="fa">Proved for all n ≥ 1.</div></div>
+
+<div class="sp"><h3>Q1(f) Divisibility by 19</h3>
+<div class="qb">2<sup>2ⁿ</sup> + 3<sup>2ⁿ</sup> + 5<sup>2ⁿ</sup> is divisible by 19.</div>
+<div class="nt">The sheet says n ∈ ℤ₊, so n ≥ 1 and the claim holds. If your course counts 0 in ℤ₊, n = 0 would fail: 2 + 3 + 5 = 10.</div>
+<div class="ty">Induction on a congruence (strengthened claim).</div>
+<div class="gv">a ≡ b (mod 19) means 19 | a − b.</div>
+<div class="fm">If a ≡ r then a² ≡ r² (mod 19).</div>
+<div class="wy">2<sup>2ⁿ⁺¹</sup> = (2<sup>2ⁿ</sup>)², so n → n+1 squares each term. Claim: residues are {4, 9, 6} for odd n and {16, 5, 17} for even n (as a set).</div>
+<div class="sol"><div class="st">Base n=1: 4 + 9 + 25 = 38 = 2·19 ✓ (residues 4, 9, 25 ≡ 6)</div>
+<div class="st">Odd n → even n+1 (square each residue).<div class="ss">4² = 16</div><div class="ss">9² = 81; 81 − 4·19 = 81 − 76 = 5</div><div class="ss">6² = 36; 36 − 19 = 17</div><div class="ss">So {4, 9, 6} → {16, 5, 17}</div></div>
+<div class="st">Even n → odd n+1 (square each residue).<div class="ss">16² = 256; 13·19 = 247; 256 − 247 = 9</div><div class="ss">5² = 25; 25 − 19 = 6</div><div class="ss">17² = 289; 15·19 = 285; 289 − 285 = 4</div><div class="ss">So {16, 5, 17} → {9, 6, 4}, the same set as {4, 9, 6}</div></div>
+<div class="st">Sums: 4+9+6 = 19 ≡ 0 and 16+5+17 = 38 ≡ 0 (mod 19) ✓</div></div>
+<div class="ck">n=2: 16 + 81 + 625 = 722 = 19 × 38 ✓</div>
+<div class="fa">Proved for all n ≥ 1 (n = 0 would give 10, not divisible by 19).</div></div>
+
+<div class="sp"><h3>Q1(g) 73 divides</h3>
+<div class="qb">73 | (8ⁿ⁺² + 9²ⁿ⁺¹).</div>
+<div class="ty">Induction on divisibility.</div>
+<div class="gv">Aₖ = 8ᵏ⁺² + 9²ᵏ⁺¹; assume 73 | Aₖ.</div>
+<div class="fm">Write Aₖ₊₁ = m·Aₖ + 73·(something).</div>
+<div class="wy">9² = 81 = 8 + 73, so 81·9²ᵏ⁺¹ = 8·9²ᵏ⁺¹ + 73·9²ᵏ⁺¹.</div>
+<div class="sol"><div class="st">Base n=1: 8³ + 9³ = 512 + 729 = 1241 = 73 × 17 ✓</div>
+<div class="st">Write Aₖ₊₁ with the old powers.<div class="ss">8ᵏ⁺³ = 8·8ᵏ⁺²</div><div class="ss">9²ᵏ⁺³ = 9²·9²ᵏ⁺¹ = 81·9²ᵏ⁺¹</div><div class="ss">Aₖ₊₁ = 8·8ᵏ⁺² + 81·9²ᵏ⁺¹</div></div>
+<div class="st">Split 81 = 8 + 73.<div class="ss">81·9²ᵏ⁺¹ = 8·9²ᵏ⁺¹ + 73·9²ᵏ⁺¹</div><div class="ss">Aₖ₊₁ = 8·8ᵏ⁺² + 8·9²ᵏ⁺¹ + 73·9²ᵏ⁺¹</div><div class="ss">Group the first two: = 8(8ᵏ⁺² + 9²ᵏ⁺¹) + 73·9²ᵏ⁺¹ = 8Aₖ + 73·9²ᵏ⁺¹</div></div>
+<div class="st">Both terms are divisible by 73 ✓</div></div>
+<div class="ck">n=2: 8⁴ + 9⁵ = 4096 + 59049 = 63145 = 73 × 865 ✓</div>
+<div class="nt">n=0 also works (64 + 9 = 73).</div>
+<div class="fa">Proved for all n ≥ 1 (also n = 0).</div></div>
+
+<div class="sp"><h3>Q1(h) 2304 divides</h3>
+<div class="qb">7²ⁿ − 48n − 1 is divisible by 2304.</div>
+<div class="ty">Induction on divisibility.</div>
+<div class="gv">Bₖ = 7²ᵏ − 48k − 1; 2304 = 48².</div>
+<div class="fm">Bₖ₊₁ = 49·Bₖ + (a multiple of 2304).</div>
+<div class="wy">7²ᵏ⁺² = 49·7²ᵏ, so the leftover terms are fixed numbers times k.</div>
+<div class="sol"><div class="st">Base n=1: 49 − 48 − 1 = 0 = 2304 × 0 ✓</div>
+<div class="st">Write Bₖ₊₁ with the old power.<div class="ss">7²ᵏ⁺² = 7²·7²ᵏ = 49·7²ᵏ</div><div class="ss">−48(k+1) − 1 = −48k − 48 − 1 = −48k − 49</div><div class="ss">Bₖ₊₁ = 49·7²ᵏ − 48k − 49</div></div>
+<div class="st">Compute 49·Bₖ.<div class="ss">49·Bₖ = 49·7²ᵏ − 49·48k − 49·1</div><div class="ss">49·48 = 49·50 − 49·2 = 2450 − 98 = 2352</div><div class="ss">49·Bₖ = 49·7²ᵏ − 2352k − 49</div></div>
+<div class="st">Subtract.<div class="ss">Bₖ₊₁ − 49·Bₖ = (49·7²ᵏ − 48k − 49) − (49·7²ᵏ − 2352k − 49)</div><div class="ss">The terms 49·7²ᵏ and −49 cancel</div><div class="ss">What is left: −48k + 2352k = 2304k</div></div>
+<div class="st">So Bₖ₊₁ = 49·Bₖ + 2304k, both divisible by 2304 ✓</div></div>
+<div class="ck">n=2: 2401 − 96 − 1 = 2304 ✓</div>
+<div class="fa">Proved for all n ≥ 1 (also n = 0).</div></div>
+</section>
+
+<section id="q2" style="--p:#2f7de1"><h2>Q2 Number of subsets</h2>
+<div class="qb">Prove by strong induction that number of subsets of a k−element set is 2ᵏ.</div>
+<div class="ty">Strong induction, counting (include one element or not).</div>
+<div class="gv">|S| = k+1; fix a ∈ S; ∅ = empty set.</div>
+<div class="fm">Sum rule: subsets of S = (subsets without a) + (subsets with a).</div>
+<div class="wy">Every subset either contains a or does not; the cases never overlap.</div>
+<div class="sol"><div class="st">Base k=0: ∅ has exactly 1 subset (itself) = 2⁰ ✓</div>
+<div class="st">Assume true for all sizes ≤ k.</div>
+<div class="st">Subsets without a = subsets of S∖{a} (size k): 2ᵏ</div>
+<div class="st">Count the subsets that contain a.<div class="ss">Take any subset X of S∖{a}</div><div class="ss">X ∪ {a} contains a</div><div class="ss">Every subset containing a arises this way from exactly one X (remove a)</div><div class="ss">So there are as many as subsets of S∖{a}: 2ᵏ</div></div>
+<div class="st">Total = 2ᵏ + 2ᵏ = 2ᵏ⁺¹ ✓</div></div>
+<div class="ck">S = {a, b}: ∅, {a}, {b}, {a, b} = 4 = 2² ✓</div>
+<div class="nt">Only size k is used, so ordinary induction also works.</div>
+<div class="fa">Proved: a k-element set has 2ᵏ subsets.</div></section>
+
+<section id="q3" style="--p:#14a07d"><h2>Q3 Polygon triangulation</h2>
+<div class="qb">Show that a simple polygon with n sides, where n is an integer with n ≥ 3, can be triangulated into (n − 2) triangles.</div>
+<div class="ty">Strong induction on the number of sides (split along a diagonal).</div>
+<div class="gv">Simple polygon = non-crossing closed boundary. Diagonal = segment between two vertices lying inside the polygon.</div>
+<div class="fm">A diagonal splits an n-gon into an a-gon and a b-gon with a + b = n + 2.</div>
+<div class="wy">The two ends of the diagonal belong to both pieces, so they are counted twice.</div>
+<div class="bd"><svg viewBox="0 0 260 150" role="img" aria-label="Hexagon cut into 4 triangles"><g stroke-width="2" fill="none"><polygon points="70,20 190,20 240,75 190,130 70,130 20,75" stroke="#f4f1de"/><line x1="70" y1="20" x2="190" y2="130" stroke="#ffe08a"/><line x1="70" y1="20" x2="70" y2="130" stroke="#8fd3ff"/><line x1="190" y1="20" x2="190" y2="130" stroke="#ff9eb5"/></g><text x="80" y="146" fill="#8ef0a8" font-size="12">n = 6 → 3 diagonals, 4 triangles</text></svg></div>
+<div class="sol"><div class="st">Lemma (missing in the file): every simple polygon with n ≥ 4 has an interior diagonal.</div>
+<div class="st">Proof of the lemma.<div class="ss">Take the leftmost vertex v (lowest if tied); it is a convex corner. Let u, w be its neighbours.</div><div class="ss">If segment uw lies inside the polygon, uw is a diagonal. Done.</div><div class="ss">Otherwise some vertices lie inside triangle uvw.</div><div class="ss">Slide a line parallel to uw from v towards uw. Let z be the first vertex it touches.</div><div class="ss">The part of the triangle between v and that line holds no polygon points, so vz is an interior diagonal.</div></div>
+
+<div class="st">Base n=3: one triangle = 3 − 2 = 1 ✓</div>
+<div class="st">Assume true for all sides m with 3 ≤ m ≤ k. Take a (k+1)-gon (k+1 ≥ 4) and cut along a diagonal into an a-gon and b-gon.</div>
+<div class="st">Find the sizes a and b.<div class="ss">Each end of the diagonal belongs to both pieces, so a + b = (k+1) + 2 = k+3</div><div class="ss">Each piece misses at least one vertex of the original, so a ≤ k and b ≤ k</div><div class="ss">Each piece has at least 3 sides, so 3 ≤ a, b ≤ k and the hypothesis applies to both</div></div>
+<div class="st">Count the triangles.<div class="ss">By the hypothesis the a-gon has a − 2 triangles and the b-gon has b − 2</div><div class="ss">Total = (a − 2) + (b − 2) = a + b − 4</div><div class="ss">= (k + 3) − 4 = k − 1</div><div class="ss">(k+1) − 2 = k − 1, equal ✓</div></div></div>
+<div class="ck">n=4: 1 diagonal, 2 triangles = 4 − 2 ✓. n=5: 3 triangles; angle sum 3 × 180° = 540° = (5−2) × 180° ✓</div>
+<div class="fa">Proved: an n-gon has a triangulation into n − 2 triangles.</div></section>
+
+<section id="q4" style="--p:#e59a0b"><h2>Q4 Stone game (71 stones)</h2>
+<div class="qb">Two players take turns removing stones from a pile initially containing 71 stones. On each turn, a player must remove between 1 and 9 stones, inclusive. The game is played under some rules, meaning the player who removes the last stone loses. Assuming both players play perfectly and Player 1 moves first, determine a guaranteed winning strategy for Player 2.</div><div class="nt">The sheet’s “played under some rules, meaning…” is read as: the player who removes the last stone loses.</div>
+<div class="ty">Game strategy proved by induction (losing positions).</div>
+<div class="gv">Player 1 moves first (stated in the question). A pile is “losing” if the player to move loses with best play.</div>
+<div class="fm">Losing piles are 10m + 1 (m = 0, 1, 2, …).</div>
+<div class="wy">A move x (1–9) is answered by 10 − x (also 1–9), so each round removes exactly 10.</div>
+<div class="bd"><pre><span class="y">71</span> → P1 takes x → P2 takes 10−x → <span class="b">61</span>
+<span class="b">61</span> → <span class="b">51</span> → <span class="b">41</span> → <span class="b">31</span> → <span class="b">21</span> → <span class="b">11</span> → <span class="g">1</span>
+<span class="k">P1 faces 1 stone: must take the last one and loses</span></pre></div>
+<div class="sol"><div class="st">71 = 10·7 + 1, so P1 starts on a losing pile.</div>
+<div class="st">Induction on m. Base m=0: pile 1 forces the mover to take the last stone and lose ✓</div>
+<div class="st">Induction step: assume 10m+1 is losing for the mover; take pile 10(m+1)+1.<div class="ss">10(m+1)+1 = 10m + 11</div><div class="ss">P1 removes x (1 ≤ x ≤ 9), leaving 10m + 11 − x</div><div class="ss">P2 removes 10 − x, which is between 1 and 9, so it is legal</div><div class="ss">Pile now = 10m + 11 − x − (10 − x) = 10m + 1</div><div class="ss">10m + 1 is losing for the player to move (P1) ✓</div></div>
+</div>
+<div class="ck">Backward computation gives losing piles 1, 11, 21, 31, 41, 51, 61, 71 ✓</div>
+<div class="fa">P2 always takes 10 − (P1’s move). The pile goes 61, 51, …, 1 and P1 takes the last stone.</div></section>
+
+<section id="q5" style="--p:#8b5cf6"><h2>Q5 Triangle inequality</h2>
+<div class="qb">(Triangle inequality) For each n ≥ 1, let S(n) be the statement, S(n): ∀ x₁, x₂, . . . , xₙ ∈ ℝ, |x₁ + x₂ + . . . + xₙ| ≤ |x₁| + |x₂| + . . . + |xₙ|. Prove the statement S(n) is true for all n ≥ 1. Hint: First prove S(1) and S(2) separately, then proceed by strong induction.</div>
+<div class="ty">Strong induction with two base cases.</div>
+<div class="gv">S(n) = the claim for n numbers; |x| = absolute value.</div>
+<div class="fm">−|x| ≤ x ≤ |x|, and |t| ≤ c ⇔ −c ≤ t ≤ c.</div>
+<div class="wy">The two-number case is the tool that adds one term at a time.</div>
+<div class="sol"><div class="st">S(1): |x₁| ≤ |x₁| ✓</div>
+<div class="st">S(2): two numbers.<div class="ss">−|x₁| ≤ x₁ ≤ |x₁|</div><div class="ss">−|x₂| ≤ x₂ ≤ |x₂|</div><div class="ss">Add them: −(|x₁| + |x₂|) ≤ x₁ + x₂ ≤ |x₁| + |x₂|</div><div class="ss">So |x₁ + x₂| ≤ |x₁| + |x₂| ✓</div></div>
+<div class="st">Assume S(m) for all m ≤ k (k ≥ 2).</div>
+<div class="st">|x₁+…+xₖ₊₁| = |(x₁+…+xₖ) + xₖ₊₁| ≤ |x₁+…+xₖ| + |xₖ₊₁| by S(2)</div>
+<div class="st">≤ |x₁| + … + |xₖ| + |xₖ₊₁| by S(k) ✓</div></div>
+<div class="ck">(3, −5, 2): |0| = 0 ≤ 10 ✓. (1, −2, 3, −4): |−2| = 2 ≤ 10 ✓</div>
+<div class="fa">Proved for all n ≥ 1.</div></section>
+
+<section id="q6" style="--p:#e0556b"><h2>Q6 Flaw in the line proof</h2>
+<div class="qb">Consider the following proof using mathematical induction. Find the flaw in the reasoning. Statement S(n): For any collection of n lines in the plane, if no two are parallel, then all lines intersect in one point. Proof(?): For n = 1 the statement is plainly true, as it is for n = 2 (since no two lines are parallel). Let k ≥ 2 and assume S(k), that is, that any collection of k non-parallel lines intersect in a single point. To prove S(k + 1), it suffices to show that any k + 1 non-parallel lines intersect in a point. Let l₁, l₂, . . . , lₖ₊₁ be lines, no two of which are parallel. By the induction hypothesis S(k), the first k lines l₁, l₂, . . . , lₖ intersect in some point X. Again by S(k), the last k lines l₂, l₃, . . . , lₖ₊₁ intersect in some point Y. The point X is on lines l₂ and l₃, and so is Y. Since two lines intersect in a unique point, X = Y, which is the intersection of all lines, concluding the proof of S(k + 1). By mathematical induction, for all n, the statement S(n) is true.</div>
+<div class="nt">The flaw is the sentence “The point X is on lines l₂ and l₃”. X lies on l₁, …, lₖ, so it is on l₃ only if k ≥ 3. The step is wrong for k = 2.</div>
+<div class="ty">Find the invalid step in an induction proof.</div>
+<div class="gv">The claim is false: y = 0, x = 0, x + y = 1 are pairwise non-parallel but meet at (0,0), (0,1), (1,0).</div>
+<div class="fm">Two distinct non-parallel lines meet in exactly one point, so X = Y needs two common lines.</div>
+<div class="wy">If X and Y both lie on two different common lines, both equal their single meeting point.</div>
+<div class="bd"><svg viewBox="0 0 260 150" role="img" aria-label="Three lines forming a triangle"><g stroke-width="2"><line x1="20" y1="120" x2="240" y2="120" stroke="#ffe08a"/><line x1="70" y1="140" x2="70" y2="10" stroke="#8fd3ff"/><line x1="20" y1="30" x2="170" y2="140" stroke="#ff9eb5"/></g><g fill="#f4f1de" font-size="13"><text x="76" y="114">X</text><text x="128" y="114">Y</text><text x="215" y="112" fill="#ffe08a">l₂</text><text x="76" y="22" fill="#8fd3ff">l₁</text><text x="150" y="134" fill="#ff9eb5">l₃</text></g></svg></div>
+<div class="sol"><div class="st">Find the common lines.<div class="ss">Take k+1 lines l₁, …, lₖ₊₁</div><div class="ss">By S(k) the first k lines meet at X; the last k lines (l₂ … lₖ₊₁) meet at Y</div><div class="ss">Lines in both groups: l₂, …, lₖ, that is k − 1 lines</div></div>
+<div class="st">The argument needs two common lines, so k − 1 ≥ 2, i.e. k ≥ 3.</div>
+<div class="st">For k=2 (proving S(3)): l₁, l₂ meet at X; l₂, l₃ meet at Y. The only common line is l₂.</div>
+<div class="st">The sheet’s sentence “X is on l₂ and l₃” is false here: X lies on l₁ and l₂, not on l₃. X and Y both lie on l₂ but need not be equal, so S(2) ⇒ S(3) is invalid.</div></div>
+<div class="ck">The triangle above is a counterexample to S(3). S(1) and S(2) are true, as the proof says, so the flaw is only in the step.</div>
+<div class="cm">Saying the base case is wrong. The base cases are fine; the chain breaks at S(2) ⇒ S(3), not “never starts”.</div>
+<div class="fa">The step S(2) ⇒ S(3) fails because the two subsets share only one line.</div></section>
+
+<section id="sum" style="--p:#14a07d"><h2>Summary of final answers</h2>
+<div class="w"><table>
+<tr><th>Q</th><th>Final answer</th></tr>
+<tr><td>1(a)</td><td>Proved, n ≥ 1</td></tr>
+<tr><td>1(b)</td><td>Proved, n ≥ 1</td></tr>
+<tr><td>1(c)</td><td>Proved, n ≥ 0 (sin α ≠ 0)</td></tr>
+<tr><td>1(d)</td><td>True for n ≥ 5 only; false for n ≤ 4</td></tr>
+<tr><td>1(e)</td><td>Proved, n ≥ 1</td></tr>
+<tr><td>1(f)</td><td>Proved, n ≥ 1 (n = 0 gives 10)</td></tr>
+<tr><td>1(g)</td><td>Proved, n ≥ 1 (also n = 0)</td></tr>
+<tr><td>1(h)</td><td>Proved, n ≥ 1 (also n = 0)</td></tr>
+<tr><td>2</td><td>Proved: 2ᵏ subsets</td></tr>
+<tr><td>3</td><td>Proved: n − 2 triangles</td></tr>
+<tr><td>4</td><td>P2 replies 10 − x; P1 is left with 1 stone</td></tr>
+<tr><td>5</td><td>Proved, n ≥ 1</td></tr>
+<tr><td>6</td><td>Flaw: S(2) ⇒ S(3), only one common line</td></tr>
+</table></div></section>
+</main></body></html>

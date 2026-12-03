@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@700&family=Patrick+Hand&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+<title>Theoretical Computer Science [COMP202]</title>
+</head>
+<body>
+<header class="hero">
+  <button class="theme-toggle" id="theme" type="button">Dark</button>
+  <h1>Theoretical Computer Science [COMP202]</h1>
+  <p>Tutorials · Minor Quizzes · Major Quiz · Solutions</p>
+</header>
+<main>
+  <div class="toolbar">
+    <input class="search" id="q" type="search" placeholder="Search all pages…" aria-label="Search all pages" autocomplete="off">
+    <span class="counter" id="count" aria-live="polite"></span>
+  </div>
+  <div id="out" class="grid wide"><p>Loading…</p></div>
+</main>
+<footer id="foot"></footer>
+<script src="assets/app.js"></script>
+<script>
+(function(){
+  var out=document.getElementById('out'), q=document.getElementById('q'), count=document.getElementById('count'), M;
+  TCS.initTheme(document.getElementById('theme')); TCS.initOwner();
+  function render(){
+    out.textContent='';
+    var term=q.value.trim();
+    if(!term){
+      out.className='grid wide';
+      if(!M.groups.length){out.append(TCS.el('div',{class:'empty',text:'Nothing here yet. Add groups to manifest.json.'}));}
+      M.groups.forEach(function(g,i){
+        var n=M.pages.filter(function(p){return p.group===g.id;}).length;
+        var card=TCS.el('article',{class:'card'});
+        card.style.setProperty('--pen',g.color||'#e0556b');
+        card.style.setProperty('--pen-ink',(g.color||'').toLowerCase()==='#e59a0b'?'#1d1d1d':'#fff');
+        card.append(TCS.el('h3',{text:g.title}),TCS.el('p',{class:'topic',text:g.desc||''}),
+          TCS.el('span',{class:'count',text:n+(n===1?' page':' pages')}),
+          TCS.el('a',{class:'btn',href:'section.html?g='+encodeURIComponent(g.id),'aria-label':'Open '+g.title,text:'Open'}));
+        out.append(card);
+      });
+      count.textContent=M.pages.length+(M.pages.length===1?' page':' pages');
+    }else{
+      out.className='grid';
+      var hits=TCS.filter(M.groups.reduce(function(a,g){return a.concat(TCS.sortPages(M.pages.filter(function(p){return p.group===g.id;})));},[]),term);
+      hits.forEach(function(p,i){
+        var g=M.groups.filter(function(x){return x.id===p.group;})[0];
+        out.append(TCS.pageCard(p,i,{groupLabel:g?g.title:''}));
+      });
+      if(!hits.length)out.append(TCS.el('div',{class:'empty',text:'No page matches "'+term+'". Try a topic such as "induction" or a number.'}));
+      count.textContent=hits.length+' of '+M.pages.length+' pages';
+    }
+  }
+  q.addEventListener('input',render);
+  TCS.loadManifest().then(function(m){M=m;render();TCS.footer(document.getElementById('foot'),M);})
+    .catch(function(e){TCS.showLoadError(out,e);count.textContent='';});
+})();
+</script>
+</body>
+</html>

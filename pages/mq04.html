@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>COMP202 Minor Quiz 4 – Notebook Solutions</title>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@700&family=Patrick+Hand&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#e9e4d6;--paper:#fffef6;--lines:#cfe3f5;--ink:#1d2b6b;--mar:#e0556b;--given:#1f6fd1;--formula:#d9730d;--check:#168a4a;--why:#e3f0ff;--fin:#e6f8ee;--pen:#e0556b;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#15151f;--paper:#22232f;--lines:#33384f;--ink:#e6e8ff;--mar:#ff7b90;--given:#6fb1ff;--formula:#ffb066;--check:#59d98e;--why:#1d3250;--fin:#133a2a}}
+html{color-scheme:light dark;scroll-padding-top:70px}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:'Patrick Hand','Comic Sans MS',cursive,sans-serif;font-size:20px;line-height:32px;padding:12px}
+.wrap{max-width:860px;margin:0 auto}
+h1{font-family:'Caveat','Brush Script MT',cursive;font-weight:700;color:var(--mar);text-align:center;font-size:46px;line-height:52px;margin:8px 0 0}
+.sub{text-align:center;font-size:17px;margin:0 0 10px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;border:2px dashed var(--mar);border-radius:14px;padding:6px 10px;margin:0 0 26px;position:sticky;top:env(safe-area-inset-top,0px);background:var(--paper);z-index:5}
+.chips a{color:var(--ink);text-decoration:none;border:2px solid var(--mar);border-radius:16px;padding:0 12px;font-size:18px}
+section{--tint:color-mix(in srgb,var(--pen) 14%,var(--paper));background:var(--paper) repeating-linear-gradient(transparent 0 31px,var(--lines) 31px 32px);border-left:6px double var(--pen);border-radius:6px;box-shadow:0 4px 14px rgba(0,0,0,.18);padding:6px 16px 14px 20px;margin-bottom:26px;overflow-wrap:anywhere}
+#q2{--pen:#2f7de1}#q3{--pen:#14a07d}#q4{--pen:#e59a0b}#q5{--pen:#8b5cf6}
+h2{font-family:'Caveat','Brush Script MT',cursive;font-weight:700;font-size:34px;line-height:40px;color:var(--pen);margin:6px 0;text-decoration:underline wavy var(--pen);text-underline-offset:6px}
+h3{margin:12px 0 0;color:var(--pen);font-size:22px}
+p{margin:0}.p{break-inside:avoid;page-break-inside:avoid}
+.qb{background:var(--tint);border-left:4px solid var(--pen);padding:2px 12px;margin:6px 0}
+.gv{color:var(--given);font-weight:bold}.fm{color:var(--formula);font-weight:bold}.ck{color:var(--check);font-weight:bold}.sl{color:var(--pen);font-weight:bold}
+.why{background:var(--why);border-radius:6px;padding:2px 12px;margin:4px 0}
+.s{border-left:4px dashed var(--pen);padding-left:10px;margin:2px 0}.s b{color:var(--pen)}
+.note,.mist{background:#fff3b0;color:#4a3b00;border-radius:8px;padding:2px 12px;margin:6px 0;line-height:28px}
+.note{background:#ffe0e4}.s .s{margin:2px 0 2px 14px;border-left:3px dotted var(--pen)}
+.fin{background:var(--fin);border:3px solid #168a4a;border-radius:10px;box-shadow:3px 3px 0 #168a4a;font-weight:bold;padding:2px 12px;margin:10px 4px 6px 0}
+.bd{background:#1e4a38;color:#f4f1de;border:6px solid #8b6b3d;border-radius:8px;padding:6px 14px;margin:8px 0;font-family:monospace;font-size:17px;line-height:26px;overflow-x:auto;white-space:pre}
+.y{color:#ffe08a}.b{color:#8fd3ff}.pk{color:#ff9eb5}.g{color:#8ef0a8}
+table.t{border-collapse:collapse;background:#1e4a38;color:#f4f1de;border:4px solid #8b6b3d;font-family:monospace;font-size:17px;margin:6px 0}
+.t td,.t th{border:1px solid #8b6b3d;padding:0 10px;text-align:center;line-height:28px}
+.sc{overflow-x:auto}table.sm{border-collapse:collapse;width:100%;background:var(--paper)}.sm td,.sm th{border:2px solid var(--ink);padding:0 10px;text-align:left}
+@media print{.chips{display:none}section{box-shadow:none}.qb,.fin,.why,.note,.mist{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+</style></head><body><div class="wrap">
+<h1>COMP202 · Minor Quiz 4</h1>
+<p class="sub">Question → Given → Formula → Why → Solution → Diagram → Check → Answer</p>
+<div class="chips"><a href="#q1">Q1</a><a href="#q2">Q2</a><a href="#q3">Q3</a><a href="#q4">Q4</a><a href="#q5">Q5</a><a href="#q6">Q6</a><a href="#sum">Summary</a></div>
+<div class="note" style="margin-bottom:26px"><b>Notes:</b> Question text below is checked against the original Minor Quiz 4 PDF (each Q1 part asks (a) the base case and (b) an induction proof). No marks are given. Symbols: ℤ⁺ = positive integers, ∀ = “for all”, ∣ = “divides”, ∧ = “and”, ⇒ = “implies”, n! = 1·2·…·n. Induction recipe: claim → base case → hypothesis → step → conclusion.</div>
+<svg viewBox="0 0 560 90" role="img" aria-label="Induction chain: claim, base case, hypothesis, step, conclusion" style="max-width:560px;margin:8px auto"><defs><marker id="ic" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0L8,4L0,8z" fill="#f4f1de"/></marker></defs><g fill="none" stroke-width="2.5"><rect x="4" y="25" width="92" height="40" rx="6" stroke="#f4f1de"/><rect x="116" y="25" width="92" height="40" rx="6" stroke="#ffe08a"/><rect x="228" y="25" width="100" height="40" rx="6" stroke="#8fd3ff"/><rect x="348" y="25" width="92" height="40" rx="6" stroke="#ff9eb5"/><rect x="460" y="25" width="96" height="40" rx="6" stroke="#8ef0a8"/></g><g stroke="#f4f1de" stroke-width="2" marker-end="url(#ic)"><line x1="97" y1="45" x2="113" y2="45"/><line x1="209" y1="45" x2="225" y2="45"/><line x1="329" y1="45" x2="345" y2="45"/><line x1="441" y1="45" x2="457" y2="45"/></g><g font-size="16" text-anchor="middle"><text x="50" y="51" fill="#f4f1de">claim</text><text x="162" y="51" fill="#ffe08a">base case</text><text x="278" y="51" fill="#8fd3ff">hypothesis</text><text x="394" y="51" fill="#ff9eb5">step</text><text x="508" y="51" fill="#8ef0a8">conclusion</text></g></svg>
+
+<section id="q1"><h2>Q1 · Base case and induction</h2>
+<div class="note"><b>Notes:</b> As written (“∀ n ∈ ℤ⁺”) all four claims are false for small n. I solve them as stated, show the counterexamples, then prove the corrected version.</div>
+
+<div class="p"><h3>Q1(i)</h3>
+<div class="qb">Compute the base case and prove by induction: 3ⁿ &lt; n!, ∀ n ∈ ℤ⁺.</div>
+<p><b>Type:</b> proof by induction (inequality), starting value must be found.</p>
+<p><span class="gv">Given:</span> P(n): 3ⁿ &lt; n!</p>
+<p><span class="fm">Formula:</span> (k+1)! = (k+1)·k!</p>
+<div class="why"><b>Why:</b> n! multiplies by a bigger number each time, while 3ⁿ always multiplies by 3, so n! wins once n + 1 &gt; 3 enough times.</div>
+<table class="t"><tr><th>n</th><td>1</td><td>2</td><td>3</td><td>4</td><td>5</td><td>6</td><td>7</td></tr><tr><th>3ⁿ</th><td>3</td><td>9</td><td>27</td><td>81</td><td>243</td><td>729</td><td class="y">2187</td></tr><tr><th>n!</th><td>1</td><td>2</td><td>6</td><td>24</td><td>120</td><td>720</td><td class="y">5040</td></tr></table>
+<p class="sl">Solution:</p>
+<div class="s"><b>Step 1 (find the start):</b> test small n.<div class="s">compute 3ⁿ and n! for n = 1 to 6 (table above).</div><div class="s">compare: 3 &gt; 1, 9 &gt; 2, 27 &gt; 6, 81 &gt; 24, 243 &gt; 120, 729 &gt; 720. So 3ⁿ &gt; n! every time.</div><div class="s">the claim as written is false (counterexample n = 1: 3 &gt; 1).</div><div class="s">the first n with 3ⁿ &lt; n! is n = 7, so we start there.</div></div>
+<div class="s"><b>Step 2 (base case n = 7):</b><div class="s">powers of 3: 3² = 9, 3³ = 27, 3⁴ = 81, 3⁵ = 243, 3⁶ = 729, 3⁷ = 2187.</div><div class="s">6! = 720, so 7! = 7 × 720 = 5040.</div><div class="s">2187 &lt; 5040 ✓</div></div>
+<div class="s"><b>Step 3 (hypothesis):</b> assume 3ᵏ &lt; k! for some k ≥ 7.</div>
+<div class="s"><b>Step 4 (step):</b> show 3ᵏ⁺¹ &lt; (k+1)!.<div class="s">write 3ᵏ⁺¹ = 3·3ᵏ.</div><div class="s">hypothesis 3ᵏ &lt; k!; multiply both sides by 3: 3·3ᵏ &lt; 3·k!.</div><div class="s">since k ≥ 7, k + 1 ≥ 8 &gt; 3, so 3·k! &lt; (k+1)·k!.</div><div class="s">(k+1)·k! = (k+1)! (definition of factorial).</div><div class="s">join the links: 3ᵏ⁺¹ &lt; 3·k! &lt; (k+1)! ✓</div></div>
+<p><span class="ck">Check:</span> n = 8: 3⁸ = 6561 &lt; 8! = 40320 ✓</p>
+<div class="fin">Final answer: false for n = 1 to 6; true for all n ≥ 7 (base case n = 7). Proved.</div></div>
+
+<div class="p"><h3>Q1(ii)</h3>
+<div class="qb">Compute the base case and prove by induction: 2ⁿ &lt; n², ∀ n ∈ ℤ⁺.</div>
+<p><b>Type:</b> induction, claim that fails; find the true version.</p>
+<p><span class="gv">Given:</span> P(n): 2ⁿ &lt; n²</p>
+<table class="t"><tr><th>n</th><td>1</td><td>2</td><td>3</td><td>4</td><td>5</td><td>6</td></tr><tr><th>2ⁿ</th><td>2</td><td>4</td><td>8</td><td>16</td><td>32</td><td>64</td></tr><tr><th>n²</th><td>1</td><td>4</td><td>9</td><td>16</td><td>25</td><td>36</td></tr></table>
+<p class="sl">Solution:</p>
+<div class="s"><b>Step 1 (base case n = 1):</b> 2¹ = 2 &lt; 1² = 1 is FALSE, so induction cannot even start.</div>
+<div class="s"><b>Step 2:</b> The table shows 2ⁿ &lt; n² only at n = 3. The claim is false, so it cannot be proved.</div>
+<p><span class="fm">Corrected claim:</span> n² &lt; 2ⁿ for n ≥ 5.</p>
+<div class="s"><b>Step 3 (base n = 5):</b> 25 &lt; 32 ✓</div>
+<div class="s"><b>Step 4 (hypothesis):</b> assume k² &lt; 2ᵏ for some k ≥ 5.</div>
+<div class="s"><b>Step 5 (step):</b> show (k+1)² &lt; 2ᵏ⁺¹.<div class="s">expand (k+1)² = k² + 2k + 1.</div><div class="s">for k ≥ 3, k² − 2k − 1 = (k−1)² − 2 ≥ 4 − 2 = 2 &gt; 0, so 2k + 1 &lt; k².</div><div class="s">hence k² + 2k + 1 &lt; k² + k² = 2k².</div><div class="s">hypothesis k² &lt; 2ᵏ; multiply by 2: 2k² &lt; 2·2ᵏ.</div><div class="s">2·2ᵏ = 2ᵏ⁺¹, so (k+1)² &lt; 2ᵏ⁺¹ ✓</div></div>
+<p><span class="ck">Check:</span> k = 5: k² = 25 &gt; 2k + 1 = 11 ✓; n = 6: 36 &lt; 64 ✓</p>
+<div class="fin">Final answer: 2ⁿ &lt; n² is false (counterexample n = 1); the correct statement n² &lt; 2ⁿ holds for n ≥ 5. Proved.</div></div>
+
+<div class="p"><h3>Q1(iii)</h3>
+<div class="qb">Compute the base case and prove by induction: n &gt; 2ⁿ, ∀ n ∈ ℤ⁺.</div>
+<p><b>Type:</b> induction, claim that fails (probably a typo for n &lt; 2ⁿ).</p>
+<p><span class="gv">Given:</span> P(n): n &gt; 2ⁿ</p>
+<p class="sl">Solution:</p>
+<div class="s"><b>Step 1 (base n = 1):</b> 1 &gt; 2¹ = 2 is FALSE.</div>
+<div class="s"><b>Step 2:</b> In fact 2ⁿ &gt; n for every n ≥ 1 (proved below), so n &gt; 2ⁿ is never true.</div>
+<p><span class="fm">Corrected claim:</span> n &lt; 2ⁿ for all n ≥ 1.</p>
+<div class="s"><b>Step 3 (base n = 1):</b> 1 &lt; 2 ✓</div>
+<div class="s"><b>Step 4 (hypothesis):</b> assume k &lt; 2ᵏ.</div>
+<div class="s"><b>Step 5 (step):</b> show k + 1 &lt; 2ᵏ⁺¹.<div class="s">write 2ᵏ⁺¹ = 2·2ᵏ.</div><div class="s">hypothesis k &lt; 2ᵏ; multiply by 2: 2k &lt; 2·2ᵏ.</div><div class="s">2k ≥ k + 1 because subtracting k gives k ≥ 1.</div><div class="s">so k + 1 ≤ 2k &lt; 2ᵏ⁺¹ ✓</div></div>
+<p><span class="ck">Check:</span> n = 4: 4 &lt; 16 ✓</p>
+<div class="fin">Final answer: n &gt; 2ⁿ is false (n = 1 fails); the true inequality n &lt; 2ⁿ holds for all n ≥ 1. Proved.</div></div>
+
+<div class="p"><h3>Q1(iv)</h3>
+<div class="qb">Compute the base case and prove by induction: n! &gt; n², ∀ n ∈ ℤ⁺.</div>
+<p><b>Type:</b> induction (inequality), starting value must be found.</p>
+<p><span class="gv">Given:</span> P(n): n! &gt; n²</p>
+<p><span class="fm">Formula:</span> (k+1)! = (k+1)·k!</p>
+<p class="sl">Solution:</p>
+<div class="s"><b>Step 1 (find the start):</b> n = 1: 1 &gt; 1 ✗; n = 2: 2 &gt; 4 ✗; n = 3: 6 &gt; 9 ✗; n = 4: 24 &gt; 16 ✓. So false for n = 1, 2, 3.</div>
+<div class="s"><b>Step 2 (base n = 4):</b> 4! = 24 &gt; 4² = 16 ✓</div>
+<div class="s"><b>Step 3 (hypothesis):</b> assume k! &gt; k² for some k ≥ 4.</div>
+<div class="s"><b>Step 4 (step):</b> show (k+1)! &gt; (k+1)².<div class="s">(k+1)! = (k+1)·k!.</div><div class="s">hypothesis k! &gt; k²; multiply by the positive number (k+1): (k+1)·k! &gt; (k+1)·k².</div><div class="s">for k ≥ 2, k² − k − 1 = k(k−1) − 1 ≥ 2 − 1 &gt; 0, so k² ≥ k + 1.</div><div class="s">hence (k+1)·k² ≥ (k+1)(k+1) = (k+1)².</div><div class="s">join: (k+1)! &gt; (k+1)·k² ≥ (k+1)² ✓</div></div>
+<p><span class="ck">Check:</span> n = 5: 120 &gt; 25 ✓</p>
+<div class="fin">Final answer: true for all n ≥ 4 (base case n = 4); false for n = 1, 2, 3. Proved.</div></div>
+</section>
+
+<section id="q2"><h2>Q2 · Strong induction wording</h2>
+<div class="qb">Strong induction for P(n), n ≥ 0. Options: (a) P(k+1) ⇒ P(j) ∀ j ≤ k. (b) assuming P(j) ∀ j ≤ k, k ≥ 0 arbitrary, prove P(k+1). (c) P(k−2) ⇒ P(k+1) for at least one k. (d) [P(0) ∧ … ∧ P(k−1)] ⇒ P(k) ∀ k ≥ 0. (e) assuming P(k+1), prove P(j) ∀ j ≤ k.</div>
+<div class="note"><b>Notes:</b> Items (i)–(iv) are taken from the original paper. Option (c) is a distractor and is not used.</div>
+<div class="qb"><b>(i)</b> Suppose you are proving that P(n) holds for all n ≥ 0 using strong induction. What exactly must you establish in the inductive step? <b>(ii)</b> Your friend asks you to rewrite the inductive step without the phrase ‘P(j) is true for all j ≤ k’, using an explicit conjunction of the individual cases instead. Which restatement is logically equivalent to the correct inductive step? <b>(iii)</b> Your friend’s proof reverses the direction of the inductive step: it starts from P(k + 1) and tries to derive the earlier cases from it. Which option describes what the friend is actually (incorrectly) trying to prove? <b>(iv)</b> Your friend’s proof reverses the direction by incorrectly writing the ‘assuming … we can prove …’ phrasing of a correct strong-induction step. Which option matches this write-up?</div>
+<p><b>Type:</b> multiple choice, identifying the correct strong-induction step.</p>
+<p><span class="fm">Formula:</span> Strong induction step: (P(0) ∧ P(1) ∧ … ∧ P(k)) → P(k+1), proved for an arbitrary k ≥ 0.</p>
+<div class="why"><b>Why:</b> to reach P(k+1) we may use every earlier case, not just P(k).</div>
+<p class="sl">Solution:</p>
+<div class="s"><b>Step 1 (i):</b> “assume P(j) for all j ≤ k and prove P(k+1)” is the step itself → <b>(b)</b>.</div>
+<div class="s"><b>Step 2 (ii):</b> writing the assumption as a list gives (P(0) ∧ … ∧ P(k−1)) → P(k) for all k ≥ 0, the same step with the index shifted by one → <b>(d)</b>.</div>
+<div class="s"><b>Step 3 (iii):</b> “P(k+1) ⇒ P(j) for all j ≤ k” goes backwards (the converse) → <b>(a)</b>.</div>
+<div class="s"><b>Step 4 (iv):</b> “assuming P(k+1), prove P(j) for all j ≤ k” is the same wrong direction in “assume … prove” wording → <b>(e)</b>.</div>
+<p><span class="ck">Why the others are wrong:</span> (a) and (e) run backwards, so they would assume the thing we want. (c) uses only P(k−2), not all earlier cases, and says “for at least one k”, but a proof must work for every k. (b) and (d) both go forwards from the earlier cases to the next one.</p>
+<div class="mist"><b>Common mistake:</b> mixing up the direction. The arrow must point from the earlier cases to the new case.</div>
+<div class="fin">Final answer: (i) b · (ii) d · (iii) a · (iv) e</div>
+</section>
+
+<section id="q3"><h2>Q3 · Strong induction proofs</h2>
+<div class="p"><h3>Q3(a)</h3>
+<div class="qb">Using strong induction, prove that the interior angles of a convex n-gon (n ≥ 3) sum to (n − 2)·180°.</div>
+<p><b>Type:</b> strong induction (geometry).</p>
+<p><span class="gv">Given:</span> P(n): the angle sum of a convex n-gon is (n − 2)·180°. A diagonal joins two non-adjacent vertices.</p>
+<p><span class="fm">Formula:</span> a diagonal of a convex polygon lies inside it and splits it into two convex polygons.</p>
+<div class="why"><b>Why:</b> cutting along a diagonal gives two smaller polygons whose angles together make up the original angles.</div>
+<p class="sl">Solution:</p>
+<div class="s"><b>Step 1 (base n = 3):</b> a triangle has angle sum 180° = (3 − 2)·180° ✓</div>
+<div class="s"><b>Step 2 (hypothesis):</b> assume P(j) for all 3 ≤ j ≤ k, for some k ≥ 3.</div>
+<div class="s"><b>Step 3:</b> split a (k+1)-gon.<div class="s">take a convex (k+1)-gon and pick two non-adjacent vertices.</div><div class="s">draw the diagonal between them; it makes an a-gon and a b-gon.</div><div class="s">count vertices: the k + 1 original vertices appear once each, but the two diagonal ends belong to both pieces.</div><div class="s">so a + b = (k+1) + 2 = k + 3.</div></div>
+<div class="s"><b>Step 4:</b> check the hypothesis applies.<div class="s">every polygon has at least 3 vertices, so a ≥ 3 and b ≥ 3.</div><div class="s">a = k + 3 − b ≤ k + 3 − 3 = k.</div><div class="s">in the same way b = k + 3 − a ≤ k.</div><div class="s">so 3 ≤ a, b ≤ k and P(a), P(b) hold.</div></div>
+<div class="s"><b>Step 5:</b> add the angle sums.<div class="s">the diagonal splits the angles at its two ends between the pieces, so none is gained or lost: big sum = sum of the two pieces.</div><div class="s">by the hypothesis the pieces have (a − 2)·180° and (b − 2)·180°.</div><div class="s">add: (a − 2 + b − 2)·180° = (a + b − 4)·180°.</div><div class="s">put in a + b = k + 3: (k + 3 − 4)·180° = (k − 1)·180°.</div><div class="s">(k+1) − 2 = k − 1, so the sum is ((k+1) − 2)·180° ✓</div></div>
+<svg viewBox="0 0 480 250" role="img" aria-label="Pentagon cut by a diagonal into a triangle and a quadrilateral" style="max-width:480px"><g fill="none" stroke-width="3"><polygon points="130,20 230,90 190,200" stroke="#ffe08a"/><polygon points="130,20 190,200 70,200 30,90" stroke="#8fd3ff"/><line x1="130" y1="20" x2="190" y2="200" stroke="#ff9eb5" stroke-dasharray="7 5"/></g><g font-size="16" fill="#f4f1de"><text x="128" y="15" text-anchor="middle">A</text><text x="242" y="92">B</text><text x="190" y="220" text-anchor="middle">C</text><text x="70" y="220" text-anchor="middle">D</text><text x="12" y="92">E</text></g><g font-size="17"><text x="270" y="70" fill="#ffe08a">triangle ABC: a = 3, 180°</text><text x="270" y="110" fill="#8fd3ff">quadrilateral ACDE: b = 4, 360°</text><text x="270" y="150" fill="#ff9eb5">diagonal AC (dashed)</text><text x="270" y="190" fill="#8ef0a8">a + b = 7 = k + 3 (k + 1 = 5)</text></g></svg>
+<p><span class="ck">Check:</span> n = 5: a triangle + a quadrilateral = 180° + 360° = 540° = (5 − 2)·180° ✓</p>
+<div class="fin">Final answer: Proved. The angle sum is (n − 2)·180° for every convex n-gon, n ≥ 3.</div></div>
+
+<div class="p"><h3>Q3(b)</h3>
+<div class="qb">x is a real number with x + 1/x an integer. Prove xⁿ + 1/xⁿ is an integer for all natural numbers n.</div>
+<div class="note"><b>Notes:</b> x ≠ 0 is needed so that 1/x exists. I take natural numbers as n ≥ 1.</div>
+<p><b>Type:</b> strong induction (two-step recurrence).</p>
+<p><span class="gv">Given:</span> aₙ = xⁿ + x⁻ⁿ; a₁ = x + 1/x is an integer.</p>
+<p><span class="fm">Formula:</span> (x + 1/x)(xᵏ + 1/xᵏ) = xᵏ⁺¹ + 1/xᵏ⁺¹ + xᵏ⁻¹ + 1/xᵏ⁻¹, so aₖ₊₁ = a₁·aₖ − aₖ₋₁.</p>
+<div class="why"><b>Why:</b> the next term is built from the two before it by integer multiplication and subtraction.</div>
+<p class="sl">Solution:</p>
+<div class="s"><b>Step 1 (base cases):</b><div class="s">a₁ = x + 1/x is an integer (given).</div><div class="s">expand (x + 1/x)² = x² + 2 + 1/x².</div><div class="s">so a₂ = x² + 1/x² = (x + 1/x)² − 2 = a₁² − 2.</div><div class="s">an integer squared minus 2 is an integer, so a₂ is an integer.</div><div class="s">two base cases are needed because the step uses aₖ₋₁ as well as aₖ.</div></div>
+<div class="s"><b>Step 2 (hypothesis):</b> assume aⱼ is an integer for all 1 ≤ j ≤ k, for some k ≥ 2.</div>
+<div class="s"><b>Step 3 (step):</b> show aₖ₊₁ is an integer.<div class="s">from the formula, aₖ₊₁ = a₁·aₖ − aₖ₋₁.</div><div class="s">a₁ is an integer (given).</div><div class="s">aₖ and aₖ₋₁ are integers by the hypothesis, since 1 ≤ k − 1 &lt; k.</div><div class="s">integer × integer − integer is an integer ✓</div></div>
+<p><span class="ck">Check:</span> a₁ = 3 gives a₂ = 9 − 2 = 7 and a₃ = 3·7 − 3 = 18. Directly, x³ + 1/x³ = (x + 1/x)³ − 3(x + 1/x) = 27 − 9 = 18 ✓</p>
+<div class="fin">Final answer: Proved. xⁿ + 1/xⁿ is an integer for all n ≥ 1.</div></div>
+
+<div class="p"><h3>Q3(c)</h3>
+<div class="qb">Using strong induction, prove every positive integer n is a sum of distinct powers of 2.</div>
+<p><b>Type:</b> strong induction (binary representation).</p>
+<p><span class="gv">Given:</span> P(n): n = 2^(e₁) + 2^(e₂) + … with all exponents different (2⁰ = 1 counts).</p>
+<p><span class="fm">Formula:</span> if 2ᵐ &lt; N &lt; 2ᵐ⁺¹ then r = N − 2ᵐ satisfies 1 ≤ r &lt; 2ᵐ.</p>
+<div class="why"><b>Why:</b> take away the biggest power; the leftover is smaller and uses only smaller powers.</div>
+<p class="sl">Solution:</p>
+<div class="s"><b>Step 1 (base n = 1):</b> 1 = 2⁰ ✓</div>
+<div class="s"><b>Step 2 (hypothesis):</b> assume P(j) for all 1 ≤ j ≤ k.</div>
+<div class="s"><b>Step 3:</b> split into two cases.<div class="s">Case 1: k + 1 is itself a power of 2. Then it is a sum of one power; done.</div><div class="s">Case 2: k + 1 is not a power of 2.</div><div class="s">let 2ᵐ be the largest power of 2 below k + 1. The next power 2ᵐ⁺¹ is above k + 1 (not equal, since Case 2).</div><div class="s">so 2ᵐ &lt; k + 1 &lt; 2ᵐ⁺¹.</div></div>
+<div class="s"><b>Step 4:</b> look at the leftover r.<div class="s">define r = k + 1 − 2ᵐ.</div><div class="s">r ≥ 1 because 2ᵐ &lt; k + 1.</div><div class="s">r &lt; 2ᵐ⁺¹ − 2ᵐ = 2·2ᵐ − 2ᵐ = 2ᵐ.</div><div class="s">r ≤ k because 2ᵐ ≥ 1.</div><div class="s">so 1 ≤ r ≤ k and the hypothesis says r is a sum of distinct powers of 2.</div></div>
+<div class="s"><b>Step 5:</b> add 2ᵐ back.<div class="s">every power used in r is ≤ r.</div><div class="s">r &lt; 2ᵐ, so every such power is less than 2ᵐ.</div><div class="s">so 2ᵐ is not among them.</div><div class="s">k + 1 = 2ᵐ + r adds one new power to r’s list, so it is a sum of distinct powers of 2 ✓</div></div>
+<svg viewBox="0 0 300 100" role="img" aria-label="11 split into 8, 2 and 1" style="max-width:360px"><g fill="none" stroke-width="3"><rect x="20" y="30" width="160" height="40" stroke="#ffe08a"/><rect x="180" y="30" width="40" height="40" stroke="#8fd3ff"/><rect x="220" y="30" width="20" height="40" stroke="#8ef0a8"/></g><g font-size="17" text-anchor="middle"><text x="100" y="56" fill="#ffe08a">2³ = 8</text><text x="200" y="56" fill="#8fd3ff">2</text><text x="230" y="56" fill="#8ef0a8">1</text><text x="130" y="92" fill="#f4f1de">11 = 8 + (r = 3 = 2 + 1)</text></g></svg>
+<p><span class="ck">Check:</span> 11: 2³ = 8, r = 3 = 2 + 1, so 11 = 8 + 2 + 1 = 11 ✓</p>
+<div class="fin">Final answer: Proved.</div></div>
+
+<div class="p"><h3>Q3(d)</h3>
+<div class="qb">Prove using strong induction that every natural number is a Fibonacci number or a sum of distinct Fibonacci numbers.</div>
+<div class="note"><b>Notes:</b> The file says F₁ = F₂ = 1 but lists 1, 2, 3, 5, 8, 13. I use the distinct values 1, 2, 3, 5, 8, 13, … (Fₘ₊₁ = Fₘ + Fₘ₋₁) and take natural numbers as n ≥ 1.</div>
+<p><b>Type:</b> strong induction (Zeckendorf style).</p>
+<p><span class="gv">Given:</span> P(n): n is a Fibonacci number or a sum of distinct Fibonacci numbers.</p>
+<p><span class="fm">Formula:</span> if Fₘ &lt; N &lt; Fₘ₊₁ then N − Fₘ &lt; Fₘ₊₁ − Fₘ = Fₘ₋₁.</p>
+<div class="why"><b>Why:</b> subtract the biggest Fibonacci number; the leftover is smaller than the one before it, so it cannot reuse it.</div>
+<p class="sl">Solution:</p>
+<div class="s"><b>Step 1 (base cases):</b> 1, 2, 3 are Fibonacci numbers ✓</div>
+<div class="s"><b>Step 2 (hypothesis):</b> assume P(j) for all 1 ≤ j ≤ k, k ≥ 3.</div>
+<div class="s"><b>Step 3:</b> split into two cases.<div class="s">Case 1: k + 1 is a Fibonacci number; done.</div><div class="s">Case 2: it is not. Take the largest Fibonacci number Fₘ below k + 1.</div><div class="s">the next Fibonacci number Fₘ₊₁ is above k + 1 (not equal, since Case 2).</div><div class="s">so Fₘ &lt; k + 1 &lt; Fₘ₊₁. Here k + 1 ≥ 4, so Fₘ ≥ 3.</div></div>
+<div class="s"><b>Step 4:</b> look at the leftover r.<div class="s">define r = k + 1 − Fₘ.</div><div class="s">r ≥ 1 because Fₘ &lt; k + 1.</div><div class="s">r &lt; Fₘ₊₁ − Fₘ = Fₘ₋₁ (recurrence Fₘ₊₁ = Fₘ + Fₘ₋₁).</div><div class="s">r ≤ k because Fₘ ≥ 1.</div><div class="s">by the hypothesis r is Fibonacci or a sum of distinct Fibonacci numbers, each ≤ r.</div><div class="s">so each is &lt; Fₘ₋₁ &lt; Fₘ.</div></div>
+<div class="s"><b>Step 5:</b> add Fₘ back.<div class="s">all pieces of r are smaller than Fₘ, so Fₘ is new.</div><div class="s">k + 1 = Fₘ + r is a sum of distinct Fibonacci numbers ✓</div></div>
+<svg viewBox="0 0 340 100" role="img" aria-label="20 split into 13, 5 and 2" style="max-width:400px"><g fill="none" stroke-width="3"><rect x="20" y="30" width="195" height="40" stroke="#ffe08a"/><rect x="215" y="30" width="75" height="40" stroke="#8fd3ff"/><rect x="290" y="30" width="30" height="40" stroke="#8ef0a8"/></g><g font-size="17" text-anchor="middle"><text x="117" y="56" fill="#ffe08a">F = 13</text><text x="252" y="56" fill="#8fd3ff">5</text><text x="305" y="56" fill="#8ef0a8">2</text><text x="170" y="92" fill="#f4f1de">20 = 13 + (r = 7 = 5 + 2)</text></g></svg>
+<p><span class="ck">Check:</span> 20: Fₘ = 13, r = 7; largest below 7 is 5, r = 2; so 20 = 13 + 5 + 2 = 20 ✓</p>
+<div class="fin">Final answer: Proved.</div></div>
+</section>
+
+<section id="q4"><h2>Q4 · Divisibility by induction</h2>
+<p><b>Type (all parts):</b> induction for divisibility. <span class="fm">Formula:</span> “8 divides E” means E = 8m for some integer m; rewrite E(k+1) using E(k).</p>
+
+<div class="p"><h3>Q4(a)</h3>
+<div class="qb">Using induction, show 3ⁿ + 7ⁿ − 2 is divisible by 8.</div>
+<p><span class="gv">Given:</span> P(n): 8 ∣ 3ⁿ + 7ⁿ − 2, for n ≥ 1.</p>
+<div class="why"><b>Why:</b> each step keeps a multiple of 8 plus something we can show is also a multiple of 8.</div>
+<p class="sl">Solution:</p>
+<div class="s"><b>Step 1 (base n = 1):</b> 3 + 7 − 2 = 8 ✓</div>
+<div class="s"><b>Step 2 (hypothesis):</b> 3ᵏ + 7ᵏ − 2 = 8m for some integer m.</div>
+<div class="s"><b>Step 3:</b> rewrite the (k+1) expression using the hypothesis.<div class="s">start with 3ᵏ⁺¹ + 7ᵏ⁺¹ − 2.</div><div class="s">split the powers: 3·3ᵏ + 7·7ᵏ − 2.</div><div class="s">write 7·7ᵏ = 3·7ᵏ + 4·7ᵏ and −2 = −6 + 4.</div><div class="s">group: 3(3ᵏ + 7ᵏ − 2) + 4·7ᵏ + 4.</div><div class="s">the hypothesis gives 3(8m) = 24m, and 4·7ᵏ + 4 = 4(7ᵏ + 1). Total 24m + 4(7ᵏ + 1).</div></div>
+<div class="s"><b>Step 4:</b> show the leftover is a multiple of 8.<div class="s">7ᵏ is odd (odd × odd × …), so 7ᵏ + 1 is even.</div><div class="s">write 7ᵏ + 1 = 2t for an integer t.</div><div class="s">then 4(7ᵏ + 1) = 4·2t = 8t.</div><div class="s">total = 24m + 8t = 8(3m + t) ✓</div></div>
+<p><span class="ck">Check:</span> n = 2: 9 + 49 − 2 = 56 = 8·7 ✓; n = 3: 27 + 343 − 2 = 368 = 8·46 ✓</p>
+<div class="fin">Final answer: Proved.</div></div>
+
+<div class="p"><h3>Q4(b)</h3>
+<div class="qb">Using induction, show 5ⁿ⁺¹ + 2·3ⁿ + 1 is divisible by 8.</div>
+<p><span class="gv">Given:</span> P(n): 8 ∣ 5ⁿ⁺¹ + 2·3ⁿ + 1, for n ≥ 0.</p>
+<p class="sl">Solution:</p>
+<div class="s"><b>Step 1 (base n = 0):</b> 5 + 2 + 1 = 8 ✓</div>
+<div class="s"><b>Step 2 (hypothesis):</b> 5ᵏ⁺¹ + 2·3ᵏ + 1 = 8m.</div>
+<div class="s"><b>Step 3:</b> rewrite the (k+1) expression using the hypothesis.<div class="s">start with 5ᵏ⁺² + 2·3ᵏ⁺¹ + 1.</div><div class="s">write 5ᵏ⁺² = 5·5ᵏ⁺¹ and 2·3ᵏ⁺¹ = 6·3ᵏ.</div><div class="s">five times the hypothesis expression is 5·5ᵏ⁺¹ + 10·3ᵏ + 5.</div><div class="s">our expression has 6·3ᵏ + 1 = (10·3ᵏ + 5) − 4·3ᵏ − 4.</div><div class="s">so it equals 5(5ᵏ⁺¹ + 2·3ᵏ + 1) − 4·3ᵏ − 4 = 5(8m) − 4(3ᵏ + 1) = 40m − 4(3ᵏ + 1).</div></div>
+<div class="s"><b>Step 4:</b> show the leftover is a multiple of 8.<div class="s">3ᵏ is odd, so 3ᵏ + 1 is even; write it as 2t.</div><div class="s">4(3ᵏ + 1) = 4·2t = 8t.</div><div class="s">total = 40m − 8t = 8(5m − t) ✓</div></div>
+<p><span class="ck">Check:</span> n = 1: 25 + 6 + 1 = 32 = 8·4 ✓; n = 2: 125 + 18 + 1 = 144 = 8·18 ✓</p>
+<div class="fin">Final answer: Proved.</div></div>
+
+<div class="p"><h3>Q4(c)</h3>
+<div class="qb">Using induction, show n³ + (n+1)³ + (n+2)³ is divisible by 9.</div>
+<p><span class="gv">Given:</span> f(n) = n³ + (n+1)³ + (n+2)³; P(n): 9 ∣ f(n), for n ≥ 1.</p>
+<p class="sl">Solution:</p>
+<div class="s"><b>Step 1 (base n = 1):</b> 1 + 8 + 27 = 36 = 9·4 ✓</div>
+<div class="s"><b>Step 2 (hypothesis):</b> f(k) = 9m.</div>
+<div class="s"><b>Step 3:</b> find f(k+1) − f(k).<div class="s">f(k+1) = (k+1)³ + (k+2)³ + (k+3)³.</div><div class="s">f(k) = k³ + (k+1)³ + (k+2)³.</div><div class="s">subtract: (k+1)³ and (k+2)³ cancel, leaving (k+3)³ − k³.</div><div class="s">expand (k+3)³ = k³ + 9k² + 27k + 27.</div><div class="s">difference = 9k² + 27k + 27 = 9(k² + 3k + 3).</div></div>
+<div class="s"><b>Step 4:</b> conclude.<div class="s">f(k+1) = f(k) + 9(k² + 3k + 3).</div><div class="s">put in f(k) = 9m: 9m + 9(k² + 3k + 3).</div><div class="s">factor out 9: 9(m + k² + 3k + 3) ✓</div></div>
+<p><span class="ck">Check:</span> n = 2: 8 + 27 + 64 = 99 = 9·11 ✓</p>
+<div class="fin">Final answer: Proved.</div></div>
+
+<div class="p"><h3>Q4(d)</h3>
+<div class="qb">Using induction, show n⁵ − n is divisible by 10.</div>
+<p><span class="gv">Given:</span> P(n): 10 ∣ n⁵ − n, for n ≥ 1.</p>
+<p class="sl">Solution:</p>
+<div class="s"><b>Step 1 (base n = 1):</b> 1 − 1 = 0 = 10·0 ✓</div>
+<div class="s"><b>Step 2 (hypothesis):</b> k⁵ − k = 10m.</div>
+<div class="s"><b>Step 3:</b> expand (k+1)⁵ − (k+1).<div class="s">binomial theorem: (k+1)⁵ = k⁵ + 5k⁴ + 10k³ + 10k² + 5k + 1.</div><div class="s">subtract (k+1): k⁵ + 5k⁴ + 10k³ + 10k² + 5k + 1 − k − 1.</div><div class="s">the +1 and −1 cancel.</div><div class="s">group: (k⁵ − k) + 5k⁴ + 10k³ + 10k² + 5k.</div></div>
+<div class="s"><b>Step 4:</b> factor the leftover.<div class="s">take out 5k: 5k(k³ + 2k² + 2k + 1).</div><div class="s">check (k + 1)(k² + k + 1) = k³ + k² + k + k² + k + 1 = k³ + 2k² + 2k + 1.</div><div class="s">so the leftover = 5k(k + 1)(k² + k + 1).</div></div>
+<div class="s"><b>Step 5:</b> show the leftover is a multiple of 10.<div class="s">k and k + 1 are consecutive, so one is even and k(k + 1) = 2s for an integer s.</div><div class="s">leftover = 5·2s·(k² + k + 1) = 10·s(k² + k + 1).</div><div class="s">total = 10m + 10s(k² + k + 1) = 10(m + s(k² + k + 1)) ✓</div></div>
+<p><span class="ck">Check:</span> n = 2: 32 − 2 = 30 ✓; n = 3: 243 − 3 = 240 = 10·24 ✓</p>
+<div class="fin">Final answer: Proved.</div></div>
+</section>
+
+<section id="q5"><h2>Q5 · Chocolate bar proof order</h2>
+<div class="qb">Arrange the statements A–H into a correct strong-induction proof that an n-square chocolate bar needs n − 1 breaks.</div>
+<div class="qb"><b>Statements (original wording):</b> A. Assume that P(j) is true for all j ≤ k for an arbitrary k ≥ 1. B. Anywhere you break this bar will result in two smaller bars, say of length a squares and b squares. C. Consider a chocolate bar that is k + 1 squares long. D. Let P(n) be the statement that a chocolate bar that is n squares long can be broken into n pieces by making n − 1 breaks. E. P(1) is true because a chocolate bar that is 1 square long is already in one piece. F. Therefore, by the principle of strong induction, P(n) is true for all n ≥ 1. G. The total number of breaks is therefore (a − 1) + (b − 1) + 1 = a + b − 1, which is k + 1 − 1 = k. H. Since a and b are no more than k, it will be possible to break these smaller bars into single squares using (a − 1) and (b − 1) breaks, respectively.</div>
+<div class="note"><b>Notes:</b> The question says “arrange some of the statements”, but all eight are needed here; none is a distractor.</div>
+<p><b>Type:</b> ordering the parts of a strong-induction proof.</p>
+<p><span class="gv">Given:</span> P(n): a bar of n squares needs exactly n − 1 breaks (one break splits one piece into two).</p>
+<p><span class="fm">Formula:</span> definition → base case → hypothesis → step → conclusion.</p>
+<div class="why"><b>Why:</b> a proof must define the claim first, anchor it, then assume it for smaller cases and use that to reach the next one.</div>
+<p class="sl">Solution:</p>
+<div class="bd"><span class="y">D</span> define P(n)
+  ↓
+<span class="b">E</span> base case P(1): 0 breaks
+  ↓
+<span class="g">A</span> hypothesis: P(j) for all j ≤ k
+  ↓
+<span class="pk">C</span> take a bar of k+1 squares
+  ↓
+<span class="y">B</span> a break gives bars of a and b squares, a + b = k + 1
+  ↓
+<span class="b">H</span> a, b ≤ k, so P(a) and P(b) apply
+  ↓
+<span class="g">G</span> total = (a−1) + (b−1) + 1 = a + b − 1 = k
+  ↓
+<span class="pk">F</span> conclude: P(n) for all n ≥ 1</div>
+<p><span class="ck">Check:</span> a bar of 3 squares: split into a = 1 and b = 2, giving 0 + 1 + 1 = 2 = 3 − 1 breaks ✓. H comes after B because a and b only exist once the break is made.</p>
+<div class="fin">Final answer: D, E, A, C, B, H, G, F</div>
+</section>
+
+<section id="q6" style="--pen:#e0556b"><h2>Q6 · Lantern segments</h2>
+<div class="qb">The i-th segment has Lᵢ = 3i − 2 lanterns (1, 4, 7, 10, …). T(n) = L₁ + … + Lₙ. (a) Conjecture a closed form for T(n). (b) Prove it by induction.</div>
+<p><b>Type:</b> pattern guess, then proof by induction (sum).</p>
+<p><span class="gv">Given:</span> Lᵢ = 3i − 2; T(n) = Σ Lᵢ (sum of the first n terms).</p>
+<div class="p"><h3>Q6(a) Conjecture</h3>
+<div class="s"><b>Step 1:</b> T(1) = 1; T(2) = 1 + 4 = 5; T(3) = 5 + 7 = 12; T(4) = 12 + 10 = 22; T(5) = 22 + 13 = 35.</div>
+<div class="s"><b>Step 2:</b> try n(3n − 1)/2: 1·2/2 = 1, 2·5/2 = 5, 3·8/2 = 12, 4·11/2 = 22, 5·14/2 = 35. All match ✓</div>
+<p><span class="ck">Check (second method):</span> the terms form an arithmetic series, so T(n) = n(first + last)/2 = n(1 + 3n − 2)/2 = n(3n − 1)/2 ✓</p>
+<div class="fin">Final answer (a): T(n) = n(3n − 1)/2</div></div>
+<div class="p"><h3>Q6(b) Proof</h3>
+<p><span class="fm">Formula:</span> T(k+1) = T(k) + Lₖ₊₁.</p>
+<div class="why"><b>Why:</b> adding one more segment adds exactly its lanterns.</div>
+<div class="s"><b>Step 1 (claim):</b> T(n) = n(3n − 1)/2 for all n ≥ 1.</div>
+<div class="s"><b>Step 2 (base n = 1):</b> T(1) = 1 = 1·2/2 ✓</div>
+<div class="s"><b>Step 3 (hypothesis):</b> T(k) = k(3k − 1)/2.</div>
+<div class="s"><b>Step 4 (step):</b> compute T(k+1).<div class="s">T(k+1) = T(k) + Lₖ₊₁.</div><div class="s">Lₖ₊₁ = 3(k+1) − 2 = 3k + 1.</div><div class="s">put in the hypothesis: k(3k − 1)/2 + (3k + 1).</div><div class="s">common denominator: (3k² − k + 2(3k + 1))/2 = (3k² − k + 6k + 2)/2.</div><div class="s">simplify: (3k² + 5k + 2)/2.</div></div>
+<div class="s"><b>Step 5:</b> match the formula.<div class="s">factor: (k + 1)(3k + 2) = 3k² + 2k + 3k + 2 = 3k² + 5k + 2 ✓</div><div class="s">so T(k+1) = (k + 1)(3k + 2)/2.</div><div class="s">3k + 2 = 3(k + 1) − 1.</div><div class="s">so T(k+1) = (k + 1)(3(k + 1) − 1)/2, the formula with n = k + 1 ✓</div></div>
+<p><span class="ck">Check:</span> T(6) = 35 + 16 = 51 and 6·17/2 = 51 ✓</p>
+<div class="fin">Final answer (b): Proved. T(n) = n(3n − 1)/2.</div></div>
+</section>
+
+<section id="sum" style="--pen:#e0556b"><h2>Summary of final answers</h2>
+<div class="sc"><table class="sm"><tr><th>Q</th><th>Final answer</th></tr>
+<tr><td>1(i)</td><td>3ⁿ &lt; n! true for n ≥ 7 (base n = 7); false for n = 1 to 6</td></tr>
+<tr><td>1(ii)</td><td>2ⁿ &lt; n² false (n = 1); true statement n² &lt; 2ⁿ for n ≥ 5</td></tr>
+<tr><td>1(iii)</td><td>n &gt; 2ⁿ false (n = 1); true statement n &lt; 2ⁿ for n ≥ 1</td></tr>
+<tr><td>1(iv)</td><td>n! &gt; n² true for n ≥ 4 (base n = 4)</td></tr>
+<tr><td>2</td><td>(i) b · (ii) d · (iii) a · (iv) e (items as described in the file)</td></tr>
+<tr><td>3(a)</td><td>Angle sum (n − 2)·180°, proved</td></tr>
+<tr><td>3(b)</td><td>xⁿ + 1/xⁿ is an integer, proved</td></tr>
+<tr><td>3(c)</td><td>Every positive integer is a sum of distinct powers of 2, proved</td></tr>
+<tr><td>3(d)</td><td>Every natural number is a sum of distinct Fibonacci numbers, proved</td></tr>
+<tr><td>4(a)–(d)</td><td>8 ∣ 3ⁿ + 7ⁿ − 2; 8 ∣ 5ⁿ⁺¹ + 2·3ⁿ + 1; 9 ∣ n³ + (n+1)³ + (n+2)³; 10 ∣ n⁵ − n, all proved</td></tr>
+<tr><td>5</td><td>D, E, A, C, B, H, G, F</td></tr>
+<tr><td>6</td><td>T(n) = n(3n − 1)/2, proved</td></tr></table></div></section>
+</div></body></html>

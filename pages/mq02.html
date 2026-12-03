@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Minor Quiz 2 – Binomials &amp; Catalan Numbers</title>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@700&amp;family=Patrick+Hand&amp;display=swap" rel="stylesheet">
+<style>
+:root{--bg:#e9e4d6;--paper:#fffef6;--ln:#cfe3f5;--ink:#1d2b6b;--mg:#e0556b;--gl:#1f6fd1;--fl:#d9730d;--ck:#168a4a;--fin:#e6f8ee;--why:#e4f0ff}
+@media (prefers-color-scheme:dark){:root{--bg:#15151f;--paper:#22232f;--ln:#33384f;--ink:#e6e8ff;--mg:#ff7b90;--gl:#6fb1ff;--fl:#ffb066;--ck:#59d98e;--fin:#133a2a;--why:#1f2f4a}}
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*,*::before,*::after{box-sizing:inherit}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:'Patrick Hand','Segoe Print','Comic Sans MS',cursive;font-size:20px;line-height:32px}
+main{max-width:860px;margin:0 auto;padding:12px 12px 40px}
+h1{font-family:Caveat,'Segoe Script',cursive;font-weight:700;font-size:42px;line-height:48px;text-align:center;color:var(--mg);margin:8px 0 0}
+.sub{text-align:center;font-size:16px;line-height:24px;margin:0 0 10px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;border:2px dashed var(--mg);border-radius:14px;padding:8px;line-height:22px}
+.chips a{padding:2px 10px;border:1.5px solid var(--mg);border-radius:12px;color:var(--ink);text-decoration:none;font-size:17px}
+.chips a:focus-visible{outline:3px solid var(--ink)}
+section.q{--pen:#e0556b;background:var(--paper) repeating-linear-gradient(to bottom,transparent 0 31px,var(--ln) 31px 32px);border-left:6px double var(--pen);border-radius:6px;box-shadow:0 3px 10px rgba(0,0,0,.18);margin:26px 0 0;padding:8px 14px 10px 18px;break-inside:avoid;page-break-inside:avoid;scroll-margin-top:12px}
+section.q:nth-of-type(5n+2){--pen:#2f7de1}section.q:nth-of-type(5n+3){--pen:#14a07d}section.q:nth-of-type(5n+4){--pen:#e59a0b}section.q:nth-of-type(5n+5){--pen:#8b5cf6}
+h2{font-family:Caveat,'Segoe Script',cursive;font-weight:700;font-size:32px;line-height:40px;margin:0 0 6px;color:var(--pen);text-decoration:underline wavy var(--pen);text-underline-offset:6px}
+.qb{background:color-mix(in srgb,var(--pen) 14%,var(--paper));border-left:4px solid var(--pen);padding:2px 10px;border-radius:4px}
+.qb::before{content:"Question: ";font-weight:bold}
+p{margin:0}
+.t::before{content:"Type: ";font-weight:bold}
+.g::before{content:"Given: ";font-weight:bold;color:var(--gl)}
+.f::before{content:"Formula: ";font-weight:bold;color:var(--fl)}
+.c::before{content:"Check: ";font-weight:bold;color:var(--ck)}
+.w{background:var(--why);border-radius:6px;padding:0 10px;margin:4px 0}
+.w::before{content:"Why: ";font-weight:bold}
+.sl{font-weight:bold;color:var(--pen)}
+ol{list-style:none;margin:0;padding:0;counter-reset:s}
+ol li{counter-increment:s;border-left:4px dashed var(--pen);padding-left:10px;margin:2px 0}
+ol li::before{content:"Step " counter(s) ": ";font-weight:bold;color:var(--pen)}
+ol ol{counter-reset:u;margin:2px 0 4px 6px}ol ol li{counter-increment:u;border-left:0;margin:1px 0;padding-left:8px}ol ol li::before{content:none}
+.board{background:#1e4a38;color:#f4f1de;border:6px solid #8b6b3d;border-radius:8px;font-family:'Patrick Hand','Segoe Print',monospace;font-size:17px;line-height:24px;padding:8px 12px;margin:8px 0;overflow-x:auto;white-space:pre;max-width:100%}
+.y{color:#ffe08a}.b{color:#8fd3ff}.p{color:#ff9eb5}.gr{color:#8ef0a8}
+.note,.mist,.tip{border-radius:8px;padding:2px 10px;margin:6px 0;line-height:28px}
+.note{border:2px dashed var(--gl)}.note::before{content:"Notes: ";font-weight:bold}
+.mist{background:#fff3b0;color:#4a3b00}.mist::before{content:"Common mistake: ";font-weight:bold}
+.tip{background:#ffe3c7;color:#4a2300}.tip::before{content:"Exam tip: ";font-weight:bold}
+.fin{border:3px solid var(--ck);background:var(--fin);font-weight:bold;border-radius:10px;box-shadow:3px 3px 0 var(--ck);padding:4px 12px;margin:10px 4px 4px 0}
+.fin::before{content:"Final answer: "}
+.wrap{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:18px;line-height:26px}
+th,td{border:1.5px solid var(--ink);padding:2px 8px;text-align:left;vertical-align:top}
+.bsvg{background:#1e4a38;border:6px solid #8b6b3d;border-radius:8px;padding:6px;margin:8px 0;overflow-x:auto}.bsvg svg{display:block;width:100%;height:auto;margin:0 auto}
+@media (max-width:560px){body{font-size:18px}section.q{padding-left:10px}}
+@media print{.chips{display:none}}
+</style></head><body><main>
+<h1>Minor Quiz 2 – Binomials &amp; Catalan Numbers</h1>
+<p class="sub">Question → Given → Formula → Why → Solution → Diagram → Check → Answer</p>
+<nav class="chips" aria-label="Jump to question"></nav>
+
+<section class="q" id="q1"><h2>Q1</h2>
+<p class="qb">Use the binomial theorem to find the coefficient of xᵃyᵇ in (5x² + 2y³)⁶ for (a) a = 6, b = 9 (b) a = 2, b = 15 (c) a = 3, b = 12 (d) a = 12, b = 4.</p>
+<p class="t">Binomial theorem: pick the term whose powers match.</p>
+<p class="g">(5x² + 2y³)⁶; C(6,k) = “6 choose k”. Term k has y-power 3k and x-power 2(6−k).</p>
+<p class="f">Binomial theorem: (u+v)ⁿ = Σ C(n,k)uⁿ⁻ᵏvᵏ. Term k: C(6,k)·5⁶⁻ᵏ·2ᵏ·x²⁽⁶⁻ᵏ⁾y³ᵏ.</p>
+<p class="w">Each k gives one distinct (x, y) power pair, so match both powers.</p>
+<p class="sl">Solution:</p><ol>
+<li>(a) a = 6, b = 9<ol><li>y-power: 3k = 9 ⇒ k = 3.</li><li>x-power: 2(6−3) = 6 ✓ matches a = 6.</li><li>Substitute k = 3: C(6,3)·5³·2³.</li><li>Values: C(6,3) = 20, 5³ = 125, 2³ = 8.</li><li>20 × 125 = 2500.</li><li>2500 × 8 = 20,000.</li></ol></li>
+<li>(b) a = 2, b = 15<ol><li>y-power: 3k = 15 ⇒ k = 5.</li><li>x-power: 2(6−5) = 2 ✓ matches a = 2.</li><li>Substitute k = 5: C(6,5)·5¹·2⁵.</li><li>Values: C(6,5) = 6, 5¹ = 5, 2⁵ = 32.</li><li>6 × 5 = 30.</li><li>30 × 32 = 960.</li></ol></li>
+<li>(c) a = 3, b = 12<ol><li>y-power: 3k = 12 ⇒ k = 4.</li><li>x-power for k = 4: 2(6−4) = 4.</li><li>4 ≠ 3, so no term has x³y¹².</li><li>Second reason: every x-power 2(6−k) is even, and 3 is odd.</li><li>Coefficient = 0.</li></ol></li>
+<li>(d) a = 12, b = 4<ol><li>y-power: 3k = 4 ⇒ k = 4/3, not an integer.</li><li>Second way: x-power 2(6−k) = 12 ⇒ k = 0.</li><li>For k = 0 the y-power is 0, not 4.</li><li>Coefficient = 0.</li></ol></li></ol>
+<p class="c">Powers: k = 3 gives x²⁽³⁾ = x⁶ and y⁹ ✓; k = 5 gives x² and y¹⁵ ✓. Products recomputed: 20 × 125 × 8 = 20,000 and 6 × 5 × 32 = 960.</p>
+<div class="mist">Forgetting that the 5 and 2 are raised to powers too (5⁶⁻ᵏ and 2ᵏ), not just the binomial coefficient.</div>
+<div class="fin">(a) 20,000 (b) 960 (c) 0 (d) 0</div></section>
+
+<section class="q" id="q2"><h2>Q2</h2>
+<p class="qb">If C(n, 7) = C(n, 8), find n.</p>
+<p class="t">Binomial coefficient equation (symmetry).</p>
+<p class="g">C(n,7) = C(n,8).</p>
+<p class="f">Symmetry: C(n,r) = C(n, n−r). Ratio: C(n,r+1)/C(n,r) = (n−r)/(r+1).</p>
+<p class="w">Choosing r items to take is the same as choosing n−r to leave.</p>
+<p class="sl">Solution:</p><ol>
+<li>Equal coefficients C(n,7) = C(n,8) need one of two cases:<ol><li>Case 1: same index, 7 = 8. Impossible.</li><li>Case 2: indices add to n (symmetry), 7 + 8 = n.</li><li>So n − 7 = 8.</li></ol></li><li>n = 15.</li><li>Ratio method: C(n,8)/C(n,7) = (n−7)/8 = 1 ⇒ n = 15.</li></ol>
+<p class="c">C(15,7) = 6435 and C(15,8) = 6435 (recomputed) ✓.</p>
+<div class="fin">n = 15</div></section>
+
+<section class="q" id="q3"><h2>Q3</h2>
+<p class="qb">If C(n, 4) = 4·C(15, 3), find n.</p>
+<p class="t">Binomial coefficient equation (solve a product).</p>
+<p class="g">C(n,4) = 4·C(15,3), with n ≥ 4.</p>
+<p class="f">C(n,r) = n!/(r!(n−r)!). C(n,4) = n(n−1)(n−2)(n−3)/24.</p>
+<p class="w">C(n,4) grows with n (for n ≥ 4), so at most one n fits.</p>
+<p class="sl">Solution:</p><ol>
+<li>C(15,3) = 15·14·13/6<ol><li>15 × 14 = 210.</li><li>210 × 13 = 2730.</li><li>2730 / 6 = 455.</li></ol></li><li>RHS = 4 × 455 = 1820.</li><li>Multiply both sides by 24: n(n−1)(n−2)(n−3) = 1820 × 24<ol><li>1820 × 20 = 36,400.</li><li>1820 × 4 = 7,280.</li><li>36,400 + 7,280 = 43,680.</li></ol></li><li>Try n = 16: 16 × 15 × 14 × 13<ol><li>16 × 15 = 240.</li><li>14 × 13 = 182.</li><li>240 × 182 = 240 × 180 + 240 × 2 = 43,200 + 480 = 43,680 ✓.</li></ol></li><li>Uniqueness<ol><li>C(n,4) increases with n for n ≥ 4, so only one n gives 1820.</li><li>The product equation also has the root n = −13, since (−13)(−14)(−15)(−16) = 182 × 240 = 43,680.</li><li>A negative n is not a valid choice, so n = 16.</li></ol></li></ol>
+<p class="c">C(16,4) = 1820 (recomputed) = 4 × 455 ✓.</p>
+<div class="fin">n = 16</div></section>
+
+<section class="q" id="q4a"><h2>Q4(a)</h2>
+<p class="qb">The number of ways a polygon of 7 sides can be triangulated.</p>
+<div class="note">Assumption: convex polygon, corners distinct. Cₘ = m-th Catalan number.</div>
+<p class="t">Catalan counting: triangulations.</p>
+<p class="g">Convex polygon, 7 sides.</p>
+<p class="f">An n-sided polygon has Cₙ₋₂ triangulations, with Cₘ = C(2m, m)/(m+1).</p>
+<p class="w">Fixing one side and choosing the triangle on it splits the polygon in two, which gives the Catalan recurrence.</p>
+<p class="sl">Solution:</p><ol><li>n = 7 ⇒ m = n − 2 = 5.</li><li>C₅ = C(10,5)/6<ol><li>C(10,5) = 10·9·8·7·6/120.</li><li>10 × 9 = 90; 90 × 8 = 720; 720 × 7 = 5040; 5040 × 6 = 30,240.</li><li>30,240 / 120 = 252.</li><li>252 / 6 = 42.</li></ol></li></ol>
+<div class="bsvg"><svg id="g4a" role="img" aria-label="Heptagon triangulated by four diagonals from one corner" style="max-width:300px"></svg></div>
+<p class="c">Recurrence: C₅ = C₀C₄ + C₁C₃ + C₂C₂ + C₃C₁ + C₄C₀ = 14 + 5 + 4 + 5 + 14 = 42 ✓.</p>
+<div class="mist">Using C₇ instead of C₅: the index is n − 2, not n.</div>
+<div class="fin">42</div></section>
+
+<section class="q" id="q4b"><h2>Q4(b)</h2>
+<p class="qb">The number of ways 8 people sitting around a circular table can shake hands (in pairs) without any two handshakes crossing.</p>
+<p class="t">Catalan counting: non-crossing pairings on a circle.</p>
+<p class="g">8 people on a circle, so 4 handshakes, none crossing.</p>
+<p class="f">2m points on a circle have Cₘ non-crossing pairings.</p>
+<p class="w">Pair person 1 with someone; the chord splits the rest into two independent groups.</p>
+<p class="sl">Solution:</p><ol><li>2m = 8 ⇒ m = 4.</li><li>C₄ = C(8,4)/5<ol><li>C(8,4) = 8·7·6·5/24.</li><li>8 × 7 = 56; 56 × 6 = 336; 336 × 5 = 1680.</li><li>1680 / 24 = 70.</li><li>70 / 5 = 14.</li></ol></li></ol>
+<div class="bsvg"><svg id="g4b" role="img" aria-label="Eight points on a circle: a non-crossing pairing and a crossing pairing" style="max-width:520px"></svg></div>
+<p class="c">C₄ = C₀C₃ + C₁C₂ + C₂C₁ + C₃C₀ = 5 + 2 + 2 + 5 = 14 ✓.</p>
+<div class="fin">14</div></section>
+
+<section class="q" id="q4c"><h2>Q4(c)</h2>
+<p class="qb">How many structurally distinct full binary trees can be formed with 6 internal nodes?</p>
+<div class="note">Assumption: left and right children are different, so mirror images count as different trees. A full binary tree has 0 or 2 children at every node.</div>
+<p class="t">Catalan counting: full binary trees.</p>
+<p class="g">6 internal nodes (so 7 leaves).</p>
+<p class="f">Full binary trees with m internal nodes: Cₘ.</p>
+<p class="w">The root splits the other internal nodes between the left and right subtrees.</p>
+<p class="sl">Solution:</p><ol><li>m = 6.</li><li>C₆ = C(12,6)/7<ol><li>C(12,6) = 12·11·10·9·8·7/720.</li><li>12 × 11 = 132; 132 × 10 = 1320; 1320 × 9 = 11,880; 11,880 × 8 = 95,040; 95,040 × 7 = 665,280.</li><li>665,280 / 720 = 924.</li><li>924 / 7 = 132.</li></ol></li></ol>
+<p class="c">C₆ = C₀C₅ + C₁C₄ + C₂C₃ + C₃C₂ + C₄C₁ + C₅C₀ = 42 + 14 + 10 + 10 + 14 + 42 = 132 ✓.</p>
+<div class="fin">132</div></section>
+
+<section class="q" id="q4d"><h2>Q4(d)</h2>
+<p class="qb">Number of paths for a worm from (0, 0) to (5, 4) using only East and North steps without crossing the diagonal.</p>
+<div class="note">The path may touch y = x but not go above it (stays on or below). If touching were also forbidden, the answer would be 14.</div>
+<p class="t">Lattice paths below a diagonal (reflection / ballot method).</p>
+<p class="g">East = +1 in x, North = +1 in y. Ends at (5, 4): 5 E and 4 N steps.</p>
+<p class="f">Good = total − bad = C(a+b, b) − C(a+b, b−1) for a ≥ b. Ballot form: (a−b+1)/(a+1) · C(a+b, b).</p>
+<p class="w">A bad path touches y = x + 1; reflecting its start part gives a one-to-one match with paths to (3, 6).</p>
+<p class="sl">Solution:</p><ol><li>Total paths = C(9,4)<ol><li>C(9,4) = 9·8·7·6/24.</li><li>9 × 8 = 72; 72 × 7 = 504; 504 × 6 = 3024.</li><li>3024 / 24 = 126.</li></ol></li><li>Count bad paths (they touch y = x + 1)<ol><li>Reflect the part of the path up to its first touch in the line y = x + 1.</li><li>The end point (5,4) becomes (3,6): x and y swap and shift by 1.</li><li>Bad paths match paths (0,0) → (3,6): 3 E and 6 N steps.</li><li>C(9,3) = 9·8·7/6 = 504/6 = 84.</li></ol></li><li>Good = 126 − 84 = 42.</li></ol>
+<div class="bsvg"><svg id="g4d" role="img" aria-label="Grid of East and North arrows with the number of paths to each point on or below y = x" style="max-width:420px"></svg></div>
+<p class="c">Ballot formula: (5−4+1)/(5+1) × 126 = (2/6) × 126 = 42 ✓. The grid counts also end at 42.</p>
+<div class="fin">42</div></section>
+
+<section class="q" id="q4e"><h2>Q4(e)</h2>
+<p class="qb">Number of ways to multiply the 6 matrices A×B×C×D×E×F (different bracketings).</p>
+<p class="t">Catalan counting: full parenthesisations.</p>
+<p class="g">6 matrices in a fixed order (order not changed, only brackets).</p>
+<p class="f">n matrices can be bracketed in Cₙ₋₁ ways.</p>
+<p class="w">The last product splits the matrices into a left block and a right block.</p>
+<p class="sl">Solution:</p><ol><li>n = 6 ⇒ m = n − 1 = 5.</li><li>C₅ = C(10,5)/6<ol><li>C(10,5) = 10·9·8·7·6/120 = 30,240/120 = 252.</li><li>252 / 6 = 42.</li></ol></li></ol>
+<p class="c">Same value as a 7-sided polygon (Q4(a)): C₅ = 42 ✓.</p>
+<div class="fin">42</div></section>
+
+<section class="q" id="q4f"><h2>Q4(f)</h2>
+<p class="qb">12 points are picked on a circle. In how many ways can 6 non-intersecting chords connect them all?</p>
+<p class="t">Catalan counting: non-crossing chords.</p>
+<p class="g">12 points, 6 chords pairing all points, no two cross.</p>
+<p class="f">2m points → Cₘ.</p>
+<p class="w">Same argument as the handshake problem Q4(b).</p>
+<p class="sl">Solution:</p><ol><li>2m = 12 ⇒ m = 6.</li><li>C₆ = C(12,6)/7<ol><li>C(12,6) = 12·11·10·9·8·7/720 = 665,280/720 = 924.</li><li>924 / 7 = 132.</li></ol></li></ol>
+<p class="c">Same as Q4(c): C₆ = 132 ✓.</p>
+<div class="fin">132</div></section>
+
+<section class="q" id="q5"><h2>Q5</h2>
+<p class="qb">In the sequence C(n,0), C(n,1), …, C(n,n), at which k does the peak value occur for n = 10?</p>
+<p class="t">Unimodal binomial row: find the maximum.</p>
+<p class="g">n = 10.</p>
+<p class="f">C(n,k) is symmetric and unimodal; for even n the peak is at k = n/2. Ratio: C(n,k+1)/C(n,k) = (n−k)/(k+1).</p>
+<p class="w">The ratio is above 1 while k &lt; (n−1)/2, so terms rise, then fall by symmetry.</p>
+<p class="sl">Solution:</p><ol><li>k = 10/2 = 5.</li><li>C(10,5) = 252; neighbours C(10,4) = C(10,6) = 210.</li></ol>
+<div class="board">k:  0   1   2    3    4    5    6    7    8   9  10
+C: <span class="b">1  10  45  120  210</span>  <span class="y">252</span>  <span class="b">210  120   45  10   1</span></div>
+<p class="c">Ratio at k = 4: (10−4)/5 = 1.2 &gt; 1, at k = 5: 5/6 &lt; 1, so the peak is at 5 ✓.</p>
+<div class="fin">k = 5 (value 252)</div></section>
+
+<section class="q" id="q6"><h2>Q6</h2>
+<p class="qb">Find C(n,0) + C(n,1) + … + C(n,n) when n = 10.</p>
+<p class="t">Sum of a binomial row.</p>
+<p class="g">n = 10.</p>
+<p class="f">(1 + 1)ⁿ = Σ C(n,k) = 2ⁿ (binomial theorem with x = y = 1).</p>
+<p class="w">Each of the n items is in or out of a subset: 2ⁿ subsets in all.</p>
+<p class="sl">Solution:</p><ol><li>Sum = 2¹⁰.</li><li>2¹⁰ = 1024.</li></ol>
+<p class="c">Row from Q5: 1 + 10 + 45 + 120 + 210 + 252 + 210 + 120 + 45 + 10 + 1 = 1024 ✓.</p>
+<div class="fin">1024</div></section>
+
+<section class="q" id="q7"><h2>Q7</h2>
+<p class="qb">Find C(n,0) + C(n,2) + C(n,4) + … + C(n,n) when n = 10.</p>
+<p class="t">Sum of even-indexed binomial coefficients.</p>
+<p class="g">n = 10; indices 0, 2, 4, 6, 8, 10.</p>
+<p class="f">(1+1)ⁿ + (1−1)ⁿ = 2 · (even-indexed sum), so even sum = 2ⁿ⁻¹ (n ≥ 1).</p>
+<p class="w">Adding the two expansions doubles the even terms and cancels the odd ones.</p>
+<p class="sl">Solution:</p><ol><li>Add the two expansions<ol><li>(1+1)¹⁰ = (even terms) + (odd terms) = 1024.</li><li>(1−1)¹⁰ = (even terms) − (odd terms) = 0.</li><li>Add: 2 × (even terms) = 1024 + 0 = 1024.</li></ol></li><li>Even sum = 1024/2 = 512 = 2⁹.</li></ol>
+<p class="c">Direct: C(10,0) + C(10,2) + C(10,4) + C(10,6) + C(10,8) + C(10,10) = 1 + 45 + 210 + 210 + 45 + 1 = 512 ✓.</p>
+<div class="fin">512</div></section>
+
+<section class="q" id="q8"><h2>Q8</h2>
+<p class="qb">Find the coefficient of xᵏ in (x² − 1/x)¹⁰⁰ for k = 140.</p>
+<p class="t">Binomial theorem with a negative power.</p>
+<p class="g">(x² − x⁻¹)¹⁰⁰, k = 140.</p>
+<p class="f">Term j: C(100,j)(x²)¹⁰⁰⁻ʲ(−x⁻¹)ʲ = C(100,j)(−1)ʲ x²⁰⁰⁻³ʲ.</p>
+<p class="w">(x²)¹⁰⁰⁻ʲ gives 200 − 2j and (x⁻¹)ʲ gives −j, so the power is 200 − 3j.</p>
+<p class="sl">Solution:</p><ol><li>Match the power to 140<ol><li>Set 200 − 3j = 140.</li><li>3j = 200 − 140 = 60.</li><li>j = 60/3 = 20.</li></ol></li><li>Coefficient = C(100,20)·(−1)²⁰ = C(100,20).</li><li>C(100,20) = 535,983,370,403,809,682,970.</li></ol>
+<p class="c">j = 20 is an integer in 0…100, so the term exists. (−1)²⁰ = +1. The value was computed by exact integer arithmetic.</p>
+<div class="fin">C(100, 20) = 535,983,370,403,809,682,970</div></section>
+
+<section class="q" id="q9"><h2>Q9</h2>
+<p class="qb">There are n boys and n girls (2n kids). A good party has equal numbers of boys and girls (possibly none). Find the number of good parties for n = 10.</p>
+<div class="note">“Possibly none” means the empty party (k = 0) counts.</div>
+<p class="t">Counting by cases, then a binomial identity.</p>
+<p class="g">10 boys, 10 girls. A good party has k boys and k girls, k = 0…10.</p>
+<p class="f">Sum rule over k; Σ C(n,k)² = Σ C(n,k)C(n,n−k) = C(2n, n) (Vandermonde).</p>
+<p class="w">Choosing k boys and k girls is like choosing k boys and n−k girls to leave out, so we pick n kids from 2n.</p>
+<p class="sl">Solution:</p><ol><li>For each k: C(10,k) · C(10,k) parties.</li><li>Total = Σ (k = 0 to 10) C(10,k)².</li><li>= C(20,10) = 184,756.</li></ol>
+<p class="c">Small case n = 2: 1 + 4 + 1 = 6 = C(4,2) ✓. Sum for n = 10 recomputed: 184,756 ✓.</p>
+<div class="fin">184,756</div></section>
+
+<section class="q" id="q10"><h2>Q10</h2>
+<p class="qb">How many terms are there in the expansion of (2x² − y)ⁿ for n = 100 after collecting like terms?</p>
+<p class="t">Count distinct terms of a binomial expansion.</p>
+<p class="g">(2x² − y)¹⁰⁰, k = 0…100.</p>
+<p class="f">Term k: C(100,k)(2x²)¹⁰⁰⁻ᵏ(−y)ᵏ = C(100,k)·2¹⁰⁰⁻ᵏ·(−1)ᵏ·x²⁽¹⁰⁰⁻ᵏ⁾yᵏ.</p>
+<p class="w">Each k has its own y-power, so no two terms can combine.</p>
+<p class="sl">Solution:</p><ol><li>Different k give different powers of y, so no like terms combine.</li><li>No coefficient is zero (C(100,k) &gt; 0 and 2¹⁰⁰⁻ᵏ ≠ 0).</li><li>Number of terms = n + 1 = 101.</li></ol>
+<p class="c">Small case n = 2: (2x² − y)² = 4x⁴ − 4x²y + y², 3 terms = n + 1 ✓.</p>
+<div class="fin">101</div></section>
+
+<section class="q" id="q11"><h2>Q11</h2>
+<p class="qb">A student walks from home to school 5 blocks east and 6 blocks north, always taking a shortest 11-block walk. (a) How many walks? (b) Her friend lives 2 E and 2 N of home and is met on the way. (c) A park is 1 E and 2 N of the friend’s house and they also stop there. (d) They avoid the park intersection.</p>
+<div class="note">The file merges (a)–(d) into one paragraph. I read (d) as: through the friend’s house, but not through the park (102). Other reading: avoid the park with no friend stop = 462 − 35 × 6 = 252.</div>
+<p class="t">Lattice paths with checkpoints (product rule); complement for (d).</p>
+<p class="g">Home H(0,0), friend F(2,2), park P(3,4), school S(5,6). Only E and N steps.</p>
+<p class="f">Paths (0,0) → (a,b): C(a+b, a). Through a point: multiply the two segment counts.</p>
+<p class="w">Each segment is independent, so we multiply (product rule); “avoid” = total − through.</p>
+<p class="sl">Solution:</p><ol>
+<li>(a) C(11,5)<ol><li>C(11,5) = 11·10·9·8·7/120.</li><li>11 × 10 = 110; 110 × 9 = 990; 990 × 8 = 7920; 7920 × 7 = 55,440.</li><li>55,440 / 120 = 462.</li></ol></li>
+<li>(b) Walk goes H → F → S<ol><li>H → F is 2 E, 2 N: C(4,2) = 4·3/2 = 6.</li><li>F → S is 3 E, 4 N: C(7,3) = 7·6·5/6 = 35.</li><li>Product rule: 6 × 35 = 210.</li></ol></li>
+<li>(c) Walk goes H → F → P → S<ol><li>H → F: 6 (from (b)).</li><li>F → P is 1 E, 2 N: C(3,1) = 3.</li><li>P → S is 2 E, 2 N: C(4,2) = 6.</li><li>6 × 3 = 18.</li><li>18 × 6 = 108.</li></ol></li>
+<li>(d) Through F but not P<ol><li>Walks through F: 210 (from (b)).</li><li>Walks through F and P: 108 (from (c)).</li><li>210 − 108 = 102.</li><li>Other reading, avoid P with no friend stop: total 462.</li><li>Through P: H → P (3 E, 4 N) C(7,3) = 35, P → S 6, so 35 × 6 = 210.</li><li>462 − 210 = 252.</li></ol></li></ol>
+<div class="bsvg"><svg id="g11" role="img" aria-label="Grid from home to school with friend and park checkpoints and path counts" style="max-width:400px"></svg></div>
+<p class="c">(d) directly: H→F (6) × F→S avoiding P = 35 − 3 × 6 = 17, so 6 × 17 = 102 ✓.</p>
+<div class="tip">Read the question: “avoid the park” may or may not include the stop at the friend’s house.</div>
+<div class="fin">(a) 462 (b) 210 (c) 108 (d) 102 (alternative reading of (d): 252)</div></section>
+
+<h2 style="margin-top:28px;text-align:center">Summary of final answers</h2>
+<div class="wrap"><table>
+<tr><th>Q</th><th>Final answer</th></tr>
+<tr><td>1</td><td>(a) 20,000 (b) 960 (c) 0 (d) 0</td></tr>
+<tr><td>2</td><td>n = 15</td></tr>
+<tr><td>3</td><td>n = 16</td></tr>
+<tr><td>4(a)</td><td>42</td></tr>
+<tr><td>4(b)</td><td>14</td></tr>
+<tr><td>4(c)</td><td>132</td></tr>
+<tr><td>4(d)</td><td>42 (14 if touching the diagonal is forbidden)</td></tr>
+<tr><td>4(e)</td><td>42</td></tr>
+<tr><td>4(f)</td><td>132</td></tr>
+<tr><td>5</td><td>k = 5 (252)</td></tr>
+<tr><td>6</td><td>1024</td></tr>
+<tr><td>7</td><td>512</td></tr>
+<tr><td>8</td><td>C(100,20) = 535,983,370,403,809,682,970</td></tr>
+<tr><td>9</td><td>184,756</td></tr>
+<tr><td>10</td><td>101</td></tr>
+<tr><td>11</td><td>(a) 462 (b) 210 (c) 108 (d) 102 (alt. 252)</td></tr>
+</table></div>
+</main>
+<script>
+(function(){var n=document.querySelector('.chips');var ids=['q1','q2','q3','q4a','q4b','q4c','q4d','q4e','q4f','q5','q6','q7','q8','q9','q10','q11'];
+var labels=['Q1','Q2','Q3','Q4(a)','Q4(b)','Q4(c)','Q4(d)','Q4(e)','Q4(f)','Q5','Q6','Q7','Q8','Q9','Q10','Q11'];
+ids.forEach(function(id,i){var a=document.createElement('a');a.href='#'+id;a.textContent=labels[i];n.appendChild(a);});})();
+</script>
+<script>
+(function(){
+var NS='http://www.w3.org/2000/svg',F="'Patrick Hand','Segoe Print',cursive",CR='#f4f1de',Y='#ffe08a',B='#8fd3ff',P='#ff9eb5',G='#8ef0a8';
+function el(p,t,a,x){var e=document.createElementNS(NS,t);for(var k in a)e.setAttribute(k,a[k]);if(x!==undefined)e.textContent=x;p.appendChild(e);return e}
+function mk(id,w,h){var s=document.getElementById(id);if(!s)return null;s.setAttribute('viewBox','0 0 '+w+' '+h);var d=el(s,'defs',{});var m=el(d,'marker',{id:id+'m',viewBox:'0 0 10 10',refX:'9',refY:'5',markerWidth:'7',markerHeight:'7',orient:'auto'});el(m,'path',{d:'M0 0L10 5L0 10z',fill:B});return s}
+function T(s,x,y,t,c,sz,an){return el(s,'text',{x:x,y:y,fill:c||CR,'font-size':sz||15,'font-family':F,'text-anchor':an||'middle'},t)}
+function L(s,x1,y1,x2,y2,c,w,dash,mk2){var a={x1:x1,y1:y1,x2:x2,y2:y2,stroke:c,'stroke-width':w||2};if(dash)a['stroke-dasharray']=dash;if(mk2)a['marker-end']='url(#'+mk2+')';return el(s,'line',a)}
+
+/* Q4(d) lattice, y <= x */
+var s=mk('g4d',370,350);
+if(s){var sp=56,ox=40,oy=310,cnt={};
+function X(x){return ox+sp*x}function Yp(y){return oy-sp*y}
+for(var y=0;y<=4;y++)for(var x=0;x<=5;x++){if(y>x)continue;cnt[x+','+y]=(y==0)?1:((cnt[(x-1)+','+y]||0)+(cnt[x+','+(y-1)]||0))}
+L(s,X(0),Yp(0),X(5),Yp(5),P,2,'6 5');T(s,X(5)+4,Yp(5)+4,'y = x',P,15,'start');
+L(s,X(0),Yp(1),X(4),Yp(5),P,2,'3 5');T(s,X(4)+6,Yp(5)+4,'y = x+1 (bad)',P,14,'start');
+for(var k in cnt){var q=k.split(','),x=+q[0],y=+q[1];
+ if(x<5)L(s,X(x)+11,Yp(y),X(x+1)-11,Yp(y),B,1.6,0,'g4dm');
+ if(y+1<=x)L(s,X(x),Yp(y)-11,X(x),Yp(y+1)+11,B,1.6,0,'g4dm');}
+for(var k in cnt){var q=k.split(','),x=+q[0],y=+q[1],end=(x==5&&y==4);
+ el(s,'circle',{cx:X(x),cy:Yp(y),r:10,fill:'#1e4a38',stroke:end?G:CR,'stroke-width':end?3:1.5});
+ T(s,X(x),Yp(y)+5,cnt[k],end?G:Y,end?15:13)}
+for(var x=0;x<=5;x++)T(s,X(x),Yp(0)+30,x,CR,14);
+for(var y=0;y<=4;y++)T(s,X(0)-24,Yp(y)+5,y,CR,14);
+T(s,185,342,'yellow = number of paths to each point',Y,14)}
+/* arrow marker id fix */
+var d4=document.getElementById('g4d');if(d4){var mm=d4.querySelector('marker');if(mm)mm.id='g4dm'}
+
+/* Q11 */
+s=mk('g11',340,350);
+if(s){var sp2=50,ox2=40,oy2=320;function X2(x){return ox2+sp2*x}function Y2(y){return oy2-sp2*y}
+for(var x=0;x<=5;x++)L(s,X2(x),Y2(0),X2(x),Y2(6),CR,1,'2 5').setAttribute('opacity','.35');
+for(var y=0;y<=6;y++)L(s,X2(0),Y2(y),X2(5),Y2(y),CR,1,'2 5').setAttribute('opacity','.35');
+function box(x1,y1,x2,y2,n){el(s,'rect',{x:X2(x1),y:Y2(y2),width:sp2*(x2-x1),height:sp2*(y2-y1),fill:'none',stroke:B,'stroke-width':2,'stroke-dasharray':'6 4'});T(s,(X2(x1)+X2(x2))/2,(Y2(y1)+Y2(y2))/2+6,n,Y,20)}
+box(0,0,2,2,6);box(2,2,3,4,3);box(3,4,5,6,6);
+function pt(x,y,n,dx,dy){el(s,'circle',{cx:X2(x),cy:Y2(y),r:7,fill:P,stroke:CR});T(s,X2(x)+dx,Y2(y)+dy,n,P,16)}
+pt(0,0,'H (0,0)',34,22);pt(2,2,'F (2,2)',-34,22);pt(3,4,'P (3,4)',-34,0);pt(5,6,'S (5,6)',-4,-12);
+T(s,48,30,'H→F: C(4,2) = 6',Y,15,'start');T(s,48,52,'F→P: C(3,1) = 3',Y,15,'start');T(s,48,74,'P→S: C(4,2) = 6',Y,15,'start');
+T(s,48,98,'F→S: C(7,3) = 35',Y,15,'start');T(s,48,122,'6 × 3 × 6 = 108',G,16,'start')}
+
+/* Q4(a) heptagon fan */
+s=mk('g4a',260,250);
+if(s){var cx=130,cy=130,r=92,v=[];for(var i=0;i<7;i++){var a=-Math.PI/2+2*Math.PI*i/7;v.push([cx+r*Math.cos(a),cy+r*Math.sin(a)])}
+for(var j=2;j<=5;j++)L(s,v[0][0],v[0][1],v[j][0],v[j][1],G,2.5);
+for(var i=0;i<7;i++){var n=v[(i+1)%7];L(s,v[i][0],v[i][1],n[0],n[1],CR,2.5)}
+for(var i=0;i<7;i++){var a=-Math.PI/2+2*Math.PI*i/7;el(s,'circle',{cx:v[i][0],cy:v[i][1],r:4,fill:Y});T(s,cx+(r+17)*Math.cos(a),cy+(r+17)*Math.sin(a)+5,i+1,Y,15)}
+T(s,130,245,'5 triangles, 4 diagonals (one of C₅ = 42 ways)',G,13)}
+
+/* Q4(b) circles */
+s=mk('g4b',500,250);
+if(s){function circ(cx,cy,pairs,col,title){var r=75,pts=[];el(s,'circle',{cx:cx,cy:cy,r:r,fill:'none',stroke:CR,'stroke-width':1.5});
+ for(var i=0;i<8;i++){var a=-Math.PI/2+Math.PI*i/4;pts.push([cx+r*Math.cos(a),cy+r*Math.sin(a)])}
+ pairs.forEach(function(p){L(s,pts[p[0]-1][0],pts[p[0]-1][1],pts[p[1]-1][0],pts[p[1]-1][1],col,2.5)});
+ for(var i=0;i<8;i++){var a=-Math.PI/2+Math.PI*i/4;el(s,'circle',{cx:pts[i][0],cy:pts[i][1],r:4,fill:Y});T(s,cx+(r+16)*Math.cos(a),cy+(r+16)*Math.sin(a)+5,i+1,Y,15)}
+ T(s,cx,242,title,col,14)}
+ circ(125,120,[[1,2],[3,8],[4,7],[5,6]],G,'non-crossing: counted');
+ circ(375,120,[[1,5],[3,7],[2,4],[6,8]],P,'1–5 crosses 3–7: not counted')}
+})();
+</script>
+</body></html>
