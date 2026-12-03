@@ -1,2 +1,119 @@
-# Tcs_Solutions
+# COMP202 – Theoretical Computer Science: Solutions Dashboard
 
+A plain HTML/CSS/JS website for GitHub Pages. No build tools, no installs.
+
+**How it is organised**
+
+- Home page: 4 big buttons (Tutorials, Minor Quizzes, Major Quizzes, Exam Papers).
+- Each button opens a section page with one card per solution page.
+- "Open" shows the solution page inside a viewer with a floating "← Dashboard" button. The browser Back button works too.
+- `manifest.json` is the list of pages. The site reads it every time, so you never edit code to add or remove a page.
+
+```
+index.html      home (4 section buttons + search)
+section.html    one section (Tutorials, Minor Quizzes, ...)
+viewer.html     opens a solution page with the "← Dashboard" button
+manifest.json   the list of groups and pages
+pages/          all solution pages (t01.html, mq01.html, major1.html, exam-dec2025.html ...)
+pdfs/           question-paper PDFs (optional links on the cards)
+assets/         style.css and app.js shared by every page
+```
+
+---
+
+## Part 1 – Put the site online (about 10 minutes)
+
+### 1. Create a GitHub account
+1. Go to <https://github.com> and click **Sign up**.
+2. Follow the steps and confirm your email.
+
+### 2. Create a repository (a folder for your site)
+1. Click the **+** at the top right, then **New repository**.
+2. Repository name: for example `tcs-solutions` (small letters, no spaces).
+3. Choose **Public** (free GitHub Pages needs a public repository).
+4. Tick **Add a README file** and click **Create repository**.
+
+### 3. Upload the files
+1. Unzip the ZIP I gave you on your computer.
+2. In your repository click **Add file → Upload files**.
+3. Open the unzipped folder, select **everything inside it** (`index.html`, `section.html`, `viewer.html`, `manifest.json`, and the folders `assets`, `pages`, `pdfs`) and drag it into the GitHub page.
+   - Drag the **contents** of the folder, not the folder itself. `index.html` must sit at the top of the repository.
+   - If your browser will not upload folders, upload the files in a few rounds: first the 4 top-level files plus `assets`, then `pages`, then `pdfs`. In GitHub you can also type a folder name in the file path box (for example `pages/`) when you create or upload files.
+4. Wait until all files show, then click **Commit changes**.
+
+### 4. Turn on GitHub Pages
+1. In the repository click **Settings** (top tab).
+2. In the left menu click **Pages**.
+3. Under **Build and deployment** → **Source**, choose **Deploy from a branch**.
+4. Under **Branch** choose **main** and **/ (root)**, then click **Save**.
+5. Wait about 1 minute and refresh the page.
+
+### 5. Find your site link
+After a minute the Pages screen shows: **Your site is live at …**
+
+Your link looks like this:
+
+`https://USERNAME.github.io/REPO/`
+
+For example `https://sam.github.io/tcs-solutions/`. Open it. Bookmark it, and share it with friends if you like.
+
+---
+
+## Part 2 – Create the token (needed only for adding, renaming, removing)
+
+The token is the real key. Without it, nobody can change your site, even if they know the password.
+
+1. On GitHub click your profile picture → **Settings**.
+2. Scroll down in the left menu → **Developer settings**.
+3. **Personal access tokens → Fine-grained tokens → Generate new token**.
+4. **Token name:** `tcs-dashboard`. **Expiration:** 90 days (you can make a new one later).
+5. **Repository access:** choose **Only select repositories**, then pick your `tcs-solutions` repository.
+6. **Permissions → Repository permissions → Contents:** set to **Read and write**. Leave everything else as it is.
+7. Click **Generate token** and **copy it now**. GitHub shows it only once. It starts with `github_pat_`.
+
+Keep it private, like a password. Never put it in a file or a chat.
+
+---
+
+## Part 3 – Add a new page for the first time
+
+1. Open your site and click a section, for example **Exam Papers**.
+2. Click **+ Add page**.
+3. Type the password (see below).
+4. Fill in the form:
+   - **Button name:** for example `End Term – Dec 2026`.
+   - **Group:** for example Exam Paper.
+   - **HTML file:** choose the file from your computer (`.html` only, up to 5 MB). The file name becomes the page name. Letters are made lowercase and spaces become `-`.
+   - **Repository:** `USERNAME/REPO` (usually filled in for you).
+   - **GitHub token:** paste the token.
+5. Click **Publish page**. You will see each step tick off.
+6. The page reloads. The new button appears right away, but GitHub Pages needs about **1 minute** to publish the file. If the button says "not found", wait and refresh.
+
+**Rename** and **Remove** buttons appear on every card after you enter the password. They also ask for the token.
+
+If something goes wrong, the form tells you why in plain words (wrong token, wrong repository name, duplicate file name, file too big, no internet).
+
+### Changing topic lines by hand
+Open `manifest.json` on GitHub, click the pencil icon, and edit the `"topic"` text of any page. Click **Commit changes**.
+
+---
+
+## What is secure and what is not
+
+**Be honest about this: a static website cannot hide a password.**
+
+| Thing | Safe? | Why |
+|---|---|---|
+| The password (`1819`) | **No, it is a soft lock** | The site only stores a scrambled version (SHA-256 hash). A short number like this can be guessed by anyone who views the page source. It only hides the buttons from casual visitors. |
+| The GitHub token | **Yes, this is the real key** | Only someone who has your token can change the repository. The password cannot do that alone. |
+| Where the token lives | Browser tab only | It is kept in `sessionStorage`. It disappears when you close the tab. It is never written to the repository. |
+| Your solution pages | **Public** | Anyone with the link can read them. A public repository is also readable on GitHub. Do not upload anything private. |
+| Names you type | Safe | Every name is shown as plain text, so HTML typed into a name cannot run. |
+
+Tips: use a token that expires, limit it to this one repository, and only paste it on your own site. If you ever think it leaked, delete it in GitHub (Developer settings) and make a new one.
+
+## Notes
+
+- Fonts (Caveat and Patrick Hand) load from Google Fonts. Offline, the pages still work with fallback fonts. The dashboard needs the internet anyway because it loads `manifest.json` from the site.
+- Dark mode follows your device. The button at the top right switches it.
+- Page order: natural sorting, so Tutorial 2 comes before Tutorial 10.
