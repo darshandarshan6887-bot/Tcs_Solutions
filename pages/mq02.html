@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Minor Quiz 2 – Binomials &amp; Catalan Numbers</title>
+<title>Minor Quiz 2 · Solutions · TCS COMP202</title>
 <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@700&amp;family=Patrick+Hand&amp;display=swap" rel="stylesheet">
 <style>
 :root{--bg:#e9e4d6;--paper:#fffef6;--ln:#cfe3f5;--ink:#1d2b6b;--mg:#e0556b;--gl:#1f6fd1;--fl:#d9730d;--ck:#168a4a;--fin:#e6f8ee;--why:#e4f0ff}
@@ -296,9 +296,9 @@ for(var y=0;y<=6;y++)L(s,X2(0),Y2(y),X2(5),Y2(y),CR,1,'2 5').setAttribute('opaci
 function box(x1,y1,x2,y2,n){el(s,'rect',{x:X2(x1),y:Y2(y2),width:sp2*(x2-x1),height:sp2*(y2-y1),fill:'none',stroke:B,'stroke-width':2,'stroke-dasharray':'6 4'});T(s,(X2(x1)+X2(x2))/2,(Y2(y1)+Y2(y2))/2+6,n,Y,20)}
 box(0,0,2,2,6);box(2,2,3,4,3);box(3,4,5,6,6);
 function pt(x,y,n,dx,dy){el(s,'circle',{cx:X2(x),cy:Y2(y),r:7,fill:P,stroke:CR});T(s,X2(x)+dx,Y2(y)+dy,n,P,16)}
-pt(0,0,'H (0,0)',34,22);pt(2,2,'F (2,2)',-34,22);pt(3,4,'P (3,4)',-34,0);pt(5,6,'S (5,6)',-4,-12);
-T(s,48,30,'H→F: C(4,2) = 6',Y,15,'start');T(s,48,52,'F→P: C(3,1) = 3',Y,15,'start');T(s,48,74,'P→S: C(4,2) = 6',Y,15,'start');
-T(s,48,98,'F→S: C(7,3) = 35',Y,15,'start');T(s,48,122,'6 × 3 × 6 = 108',G,16,'start')}
+pt(0,0,'H (0,0)',34,22);pt(2,2,'F (2,2)',-34,22);pt(3,4,'P (3,4)',40,24);pt(5,6,'S (5,6)',-4,-12);
+T(s,48,30,'H→F: C(4,2) = 6',Y,14,'start');T(s,48,50,'F→P: C(3,1) = 3',Y,14,'start');T(s,48,70,'P→S: C(4,2) = 6',Y,14,'start');
+T(s,48,90,'F→S: C(7,3) = 35',Y,14,'start');T(s,48,110,'6 × 3 × 6 = 108',G,15,'start')}
 
 /* Q4(a) heptagon fan */
 s=mk('g4a',260,250);
@@ -319,4 +319,9 @@ if(s){function circ(cx,cy,pairs,col,title){var r=75,pts=[];el(s,'circle',{cx:cx,
  circ(375,120,[[1,5],[3,7],[2,4],[6,8]],P,'1–5 crosses 3–7: not counted')}
 })();
 </script>
+<script>
+(function(){function fit(){document.querySelectorAll('.bsvg svg').forEach(function(s){try{var b=s.getBBox(),m=16;if(b.width>0&&b.height>0)s.setAttribute('viewBox',(b.x-m)+' '+(b.y-m)+' '+(b.width+2*m)+' '+(b.height+2*m))}catch(e){}})}
+fit();if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fit);window.addEventListener('load',fit)})();
+</script>
+<script src="../assets/svgfix.js"></script>
 </body></html>

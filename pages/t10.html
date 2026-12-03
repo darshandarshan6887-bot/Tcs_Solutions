@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Tutorial 10 – Finite Automata</title>
+<title>Tutorial 10 · Solutions · TCS COMP202</title>
 <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@700&family=Patrick+Hand&display=swap" rel="stylesheet">
 <style>
 :root{--bg:#e9e4d6;--paper:#fffef6;--line:#cfe3f5;--ink:#1d2b6b;--red:#e0556b;--given:#1f6fd1;--formula:#d9730d;--check:#168a4a;--why:#e8f3ff;--fin:#e6f8ee;--mist:#fff3b0;--mistt:#4a3b00;
@@ -57,17 +57,17 @@ var Q=[
 ];
 
 var _g=0;
-function gsvg(st,fin,E,dead){var nodes=[],adj={},M={};
+function gsvg(st,fin,E,dead,pos){var nodes=[],adj={},M={};
 E.forEach(function(e){[e[0],e[1]].forEach(function(n){if(nodes.indexOf(n)<0)nodes.push(n)});(adj[e[0]]=adj[e[0]]||[]).push(e[1]);var k=e[0]+'|'+e[1];M[k]=M[k]?M[k]+','+e[2]:e[2]});
 var layer={},L=[[st]];layer[st]=0;
 for(var i=0;i<L.length;i++){var nx=[];L[i].forEach(function(n){(adj[n]||[]).forEach(function(m){if(!(m in layer)){layer[m]=i+1;nx.push(m)}})});if(nx.length)L.push(nx)}
 var lo=nodes.filter(function(n){return !(n in layer)});if(lo.length){lo.forEach(function(n){layer[n]=L.length});L.push(lo)}
-var mx=Math.max.apply(null,L.map(function(a){return a.length})),H=mx*80+70,W=L.length*100+50,P={};
-L.forEach(function(a,i){a.forEach(function(n,j){P[n]=[55+i*100,H/2+(j-(a.length-1)/2)*80]})});
-var id='ar'+(++_g),o='<div class="gb"><svg viewBox="0 0 '+W+' '+H+'" style="width:100%;max-width:'+W+'px;font-family:\'Patrick Hand\',sans-serif" xmlns="http://www.w3.org/2000/svg"><defs><marker id="'+id+'" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#f4f1de"/></marker></defs>',R=19;
+var mx=Math.max.apply(null,L.map(function(a){return a.length})),H=mx*80+140,W=L.length*100+80,P={};
+L.forEach(function(a,i){a.forEach(function(n,j){P[n]=[70+i*100,H/2+(j-(a.length-1)/2)*80]})});if(pos){P=pos;var xs=Object.keys(P).map(function(k){return P[k][0]}),ys=Object.keys(P).map(function(k){return P[k][1]});W=Math.max.apply(null,xs)+70;H=Math.max.apply(null,ys)+70}
+var id='ar'+(++_g),o='<div class="gb"><svg viewBox="0 0 '+W+' '+H+'" style="width:100%;max-width:'+W+'px;overflow:visible;font-family:\'Patrick Hand\',sans-serif" xmlns="http://www.w3.org/2000/svg"><defs><marker id="'+id+'" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#f4f1de"/></marker></defs>',R=19;
 Object.keys(M).forEach(function(k){var ab=k.split('|'),a=ab[0],b=ab[1],p=P[a],q=P[b],lb=M[k];
 if(a==b){o+='<path d="M'+(p[0]-9)+' '+(p[1]-17)+'C'+(p[0]-28)+' '+(p[1]-58)+' '+(p[0]+28)+' '+(p[1]-58)+' '+(p[0]+9)+' '+(p[1]-17)+'" fill="none" stroke="#f4f1de" stroke-width="1.6" marker-end="url(#'+id+')"/><text x="'+p[0]+'" y="'+(p[1]-52)+'" fill="#8ef0a8" font-size="16" text-anchor="middle">'+lb+'</text>';return}
-var ld=layer[b]-layer[a],rev=((b+'|'+a) in M),off=rev?24:(ld<0?(p[1]>H/2+5?-60:60):(Math.abs(ld)>1?-38:0));
+var ld=layer[b]-layer[a],rev=((b+'|'+a) in M),off=rev?24:(ld<0?-62:(Math.abs(ld)>1?-38:0));
 var dx=q[0]-p[0],dy=q[1]-p[1],d=Math.sqrt(dx*dx+dy*dy)||1,cx=(p[0]+q[0])/2-dy/d*off,cy=(p[1]+q[1])/2+dx/d*off;
 function tr(u,c){var vx=c[0]-u[0],vy=c[1]-u[1],l=Math.sqrt(vx*vx+vy*vy)||1;return[u[0]+vx/l*R,u[1]+vy/l*R]}
 var s=tr(p,[cx,cy]),e=tr(q,[cx,cy]),mx2=.25*s[0]+.5*cx+.25*e[0],my2=.25*s[1]+.5*cy+.25*e[1];
@@ -79,11 +79,11 @@ return o+'</svg></div>'}
 var G={
 "1a":["q3",[["q0","q0","0,1"],["q0","q1","1"],["q1","q2","0,1"],["q2","q3","0,1"]],"q0"],
 "1b":["A0 B0",[["s","A0","ε"],["s","B0","ε"],["A0","A1","0"],["A1","A0","0"],["B0","B1","0"],["B1","B2","0"],["B2","B3","0"],["B3","B4","0"],["B4","B0","0"]],"s"],
-"1c":["A0 B0",[["s","A0","ε"],["s","B0","ε"],["A0","A1","0"],["A1","A0","0"],["B0","B1","0"],["B1","B2","0"],["B2","B0","0"]],"s"],
+"1c":["A0 B0",[["s","A0","ε"],["s","B0","ε"],["A0","A1","0"],["A1","A0","0"],["B0","B1","0"],["B1","B2","0"],["B2","B0","0"]],"s","",{"s":[70,150],"A0":[190,90],"A1":[310,90],"B0":[190,220],"B1":[310,220],"B2":[430,220]}],
 "1d":["q2",[["q0","q0","0,1"],["q0","q1","0"],["q1","q2","0"]],"q0"],
 "1e":["p0",[["p0","p0","1"],["p0","p1","0"],["p1","p2","0"],["p2","p0","1"]],"p0"],
-"2a":["{1} {1,2}",[["{1}","{1,2}","a"],["{1}","{2}","b"],["{1,2}","{1,2}","a,b"],["{2}","{1}","b"],["{2}","∅","a"],["∅","∅","a,b"]],"{1}","∅"],
-"2b":["A B C",[["A","B","a"],["A","D","b"],["B","B","a"],["B","C","b"],["C","A","a"],["C","C","b"],["D","D","a,b"]],"A","D"],
+"2a":["{1} {1,2}",[["{1}","{1,2}","a"],["{1}","{2}","b"],["{1,2}","{1,2}","a,b"],["{2}","{1}","b"],["{2}","∅","a"],["∅","∅","a,b"]],"{1}","∅",{"{1}":[80,175],"{1,2}":[250,95],"{2}":[250,255],"∅":[400,255]}],
+"2b":["A B C",[["A","B","a"],["A","D","b"],["B","B","a"],["B","C","b"],["C","A","a"],["C","C","b"],["D","D","a,b"]],"A","D",{"A":[70,130],"B":[190,88],"C":[310,130],"D":[190,235]}],
 "3a":["q3",[["q0","q0","0,1"],["q0","q1","0"],["q1","q2","0"],["q2","q3","0"],["q3","q3","0,1"]],"q0"],
 "3b":["s",[["s","p0","ε"],["p0","p1","0"],["p1","p0","0"],["p0","p2","1"],["p2","p3","1"],["p3","s","ε"],["s","r0","ε"],["r0","r1","0"],["r1","r2","1"],["r2","s","ε"]],"s"],
 "4b":["C F",[["A","B","0"],["A","D","1"],["B","C","0"],["B","E","1"],["C","C","0"],["C","F","1"],["D","E","0"],["E","F","0"],["F","F","0"]],"A"],
@@ -96,7 +96,7 @@ nav+='<a href="#q'+x.id+'">'+x.t.replace("Q","Q")+'</a>';
 out+='<section id="q'+x.id+'"><h2>'+x.t+'</h2><div class="qb"><b>Question:</b> '+x.q+'</div><div><b class="S">Type:</b> '+x.ty+'</div>';
 if(x.note)out+='<div class="note"><b>Notes:</b> '+x.note+'</div>';out+='<div><b class="l G">Given:</b> '+x.g.join("<br>")+'</div><div><b class="l F">Formula:</b> '+x.f+'</div><div class="why"><b>Why:</b> '+x.w+'</div><div><b class="l S">Solution:</b></div>';
 x.s.forEach(function(s,i){var n=i+1;out+='<div class="st"><b>Step '+n+':</b> '+s[0]+'</div>';for(var j=1;j<s.length;j++)out+='<div class="st sub">'+s[j]+'</div>';});
-if(G[x.id]){var g=G[x.id];out+='<div><b class="S">Diagram:</b></div>'+gsvg(g[2],g[0].split(' '),g[1],g[3]?[g[3]]:[])}if(x.d)out+='<div class="board">'+x.d+'</div>';
+if(G[x.id]){var g=G[x.id];out+='<div><b class="S">Diagram:</b></div>'+gsvg(g[2],g[0].split(' '),g[1],g[3]?[g[3]]:[],g[4])}if(x.d)out+='<div class="board">'+x.d+'</div>';
 out+='<div><b class="l C">Check:</b> '+x.c+'</div>';
 if(x.m)out+='<div class="mist"><b>Common mistake:</b> '+x.m+'</div>';
 if(x.tip)out+='<div class="tip"><b>Exam tip:</b> '+x.tip+'</div>';
@@ -105,4 +105,5 @@ st+='<tr><td>'+x.t+'</td><td>'+x.fa+'</td></tr>';});
 document.getElementById("out").innerHTML=out;
 document.getElementById("nav").innerHTML=nav+'<a href="#sum">Summary</a>';
 document.getElementById("st").insertAdjacentHTML("beforeend",st);
-</script></body></html>
+</script><script src="../assets/svgfix.js"></script>
+</body></html>

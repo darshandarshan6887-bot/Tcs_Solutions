@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Tutorial 6 – Predicates, Quantifiers &amp; Proofs</title>
+<title>Tutorial 6 · Solutions · TCS COMP202</title>
 <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@700&amp;family=Patrick+Hand&amp;display=swap" rel="stylesheet">
 <style>
 :root{--bg:#e9e4d6;--paper:#fffef6;--ln:#cfe3f5;--ink:#1d2b6b;--mg:#e0556b;--gl:#1f6fd1;--fl:#d9730d;--ck:#168a4a;--fin:#e6f8ee;--why:#e4f0ff}
@@ -367,7 +367,7 @@ if(s){function PX(x){return 30+(x+3)*37}function PY(y){return 232-(y+4)*22}
  el(s,'path',{d:d,fill:'none',stroke:B,'stroke-width':2.5});
  L(s,PX(-3),PY(6),PX(7),PY(-4),Y,2.5);
  T(s,PX(4.6),PY(3.6),'y = √(x+3)',B,15,'start');T(s,PX(-2.8),PY(6)+4,'y = 3 − x',Y,15,'start');
- el(s,'circle',{cx:PX(1),cy:PY(2),r:6,fill:G});T(s,PX(1)+10,PY(2)-8,'x = 1: both = 2 ✓',G,15,'start');
+ el(s,'circle',{cx:PX(1),cy:PY(2),r:6,fill:G});T(s,PX(1)+8,PY(2)-24,'x = 1: both = 2 ✓',G,15,'start');
  L(s,PX(6),PY(3),PX(6),PY(-3),P,1.8,'4 4');el(s,'circle',{cx:PX(6),cy:PY(3),r:5,fill:B});el(s,'circle',{cx:PX(6),cy:PY(-3),r:5,fill:Y});
  T(s,PX(6)-6,PY(-3)+18,'x = 6: 3 ≠ −3 ✗',P,15,'end')}
 
@@ -380,4 +380,9 @@ if(s){var ls=['(i) n² is odd','(ii) 1 − n is even','(iii) n³ is odd','(iv) n
  T(s,225,222,'each statement ⇔ n is odd, so all four are equivalent',G,13)}
 })();
 </script>
+<script>
+(function(){function fit(){document.querySelectorAll('.bsvg svg').forEach(function(s){try{var b=s.getBBox(),m=16;if(b.width>0&&b.height>0)s.setAttribute('viewBox',(b.x-m)+' '+(b.y-m)+' '+(b.width+2*m)+' '+(b.height+2*m))}catch(e){}})}
+fit();if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fit);window.addEventListener('load',fit)})();
+</script>
+<script src="../assets/svgfix.js"></script>
 </body></html>

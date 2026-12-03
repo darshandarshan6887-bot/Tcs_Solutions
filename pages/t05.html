@@ -1,5 +1,9 @@
-<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
-<title>COMP202 Tutorial 5 Logic</title>
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Tutorial 5 · Solutions · TCS COMP202</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@700&family=Patrick+Hand&display=swap">
@@ -59,6 +63,8 @@ html{scroll-behavior:smooth}@media (prefers-reduced-motion:reduce){html{scroll-b
 .substep{border-left:3px dashed var(--pen);margin:3px 0 3px 18px;padding:0 10px;line-height:28px}
 .step>.substep:first-of-type{margin-top:6px}
 </style>
+</head>
+<body>
 <div class="topband"></div>
 <main class="wrap">
 <header class="head"><h1>Tutorial 5 – Mathematical Logic</h1>
@@ -101,4 +107,6 @@ p = F ──► ¬p→q needs q = T
 Every branch fails ⟹ unsatisfiable</pre></div></div></div><div class="sec check"><span class="tag">Check:</span><div class="body">(a) Reasoning: the first two clauses give p ↔ q; the third excludes both T; so p = q = F is the only solution, matching row 4 only. (b) Table: the “all four” column is F in all 4 rows ✓.</div></div><div class="box final"><b>Final answer:</b> (a) <b>Satisfiable</b> (p = q = F). &nbsp; (b) <b>Unsatisfiable</b> (no assignment works; the formula is a contradiction).</div></section>
 <section class="q p0" id="summary"><h2>Summary of final answers</h2><div class="scroll"><table class="tt left sum"><thead><tr><th>Q</th><th>Final answer</th></tr></thead><tbody><tr><td><b>1</b></td><td>Propositions are (c) and (e); (e) is False; (a),(b),(d),(f) are not propositions</td></tr><tr><td><b>2</b></td><td>(a) r∧¬q (b) p∧q∧r (c) r→p (d) p∧¬q∧r (e) (p∧q)→r (f) r↔(q∨p)</td></tr><tr><td><b>3</b></td><td>(a) If equilateral then isosceles (b) If not isosceles then not equilateral (c) Equilateral iff equiangular (d) Isosceles but not equilateral (e) If equiangular then isosceles</td></tr><tr><td><b>4(a)</b></td><td>T T F T F T F T, contingency</td></tr><tr><td><b>4(b)</b></td><td>T T T T, tautology</td></tr><tr><td><b>4(c)</b></td><td>F F T F, contingency (≡ ¬p∧q)</td></tr><tr><td><b>4(d)</b></td><td>all T, tautology</td></tr><tr><td><b>4(e)</b></td><td>F T T F F T T F, contingency (≡ q⊕r)</td></tr><tr><td><b>4(f)</b></td><td>T F T F F T F T, contingency (≡ p↔r)</td></tr><tr><td><b>5</b></td><td>True exactly when the values of p, q, r are mixed; false when all equal</td></tr><tr><td><b>6</b></td><td>men (shoes OR boots) -work</td></tr><tr><td><b>7</b></td><td>Invite nobody, Jasmine only, or Jasmine and Kanti</td></tr><tr><td><b>8</b></td><td>(a) tautology (b) tautology (c) tautology</td></tr><tr><td><b>9</b></td><td>(a) 1 assignment: TTTFF (b) 2 assignments: TTTTT, TTTFF</td></tr><tr><td><b>10</b></td><td>(a) equivalent (b) not equivalent (c) tautology</td></tr><tr><td><b>11</b></td><td>(a) satisfiable (p = q = F) (b) unsatisfiable</td></tr></tbody></table></div></section>
 </main>
-</body></html>
+<script src="../assets/svgfix.js"></script>
+</body>
+</html>

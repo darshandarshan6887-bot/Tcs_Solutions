@@ -1,4 +1,4 @@
-<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>Tutorial 4 – Recursion &amp; Program Correctness</title>
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>Tutorial 4 · Solutions · TCS COMP202</title>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <link href="https://fonts.googleapis.com/css2?family=Patrick+Hand&amp;family=Caveat:wght@700&amp;display=swap" rel="stylesheet">
 <style>
@@ -83,4 +83,5 @@ o.s.map((s,k)=>`<div class="st"><b>Step ${k+1}:</b> ${s.split("§").map((u,j)=>j
 (o.x?`<div class="mis">${o.x}</div>`:"")+(o.m?`<div class="mis"><b>Common mistake:</b> ${o.m}</div>`:"")+(o.e?`<div class="mis"><b>Exam tip:</b> ${o.e}</div>`:"")+`<div class="fin">${o.fin==="Proved"||/^Proved/.test(o.fin)?o.fin:"Final answer: "+o.fin}</div></section>`;
 sum+=`<tr><td>${o.id}</td><td>${o.fin}</td></tr>`});
 document.getElementById("chips").innerHTML=chips;document.getElementById("qs").innerHTML=h;document.getElementById("st").innerHTML=sum;
-</script></body></html>
+</script><script src="../assets/svgfix.js"></script>
+</body></html>

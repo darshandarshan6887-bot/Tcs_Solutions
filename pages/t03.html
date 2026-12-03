@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Tutorial 3 – Mathematical Induction</title>
+<title>Tutorial 3 · Solutions · TCS COMP202</title>
 <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@700&family=Patrick+Hand&display=swap" rel="stylesheet">
 <style>
 :root{--bg:#e9e4d6;--paper:#fffef6;--line:#cfe3f5;--ink:#1d2b6b;--mar:#e0556b;--gv:#1f6fd1;--fm:#d9730d;--ck:#168a4a;--fab:#e6f8ee;--why:#e3f0ff;
@@ -187,7 +187,7 @@ table{border-collapse:collapse;margin:4px 0}td,th{border:1px solid var(--ink);pa
 <div class="gv">Simple polygon = non-crossing closed boundary. Diagonal = segment between two vertices lying inside the polygon.</div>
 <div class="fm">A diagonal splits an n-gon into an a-gon and a b-gon with a + b = n + 2.</div>
 <div class="wy">The two ends of the diagonal belong to both pieces, so they are counted twice.</div>
-<div class="bd"><svg viewBox="0 0 260 150" role="img" aria-label="Hexagon cut into 4 triangles"><g stroke-width="2" fill="none"><polygon points="70,20 190,20 240,75 190,130 70,130 20,75" stroke="#f4f1de"/><line x1="70" y1="20" x2="190" y2="130" stroke="#ffe08a"/><line x1="70" y1="20" x2="70" y2="130" stroke="#8fd3ff"/><line x1="190" y1="20" x2="190" y2="130" stroke="#ff9eb5"/></g><text x="80" y="146" fill="#8ef0a8" font-size="12">n = 6 → 3 diagonals, 4 triangles</text></svg></div>
+<div class="bd"><svg viewBox="0 0 321 159" role="img" aria-label="Hexagon cut into 4 triangles"><g stroke-width="2" fill="none"><polygon points="70,20 190,20 240,75 190,130 70,130 20,75" stroke="#f4f1de"/><line x1="70" y1="20" x2="190" y2="130" stroke="#ffe08a"/><line x1="70" y1="20" x2="70" y2="130" stroke="#8fd3ff"/><line x1="190" y1="20" x2="190" y2="130" stroke="#ff9eb5"/></g><text x="80" y="146" fill="#8ef0a8" font-size="12">n = 6 → 3 diagonals, 4 triangles</text></svg></div>
 <div class="sol"><div class="st">Lemma (missing in the file): every simple polygon with n ≥ 4 has an interior diagonal.</div>
 <div class="st">Proof of the lemma.<div class="ss">Take the leftmost vertex v (lowest if tied); it is a convex corner. Let u, w be its neighbours.</div><div class="ss">If segment uw lies inside the polygon, uw is a diagonal. Done.</div><div class="ss">Otherwise some vertices lie inside triangle uvw.</div><div class="ss">Slide a line parallel to uw from v towards uw. Let z be the first vertex it touches.</div><div class="ss">The part of the triangle between v and that line holds no polygon points, so vz is an interior diagonal.</div></div>
 
@@ -261,4 +261,5 @@ table{border-collapse:collapse;margin:4px 0}td,th{border:1px solid var(--ink);pa
 <tr><td>5</td><td>Proved, n ≥ 1</td></tr>
 <tr><td>6</td><td>Flaw: S(2) ⇒ S(3), only one common line</td></tr>
 </table></div></section>
-</main></body></html>
+</main><script src="../assets/svgfix.js"></script>
+</body></html>

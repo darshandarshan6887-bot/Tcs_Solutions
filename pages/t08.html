@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>COMP202 Tutorial 8 – Notebook Solutions</title>
+<title>Tutorial 8 · Solutions · TCS COMP202</title>
 <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@700&family=Patrick+Hand&display=swap" rel="stylesheet">
 <style>
 :root{--bg:#e9e4d6;--paper:#fffef6;--lines:#cfe3f5;--ink:#1d2b6b;--mar:#e0556b;--given:#1f6fd1;--formula:#d9730d;--check:#168a4a;--why:#e3f0ff;--fin:#e6f8ee;--pen:#e0556b;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
@@ -94,7 +94,7 @@ table.sm{border-collapse:collapse;width:100%;background:var(--paper)}.sm td,.sm 
 <div class="s"><b>Step 1:</b> Reflexive: diagonal all 1 ✓</div>
 <div class="s"><b>Step 2:</b> Symmetric: the matrix equals its transpose ✓</div>
 <div class="s"><b>Step 3:</b> Transitive: follow chains.<div class="s">row 1 has 1s in columns 1 and 3, so 1 relates only to 1 and 3.</div><div class="s">row 3 has 1s in columns 1 and 3, so 3 relates only to 3 and 1.</div><div class="s">a chain xRy, yRz inside {1, 3} gives (x, z) with x, z ∈ {1, 3}, and all four entries (1,1), (1,3), (3,1), (3,3) are 1 ✓</div><div class="s">rows 2 and 4 behave the same way inside {2, 4} ✓</div></div>
-<svg viewBox="0 0 480 150" role="img" aria-label="Two equivalence classes {1,3} and {2,4}"><g fill="none" stroke-width="3"><ellipse cx="130" cy="70" rx="95" ry="50" stroke="#ffe08a"/><ellipse cx="350" cy="70" rx="95" ry="50" stroke="#8fd3ff"/></g><g font-size="24" text-anchor="middle"><text x="95" y="78" fill="#ffe08a">1</text><text x="165" y="78" fill="#ffe08a">3</text><text x="315" y="78" fill="#8fd3ff">2</text><text x="385" y="78" fill="#8fd3ff">4</text></g><g font-size="17" text-anchor="middle"><text x="130" y="140" fill="#ffe08a">class {1, 3}</text><text x="350" y="140" fill="#8fd3ff">class {2, 4}</text></g></svg>
+<svg viewBox="0 0 480 151" role="img" aria-label="Two equivalence classes {1,3} and {2,4}"><g fill="none" stroke-width="3"><ellipse cx="130" cy="70" rx="95" ry="50" stroke="#ffe08a"/><ellipse cx="350" cy="70" rx="95" ry="50" stroke="#8fd3ff"/></g><g font-size="24" text-anchor="middle"><text x="95" y="78" fill="#ffe08a">1</text><text x="165" y="78" fill="#ffe08a">3</text><text x="315" y="78" fill="#8fd3ff">2</text><text x="385" y="78" fill="#8fd3ff">4</text></g><g font-size="17" text-anchor="middle"><text x="130" y="140" fill="#ffe08a">class {1, 3}</text><text x="350" y="140" fill="#8fd3ff">class {2, 4}</text></g></svg>
 <p><span class="ck">Check:</span> {1, 3} ∪ {2, 4} = {1, 2, 3, 4} and the two classes do not overlap ✓</p>
 <div class="fin">Final answer: (e) is an equivalence relation, with classes {1, 3} and {2, 4}.</div></div>
 </section>
@@ -207,4 +207,5 @@ table.sm{border-collapse:collapse;width:100%;background:var(--paper)}.sm td,.sm 
 <tr><td>3</td><td>(b) and (c) are partial orders; (a) is not (it lacks transitivity)</td></tr>
 <tr><td>4(a)</td><td>Chain 0 – 2 – 5 – 10 – 11 – 15</td></tr>
 <tr><td>4(b)</td><td>1 below each of 2, 3, 5, 7, 11, 13</td></tr></table></div></section>
-</div></body></html>
+</div><script src="../assets/svgfix.js"></script>
+</body></html>

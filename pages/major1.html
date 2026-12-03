@@ -1,4 +1,4 @@
-<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>Major Quiz 1 – Sets A and B</title>
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>Major Quiz 1 · Solutions · TCS COMP202</title>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <link href="https://fonts.googleapis.com/css2?family=Patrick+Hand&amp;family=Caveat:wght@700&amp;display=swap" rel="stylesheet">
 <style>
@@ -33,7 +33,7 @@ table{border-collapse:collapse;width:100%;font-size:18px;line-height:28px;backgr
 <script>
 const Y=t=>`<span class=y>${t}</span>`,B=t=>`<span class=b>${t}</span>`,P=t=>`<span class=p>${t}</span>`,Gr=t=>`<span class=gr>${t}</span>`;
 const mk=(k,id,q,t,g,f,w,s,c,fin,x={})=>({k,id,q,t,g,f,w,s,c,fin,...x});
-const SV=(w,h,b)=>`<svg viewBox='0 0 ${w} ${h}' width='100%' style='max-width:${w}px' xmlns='http://www.w3.org/2000/svg' font-family='Patrick Hand,cursive' font-size='15' fill='#f4f1de'>${b}</svg>`;
+const SV=(w,h,b)=>`<svg viewBox='-16 -16 ${w+32} ${h+32}' width='100%' style='max-width:${w+32}px;overflow:visible' xmlns='http://www.w3.org/2000/svg' font-family='Patrick Hand,cursive' font-size='15' fill='#f4f1de'>${b}</svg>`;
 const TX=(x,y,t,c,a)=>`<text x='${x}' y='${y}' fill='${c||'#f4f1de'}' text-anchor='${a||'start'}'>${t}</text>`;
 const gridSvg=(m,n,md)=>{const c=44,W=70+m*c,H=84+n*c,X=i=>35+i*c,V=j=>H-35-j*c;let s='';
 for(let i=0;i<=m;i++)for(let j=0;j<=n;j++)s+=`<circle cx='${X(i)}' cy='${V(j)}' r='3' fill='#8fd3ff'/>`;
@@ -45,7 +45,7 @@ let p=md==0?[[0,0],[m,0],[m,n]]:md==2?[[0,0]]:[];
 if(md==2){for(let i=0;i<n;i++)p.push([i+1,i],[i+1,i+1]);if(m>n)p.push([m,n])}
 if(p.length)s+=`<polyline points='${p.map(q=>X(q[0])+','+V(q[1])).join(' ')}' fill='none' stroke='#ffe08a' stroke-width='3'/>`;
 s+=TX(X(0)-6,V(0)+20,'(0,0)')+TX(X(m)-10,V(n)-10,`(${m},${n})`,md==1?'#ff9eb5':'#ffe08a');
-s+=TX(W/2,18,md==0?'126 paths = C(9,4)':md==1?'0 paths: end point is above y = x':'good 42 = 126 - 84','#8ef0a8','middle');
+s+=TX(W/2,18,md==0?'126 paths = C(9,4)':md==1?'0 paths: end above y = x':'good 42 = 126 - 84','#8ef0a8','middle');
 return SV(W,H,s)};
 const circSvg=(n,md)=>{const R=100,cx=165,cy=120;const P=i=>{const a=(-90+360*i/n)*Math.PI/180;return[cx+R*Math.cos(a),cy+R*Math.sin(a)]};let s=`<circle cx='${cx}' cy='${cy}' r='${R}' fill='none' stroke='#8fd3ff' stroke-opacity='.4'/>`;
 const ch=md==1?Array.from({length:7},(_,i)=>[1+2*i,2+2*i]):[[0,1],[2,5],[3,4],[6,7],[8,11],[9,10]];
@@ -119,4 +119,5 @@ o.s.map((s,k)=>`<div class="st"><b>Step ${k+1}:</b> ${s.split("§").map((u,j)=>j
 (o.e?`<div class="mis"><b>Exam tip:</b> ${o.e}</div>`:"")+`<div class="fin">${/^(Proved|Final answer)/.test(o.fin)?o.fin:"Final answer: "+o.fin}</div></section>`;
 sum+=`<tr><td>${o.id.replace(/ \[.*/,"")}</td><td>${fin}</td></tr>`});
 document.getElementById("chips").innerHTML=chips;document.getElementById("qs").innerHTML=h;document.getElementById("st").innerHTML=sum;
-</script></body></html>
+</script><script src="../assets/svgfix.js"></script>
+</body></html>
