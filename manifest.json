@@ -20,7 +20,7 @@
    "id": "major",
    "title": "Major Quizzes",
    "single": "Major Quiz",
-   "desc": "Major quiz solutions, Sets A and B",
+   "desc": "Major quiz solutions, including the Makeup quiz",
    "color": "#14a07d",
    "order": 3
   },
@@ -361,6 +361,19 @@
    ]
   },
   {
+   "id": "major3",
+   "title": "Major Quiz – Makeup I",
+   "file": "pages/major3.html",
+   "group": "major",
+   "order": 3,
+   "color": "#14a07d",
+   "topic": "Makeup quiz, 25 marks: regex, pigeonhole, relations, logic, counting, ε-NFA, grammars and PDA",
+   "qcount": 9,
+   "tags": [
+    "Full papers"
+   ]
+  },
+  {
    "id": "exam-dec2024",
    "title": "End Term – Dec 2024",
    "file": "pages/exam-dec2024.html",
@@ -516,7 +529,7 @@
    "group": "ref",
    "order": 3,
    "color": "#2f7de1",
-   "topic": "Arrangements, selections, stars and bars, binomial identities, derangements, Catalan numbers · 6 must know, 19 in total",
+   "topic": "Arrangements, selections, stars and bars, binomial identities, derangements, Catalan numbers · 7 must know, 19 in total",
    "tags": [
     "Counting"
    ]
@@ -528,7 +541,7 @@
    "group": "ref",
    "order": 4,
    "color": "#14a07d",
-   "topic": "Linear homogeneous recurrences, characteristic roots, Fibonacci, generating functions · 4 must know, 10 in total",
+   "topic": "Linear homogeneous recurrences, characteristic roots, Fibonacci, generating functions · 5 must know, 10 in total",
    "tags": [
     "Generating functions & recurrences"
    ]
@@ -552,7 +565,7 @@
    "group": "ref",
    "order": 6,
    "color": "#8b5cf6",
-   "topic": "Connectives, equivalences, rules of inference, quantifiers, proof methods · 5 must know, 10 in total",
+   "topic": "Connectives, equivalences, rules of inference, quantifiers, proof methods · 7 must know, 10 in total",
    "tags": [
     "Logic & proofs"
    ]
@@ -576,7 +589,7 @@
    "group": "ref",
    "order": 8,
    "color": "#d6336c",
-   "topic": "DFA design, NFA to DFA, regular expressions, minimisation, closure, pumping lemma · 13 must know, 19 in total",
+   "topic": "DFA design, NFA to DFA, regular expressions, minimisation, closure, pumping lemma · 14 must know, 19 in total",
    "tags": [
     "Automata & languages"
    ]

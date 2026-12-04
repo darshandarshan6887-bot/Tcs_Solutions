@@ -33,7 +33,8 @@ def slug(t):
     return s or 'sec'
 
 class Doc:
-    def __init__(self, path, img_dir, img_url):
+    def __init__(self, path, img_dir, img_url, drop_strike=False):
+        self.drop_strike = drop_strike
         self.z = zipfile.ZipFile(path)
         self.img_dir, self.img_url = img_dir, img_url
         self.styles = self._styles(); self.numfmt = self._numbering(); self.rels = self._rels()
@@ -118,6 +119,7 @@ class Doc:
             rp.update(self._rpr(r.find(q('w:rPr'))))
             col = None if heading else rp.get('color')
             if col and not ctx.get('bg') and max(int(col[i:i + 2], 16) for i in (0, 2, 4)) - min(int(col[i:i + 2], 16) for i in (0, 2, 4)) < 28: col = None
+            if self.drop_strike and rp.get('strike'): return      # crossed-out text from the handwritten notes
             key = (bool(rp.get('b')) and not heading, bool(rp.get('i')), bool(rp.get('strike')), rp.get('va'), col, bool(rp.get('mono')))
             for ch in r:
                 if ch.tag == q('w:t'): add(key, html.escape(ch.text or '', quote=False))
@@ -263,12 +265,28 @@ class Doc:
         return '<div class="%s"%s>%s</div>' % (cls, ' style="%s"' % ';'.join(st) if st else '', inner)
 
     # ----- whole document -----
-    def convert(self):
+    def convert(self, drop_titles=None, drop_blocks=None, drop_starts=None, post=None):
+        """drop_titles: regex; sections whose heading matches are left out (with their contents-list entry).
+        drop_blocks: regex; paragraphs, tables and boxes whose text matches are left out."""
         body = self._xml('word/document.xml').find(q('w:body'))
         items = self.blocks([e for e in body if e.tag in (q('w:p'), q('w:tbl'))], {})
         # flat sections: each heading starts a new <section id=...>
-        parts, open_ = [], False
+        parts, open_, skipping, dropped, after_legend = [], False, False, set(), False
         for it in items:
+            if isinstance(it, tuple):
+                skipping = bool(drop_titles and re.search(drop_titles, it[4], re.I))
+                if skipping: dropped.add(it[1]); continue
+            elif skipping: continue
+            elif it.startswith(('<p', '<div class="tw"', '<div class="callout')):
+                if post: it = post(it)
+                txt = plain(it)
+                if drop_titles and re.fullmatch(r'how to read this document', txt, re.I):    # bold line, not a heading
+                    after_legend = True; continue
+                if after_legend and it.startswith(('<div class="tw"', '<div class="callout')): continue
+                after_legend = False
+                if not txt and '<img' not in it: continue
+                if drop_blocks and re.search(drop_blocks, txt, re.I): continue
+                if drop_starts and re.match(drop_starts, txt, re.I): continue
             if isinstance(it, tuple):
                 if open_: parts.append('</section>')
                 parts.append('<section id="%s" data-idx="%s">' % (it[1], html.escape(it[4], quote=True)))
@@ -279,4 +297,6 @@ class Doc:
                     self.sections.insert(0, {'id': 'intro', 'h': 'Introduction', 'level': 1})
                 parts.append(it)
         if open_: parts.append('</section>')
+        self.toc = [t for t in self.toc if t[1] not in dropped]
+        self.sections = [x for x in self.sections if x['id'] not in dropped]
         return '\n'.join(parts)

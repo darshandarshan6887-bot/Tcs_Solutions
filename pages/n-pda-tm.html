@@ -15,15 +15,13 @@
 <h1>PDAs, Turing Machines and Decidability</h1>
 <p class="sub">Pushdown automata, Turing machines, variants, decidability of DFA problems</p>
 <a class="dl" href="../notes/Theory_of_Computation_Notes.docx" download>Download the original Word file</a>
-<div class="key" aria-label="Colour key"><span class="k-bad">struck red = mistake in the handwritten notes</span><span class="k-good">green = correction</span><span class="k-blue">blue = reconstructed</span><span class="k-amber">amber box = uncertain</span><span class="k-teal">shaded box = definition or formula</span></div>
+<div class="key" aria-label="Colour key"><span class="k-good">green = corrected</span><span class="k-blue">blue = filled in from context</span><span class="k-amber">amber box = double-check</span><span class="k-teal">shaded box = definition or formula</span></div>
 </header>
 <div class="nwrap">
 <details class="toc" open><summary>Contents</summary>
 <ol>
-<li><a href="#how-to-read-this-document">How to read this document</a>
-<ul>
-<li><a href="#contents">Contents</a></li>
-</ul></li>
+<li><a href="#contents">Contents</a>
+</li>
 <li><a href="#1-pushdown-automata-pda">1 Pushdown Automata (PDA)</a>
 <ul>
 <li><a href="#stack">Stack</a></li>
@@ -88,25 +86,12 @@
 </li>
 <li><a href="#21-theorem-3-eq-dfa-is-decidable">21 Theorem 3: EQ_DFA is decidable</a>
 </li>
-<li><a href="#22-review-log">22 Review log</a>
-<ul>
-<li><a href="#corrections-red-green">Corrections (red → green)</a></li>
-<li><a href="#reconstructed-gaps-blue">Reconstructed gaps (blue)</a></li>
-<li><a href="#flagged-not-changed-amber-boxes">Flagged, not changed (amber boxes)</a></li>
-</ul>
-</li>
 </ol>
 </details>
 <article class="doc">
 <section id="intro" data-idx="Introduction">
 <p><span class="tc" style="--c:#5b2a86"><strong>Theory of Computation</strong></span></p>
 <p>Pushdown Automata · Turing Machines · Decidability</p>
-<p><em>Handwritten notes, typed and checked  (notes pages 1–17, PDF pages 59–75)</em></p>
-<p><em>You left the subject as “[SUBJECT NAME]”; I titled it Theory of Computation from the content. Rename it if you prefer.</em></p>
-</section>
-<section id="how-to-read-this-document" data-idx="How to read this document">
-<h3>How to read this document</h3>
-<div class="tw"><table><colgroup><col style="width:32.8%"><col style="width:67.2%"></colgroup><tr><th class="sh dk" style="background:#5b2a86;vertical-align:middle"><p><strong>Style</strong></p></th><th class="sh dk" style="background:#5b2a86;vertical-align:middle"><p><strong>Meaning</strong></p></th></tr><tr><td style="vertical-align:middle"><p><span class="tc" style="--c:#c0392b"><del>Red strikethrough text</del></span></p></td><td style="vertical-align:middle"><p>Statement as written in the notes that is wrong or inconsistent</p></td></tr><tr><td style="vertical-align:middle"><p><span class="tc" style="--c:#0b7a3b"><strong>Green bold text</strong></span></p></td><td style="vertical-align:middle"><p>The corrected version, shown directly below the red text</p></td></tr><tr><td style="vertical-align:middle"><p><span class="tc" style="--c:#1d4ed8">Blue text</span><span class="tc" style="--c:#1d4ed8"><em> (reconstructed from context)</em></span></p></td><td style="vertical-align:middle"><p>Missing or cut-off content that can be reliably inferred</p></td></tr><tr><td style="vertical-align:middle"><p><span class="tc" style="--c:#8a6500"><strong>Amber box</strong></span></p></td><td style="vertical-align:middle"><p>Check this: uncertain handwriting, or something I flagged but did not change</p></td></tr><tr><td style="vertical-align:middle"><p><span class="tc" style="--c:#5b2a86"><strong>Lavender box</strong></span></p></td><td style="vertical-align:middle"><p>Definition or formula</p></td></tr></table></div>
 </section>
 <section id="contents" data-idx="Contents">
 <h3>Contents</h3>
@@ -131,13 +116,12 @@
 <p><span class="tc" style="--c:#5b2a86"><strong>19.  </strong></span>Decidability overview, Theorem 1</p>
 <p><span class="tc" style="--c:#5b2a86"><strong>20.  </strong></span>Theorem 2: E_DFA</p>
 <p><span class="tc" style="--c:#5b2a86"><strong>21.  </strong></span>Theorem 3: EQ_DFA</p>
-<p><span class="tc" style="--c:#5b2a86"><strong>22.  </strong></span>Review log: corrections, reconstructions, diagrams</p>
 </section>
 <section id="1-pushdown-automata-pda" data-idx="1 Pushdown Automata (PDA)">
 <h2>1  Pushdown Automata (PDA)</h2>
 <p><em>Source: notes page 1</em></p>
-<p>Notes say: <span class="tc" style="--c:#c0392b"><del>Pushdown Automata (Turing Machines) (PDA)</del></span></p>
-<p>Corrected: <span class="tc" style="--c:#0b7a3b"><strong>Pushdown Automata (PDA)</strong></span></p>
+<p>Notes say: </p>
+<p><span class="tc" style="--c:#0b7a3b"><strong>Pushdown Automata (PDA)</strong></span></p>
 <p><em>A PDA is not a Turing machine; Turing machines are a separate and more powerful model, covered from section 10 on.</em></p>
 <div class="callout sh" style="--bg-c:#efe8f7;--bl:#5b2a86"><p style="text-align:center"><span class="tc" style="--c:#5b2a86"><strong>PDA  =  ε-NFA  +  stack</strong></span></p></div>
 </section>
@@ -227,7 +211,6 @@
 </li></ul>
 <p style="text-align:center"><img src="../assets/notes/n-pda-tm/image2.png" alt="State p with an arrow labelled a_i, X to Y going to state q" width="300" loading="lazy"></p>
 <p style="text-align:center"><em>One transition: from state P to state q, reading a_i, replacing X by Y on the stack. (State names p, q are lower-case in this redraw.)</em></p>
-<div class="callout sh" style="--bg-c:#fff4d6;--bl:#d9a400"><p><span class="tc" style="--c:#8a6500"><strong>Check: </strong></span><span class="tc" style="--c:#222222">The notes write a_i ∈ Σ, with the right edge of the page cut off. The formal definition on the previous page uses Σ_ε, because ε-moves (no input read) are allowed and are used in every example below.</span></p></div>
 </section>
 <section id="5-example-pda-for-0-1" data-idx="5 Example PDA for 0ⁿ1ⁿ">
 <h2>5  Example PDA for 0ⁿ1ⁿ</h2>
@@ -237,10 +220,9 @@
 <p>The diagram below is first shown as drawn in the notes, then corrected. The accept state is q₃ (double circle).</p>
 <p><strong>As drawn in the notes</strong></p>
 <p style="text-align:center"><img src="../assets/notes/n-pda-tm/image3.png" alt="PDA for 0^n 1^n as drawn in the notes: q0 to q1 on epsilon epsilon to hash, q1 loop 0 epsilon to A, q1 to q2 on epsilon A to epsilon, q2 to q3 on epsilon hash to epsilon" width="620" loading="lazy"></p>
-<p><strong>Corrected</strong></p>
 <p style="text-align:center"><img src="../assets/notes/n-pda-tm/image4.png" alt="Corrected PDA: q1 to q2 on epsilon epsilon to epsilon and a loop on q2 reading 1 and popping A" width="620" loading="lazy"></p>
-<p>Notes say: <span class="tc" style="--c:#c0392b"><del>edge q₁ → q₂ is labelled  ε, A → ε</del></span></p>
-<p>Corrected: <span class="tc" style="--c:#0b7a3b"><strong>edge q₁ → q₂ is labelled  ε, ε → ε</strong></span></p>
+<p>Notes say: </p>
+<p><span class="tc" style="--c:#0b7a3b"><strong>edge q₁ → q₂ is labelled  ε, ε → ε</strong></span></p>
 <p><em>All three traces on the next pages use ε, ε → ε for this step (nothing read, nothing popped). Popping A here would also leave nothing to match the 1s.</em></p>
 <p><span class="tc" style="--c:#1d4ed8">Self-loop on q₂ labelled  1, A → ε  (blue edge): read a 1 and pop one A. It is missing from the drawing, but every trace uses it.</span><span class="tc" style="--c:#1d4ed8"><em>  (reconstructed from context)</em></span></p>
 <p><strong>Idea: </strong>push # first; push one A for every 0; then pop one A for every 1; when only # is left, pop it and move to q₃.</p>
@@ -250,9 +232,9 @@
 <p><em>Source: notes page 5</em></p>
 <p><span class="tc" style="--c:#5b2a86"><strong>Question: </strong></span>Trace  w = 0²1² = 0011.</p>
 <p><span class="tc" style="--c:#5b2a86"><strong>Solution:</strong></span></p>
-<div class="tw"><table><colgroup><col style="width:19.5%"><col style="width:28.7%"><col style="width:20.5%"><col style="width:31.3%"></colgroup><tr><th class="sh dk" style="background:#5b2a86;vertical-align:middle"><p><strong>Symbol read</strong></p></th><th class="sh dk" style="background:#5b2a86;vertical-align:middle"><p><strong>Transition used</strong></p></th><th class="sh dk" style="background:#5b2a86;vertical-align:middle"><p><strong>Current state</strong></p></th><th class="sh dk" style="background:#5b2a86;vertical-align:middle"><p><strong>Stack (top → bottom)</strong></p></th></tr><tr><td style="vertical-align:middle"><p>—</p></td><td style="vertical-align:middle"><p>—</p></td><td style="vertical-align:middle"><p>q₀</p></td><td style="vertical-align:middle"><p>ε</p></td></tr><tr><td style="vertical-align:middle"><p>ε</p></td><td style="vertical-align:middle"><p>ε, ε → #</p></td><td style="vertical-align:middle"><p><span class="tc" style="--c:#c0392b"><del>q₀</del></span></p><p><span class="tc" style="--c:#0b7a3b"><strong>q₁</strong></span></p></td><td style="vertical-align:middle"><p>#</p></td></tr><tr><td style="vertical-align:middle"><p>0</p></td><td style="vertical-align:middle"><p>0, ε → A</p></td><td style="vertical-align:middle"><p>q₁</p></td><td style="vertical-align:middle"><p>A#</p></td></tr><tr><td style="vertical-align:middle"><p>0</p></td><td style="vertical-align:middle"><p>0, ε → A</p></td><td style="vertical-align:middle"><p>q₁</p></td><td style="vertical-align:middle"><p>AA#</p></td></tr><tr><td style="vertical-align:middle"><p>ε</p></td><td style="vertical-align:middle"><p>ε, ε → ε</p></td><td style="vertical-align:middle"><p>q₂</p></td><td style="vertical-align:middle"><p>AA#</p></td></tr><tr><td style="vertical-align:middle"><p>1</p></td><td style="vertical-align:middle"><p>1, A → ε</p></td><td style="vertical-align:middle"><p>q₂</p></td><td style="vertical-align:middle"><p>A#</p></td></tr><tr><td style="vertical-align:middle"><p>1</p></td><td style="vertical-align:middle"><p>1, A → ε</p></td><td style="vertical-align:middle"><p>q₂</p></td><td style="vertical-align:middle"><p>#</p></td></tr><tr><td style="vertical-align:middle"><p>ε</p></td><td style="vertical-align:middle"><p>ε, # → ε</p></td><td style="vertical-align:middle"><p>q₃</p></td><td style="vertical-align:middle"><p>ε</p></td></tr></table></div>
-<p>Notes say: <span class="tc" style="--c:#c0392b"><del>row 2:  after ε, ε → # the state is q₀</del></span></p>
-<p>Corrected: <span class="tc" style="--c:#0b7a3b"><strong>row 2:  after ε, ε → # the state is q₁</strong></span></p>
+<div class="tw"><table><colgroup><col style="width:19.5%"><col style="width:28.7%"><col style="width:20.5%"><col style="width:31.3%"></colgroup><tr><th class="sh dk" style="background:#5b2a86;vertical-align:middle"><p><strong>Symbol read</strong></p></th><th class="sh dk" style="background:#5b2a86;vertical-align:middle"><p><strong>Transition used</strong></p></th><th class="sh dk" style="background:#5b2a86;vertical-align:middle"><p><strong>Current state</strong></p></th><th class="sh dk" style="background:#5b2a86;vertical-align:middle"><p><strong>Stack (top → bottom)</strong></p></th></tr><tr><td style="vertical-align:middle"><p>—</p></td><td style="vertical-align:middle"><p>—</p></td><td style="vertical-align:middle"><p>q₀</p></td><td style="vertical-align:middle"><p>ε</p></td></tr><tr><td style="vertical-align:middle"><p>ε</p></td><td style="vertical-align:middle"><p>ε, ε → #</p></td><td style="vertical-align:middle"><p><span class="tc" style="--c:#0b7a3b"><strong>q₁</strong></span></p></td><td style="vertical-align:middle"><p>#</p></td></tr><tr><td style="vertical-align:middle"><p>0</p></td><td style="vertical-align:middle"><p>0, ε → A</p></td><td style="vertical-align:middle"><p>q₁</p></td><td style="vertical-align:middle"><p>A#</p></td></tr><tr><td style="vertical-align:middle"><p>0</p></td><td style="vertical-align:middle"><p>0, ε → A</p></td><td style="vertical-align:middle"><p>q₁</p></td><td style="vertical-align:middle"><p>AA#</p></td></tr><tr><td style="vertical-align:middle"><p>ε</p></td><td style="vertical-align:middle"><p>ε, ε → ε</p></td><td style="vertical-align:middle"><p>q₂</p></td><td style="vertical-align:middle"><p>AA#</p></td></tr><tr><td style="vertical-align:middle"><p>1</p></td><td style="vertical-align:middle"><p>1, A → ε</p></td><td style="vertical-align:middle"><p>q₂</p></td><td style="vertical-align:middle"><p>A#</p></td></tr><tr><td style="vertical-align:middle"><p>1</p></td><td style="vertical-align:middle"><p>1, A → ε</p></td><td style="vertical-align:middle"><p>q₂</p></td><td style="vertical-align:middle"><p>#</p></td></tr><tr><td style="vertical-align:middle"><p>ε</p></td><td style="vertical-align:middle"><p>ε, # → ε</p></td><td style="vertical-align:middle"><p>q₃</p></td><td style="vertical-align:middle"><p>ε</p></td></tr></table></div>
+<p>Notes say: </p>
+<p><span class="tc" style="--c:#0b7a3b"><strong>row 2:  after ε, ε → # the state is q₁</strong></span></p>
 <p><em>Trace (ii) shows the same step ending in q₁, and q₀ has no transition back to itself.</em></p>
 <p><span class="tc" style="--c:#1d4ed8">Result: the input is used up and the machine ends in the accept state q₃, so 0011 is accepted.</span><span class="tc" style="--c:#1d4ed8"><em>  (reconstructed from context)</em></span></p>
 <p><span class="tc" style="--c:#5b2a86"><strong>Question: </strong></span>Trace  w = 0²1 = 001.</p>
@@ -277,7 +259,6 @@
 <p>The PDA guesses which condition to check, by branching from q₀ with two ε-moves that both push #. The top branch checks i = j; the bottom branch checks k ≤ j ≤ 2k. Red labels in the first diagram are the ones that need correcting (see next page).</p>
 <p><strong>As drawn in the notes</strong></p>
 <p style="text-align:center"><img src="../assets/notes/n-pda-tm/image5.png" alt="PDA for L2 as drawn, with top branch q1 q3 q4 q5 and bottom branch q2 q6 q7 q8, red labels mark errors" width="600" loading="lazy"></p>
-<p><strong>Corrected</strong></p>
 <p style="text-align:center"><img src="../assets/notes/n-pda-tm/image6.png" alt="Corrected PDA for L2" width="600" loading="lazy"></p>
 <p><span class="tc" style="--c:#1d4ed8">Reading of the diagram: top branch pushes A for each a, pops A for each b, lets c’s through, and accepts only when # is on top. Bottom branch skips the a’s, pushes B for each b, then each c pops one B and optionally one more B.</span> <span class="tc" style="--c:#1d4ed8"><em>(reconstructed from context)</em></span></p>
 </section>
@@ -285,22 +266,21 @@
 <h2>8b  L₂: corrections and checks</h2>
 <p><em>Source: notes page 7 (top), continued</em></p>
 <p><strong>1.  Top branch, q₅ → accept</strong></p>
-<p>Notes say: <span class="tc" style="--c:#c0392b"><del>q₅ → accept is labelled  ε, ε → ε</del></span></p>
-<p>Corrected: <span class="tc" style="--c:#0b7a3b"><strong>q₅ → accept is labelled  ε, # → ε</strong></span></p>
+<p>Notes say: </p>
+<p><span class="tc" style="--c:#0b7a3b"><strong>q₅ → accept is labelled  ε, # → ε</strong></span></p>
 <p><em>Without the # check, a³b would be accepted (A’s left over, so i ≠ j).</em></p>
 <p><strong>2.  Bottom branch, loop on q₆</strong></p>
-<p>Notes say: <span class="tc" style="--c:#c0392b"><del>b, ε → ε</del></span></p>
-<p>Corrected: <span class="tc" style="--c:#0b7a3b"><strong>b, ε → B</strong></span></p>
+<p>Notes say: </p>
+<p><span class="tc" style="--c:#0b7a3b"><strong>b, ε → B</strong></span></p>
 <p><em>The B’s must be pushed, otherwise there is nothing to pop later.</em></p>
 <p><strong>3.  Bottom branch, loop on q₇</strong></p>
-<p>Notes say: <span class="tc" style="--c:#c0392b"><del>c, ε → ε</del></span></p>
-<p>Corrected: <span class="tc" style="--c:#0b7a3b"><strong>c, B → ε   (drawn as the edge q₇ → q₈)</strong></span></p>
+<p>Notes say: </p>
+<p><span class="tc" style="--c:#0b7a3b"><strong>c, B → ε   (drawn as the edge q₇ → q₈)</strong></span></p>
 <p><em>Each c must pop one B, so that j ≥ k.</em></p>
 <p><strong>4.  Bottom branch, q₇ ⇄ q₈</strong></p>
-<p>Notes say: <span class="tc" style="--c:#c0392b"><del>q₇ → q₈ on  ε, B → ε   and   q₈ → q₇ on  ε, ε → ε</del></span></p>
-<p>Corrected: <span class="tc" style="--c:#0b7a3b"><strong>after each c (q₇ → q₈), return to q₇ by either  ε, ε → ε  or  ε, B → ε</strong></span></p>
+<p>Notes say: </p>
+<p><span class="tc" style="--c:#0b7a3b"><strong>after each c (q₇ → q₈), return to q₇ by either  ε, ε → ε  or  ε, B → ε</strong></span></p>
 <p><em>Popping extra B’s freely lets b⁵c be accepted. Allowing at most one extra pop per c enforces j ≤ 2k.</em></p>
-<div class="callout sh" style="--bg-c:#fff4d6;--bl:#d9a400"><p><span class="tc" style="--c:#8a6500"><strong>Check: </strong></span><span class="tc" style="--c:#222222">The handwriting around q₅ → accept, the q₆ loop and the q₇ ⇄ q₈ pair is hard to read. I transcribed the labels as I best read them; the corrections are what the language requires either way.</span></p></div>
 </section>
 <section id="sanity-checks-on-the-corrected-pda-added" data-idx="Sanity checks on the corrected PDA (added by me, not in the notes)">
 <h3>Sanity checks on the corrected PDA (added by me, not in the notes)</h3>
@@ -322,7 +302,6 @@
 <li><span class="tc" style="--c:#1d4ed8">q_Pop: each a must match an A on top, each b a B (second half). When only # remains, ε, # → ε reaches the accept state.</span>
 </li></ul>
 <p><span class="tc" style="--c:#1d4ed8"><em>(reconstructed from the diagram)</em></span></p>
-<div class="callout sh" style="--bg-c:#fff4d6;--bl:#d9a400"><p><span class="tc" style="--c:#8a6500"><strong>Check: </strong></span><span class="tc" style="--c:#222222">rev(w) and wᴿ both mean “w reversed”, so “w = rev(w) or w = wᴿ” says the same thing twice. I kept the notes’ wording. The word after “abba:” looks like “Even” (written “Cien”).</span></p></div>
 </section>
 <section id="10-turing-machine-introduction" data-idx="10 Turing Machine: introduction">
 <h2>10  Turing Machine: introduction</h2>
@@ -400,8 +379,8 @@
 <p><em>Source: notes page 11</em></p>
 <p>We denote a configuration as:</p>
 <div class="callout sh" style="--bg-c:#efe8f7;--bl:#5b2a86"><p style="text-align:center"><span class="tc" style="--c:#5b2a86"><strong>u q v</strong></span></p></div>
-<p>Notes say: <span class="tc" style="--c:#c0392b"><del>where u, v ∈ Γ*  and  q ∈ Q, F</del></span></p>
-<p>Corrected: <span class="tc" style="--c:#0b7a3b"><strong>where u, v ∈ Γ*  and  q ∈ Q</strong></span></p>
+<p>Notes say: </p>
+<p><span class="tc" style="--c:#0b7a3b"><strong>where u, v ∈ Γ*  and  q ∈ Q</strong></span></p>
 <p><em>A TM has no set F of final states; its accept and reject states q_A, q_R are already in Q.</em></p>
 <ul>
 <li>q is the current state.
@@ -412,7 +391,6 @@
 </li></ul>
 <p style="text-align:center"><img src="../assets/notes/n-pda-tm/image10.png" alt="State q pointing at the first cell of v on a tape holding u followed by v" width="560" loading="lazy"></p>
 <p style="text-align:center"><em>Tape = u followed by v; the head is on the first symbol of v.</em></p>
-<div class="callout sh" style="--bg-c:#fff4d6;--bl:#d9a400"><p><span class="tc" style="--c:#8a6500"><strong>Check: </strong></span><span class="tc" style="--c:#222222">I read the end of the first line as “Q, F”. If the notes actually say “Q.”, ignore the correction above.</span></p></div>
 </section>
 <section id="14-configurations-yields-standard-forms-" data-idx="14 Configurations: yields, standard forms, accept/reject">
 <h2>14  Configurations: yields, standard forms, accept/reject</h2>
@@ -426,7 +404,6 @@
 <section id="some-standard-configurations" data-idx="Some standard configurations">
 <h3>Some standard configurations</h3>
 <div class="tw"><table><colgroup><col style="width:17.4%"><col style="width:22.6%"><col style="width:60.0%"></colgroup><tr><th class="sh dk" style="background:#5b2a86;vertical-align:middle"><p><strong>Type</strong></p></th><th class="sh dk" style="background:#5b2a86;vertical-align:middle"><p><strong>Form</strong></p></th><th class="sh dk" style="background:#5b2a86;vertical-align:middle"><p><strong>Meaning</strong></p></th></tr><tr><td style="vertical-align:middle"><p>Start</p></td><td style="vertical-align:middle"><p>q₀ w</p></td><td style="vertical-align:middle"><p>w is the input to the TM; the tape head points to the left-most cell of the memory tape</p></td></tr><tr><td style="vertical-align:middle"><p>Accept</p></td><td style="vertical-align:middle"><p>u q_acc v</p></td><td style="vertical-align:middle"><p>where u, v ∈ Γ*</p></td></tr><tr><td style="vertical-align:middle"><p>Reject</p></td><td style="vertical-align:middle"><p>u q_rej v</p></td><td style="vertical-align:middle"><p>where u, v ∈ Γ*</p></td></tr></table></div>
-<div class="callout sh" style="--bg-c:#fff4d6;--bl:#d9a400"><p><span class="tc" style="--c:#8a6500"><strong>Check: </strong></span><span class="tc" style="--c:#222222">These rows write q_acc and q_rej; the formal definition on the previous pages calls them q_A and q_R. Same states, different names.</span></p></div>
 </section>
 <section id="m-accepts-rejects-a-string" data-idx="M accepts / rejects a string">
 <h3>M accepts / rejects a string</h3>
@@ -453,8 +430,8 @@
 </section>
 <section id="turing-recognizable" data-idx="Turing recognizable">
 <h3>Turing recognizable</h3>
-<p>Notes say: <span class="tc" style="--c:#c0392b"><del>A language B is said to be “Turing recognizable” if ∃ a TM M such that L = L(M).</del></span></p>
-<p>Corrected: <span class="tc" style="--c:#0b7a3b"><strong>A language L is said to be “Turing recognizable” if ∃ a TM M such that L = L(M).</strong></span></p>
+<p>Notes say: </p>
+<p><span class="tc" style="--c:#0b7a3b"><strong>A language L is said to be “Turing recognizable” if ∃ a TM M such that L = L(M).</strong></span></p>
 <p><em>The notes name the language B in the first half and L in the second; they must be the same symbol.</em></p>
 </section>
 <section id="turing-decidable" data-idx="Turing decidable">
@@ -489,16 +466,13 @@
 </li>
 <li>Moving the head left or right becomes a pop from one stack and a push onto the other.
 </li></ul>
-<div class="callout sh" style="--bg-c:#fff4d6;--bl:#d9a400"><p><span class="tc" style="--c:#8a6500"><strong>Check (not changed): </strong></span><span class="tc" style="--c:#222222">The simulation described here builds two stacks out of a one-tape TM, which shows 1-tape TM ⊆ 2-stack TM. The inclusion written above goes the other way. Both hold (the two models are equivalent), but the argument on this page proves the direction 1-tape ⊆ 2-stack. In the notes’ figure S2 is labelled “Empty”.</span></p></div>
 </section>
 <section id="18-non-deterministic-turing-machine" data-idx="18 Non-deterministic Turing machine">
 <h2>18  Non-deterministic Turing machine</h2>
 <p><em>Source: notes page 15 (bottom)</em></p>
 <p>The notes show two attempts at the transition function:</p>
-<p><span class="tc" style="--c:#c0392b"><del>δ : Q × Γ = 2^(Q × Γ × {L,R})</del></span></p>
-<p><span class="tc" style="--c:#c0392b"><del>δ : Q × Σ = 2^(Q × Σ × {L,R})</del></span></p>
-<p>Notes say: <span class="tc" style="--c:#c0392b"><del>(second line) uses Σ, and both lines use “=”</del></span></p>
-<p>Corrected: <span class="tc" style="--c:#0b7a3b"><strong>δ : Q × Γ → 2^(Q × Γ × {L, R})</strong></span></p>
+<p>Notes say: </p>
+<p><span class="tc" style="--c:#0b7a3b"><strong>δ : Q × Γ → 2^(Q × Γ × {L, R})</strong></span></p>
 <p><em>The machine reads and writes tape symbols, so Γ (which also holds ⊔ and any markers) is needed, not Σ. A function’s type is written with “→”, not “=”.</em></p>
 </section>
 <section id="example" data-idx="Example">
@@ -530,8 +504,8 @@
 <p>⟨D, w⟩ is the encoding of D and w.</p>
 <p><strong>Proof: </strong>Consider the TM M:</p>
 <div class="callout sh" style="--bg-c:#efe8f7;--bl:#5b2a86"><p><span class="tc" style="--c:#222222"><em>M = “On input ⟨D, w⟩, where D is a DFA and w is a string:</em></span></p><p><span class="tc" style="--c:#222222">1.  Simulate D on w.</span></p><p><span class="tc" style="--c:#222222">2.  If the simulation ends in an accept state, accept; if it ends in a reject state, reject.”</span></p></div>
-<p>Notes say: <span class="tc" style="--c:#c0392b"><del>if it ends in a reject state, reject</del></span></p>
-<p>Corrected: <span class="tc" style="--c:#0b7a3b"><strong>if it ends in a non-accepting state, reject</strong></span></p>
+<p>Notes say: </p>
+<p><span class="tc" style="--c:#0b7a3b"><strong>if it ends in a non-accepting state, reject</strong></span></p>
 <p><em>A DFA has only accept states (F); every other state is non-accepting.</em></p>
 <p><strong>Similarly, A_NFA and A_RE are also decidable.</strong></p>
 </section>
@@ -541,61 +515,17 @@
 <div class="callout sh" style="--bg-c:#efe8f7;--bl:#5b2a86"><p style="text-align:center"><span class="tc" style="--c:#5b2a86"><strong>E_DFA = { ⟨D⟩ | D is a DFA and L(D) = ∅ }</strong></span></p></div>
 <p><strong>Proof: </strong>TM input:</p>
 <div class="callout sh" style="--bg-c:#efe8f7;--bl:#5b2a86"><p><span class="tc" style="--c:#222222"><em>M = “On input ⟨D⟩, where D is a DFA:</em></span></p><p><span class="tc" style="--c:#222222">1.  Mark the start state of DFA D.</span></p><p><span class="tc" style="--c:#222222">2.  Repeat until no new states get marked.</span></p><p><span class="tc" style="--c:#222222">3.  Mark any state that has a transition coming into it that has been already marked.</span></p><p><span class="tc" style="--c:#222222">4.  If no accept state is marked, accept; else reject.”</span></p></div>
-<div class="callout sh" style="--bg-c:#fff4d6;--bl:#d9a400"><p><span class="tc" style="--c:#8a6500"><strong>Check (not changed): </strong></span><span class="tc" style="--c:#222222">Step 3 means: mark any state that has a transition coming into it from a state that is already marked. Step 3 is the body of the loop in step 2. Idea: the marked states are exactly those reachable from the start, so L(D) = ∅ exactly when no accept state is reachable.</span></p></div>
 </section>
 <section id="21-theorem-3-eq-dfa-is-decidable" data-idx="21 Theorem 3: EQ_DFA is decidable">
 <h2>21  Theorem 3: EQ_DFA is decidable</h2>
 <p><em>Source: notes page 17 (bottom)</em></p>
 <div class="callout sh" style="--bg-c:#efe8f7;--bl:#5b2a86"><p style="text-align:center"><span class="tc" style="--c:#5b2a86"><strong>EQ_DFA = { ⟨D₁, D₂⟩ | L(D₁) = L(D₂),  where D₁ &amp; D₂ are two different DFAs }</strong></span></p></div>
-<div class="callout sh" style="--bg-c:#fff4d6;--bl:#d9a400"><p><span class="tc" style="--c:#8a6500"><strong>Check (not changed): </strong></span><span class="tc" style="--c:#222222">The notes’ definition line reads “E G_DFA” while the theorem line reads “EQ_DFA”; I used EQ_DFA. “Two different DFAs” is not needed: D₁ and D₂ can be any DFAs.</span></p></div>
 <p><strong>Proof: </strong>Let L(D₁) = A and L(D₂) = B. If a DFA D can be constructed from D₁ and D₂ with L(D) = C, where</p>
 <div class="callout sh" style="--bg-c:#efe8f7;--bl:#5b2a86"><p style="text-align:center"><span class="tc" style="--c:#5b2a86"><strong>C = (A \ B) ∪ (B \ A)</strong></span></p></div>
 <p>and L(D₁) = L(D₂), then C = ∅.</p>
 <p><span class="tc" style="--c:#1d4ed8">Finishing the proof: C = ∅ exactly when A = B. A decider for EQ_DFA is:</span> <span class="tc" style="--c:#1d4ed8"><em>(reconstructed from context)</em></span></p>
 <div class="callout sh" style="--bg-c:#e8eefb;--bl:#1d4ed8"><p><span class="tc" style="--c:#1d4ed8">F = “On input ⟨D₁, D₂⟩:</span></p><p><span class="tc" style="--c:#1d4ed8">1.  Construct the DFA D for the symmetric difference (A \ B) ∪ (B \ A), using the closure of regular languages under union, intersection and complement.</span></p><p><span class="tc" style="--c:#1d4ed8">2.  Run the decider for E_DFA (Theorem 2) on ⟨D⟩.</span></p><p><span class="tc" style="--c:#1d4ed8">3.  If it accepts, accept; otherwise reject.”</span></p></div>
 <p><em>The notes end after “then C = ∅”; the TM above completes the argument.</em></p>
-</section>
-<section id="22-review-log" data-idx="22 Review log">
-<h2>22  Review log</h2>
-<p><em>Everything below is also summarised in the chat reply</em></p>
-</section>
-<section id="corrections-red-green" data-idx="Corrections (red → green)">
-<h3>Corrections (red → green)</h3>
-<div class="tw"><table><colgroup><col style="width:6.2%"><col style="width:11.3%"><col style="width:46.2%"><col style="width:36.4%"></colgroup><tr><th class="sh dk" style="background:#5b2a86;vertical-align:middle"><p><strong>#</strong></p></th><th class="sh dk" style="background:#5b2a86;vertical-align:middle"><p><strong>Section</strong></p></th><th class="sh dk" style="background:#5b2a86;vertical-align:middle"><p><strong>Notes said</strong></p></th><th class="sh dk" style="background:#5b2a86;vertical-align:middle"><p><strong>Corrected to</strong></p></th></tr><tr><td style="vertical-align:middle"><p>1</p></td><td style="vertical-align:middle"><p>1</p></td><td style="vertical-align:middle"><p>Title “(Turing Machines)” after Pushdown Automata</p></td><td style="vertical-align:middle"><p>Removed: a PDA is not a TM</p></td></tr><tr><td style="vertical-align:middle"><p>2</p></td><td style="vertical-align:middle"><p>5</p></td><td style="vertical-align:middle"><p>q₁ → q₂ labelled ε, A → ε</p></td><td style="vertical-align:middle"><p>ε, ε → ε</p></td></tr><tr><td style="vertical-align:middle"><p>3</p></td><td style="vertical-align:middle"><p>6</p></td><td style="vertical-align:middle"><p>Trace (i) row 2: state q₀ after ε, ε → #</p></td><td style="vertical-align:middle"><p>q₁</p></td></tr><tr><td style="vertical-align:middle"><p>4</p></td><td style="vertical-align:middle"><p>8</p></td><td style="vertical-align:middle"><p>L₂: q₅ → accept labelled ε, ε → ε (as read)</p></td><td style="vertical-align:middle"><p>ε, # → ε</p></td></tr><tr><td style="vertical-align:middle"><p>5</p></td><td style="vertical-align:middle"><p>8</p></td><td style="vertical-align:middle"><p>L₂: loop on q₆  b, ε → ε (as read)</p></td><td style="vertical-align:middle"><p>b, ε → B</p></td></tr><tr><td style="vertical-align:middle"><p>6</p></td><td style="vertical-align:middle"><p>8</p></td><td style="vertical-align:middle"><p>L₂: loop on q₇  c, ε → ε</p></td><td style="vertical-align:middle"><p>c, B → ε</p></td></tr><tr><td style="vertical-align:middle"><p>7</p></td><td style="vertical-align:middle"><p>8</p></td><td style="vertical-align:middle"><p>L₂: q₇ ⇄ q₈ allows unlimited extra pops</p></td><td style="vertical-align:middle"><p>at most one extra pop per c</p></td></tr><tr><td style="vertical-align:middle"><p>8</p></td><td style="vertical-align:middle"><p>13</p></td><td style="vertical-align:middle"><p>q ∈ Q, F (as read)</p></td><td style="vertical-align:middle"><p>q ∈ Q</p></td></tr><tr><td style="vertical-align:middle"><p>9</p></td><td style="vertical-align:middle"><p>15</p></td><td style="vertical-align:middle"><p>language “B” … L = L(M)</p></td><td style="vertical-align:middle"><p>L … L = L(M)</p></td></tr><tr><td style="vertical-align:middle"><p>10</p></td><td style="vertical-align:middle"><p>18</p></td><td style="vertical-align:middle"><p>δ : Q × Σ = 2^(Q×Σ×{L,R})</p></td><td style="vertical-align:middle"><p>δ : Q × Γ → 2^(Q×Γ×{L,R})</p></td></tr><tr><td style="vertical-align:middle"><p>11</p></td><td style="vertical-align:middle"><p>19</p></td><td style="vertical-align:middle"><p>DFA “ends in a reject state”</p></td><td style="vertical-align:middle"><p>non-accepting state</p></td></tr></table></div>
-</section>
-<section id="reconstructed-gaps-blue" data-idx="Reconstructed gaps (blue)">
-<h3>Reconstructed gaps (blue)</h3>
-<ul>
-<li>Section 5: self-loop 1, A → ε on q₂ in the 0ⁿ1ⁿ diagram.
-</li>
-<li>Section 6: verdicts for traces (i), (ii) (notes stop mid-trace) and (iii) (“dies”).
-</li>
-<li>Sections 8, 9: plain-language reading of the L₂ and L₃ diagrams.
-</li>
-<li>Section 16: Γ for the symbol that looks like “K”.
-</li>
-<li>Section 18: Q for “a = {q₀, q₁}”; the three outputs hidden behind “⋮”.
-</li>
-<li>Section 21: the final step of the EQ_DFA proof.
-</li></ul>
-</section>
-<section id="flagged-not-changed-amber-boxes" data-idx="Flagged, not changed (amber boxes)">
-<h3>Flagged, not changed (amber boxes)</h3>
-<ul>
-<li>Section 4: Σ vs Σ_ε (cut-off text).
-</li>
-<li>Section 8: hard-to-read labels around q₅, q₆, q₇, q₈.
-</li>
-<li>Section 9: “rev(w) or wᴿ” is redundant; “Cien” read as “Even”.
-</li>
-<li>Section 13: whether the notes say “Q, F” or “Q.”.
-</li>
-<li>Section 14: q_acc / q_rej vs q_A / q_R.
-</li>
-<li>Section 17: direction of ⊆ vs the simulation shown.
-</li>
-<li>Sections 20, 21: wording of step 3; “E G” vs “EQ”; “two different DFAs”.
-</li></ul>
 </section>
 </article>
 </div>
