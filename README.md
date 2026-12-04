@@ -4,19 +4,19 @@ A plain HTML/CSS/JS website for GitHub Pages. No build tools, no installs.
 
 **How it is organised**
 
-- Home page: 5 big buttons (Tutorials, Minor Quizzes, Major Quizzes, Exam Papers, Cheat Sheet), topic filter chips, and search.
+- Home page: 6 big buttons (Tutorials, Minor Quizzes, Major Quizzes, Exam Papers, Cheat Sheets, Notes), topic filter chips, and search.
 - Each button opens a section page with one card per solution page.
 - "Open" shows the solution page inside a viewer with a floating "← Dashboard" button. The browser Back button works too.
 - `manifest.json` is the list of pages. The site reads it every time, so you never edit code to add or remove a page.
 
 ```
-index.html      home (4 section buttons + search)
+index.html      home (6 section buttons + search)
 section.html    one section (Tutorials, Minor Quizzes, ...)
 viewer.html     opens a solution page with the "← Dashboard" button
 manifest.json   the list of groups and pages
 pages/          all solution pages (t01.html, mq01.html, major1.html, exam-dec2025.html ...)
 pdfs/           question-paper PDFs (optional links on the cards)
-tools/          build_index.py (rebuilds search-index.json)
+tools/          build_index.py (question search), build_cheatsheets.py, build_notes.py, docx_to_html.py
 assets/         style.css and app.js shared by every page
 ```
 
@@ -51,8 +51,8 @@ New files: `assets/enhance.js` (the page extras), `sw.js` (offline), `search-ind
 - **The "Summary of final answers" is hidden too** (it has its own Show all final answers button). It used to show every answer even in practice mode.
 - **Save (star) button** on every question, next to Mark done. Cards show "★ 2 saved".
 - **Topic chips** on the home page: Counting, Generating functions & recurrences, Induction & recursion, Logic & proofs, Relations, Automata & languages, Full papers, plus **In progress** and **Saved**. Add `"tags": ["Counting"]` to a page in `manifest.json` to put it under a chip.
-- **Formula Cheat Sheet** (`pages/cheatsheet.html`, group `ref`) with about 70 entries built from the Formula lines of all 24 pages, grouped by topic, with a filter box. `tools/build_index.py` skips this group because it has no questions.
-- The offline cache name changed to `tcs-v2`, so students get the new files on their next visit.
+- **Formula Cheat Sheet** (`pages/cheatsheet.html`, group `ref`) (kept as the one-page printable version).
+- The offline cache name is now `tcs-v4`, so students get the new files on their next visit. Notes pictures and PDFs are cached after they are first opened, not at install.
 
 ---
 
@@ -152,3 +152,11 @@ Tips: use a token that expires, limit it to this one repository, and only paste 
 - Fonts (Caveat and Patrick Hand) load from Google Fonts. Offline, the pages still work with fallback fonts. The dashboard needs the internet anyway because it loads `manifest.json` from the site.
 - Dark mode follows your device. The button at the top right switches it.
 - Page order: natural sorting, so Tutorial 2 comes before Tutorial 10.
+
+
+## Cheat Sheets (chapter-wise) and Notes
+
+- **Cheat Sheets** (group `ref`): 9 pages `pages/cs-*.html`, one per chapter, built by `python3 tools/build_cheatsheets.py` from `tools/cheatsheet_data.py`. Every formula is tagged *Must know*, *Good to know* or *Rarely asked*. The tag comes from (a) the instructor's "do not skip" list in your notes (page 2) and (b) how many past questions (tutorials, quizzes, exams) match the formula's keywords. Run `python3 tools/build_cheatsheets.py --report` to see the counts. Edit the keywords or the text in `cheatsheet_data.py`, then rebuild.
+- **Notes** (group `notes`): 8 pages `pages/n-*.html` converted from your Word files (colours, strike-through, tables, shaded boxes and pictures are kept), with a contents list. The original `.docx` files are in `notes/` and linked from each page. To refresh after editing a Word file, put it in `notes/` and run `python3 tools/build_notes.py notes`. Needs `pip install lxml pillow`.
+- Both sections are searchable from the home page (each formula and each heading is one search result).
+- `python3 tools/build_index.py` still rebuilds the question search and keeps these two sections in the index.

@@ -14,7 +14,6 @@ question section, and writes:
   - manifest.json       each page gets "qcount" (number of questions) for progress bars
 """
 import asyncio, json, os, re, sys
-from playwright.async_api import async_playwright
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 QSEL = '.q,.qs,.qb,.qt,.qbox,.question'
@@ -34,6 +33,7 @@ JS = """(args) => {
 }"""
 
 async def main():
+    from playwright.async_api import async_playwright   # imported here so the other build scripts work without it
     manifest_path = os.path.join(ROOT, 'manifest.json')
     manifest = json.load(open(manifest_path, encoding='utf-8'))
     items, problems = [], []
@@ -43,7 +43,7 @@ async def main():
         errors = []
         page.on('pageerror', lambda e: errors.append(str(e)))
         for entry in manifest['pages']:
-            if entry.get('group') == 'ref':   # reference pages have no questions
+            if entry.get('group') in ('ref', 'notes'):   # cheat sheets and notes have no questions (tools/build_cheatsheets.py and build_notes.py index them)
                 continue
             path = os.path.join(ROOT, entry['file'])
             if not os.path.exists(path):
@@ -64,6 +64,12 @@ async def main():
 
     json.dump(manifest, open(manifest_path, 'w', encoding='utf-8'), indent=2, ensure_ascii=False)
     open(manifest_path, 'a').write('\n')
+    # keep the cheat-sheet and notes sections searchable (they are plain HTML, no browser needed)
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+    import _site
+    for entry in manifest['pages']:
+        if entry.get('group') in ('ref', 'notes') and os.path.exists(os.path.join(ROOT, entry['file'])):
+            items += _site.static_items(entry['id'], entry['file'])
     out = os.path.join(ROOT, 'search-index.json')
     json.dump({'v': 1, 'items': items}, open(out, 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
     print(f"{len(items)} questions from {len(manifest['pages'])} pages -> search-index.json ({os.path.getsize(out)//1024} KB)")

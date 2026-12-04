@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@700&family=Patrick+Hand&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/ref.css">
+<title>4 · Induction, recursion and program correctness – COMP202 cheat sheet</title>
+<style>:root{--acc:#e59a0b}</style>
+</head>
+<body>
+<main>
+<h1>4 · Induction, recursion and program correctness</h1>
+<p class="sub">Induction, strong induction, recursive algorithms, loop invariants</p>
+<nav class="chapnav" aria-label="Cheat sheets"><a target="_top" href="../viewer.html?page=cs-counting">Counting</a><a target="_top" href="../viewer.html?page=cs-binomial">Combinatorics</a><a target="_top" href="../viewer.html?page=cs-recurrence">Recurrences</a><a target="_top" href="../viewer.html?page=cs-induction" aria-current="page">Induction</a><a target="_top" href="../viewer.html?page=cs-logic">Logic</a><a target="_top" href="../viewer.html?page=cs-relations">Relations</a><a target="_top" href="../viewer.html?page=cs-automata">Automata</a><a target="_top" href="../viewer.html?page=cs-cfg-pda">CFG and PDA</a><a target="_top" href="../viewer.html?page=cs-tm">Turing machines</a></nav>
+<div class="bar">
+<input id="flt" type="search" placeholder="Filter this sheet, e.g. induction…" aria-label="Filter formulas" autocomplete="off">
+<button class="tier-btn" type="button" data-max="1" aria-pressed="false">Must know (2)</button>
+<button class="tier-btn" type="button" data-max="2" aria-pressed="false">+ Good to know (6)</button>
+<button class="tier-btn" type="button" data-max="3" aria-pressed="true">All (7)</button>
+</div>
+<p class="legend-t"><span><span class="pill t1">Must know</span> on your instructor’s “do not skip” list, or asked often in exams and quizzes</span><span><span class="pill t2">Good to know</span> asked at least once</span><span><span class="pill t3">Rarely asked</span> not in any past paper</span></p>
+<p id="none" class="hide">No formula matches. Try a shorter word.</p>
+<div class="f t1" id="ind" data-tier="1" data-idx="Induction (ordinary)"><h3>Induction (ordinary) <span class="pill t1">Must know</span></h3><div class="body"><p>Base case, assume P(k), prove P(k+1). Say clearly where the hypothesis is used.</p><p>Divisibility pattern: write P(k+1) as (the P(k) expression) + (a multiple of d).</p></div><p class="seen">Asked in 31 past questions (4 in exams or major quizzes). <a target="_top" href="../viewer.html?page=exam-dec2024#s15">End Term – Dec 2024 Q16 [8 M]</a><a target="_top" href="../viewer.html?page=exam-dec2025#q12">End Term – Dec 2025 Q12 · Amphitheater seats [5 M]</a><a target="_top" href="../viewer.html?page=major1#s24">Major Quiz 1 B-Q7(b) [1 M]</a></p></div>
+<div class="f t1" id="strong" data-tier="1" data-idx="Strong induction"><h3>Strong induction <span class="pill t1">Must know</span></h3><div class="body"><p>Assume P(j) for all j ≤ k (or all j from the base up to k) and prove P(k+1). Use it when the step needs more than the previous case, such as factoring into primes or stamp problems with several base cases.</p></div><p class="seen">Asked in 10 past questions. <a target="_top" href="../viewer.html?page=mq04#q2">Minor Quiz 4 Q2 · Strong induction wording</a><a target="_top" href="../viewer.html?page=t03#q2">Tutorial 3 Q2 Number of subsets</a><a target="_top" href="../viewer.html?page=t04#q1">Tutorial 4 Q2</a></p></div>
+<div class="f t2" id="sumsi" data-tier="2" data-idx="Sums used in proofs"><h3>Sums used in proofs <span class="pill t2">Good to know</span></h3><div class="body"><p><code>Σi = n(n+1)/2</code>; <code>Σi² = n(n+1)(2n+1)/6</code>; <code>Σi³ = [n(n+1)/2]²</code>; first n odd numbers add to <code>n²</code>; <code>Σ rⁱ (i = 0…n) = (rⁿ⁺¹−1)/(r−1)</code>, r ≠ 1.</p></div><p class="seen">Asked in 11 past questions. <a target="_top" href="../viewer.html?page=mq03#q11">Minor Quiz 3 Q11 Hotel knocks</a><a target="_top" href="../viewer.html?page=mq04#q6">Minor Quiz 4 Q6 · Lantern segments</a><a target="_top" href="../viewer.html?page=mq06#q20">Minor Quiz 6 Set 7 · Q3</a></p></div>
+<div class="f t2" id="euclid" data-tier="2" data-idx="Euclid’s algorithm"><h3>Euclid’s algorithm <span class="pill t2">Good to know</span></h3><div class="body"><p><code>gcd(a,b) = gcd(b, a mod b)</code> and <code>gcd(a,0) = a</code>.</p></div><p class="seen">Asked in 1 past question. <a target="_top" href="../viewer.html?page=t04#q4">Tutorial 4 Q4(b)</a></p></div>
+<div class="f t2" id="power" data-tier="2" data-idx="Fast power and recursive algorithms"><h3>Fast power and recursive algorithms <span class="pill t2">Good to know</span></h3><div class="body"><p><code>x⁰ = 1</code>; <code>xⁿ = (xⁿ/²)²</code> if n is even; <code>xⁿ = x·(x^⌊n/2⌋)²</code> if n is odd.</p><p>Max of a list: <code>max(a₁..aₙ) = larger of max(a₁..aₙ₋₁) and aₙ</code>. Prove such algorithms by induction on the size.</p></div><p class="seen">Asked in 3 past questions. <a target="_top" href="../viewer.html?page=t04#q10">Tutorial 4 Q7(a)</a></p></div>
+<div class="f t3" id="tiling" data-tier="3" data-idx="Tiling"><h3>Tiling <span class="pill t3">Rarely asked</span></h3><div class="body"><p>A 2ⁿ×2ⁿ board with one hole: split into 4 quadrants, put one L-tile at the centre touching the three quadrants without the hole, then recurse.</p></div><p class="seen">Not found in any past question.</p></div>
+<div class="f t2" id="invariant" data-tier="2" data-idx="Loop invariants (program correctness)"><h3>Loop invariants (program correctness) <span class="pill t2">Good to know</span></h3><div class="body"><p>Show the invariant before the loop (<b>initialisation</b>), after each pass (<b>maintenance</b>), and that it gives the goal when the loop stops (<b>termination</b>).</p><p>Fibonacci loop: after t passes, x = Fₜ and y = Fₜ₊₁.</p></div><p class="seen">Asked in 8 past questions (1 in exams or major quizzes). <a target="_top" href="../viewer.html?page=exam-dec2024#s16">End Term – Dec 2024 Q17 [16 M, optional]</a><a target="_top" href="../viewer.html?page=mq07#v5q1">Minor Quiz 7 Version 5 · Q1 CFG non-members</a><a target="_top" href="../viewer.html?page=t04#q11">Tutorial 4 Q7(b)</a></p></div>
+<section class="mistakes"><h2>Common mistakes</h2><ul><li>Check that the base case is the <b>first</b> value where the claim is true. For n² &gt; 2n + 1 it starts at n = 3, not n = 0.</li><li>Strong induction: you may assume P(j) for <b>all</b> j ≤ k. In the factoring proof, a and b satisfy 2 ≤ a ≤ b ≤ k (a = b is allowed).</li><li>In the step, write P(k+1) so that the P(k) expression appears, then say “by the induction hypothesis”.</li><li>A sum such as 1 + 2 + … + 2ⁿ equals 2ⁿ⁺¹ − 1, not 2ⁿ⁺¹.</li></ul></section>
+<p class="src">Read the notes: <a target="_top" href="../viewer.html?page=n-logic-relations">Logic, Induction, Relations and Automata</a></p>
+<p class="src">Importance is counted from your tutorials, quizzes and exam papers on this site. “Added” marks topics that are not in your handwritten notes and come from the standard textbook.</p>
+</main>
+<script src="../assets/ref.js"></script>
+</body>
+</html>

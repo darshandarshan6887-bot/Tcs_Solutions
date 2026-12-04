@@ -1,9 +1,9 @@
 /* COMP202 dashboard - offline support.
    Network first (so students always get your latest fixes), and the last good copy
    is used when the connection is slow or missing. Change VERSION to clear old copies. */
-var VERSION = 'tcs-v3';
+var VERSION = 'tcs-v4';
 var CORE = ['./', 'index.html', 'section.html', 'viewer.html', 'manifest.json', 'search-index.json',
-            'assets/style.css', 'assets/app.js', 'assets/enhance.js'];
+            'assets/style.css', 'assets/app.js', 'assets/enhance.js', 'assets/ref.css', 'assets/ref.js'];
 
 self.addEventListener('install', function (e) {
   e.waitUntil(caches.open(VERSION).then(function (c) {

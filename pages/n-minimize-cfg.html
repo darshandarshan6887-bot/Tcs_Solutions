@@ -1,0 +1,538 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@700&family=Patrick+Hand&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/ref.css">
+<title>Minimisation, Pumping Lemma and CFGs – COMP202 Notes</title>
+</head>
+<body>
+<header class="nhead">
+<div class="kicker">Notes</div>
+<h1>Minimisation, Pumping Lemma and CFGs</h1>
+<p class="sub">DFA minimisation, pumping lemma, grammars, parse trees, ambiguity, Chomsky normal form</p>
+<a class="dl" href="../notes/TCS_Notes_Typed.docx" download>Download the original Word file</a>
+<div class="key" aria-label="Colour key"><span class="k-bad">struck red = mistake in the handwritten notes</span><span class="k-good">green = correction</span><span class="k-blue">blue = reconstructed</span><span class="k-amber">amber box = uncertain</span><span class="k-teal">shaded box = definition or formula</span></div>
+</header>
+<div class="nwrap">
+<details class="toc" open><summary>Contents</summary>
+<ol>
+<li><a href="#topics-covered">Topics covered</a>
+<ul>
+<li><a href="#how-to-read-this-document">How to read this document</a></li>
+</ul></li>
+<li><a href="#dfa-minimization">DFA Minimization</a>
+<ul>
+<li><a href="#equivalent-states">Equivalent states</a></li>
+<li><a href="#algorithm-partition-refinement">Algorithm (partition refinement)</a></li>
+</ul></li>
+<li><a href="#dfa-minimization-worked-example">DFA Minimization — Worked Example</a>
+</li>
+<li><a href="#dfa-minimization-solution">DFA Minimization — Solution</a>
+</li>
+<li><a href="#dfa-minimization-the-minimised-dfa">DFA Minimization — The Minimised DFA</a>
+</li>
+<li><a href="#non-regular-languages-the-pumping-lemma">Non-Regular Languages &amp; the Pumping Lemma</a>
+<ul>
+<li><a href="#non-regular-languages">Non-regular languages</a></li>
+<li><a href="#pumping-lemma">Pumping Lemma</a></li>
+<li><a href="#why-it-works-the-dfa-picture-pigeonhole">Why it works — the DFA picture (pigeonhole)</a></li>
+</ul></li>
+<li><a href="#contrapositive-form-of-the-pumping-lemma">Contrapositive Form of the Pumping Lemma</a>
+<ul>
+<li><a href="#statement-as-written">Statement (as written)</a></li>
+<li><a href="#the-same-statement-as-a-four-move-game">The same statement as a four-move game</a></li>
+</ul></li>
+<li><a href="#pumping-lemma-example-0-1">Pumping Lemma — Example: 0ⁿ1ⁿ</a>
+</li>
+<li><a href="#context-free-grammar-cfg-and-its-languag">Context-Free Grammar (CFG) and its Language</a>
+<ul>
+<li><a href="#derivation-step">Derivation step</a></li>
+<li><a href="#language-of-a-grammar">Language of a grammar</a></li>
+<li><a href="#context-free-language-cfl">Context-free language (CFL)</a></li>
+</ul></li>
+<li><a href="#cfg-design-a-b-with-n-m-2n">CFG Design — aⁿbᵐ with n ≤ m ≤ 2n</a>
+</li>
+<li><a href="#cfg-design-equal-number-of-0-s-and-1-s">CFG Design — Equal Number of 0’s and 1’s</a>
+</li>
+<li><a href="#cfg-design-balanced-parentheses">CFG Design — Balanced Parentheses</a>
+</li>
+<li><a href="#regular-languages-are-context-free">Regular Languages are Context-Free</a>
+</li>
+<li><a href="#parse-trees">Parse Trees</a>
+<ul>
+<li><a href="#properties-of-a-parse-tree">Properties of a parse tree</a></li>
+</ul></li>
+<li><a href="#parse-tree-g-and-0-1">Parse Tree — G₁ and 0³1³</a>
+</li>
+<li><a href="#parse-trees-g-and-010110">Parse Trees — G₂ and 010110</a>
+</li>
+<li><a href="#derivations-and-ambiguity">Derivations and Ambiguity</a>
+<ul>
+<li><a href="#derivations">Derivations</a></li>
+<li><a href="#ambiguity">Ambiguity</a></li>
+</ul></li>
+<li><a href="#chomsky-normal-form-cnf">Chomsky Normal Form (CNF)</a>
+<ul>
+<li><a href="#which-rules-are-in-cnf">Which rules are in CNF?</a></li>
+</ul></li>
+<li><a href="#converting-a-cfg-to-cnf-five-steps">Converting a CFG to CNF — Five Steps</a>
+</li>
+<li><a href="#cfg-cnf-worked-conversion-steps-1-2">CFG → CNF: Worked Conversion (Steps 1–2)</a>
+</li>
+<li><a href="#cfg-cnf-worked-conversion-step-3">CFG → CNF: Worked Conversion (Step 3)</a>
+</li>
+<li><a href="#cfg-cnf-worked-conversion-steps-4-5">CFG → CNF: Worked Conversion (Steps 4 &amp; 5)</a>
+</li>
+<li><a href="#review-checklist">Review Checklist</a>
+<ul>
+<li><a href="#corrections-red-green">Corrections (red → green)</a></li>
+<li><a href="#flagged-readings-no-change-made-please-c">Flagged readings (no change made — please check the notebook)</a></li>
+<li><a href="#reconstructed-gaps-blue">Reconstructed gaps (blue)</a></li>
+<li><a href="#diagrams-rebuilt">Diagrams rebuilt</a></li>
+</ul>
+</li>
+</ol>
+</details>
+<article class="doc">
+<section id="intro" data-idx="Introduction">
+<div class="callout sh dk" style="--bg-c:#5b2a86"><p><strong>Theory of Computer Science</strong></p><p><span class="tc" style="--c:#d9f1f1">Handwritten notes — typed, verified and annotated</span></p></div>
+<p><em>Source: TCS_PDF4_pages_42-58.pdf  ·  17 handwritten pages</em></p>
+</section>
+<section id="topics-covered" data-idx="Topics covered">
+<h3>Topics covered</h3>
+<ul>
+<li>DFA minimization (partition refinement) with a worked example
+</li>
+<li>Non-regular languages and the Pumping Lemma (incl. its contrapositive “game” form)
+</li>
+<li>Context-free grammars, their languages, and worked CFG design problems
+</li>
+<li>Parse trees, derivations and ambiguity
+</li>
+<li>Chomsky Normal Form: definition, 5-step conversion, and a full worked conversion
+</li></ul>
+</section>
+<section id="how-to-read-this-document" data-idx="How to read this document">
+<h3>How to read this document</h3>
+<div class="tw"><table><colgroup><col style="width:36.9%"><col style="width:63.1%"></colgroup><tr><th class="sh dk" style="background:#5b2a86;vertical-align:middle"><p><strong>Style</strong></p></th><th class="sh dk" style="background:#5b2a86;vertical-align:middle"><p><strong>Meaning</strong></p></th></tr><tr><th style="vertical-align:middle"><p><span class="tc" style="--c:#c00000"><del>Original wrong statement</del></span></p></th><th style="vertical-align:middle"><p>Something in the notes that is incorrect. The wrong text is shown exactly as written.</p></th></tr><tr><th style="vertical-align:middle"><p><span class="tc" style="--c:#1b7f3b">Corrected statement</span></p></th><th style="vertical-align:middle"><p>The corrected version, placed immediately below the wrong one.</p></th></tr><tr><th style="vertical-align:middle"><p><span class="tc" style="--c:#1565c0">Reconstructed content</span></p></th><th style="vertical-align:middle"><p>Missing, erased or implied content filled in from context, always tagged “(reconstructed from context)”.</p></th></tr><tr><th class="sh" style="background:#fff3d6;vertical-align:middle"><p><span class="tc" style="--c:#b26a00"><strong>⚠ Amber box</strong></span></p></th><th style="vertical-align:middle"><p>Warning or uncertainty: unclear handwriting, or something you should double-check.</p></th></tr><tr><th class="sh" style="background:#e8f4f4;vertical-align:middle"><p>Teal box: definition / formula / grammar</p></th><th style="vertical-align:middle"><p>Definitions, formulas and grammar rules.</p></th></tr></table></div>
+<div class="callout sh" style="--bg-c:#fff3d6;--bl:#b26a00"><p><span class="tc" style="--c:#b26a00"><strong>⚠  Reading conventions.  </strong></span><span class="tc" style="--c:#5a3b00">The handwriting uses “&gt;/” for ≥ and “∣…∣” for lengths; these are typed as ≥ and |…|. Handwritten ‘→’ in a derivation is typed ‘⇒’ only where it is a derivation step (and flagged if the notes mixed them up).</span></p></div>
+</section>
+<section id="dfa-minimization" data-idx="DFA Minimization">
+<h2>DFA Minimization</h2>
+<p><em>Handwritten notes, p. 1 (top)</em></p>
+</section>
+<section id="equivalent-states" data-idx="Equivalent states">
+<h3>Equivalent states</h3>
+<div class="callout sh" style="--bg-c:#f1eaf8;--bl:#5b2a86"><p>Two states are equivalent if no string distinguishes them — from both states, the same strings lead to acceptance. Equivalent states can be merged.</p></div>
+</section>
+<section id="algorithm-partition-refinement" data-idx="Algorithm (partition refinement)">
+<h3>Algorithm (partition refinement)</h3>
+<div class="tw"><table><colgroup><col style="width:8.2%"><col style="width:91.8%"></colgroup><tr><th class="sh dk" style="background:#0f7c7c;vertical-align:middle"><p style="text-align:center"><strong>1</strong></p></th><th style="vertical-align:middle"><p>Start with two blocks: accepting states and non-accepting states.</p></th></tr><tr><th class="sh dk" style="background:#0f7c7c;vertical-align:middle"><p style="text-align:center"><strong>2</strong></p></th><th style="vertical-align:middle"><p>Split a block if two of its states send some symbol to different blocks.</p></th></tr><tr><th class="sh dk" style="background:#0f7c7c;vertical-align:middle"><p style="text-align:center"><strong>3</strong></p></th><th style="vertical-align:middle"><p>Repeat until no block splits. Each final block becomes one state.</p></th></tr></table></div>
+</section>
+<section id="dfa-minimization-worked-example" data-idx="DFA Minimization — Worked Example">
+<h2>DFA Minimization — Worked Example</h2>
+<p><em>Handwritten notes, p. 1 (middle and bottom)</em></p>
+<div class="callout sh" style="--bg-c:#f1eaf8;--bl:#5b2a86"><p><span class="tc" style="--c:#5b2a86"><strong>Question:  </strong></span>Not written out in the notes — the page only says “Ex:” and draws the DFA below (with its transition table). The task implied by the topic is: minimise this DFA.</p></div>
+<p style="text-align:center"><img src="../assets/notes/n-minimize-cfg/image1.png" alt="Six-state DFA over {a,b}; accepting states 2, 3 and 6" width="600" loading="lazy"></p>
+<p style="text-align:center"><em>Fig. 1 — The DFA from the notes. Accepting states 2, 3, 6 are double-circled. (Start arrow into state 1 added — reconstructed from context: state 1 is the first row of the table.)</em></p>
+</section>
+<section id="transition-table-from-the-notes" data-idx="Transition table (from the notes)">
+<h4>Transition table (from the notes)</h4>
+<div class="tw"><table><colgroup><col style="width:34.6%"><col style="width:32.7%"><col style="width:32.7%"></colgroup><tr><th class="sh dk" style="background:#5b2a86;vertical-align:middle"><p><strong>δ</strong></p></th><th class="sh dk" style="background:#5b2a86;vertical-align:middle"><p style="text-align:center"><strong>a</strong></p></th><th class="sh dk" style="background:#5b2a86;vertical-align:middle"><p style="text-align:center"><strong>b</strong></p></th></tr><tr><th style="vertical-align:middle"><p><strong>1</strong></p></th><th style="vertical-align:middle"><p style="text-align:center">2</p></th><th style="vertical-align:middle"><p style="text-align:center">3</p></th></tr><tr><th class="sh" style="background:#f1eaf8;vertical-align:middle"><p><strong>2  (accepting)</strong></p></th><th class="sh" style="background:#f1eaf8;vertical-align:middle"><p style="text-align:center">4</p></th><th class="sh" style="background:#f1eaf8;vertical-align:middle"><p style="text-align:center">5</p></th></tr><tr><th class="sh" style="background:#f1eaf8;vertical-align:middle"><p><strong>3  (accepting)</strong></p></th><th class="sh" style="background:#f1eaf8;vertical-align:middle"><p style="text-align:center">5</p></th><th class="sh" style="background:#f1eaf8;vertical-align:middle"><p style="text-align:center">4</p></th></tr><tr><th style="vertical-align:middle"><p><strong>4</strong></p></th><th style="vertical-align:middle"><p style="text-align:center">6</p></th><th style="vertical-align:middle"><p style="text-align:center">6</p></th></tr><tr><th style="vertical-align:middle"><p><strong>5</strong></p></th><th style="vertical-align:middle"><p style="text-align:center">6</p></th><th style="vertical-align:middle"><p style="text-align:center">6</p></th></tr><tr><th class="sh" style="background:#f1eaf8;vertical-align:middle"><p><strong>6  (accepting)</strong></p></th><th class="sh" style="background:#f1eaf8;vertical-align:middle"><p style="text-align:center">6</p></th><th class="sh" style="background:#f1eaf8;vertical-align:middle"><p style="text-align:center">6</p></th></tr></table></div>
+<p class="sh" style="background:#eaf2fc;padding:.3rem .6rem;border-radius:6px"><span class="tc" style="--c:#1565c0">The header cell of the table is a smudge; “δ” (the transition function) is assumed.</span></p>
+</section>
+<section id="dfa-minimization-solution" data-idx="DFA Minimization — Solution">
+<h2>DFA Minimization — Solution</h2>
+<p><em>Handwritten notes, p. 1 (bottom) — partition refinement</em></p>
+<p><span class="tc" style="--c:#0f7c7c"><strong>Solution:</strong></span></p>
+</section>
+<section id="step-1-initial-partition" data-idx="Step 1 — initial partition">
+<h4>Step 1 — initial partition</h4>
+<p>π<sub>0</sub> = { 1, 4, 5 } { 2, 3, 6 }</p>
+<p>Non-accepting states {1, 4, 5} and accepting states {2, 3, 6}.</p>
+</section>
+<section id="step-2-compare-the-pairs-inside-each-blo" data-idx="Step 2 — compare the pairs inside each block of π₀">
+<h4>Step 2 — compare the pairs inside each block of π₀</h4>
+<div class="tw"><table><colgroup><col style="width:11.3%"><col style="width:13.3%"><col style="width:13.3%"><col style="width:31.8%"><col style="width:30.2%"></colgroup><tr><th class="sh dk" style="background:#5b2a86;vertical-align:middle"><p style="text-align:center"><strong>Pair</strong></p></th><th class="sh dk" style="background:#5b2a86;vertical-align:middle"><p style="text-align:center"><strong>on a → </strong></p></th><th class="sh dk" style="background:#5b2a86;vertical-align:middle"><p style="text-align:center"><strong>on b → </strong></p></th><th class="sh dk" style="background:#5b2a86;vertical-align:middle"><p><strong>Blocks reached (in π₀)</strong></p></th><th class="sh dk" style="background:#5b2a86;vertical-align:middle"><p><strong>Verdict</strong></p></th></tr><tr><th style="vertical-align:middle"><p style="text-align:center"><span class="tc" style="--c:#1565c0">1, 4</span></p></th><th style="vertical-align:middle"><p style="text-align:center"><span class="tc" style="--c:#1565c0">2, 6</span></p></th><th style="vertical-align:middle"><p style="text-align:center"><span class="tc" style="--c:#1565c0">3, 6</span></p></th><th style="vertical-align:middle"><p><span class="tc" style="--c:#1565c0">both in {2,3,6} on a and on b</span></p></th><th style="vertical-align:middle"><p><span class="tc" style="--c:#1565c0">stay together</span></p></th></tr><tr><th style="vertical-align:middle"><p style="text-align:center"><span class="tc" style="--c:#1565c0">1, 5</span></p></th><th style="vertical-align:middle"><p style="text-align:center"><span class="tc" style="--c:#1565c0">2, 6</span></p></th><th style="vertical-align:middle"><p style="text-align:center"><span class="tc" style="--c:#1565c0">3, 6</span></p></th><th style="vertical-align:middle"><p><span class="tc" style="--c:#1565c0">both in {2,3,6} on a and on b</span></p></th><th style="vertical-align:middle"><p><span class="tc" style="--c:#1565c0">stay together</span></p></th></tr><tr><th style="vertical-align:middle"><p style="text-align:center"><span class="tc" style="--c:#1565c0">4, 5</span></p></th><th style="vertical-align:middle"><p style="text-align:center"><span class="tc" style="--c:#1565c0">6, 6</span></p></th><th style="vertical-align:middle"><p style="text-align:center"><span class="tc" style="--c:#1565c0">6, 6</span></p></th><th style="vertical-align:middle"><p><span class="tc" style="--c:#1565c0">both in {2,3,6} on a and on b</span></p></th><th style="vertical-align:middle"><p><span class="tc" style="--c:#1565c0">stay together</span></p></th></tr><tr><th style="vertical-align:middle"><p style="text-align:center">2, 3</p></th><th style="vertical-align:middle"><p style="text-align:center">4, 5</p></th><th style="vertical-align:middle"><p style="text-align:center">5, 4</p></th><th style="vertical-align:middle"><p>same block {1,4,5} on a and on b</p></th><th style="vertical-align:middle"><p>stay together</p></th></tr><tr><th style="vertical-align:middle"><p style="text-align:center">2, 6</p></th><th style="vertical-align:middle"><p style="text-align:center">4, 6</p></th><th style="vertical-align:middle"><p style="text-align:center">5, 6</p></th><th style="vertical-align:middle"><p>4 and 6 lie in different blocks of π₀</p></th><th style="vertical-align:middle"><p><span class="tc" style="--c:#5b2a86"><strong>split</strong></span></p></th></tr><tr><th style="vertical-align:middle"><p style="text-align:center"><span class="tc" style="--c:#1565c0">3, 6</span></p></th><th style="vertical-align:middle"><p style="text-align:center"><span class="tc" style="--c:#1565c0">5, 6</span></p></th><th style="vertical-align:middle"><p style="text-align:center"><span class="tc" style="--c:#1565c0">4, 6</span></p></th><th style="vertical-align:middle"><p><span class="tc" style="--c:#1565c0">5 and 6 lie in different blocks of π₀</span></p></th><th style="vertical-align:middle"><p><span class="tc" style="--c:#1565c0"><strong>split</strong></span></p></th></tr></table></div>
+<p><span class="tc" style="--c:#1565c0"><em>Black rows are the comparisons written in the notes (2,3 and 2,6); blue rows are the remaining pairs of the notes’ “Compare 1&amp;4, 1&amp;5, 4&amp;5; 2&amp;3, 2&amp;6, 3&amp;6”, worked out from the table (reconstructed from context).</em></span></p>
+<p class="sh" style="background:#fdecec;padding:.3rem .6rem;border-radius:6px"><span class="tc" style="--c:#c00000"><strong>In the notes:  </strong></span><span class="tc" style="--c:#c00000"><del>2,6 —a→ 5,6 : different set in previous set, so split happens</del></span></p>
+<p class="sh" style="background:#e8f5ec;padding:.3rem .6rem;border-radius:6px"><span class="tc" style="--c:#1b7f3b"><strong>Corrected:  </strong></span><span class="tc" style="--c:#1b7f3b">2,6 —b→ 5,6 : 5 ∈ {1,4,5} but 6 ∈ {2,3,6}, different blocks of the previous partition, so the split happens  (on a: 4 vs 6, also different)</span></p>
+<p><em>Why: State 2 goes to 5 on b (and to 4 on a), so the pair “5,6” belongs with symbol b. The conclusion (split) is right either way.</em></p>
+</section>
+<section id="step-3-refine-until-nothing-changes" data-idx="Step 3 — refine until nothing changes">
+<h4>Step 3 — refine until nothing changes</h4>
+<div class="tw"><table><colgroup><col style="width:13.3%"><col style="width:38.0%"><col style="width:48.7%"></colgroup><tr><th class="sh dk" style="background:#5b2a86;vertical-align:middle"><p><strong>Partition</strong></p></th><th class="sh dk" style="background:#5b2a86;vertical-align:middle"><p><strong>Blocks</strong></p></th><th class="sh dk" style="background:#5b2a86;vertical-align:middle"><p><strong>Why (reconstructed)</strong></p></th></tr><tr><th style="vertical-align:middle"><p><strong>π₀</strong></p></th><th style="vertical-align:middle"><p>{1,4,5}  {2,3,6}</p></th><th style="vertical-align:middle"><p>accepting vs non-accepting</p></th></tr><tr><th style="vertical-align:middle"><p><strong>π₁</strong></p></th><th style="vertical-align:middle"><p>{1,4,5}  {2,3}  {6}</p></th><th style="vertical-align:middle"><p><span class="tc" style="--c:#1565c0">on a, 6 → 6 (accepting block) but 2,3 → 4,5 (non-accepting block): 6 splits off</span></p></th></tr><tr><th style="vertical-align:middle"><p><strong>π₂</strong></p></th><th style="vertical-align:middle"><p>{1}  {4,5}  {2,3}  {6}</p></th><th style="vertical-align:middle"><p><span class="tc" style="--c:#1565c0">on a, 1 → 2 (block {2,3}) but 4,5 → 6 (block {6}): 1 splits off</span></p></th></tr><tr><th style="vertical-align:middle"><p><strong>π₃</strong></p></th><th style="vertical-align:middle"><p>{1}  {4,5}  {2,3}  {6}</p></th><th style="vertical-align:middle"><p><span class="tc" style="--c:#1565c0">π₃ = π₂, no block splits: stop</span></p></th></tr></table></div>
+<p><span class="tc" style="--c:#5b2a86"><strong>Result: </strong></span>each final block becomes one state, so the minimal DFA has 4 states: {1}, {2,3}, {4,5}, {6}.</p>
+</section>
+<section id="dfa-minimization-the-minimised-dfa" data-idx="DFA Minimization — The Minimised DFA">
+<h2>DFA Minimization — The Minimised DFA</h2>
+<p><em>Handwritten notes, p. 2</em></p>
+<p><span class="tc" style="--c:#0f7c7c"><strong>Solution:</strong></span></p>
+<p style="text-align:center"><img src="../assets/notes/n-minimize-cfg/image2.png" alt="Minimised DFA: 1 to {2,3} to {4,5} to {6}, each on a and b, with a green dashed self loop on {6}" width="620" loading="lazy"></p>
+<p style="text-align:center"><em>Fig. 2 — Minimised DFA. Double circles = accepting. The green dashed loop on {6} is missing from the notes (see correction). Start arrow added (reconstructed).</em></p>
+<p class="sh" style="background:#fdecec;padding:.3rem .6rem;border-radius:6px"><span class="tc" style="--c:#c00000"><strong>In the notes:  </strong></span><span class="tc" style="--c:#c00000"><del>{6} drawn with no outgoing transitions</del></span></p>
+<p class="sh" style="background:#e8f5ec;padding:.3rem .6rem;border-radius:6px"><span class="tc" style="--c:#1b7f3b"><strong>Corrected:  </strong></span><span class="tc" style="--c:#1b7f3b">{6} —a,b→ {6}   (self-loop on both symbols)</span></p>
+<p><em>Why: In the original DFA state 6 loops to itself on a and on b (see Fig. 1 and the table), so the merged state must keep that loop; without it the automaton would be incomplete.</em></p>
+</section>
+<section id="transition-table-of-the-minimised-dfa" data-idx="Transition table of the minimised DFA">
+<h4>Transition table of the minimised DFA</h4>
+<div class="tw"><table><colgroup><col style="width:36.7%"><col style="width:31.7%"><col style="width:31.7%"></colgroup><tr><th class="sh dk" style="background:#5b2a86;vertical-align:middle"><p><strong>State</strong></p></th><th class="sh dk" style="background:#5b2a86;vertical-align:middle"><p style="text-align:center"><strong>a</strong></p></th><th class="sh dk" style="background:#5b2a86;vertical-align:middle"><p style="text-align:center"><strong>b</strong></p></th></tr><tr><th style="vertical-align:middle"><p><span class="tc" style="--c:#1565c0"><strong>1</strong></span></p></th><th style="vertical-align:middle"><p style="text-align:center"><span class="tc" style="--c:#1565c0">{2,3}</span></p></th><th style="vertical-align:middle"><p style="text-align:center"><span class="tc" style="--c:#1565c0">{2,3}</span></p></th></tr><tr><th style="vertical-align:middle"><p><span class="tc" style="--c:#1565c0"><strong>{2,3}  (accepting)</strong></span></p></th><th style="vertical-align:middle"><p style="text-align:center"><span class="tc" style="--c:#1565c0">{4,5}</span></p></th><th style="vertical-align:middle"><p style="text-align:center"><span class="tc" style="--c:#1565c0">{4,5}</span></p></th></tr><tr><th style="vertical-align:middle"><p><span class="tc" style="--c:#1565c0"><strong>{4,5}</strong></span></p></th><th style="vertical-align:middle"><p style="text-align:center"><span class="tc" style="--c:#1565c0">{6}</span></p></th><th style="vertical-align:middle"><p style="text-align:center"><span class="tc" style="--c:#1565c0">{6}</span></p></th></tr><tr><th style="vertical-align:middle"><p><span class="tc" style="--c:#1565c0"><strong>{6}  (accepting)</strong></span></p></th><th style="vertical-align:middle"><p style="text-align:center"><span class="tc" style="--c:#1565c0">{6}</span></p></th><th style="vertical-align:middle"><p style="text-align:center"><span class="tc" style="--c:#1565c0">{6}</span></p></th></tr></table></div>
+<p class="sh" style="background:#eaf2fc;padding:.3rem .6rem;border-radius:6px"><span class="tc" style="--c:#1565c0">This table is not in the notes; it is read off Fig. 2 and the partition {1} {2,3} {4,5} {6}.</span><span class="tc" style="--c:#1565c0"><em>  (reconstructed from context)</em></span></p>
+</section>
+<section id="non-regular-languages-the-pumping-lemma" data-idx="Non-Regular Languages &amp; the Pumping Lemma">
+<h2>Non-Regular Languages &amp; the Pumping Lemma</h2>
+<p><em>Handwritten notes, p. 3</em></p>
+</section>
+<section id="non-regular-languages" data-idx="Non-regular languages">
+<h3>Non-regular languages</h3>
+<ul>
+<li>We cannot write a regular expression for them.
+</li>
+<li>Consequently, there is no (finite) automaton that accepts them.
+</li>
+<li>Typically they require some kind of counting.
+</li></ul>
+</section>
+<section id="pumping-lemma" data-idx="Pumping Lemma">
+<h3>Pumping Lemma</h3>
+<div class="callout sh" style="--bg-c:#e8f4f4;--bl:#0f7c7c"><p>If A is a regular language, then there is a number p (pumping length) such that, for every string w ∈ A of length at least p, w may be divided into three pieces</p><p>w = xyz,   satisfying:</p><p>i)   for each i ≥ 0,  xy<sup>i</sup>z ∈ A</p><p>ii)  |y| &gt; 0</p><p>iii) |xy| ≤ p</p></div>
+<div class="callout sh" style="--bg-c:#fff3d6;--bl:#b26a00"><p><span class="tc" style="--c:#b26a00"><strong>⚠  Check the pumping length.  </strong></span><span class="tc" style="--c:#5a3b00">The notes write “p (≥ 0 …)” here and “∀ p ≥ 0” on the next page (the symbol is hard to read: it could be &gt; or ≥). p must be at least 1: for p = 0, conditions ii) and iii) cannot both hold. Read it as p ≥ 1 throughout.</span></p></div>
+<p><span class="tc" style="--c:#5b2a86"><strong>Use of the lemma (negative): </strong></span>to show that a language is not regular, assume it is regular, choose a string s that cannot be pumped, and reach a contradiction.</p>
+</section>
+<section id="why-it-works-the-dfa-picture-pigeonhole" data-idx="Why it works — the DFA picture (pigeonhole)">
+<h3>Why it works — the DFA picture (pigeonhole)</h3>
+<p style="text-align:center"><img src="../assets/notes/n-minimize-cfg/image3.png" alt="DFA run from q0 to qt, in a box" width="380" loading="lazy"></p>
+<p style="text-align:center"><em>Fig. 3 — A DFA with states q₀, q₁, …, q_t ∈ Q, so the number of states is t + 1. (The notes draw only q₀ and q_t in a box; the dashed path between them is added to show the run on w.)</em></p>
+<p>Let |w| = p,   w = w<sub>1</sub>w<sub>2</sub> … w<sub>p</sub>.</p>
+<p><strong>Case i) as written in the notes, then corrected:</strong></p>
+<p class="sh" style="background:#fdecec;padding:.3rem .6rem;border-radius:6px"><span class="tc" style="--c:#c00000"><strong>In the notes:  </strong></span><span class="tc" style="--c:#c00000"><del>i) if p = (t+1): every state is visited exactly once</del></span></p>
+<p class="sh" style="background:#e8f5ec;padding:.3rem .6rem;border-radius:6px"><span class="tc" style="--c:#1b7f3b"><strong>Corrected:  </strong></span><span class="tc" style="--c:#1b7f3b">i) if p = t+1: reading w visits p+1 = t+2 states q</span><span class="tc" style="--c:#1b7f3b"><sub>0</sub></span><span class="tc" style="--c:#1b7f3b">, …, q</span><span class="tc" style="--c:#1b7f3b"><sub>p</sub></span><span class="tc" style="--c:#1b7f3b"> but there are only t+1 states, so some state is visited at least twice</span></p>
+<p><em>Why: A string of length p makes p transitions, so it passes through p+1 states counting the start state. “Every state exactly once” would only be possible for |w| = t. In fact p = number of states already forces a repeat.</em></p>
+<p><strong>Case ii) </strong>if p &gt; (t+1): there is at least one state visited more than once (at least twice) — pigeonhole principle.  <span class="tc" style="--c:#1b7f3b"><strong>✓ correct</strong></span></p>
+</section>
+<section id="contrapositive-form-of-the-pumping-lemma" data-idx="Contrapositive Form of the Pumping Lemma">
+<h2>Contrapositive Form of the Pumping Lemma</h2>
+<p><em>Handwritten notes, p. 4 (top)</em></p>
+<p><span class="tc" style="--c:#5b2a86"><strong>The “game”: </strong></span>∃ = your move,   ∀ = opponent’s move.</p>
+</section>
+<section id="statement-as-written" data-idx="Statement (as written)">
+<h3>Statement (as written)</h3>
+<div class="callout sh" style="--bg-c:#e8f4f4;--bl:#0f7c7c"><p>Let L ⊆ Σ*.</p><p>∀ p ≥ 0   (opponent’s move)</p><p>∃ w ∈ L such that |w| ≥ p   (your move)</p><p>such that ∀ partitions w = xyz satisfying   (opponent’s move)</p><p>      i)   |xy| ≤ p</p><p>      ii)  |y| &gt; 0</p></div>
+<p>The last line, as written in the notes, then corrected:</p>
+<p class="sh" style="background:#fdecec;padding:.3rem .6rem;border-radius:6px"><span class="tc" style="--c:#c00000"><strong>In the notes:  </strong></span><span class="tc" style="--c:#c00000"><del>iii) ∃ i ≥ 0 such that xy</del></span><span class="tc" style="--c:#c00000"><del><sup>i</sup></del></span><span class="tc" style="--c:#c00000"><del>z ∈ L   (your move)</del></span></p>
+<p class="sh" style="background:#e8f5ec;padding:.3rem .6rem;border-radius:6px"><span class="tc" style="--c:#1b7f3b"><strong>Corrected:  </strong></span><span class="tc" style="--c:#1b7f3b">iii) ∃ i ≥ 0 such that xy</span><span class="tc" style="--c:#1b7f3b"><sup>i</sup></span><span class="tc" style="--c:#1b7f3b">z ∉ L   (your move)</span></p>
+<p><em>Why: You win by pumping out of L; with ∈ the conclusion “L is not regular” would not follow (and the worked example on the next page ends with ∉ B). The handwriting of this symbol is ambiguous — if your notebook already has ∉, no change is needed.</em></p>
+<p>Then <strong>L is not regular.</strong></p>
+</section>
+<section id="the-same-statement-as-a-four-move-game" data-idx="The same statement as a four-move game">
+<h3>The same statement as a four-move game</h3>
+<div class="tw"><table><colgroup><col style="width:8.2%"><col style="width:19.5%"><col style="width:72.3%"></colgroup><tr><th class="sh dk" style="background:#5b2a86;vertical-align:middle"><p style="text-align:center"><strong>Move</strong></p></th><th class="sh dk" style="background:#5b2a86;vertical-align:middle"><p><strong>Who</strong></p></th><th class="sh dk" style="background:#5b2a86;vertical-align:middle"><p><strong>What happens</strong></p></th></tr><tr><th style="vertical-align:middle"><p style="text-align:center"><strong>1</strong></p></th><th style="vertical-align:middle"><p>Opponent</p></th><th style="vertical-align:middle"><p>picks p ≥ 1  (the notes say ≥ 0; see the warning on the previous page)</p></th></tr><tr><th style="vertical-align:middle"><p style="text-align:center"><strong>2</strong></p></th><th style="vertical-align:middle"><p>You</p></th><th style="vertical-align:middle"><p>pick a string w ∈ L with |w| ≥ p</p></th></tr><tr><th style="vertical-align:middle"><p style="text-align:center"><strong>3</strong></p></th><th style="vertical-align:middle"><p>Opponent</p></th><th style="vertical-align:middle"><p>picks any split w = xyz with |xy| ≤ p and |y| &gt; 0</p></th></tr><tr><th style="vertical-align:middle"><p style="text-align:center"><strong>4</strong></p></th><th style="vertical-align:middle"><p>You</p></th><th style="vertical-align:middle"><p>pick i ≥ 0 with xy<sup>i</sup>z ∉ L.  If you can always do this, L is not regular.</p></th></tr></table></div>
+<p class="sh" style="background:#eaf2fc;padding:.3rem .6rem;border-radius:6px"><span class="tc" style="--c:#1565c0">The four-row table is a re-layout of the same statement for readability; it adds nothing new.</span></p>
+</section>
+<section id="pumping-lemma-example-0-1" data-idx="Pumping Lemma — Example: 0ⁿ1ⁿ">
+<h2>Pumping Lemma — Example: 0ⁿ1ⁿ</h2>
+<p><em>Handwritten notes, p. 4 (bottom) and p. 5</em></p>
+<div class="callout sh" style="--bg-c:#f1eaf8;--bl:#5b2a86"><p><span class="tc" style="--c:#5b2a86"><strong>Question:  </strong></span>Show that B = { 0<sup>n</sup>1<sup>n</sup> | n ≥ 0 } is not regular.</p></div>
+<p><span class="tc" style="--c:#0f7c7c"><strong>Solution:</strong></span></p>
+</section>
+<section id="method-1-game-form-notes-p-4" data-idx="Method 1 — game form (notes p. 4)">
+<h4>Method 1 — game form (notes p. 4)</h4>
+<p>w = 0<sup>n</sup>1<sup>n</sup>,   w ∈ B  &amp;  |w| ≥ p</p>
+<p>Given p ≥ 0   (opponent’s move)</p>
+<p>Choose w = 0<sup>p</sup>1<sup>p</sup>   (your move)</p>
+<p>Partition w = xyz such that |xy| ≤ p and |y| &gt; 0.   xy = 0’s,  |y| = t.</p>
+<p>Choosing i, as written and corrected:</p>
+<p class="sh" style="background:#fdecec;padding:.3rem .6rem;border-radius:6px"><span class="tc" style="--c:#c00000"><strong>In the notes:  </strong></span><span class="tc" style="--c:#c00000"><del>Choose i ≥ 0 such that xy</del></span><span class="tc" style="--c:#c00000"><del><sup>i</sup></del></span><span class="tc" style="--c:#c00000"><del>z ∈ B</del></span></p>
+<p class="sh" style="background:#e8f5ec;padding:.3rem .6rem;border-radius:6px"><span class="tc" style="--c:#1b7f3b"><strong>Corrected:  </strong></span><span class="tc" style="--c:#1b7f3b">Choose i ≥ 0 such that xy</span><span class="tc" style="--c:#1b7f3b"><sup>i</sup></span><span class="tc" style="--c:#1b7f3b">z ∉ B</span></p>
+<p><em>Why: Same ∈ / ∉ issue as in the statement of the contrapositive form (the notes’ own next line concludes ∉ B).</em></p>
+<p class="sh" style="background:#fdecec;padding:.3rem .6rem;border-radius:6px"><span class="tc" style="--c:#c00000"><strong>In the notes:  </strong></span><span class="tc" style="--c:#c00000"><del>i = 0,  xy</del></span><span class="tc" style="--c:#c00000"><del><sup>0</sup></del></span><span class="tc" style="--c:#c00000"><del>z = xy = 0</del></span><span class="tc" style="--c:#c00000"><del><sup>p−t</sup></del></span><span class="tc" style="--c:#c00000"><del>1</del></span><span class="tc" style="--c:#c00000"><del><sup>p</sup></del></span><span class="tc" style="--c:#c00000"><del> ∉ B</del></span></p>
+<p class="sh" style="background:#e8f5ec;padding:.3rem .6rem;border-radius:6px"><span class="tc" style="--c:#1b7f3b"><strong>Corrected:  </strong></span><span class="tc" style="--c:#1b7f3b">i = 0,  xy</span><span class="tc" style="--c:#1b7f3b"><sup>0</sup></span><span class="tc" style="--c:#1b7f3b">z = xz = 0</span><span class="tc" style="--c:#1b7f3b"><sup>p−t</sup></span><span class="tc" style="--c:#1b7f3b">1</span><span class="tc" style="--c:#1b7f3b"><sup>p</sup></span><span class="tc" style="--c:#1b7f3b"> ∉ B</span></p>
+<p><em>Why: With i = 0 the block y is deleted, leaving x followed by z, not x followed by y. Since t = |y| ≥ 1, the result has fewer 0’s than 1’s.</em></p>
+<p class="sh" style="background:#fdecec;padding:.3rem .6rem;border-radius:6px"><span class="tc" style="--c:#c00000"><strong>In the notes:  </strong></span><span class="tc" style="--c:#c00000"><del>L</del></span><span class="tc" style="--c:#c00000"><del><sub>1</sub></del></span><span class="tc" style="--c:#c00000"><del> is not regular</del></span></p>
+<p class="sh" style="background:#e8f5ec;padding:.3rem .6rem;border-radius:6px"><span class="tc" style="--c:#1b7f3b"><strong>Corrected:  </strong></span><span class="tc" style="--c:#1b7f3b">B is not regular</span></p>
+<p><em>Why: The language being tested is B.</em></p>
+</section>
+<section id="numerical-check-p-3-w-0-1-000111-i-0-not" data-idx="Numerical check: p = 3, w = 0³1³ = 000111, i = 0 (notes p. 4, bottom)">
+<h4>Numerical check: p = 3, w = 0³1³ = 000111, i = 0  (notes p. 4, bottom)</h4>
+<div class="tw"><table><colgroup><col style="width:11.3%"><col style="width:12.3%"><col style="width:15.4%"><col style="width:25.7%"><col style="width:35.4%"></colgroup><tr><th class="sh dk" style="background:#5b2a86;vertical-align:middle"><p style="text-align:center"><strong>x</strong></p></th><th class="sh dk" style="background:#5b2a86;vertical-align:middle"><p style="text-align:center"><strong>y</strong></p></th><th class="sh dk" style="background:#5b2a86;vertical-align:middle"><p style="text-align:center"><strong>z</strong></p></th><th class="sh dk" style="background:#5b2a86;vertical-align:middle"><p style="text-align:center"><strong>xz = xy⁰z</strong></p></th><th class="sh dk" style="background:#5b2a86;vertical-align:middle"><p><strong>in B?</strong></p></th></tr><tr><th style="vertical-align:middle"><p style="text-align:center">00</p></th><th style="vertical-align:middle"><p style="text-align:center">0</p></th><th style="vertical-align:middle"><p style="text-align:center">111</p></th><th style="vertical-align:middle"><p style="text-align:center">00111</p></th><th style="vertical-align:middle"><p><span class="tc" style="--c:#1b7f3b">no (2 zeros, 3 ones)</span></p></th></tr><tr><th style="vertical-align:middle"><p style="text-align:center">0</p></th><th style="vertical-align:middle"><p style="text-align:center">00</p></th><th style="vertical-align:middle"><p style="text-align:center">111</p></th><th style="vertical-align:middle"><p style="text-align:center">0111</p></th><th style="vertical-align:middle"><p><span class="tc" style="--c:#1b7f3b">no</span></p></th></tr><tr><th style="vertical-align:middle"><p style="text-align:center">ε</p></th><th style="vertical-align:middle"><p style="text-align:center">000</p></th><th style="vertical-align:middle"><p style="text-align:center">111</p></th><th style="vertical-align:middle"><p style="text-align:center">111</p></th><th style="vertical-align:middle"><p><span class="tc" style="--c:#1b7f3b">no</span></p></th></tr><tr><th style="vertical-align:middle"><p style="text-align:center"><span class="tc" style="--c:#1565c0">ε</span></p></th><th style="vertical-align:middle"><p style="text-align:center"><span class="tc" style="--c:#1565c0">0</span></p></th><th style="vertical-align:middle"><p style="text-align:center"><span class="tc" style="--c:#1565c0">00111</span></p></th><th style="vertical-align:middle"><p style="text-align:center"><span class="tc" style="--c:#1565c0">00111</span></p></th><th style="vertical-align:middle"><p><span class="tc" style="--c:#1565c0">no</span></p></th></tr><tr><th style="vertical-align:middle"><p style="text-align:center"><span class="tc" style="--c:#1565c0">ε</span></p></th><th style="vertical-align:middle"><p style="text-align:center"><span class="tc" style="--c:#1565c0">00</span></p></th><th style="vertical-align:middle"><p style="text-align:center"><span class="tc" style="--c:#1565c0">0111</span></p></th><th style="vertical-align:middle"><p style="text-align:center"><span class="tc" style="--c:#1565c0">0111</span></p></th><th style="vertical-align:middle"><p><span class="tc" style="--c:#1565c0">no</span></p></th></tr><tr><th style="vertical-align:middle"><p style="text-align:center"><span class="tc" style="--c:#1565c0">0</span></p></th><th style="vertical-align:middle"><p style="text-align:center"><span class="tc" style="--c:#1565c0">0</span></p></th><th style="vertical-align:middle"><p style="text-align:center"><span class="tc" style="--c:#1565c0">0111</span></p></th><th style="vertical-align:middle"><p style="text-align:center"><span class="tc" style="--c:#1565c0">00111</span></p></th><th style="vertical-align:middle"><p><span class="tc" style="--c:#1565c0">no</span></p></th></tr></table></div>
+<p><span class="tc" style="--c:#1565c0"><em>The notes’ list is cut off at the bottom of the page after the first three splits (black). The blue rows are the other three splits with |xy| ≤ 3 (reconstructed from context). Every one leaves unequal numbers of 0’s and 1’s, so xy⁰z ∉ B.</em></span></p>
+</section>
+<section id="method-2-prose-proof-notes-p-5" data-idx="Method 2 — prose proof (notes p. 5)">
+<h4>Method 2 — prose proof (notes p. 5)</h4>
+<ul>
+<li>Assume B is regular and let p be its pumping length. Choose s = 0<sup>p</sup>1<sup>p</sup>. Then s ∈ B and |s| ≥ p.
+</li>
+<li>By condition (3), |xy| ≤ p, so x and y lie inside the block of 0’s. By condition (2), y = 0<sup>j</sup> with j ≥ 1.
+</li>
+<li>Pump with i = 2 (condition (1) says xy²z must be in B). xy²z = 0<sup>p+j</sup>1<sup>p</sup> has more 0’s than 1’s, so it is not in B.
+</li>
+<li>This contradicts the pumping lemma. Hence B is non-regular.
+</li></ul>
+<div class="callout sh" style="--bg-c:#f4fafa;--bl:#0f7c7c"><p><span class="tc" style="--c:#0f7c7c"><strong>✓  Verified  </strong></span>Both proofs are valid: Method 1 pumps down (i = 0); Method 2 pumps up (i = 2).</p></div>
+</section>
+<section id="context-free-grammar-cfg-and-its-languag" data-idx="Context-Free Grammar (CFG) and its Language">
+<h2>Context-Free Grammar (CFG) and its Language</h2>
+<p><em>Handwritten notes, p. 6</em></p>
+<div class="callout sh" style="--bg-c:#e8f4f4;--bl:#0f7c7c"><p>G = (V, Σ, P, S)</p></div>
+<div class="tw"><table><colgroup><col style="width:10.3%"><col style="width:89.7%"></colgroup><tr><th class="sh dk" style="background:#5b2a86;vertical-align:middle"><p><strong>Symbol</strong></p></th><th class="sh dk" style="background:#5b2a86;vertical-align:middle"><p><strong>Meaning</strong></p></th></tr><tr><th style="vertical-align:middle"><p><strong>V</strong></p></th><th style="vertical-align:middle"><p>finite set of variables (non-terminals)</p></th></tr><tr><th style="vertical-align:middle"><p><strong>Σ</strong></p></th><th style="vertical-align:middle"><p>finite set of terminals (alphabet), with V ∩ Σ = ∅.</p><p><strong>ε is not a member of Σ.</strong></p></th></tr><tr><th style="vertical-align:middle"><p><strong>P</strong></p></th><th style="vertical-align:middle"><p>finite set of production rules A → α, with A ∈ V and α ∈ (V ∪ Σ)*</p></th></tr><tr><th style="vertical-align:middle"><p><strong>S</strong></p></th><th style="vertical-align:middle"><p>S ∈ V is the start variable</p></th></tr></table></div>
+</section>
+<section id="derivation-step" data-idx="Derivation step">
+<h3>Derivation step</h3>
+<div class="callout sh" style="--bg-c:#e8f4f4;--bl:#0f7c7c"><p>if A → α is a rule in P, then   uAv ⇒ uαv</p></div>
+<p class="sh" style="background:#eaf2fc;padding:.3rem .6rem;border-radius:6px"><span class="tc" style="--c:#1565c0">Here u and v are any strings in (V ∪ Σ)*.</span><span class="tc" style="--c:#1565c0"><em>  (reconstructed from context)</em></span></p>
+<p>The symbol ⇒* means zero or more such steps.</p>
+</section>
+<section id="language-of-a-grammar" data-idx="Language of a grammar">
+<h3>Language of a grammar</h3>
+<div class="callout sh" style="--bg-c:#e8f4f4;--bl:#0f7c7c"><p>L(G) = { w ∈ Σ* | S ⇒* w }</p></div>
+</section>
+<section id="context-free-language-cfl" data-idx="Context-free language (CFL)">
+<h3>Context-free language (CFL)</h3>
+<div class="callout sh" style="--bg-c:#f1eaf8;--bl:#5b2a86"><p>A language L is said to be a context-free language if there exists a CFG G such that L = L(G).</p></div>
+</section>
+<section id="cfg-design-a-b-with-n-m-2n" data-idx="CFG Design — aⁿbᵐ with n ≤ m ≤ 2n">
+<h2>CFG Design — aⁿbᵐ with n ≤ m ≤ 2n</h2>
+<p><em>Handwritten notes, p. 7</em></p>
+<div class="callout sh" style="--bg-c:#f1eaf8;--bl:#5b2a86"><p><span class="tc" style="--c:#5b2a86"><strong>Question:  </strong></span>L<sub>1</sub> = { a<sup>n</sup>b<sup>m</sup> | n ≥ 0 and n ≤ m ≤ 2n }.  Find a CFG for L<sub>1</sub>.</p></div>
+<p><span class="tc" style="--c:#0f7c7c"><strong>Solution:</strong></span></p>
+<div class="callout sh" style="--bg-c:#e8f4f4;--bl:#0f7c7c"><p>S → ASB | ε</p><p>A → a</p><p>B → b | bb</p></div>
+<div class="callout sh" style="--bg-c:#f4fafa;--bl:#0f7c7c"><p><span class="tc" style="--c:#0f7c7c"><strong>✓  Verified  </strong></span>S ⇒* A<sup>n</sup>SB<sup>n</sup>; each B becomes b or bb, so the number of b’s lies between n and 2n.</p></div>
+</section>
+<section id="i-w-abb-1-2-2" data-idx="i) w = abb (1 ≤ 2 ≤ 2 ✓)">
+<h4>i)  w = abb      (1 ≤ 2 ≤ 2 ✓)</h4>
+<div class="tw"><table><colgroup><col style="width:32.8%"><col style="width:67.2%"></colgroup><tr><th class="sh dk" style="background:#5b2a86;vertical-align:middle"><p><strong>Sentential form</strong></p></th><th class="sh dk" style="background:#5b2a86;vertical-align:middle"><p><strong>Rule applied</strong></p></th></tr><tr><th style="vertical-align:middle"><p>S</p></th><th style="vertical-align:middle"><p>(start)</p></th></tr><tr><th style="vertical-align:middle"><p>ASB</p></th><th style="vertical-align:middle"><p>S → ASB</p></th></tr><tr><th style="vertical-align:middle"><p>aSB</p></th><th style="vertical-align:middle"><p>A → a</p></th></tr><tr><th style="vertical-align:middle"><p>aSbb</p></th><th style="vertical-align:middle"><p><span class="tc" style="--c:#c00000"><del>b → bb</del></span></p><p><span class="tc" style="--c:#1b7f3b"><strong>B → bb</strong></span></p></th></tr><tr><th style="vertical-align:middle"><p>abb</p></th><th style="vertical-align:middle"><p>S → ε</p></th></tr></table></div>
+<p><em>The rule written in the notes for step 4, “b → bb”, uses a lowercase b; the variable being replaced is B (a terminal cannot be rewritten). Corrected in green.</em></p>
+</section>
+<section id="ii-w-aabbb-2-3-4" data-idx="ii) w = aabbb (2 ≤ 3 ≤ 4 ✓)">
+<h4>ii)  w = aabbb      (2 ≤ 3 ≤ 4 ✓)</h4>
+<div class="tw"><table><colgroup><col style="width:32.8%"><col style="width:67.2%"></colgroup><tr><th class="sh dk" style="background:#5b2a86;vertical-align:middle"><p><strong>Sentential form</strong></p></th><th class="sh dk" style="background:#5b2a86;vertical-align:middle"><p><strong>Rule applied</strong></p></th></tr><tr><th style="vertical-align:middle"><p>S</p></th><th style="vertical-align:middle"><p>(start)</p></th></tr><tr><th style="vertical-align:middle"><p>ASB</p></th><th style="vertical-align:middle"><p>S → ASB</p></th></tr><tr><th style="vertical-align:middle"><p>AASBB</p></th><th style="vertical-align:middle"><p>S → ASB</p></th></tr><tr><th style="vertical-align:middle"><p>aaSBB</p></th><th style="vertical-align:middle"><p>A → a,  A → a</p></th></tr><tr><th style="vertical-align:middle"><p>aaSbB</p></th><th style="vertical-align:middle"><p>B → b</p></th></tr><tr><th style="vertical-align:middle"><p>aaSbbb</p></th><th style="vertical-align:middle"><p>B → bb</p></th></tr><tr><th style="vertical-align:middle"><p>aabbb</p></th><th style="vertical-align:middle"><p>S → ε</p></th></tr></table></div>
+</section>
+<section id="cfg-design-equal-number-of-0-s-and-1-s" data-idx="CFG Design — Equal Number of 0’s and 1’s">
+<h2>CFG Design — Equal Number of 0’s and 1’s</h2>
+<p><em>Handwritten notes, p. 8</em></p>
+<div class="callout sh" style="--bg-c:#f1eaf8;--bl:#5b2a86"><p><span class="tc" style="--c:#5b2a86"><strong>Question:  </strong></span>L<sub>2</sub> = { w ∈ {0,1}* | number of 1’s in w = number of 0’s in w }   (the notes add: “same no. of 0’s &amp; 1’s”).</p></div>
+<p><span class="tc" style="--c:#0f7c7c"><strong>Solution:</strong></span></p>
+<div class="callout sh" style="--bg-c:#e8f4f4;--bl:#0f7c7c"><p>S → 0S1S | 1S0S | ε</p></div>
+</section>
+<section id="i-w-101010" data-idx="i) w = 101010">
+<h4>i)  w = 101010</h4>
+<div class="tw"><table><colgroup><col style="width:36.9%"><col style="width:63.1%"></colgroup><tr><th class="sh dk" style="background:#5b2a86;vertical-align:middle"><p><strong>Sentential form</strong></p></th><th class="sh dk" style="background:#5b2a86;vertical-align:middle"><p><strong>Rule applied</strong></p></th></tr><tr><th style="vertical-align:middle"><p>S</p></th><th style="vertical-align:middle"><p>start</p></th></tr><tr><th style="vertical-align:middle"><p>1S0S</p></th><th style="vertical-align:middle"><p>S → 1S0S</p></th></tr><tr><th style="vertical-align:middle"><p>10S1S0S</p></th><th style="vertical-align:middle"><p>S → 0S1S  (on the first S)</p></th></tr><tr><th style="vertical-align:middle"><p>10S10S1S0S</p></th><th style="vertical-align:middle"><p>S → 0S1S  (on the S after the first 1)</p></th></tr><tr><th style="vertical-align:middle"><p>101010</p></th><th style="vertical-align:middle"><p>S → ε<span class="tc" style="--c:#1565c0"><em>  (applied to all four remaining S’s)</em></span></p></th></tr></table></div>
+<p class="sh" style="background:#eaf2fc;padding:.3rem .6rem;border-radius:6px"><span class="tc" style="--c:#1565c0">The notes give the four rows and just “S → ε” on the last row; the position each rule is applied at is worked out from context.</span><span class="tc" style="--c:#1565c0"><em>  (reconstructed from context)</em></span></p>
+</section>
+<section id="ii-w-01" data-idx="ii) w = 01">
+<h4>ii)  w = 01</h4>
+<p>S ⇒ 0S1S ⇒ 01S ⇒ 01</p>
+<p class="sh" style="background:#eaf2fc;padding:.3rem .6rem;border-radius:6px"><span class="tc" style="--c:#1565c0">Rules used: S → 0S1S, then S → ε on the first S, then S → ε on the last S.</span><span class="tc" style="--c:#1565c0"><em>  (reconstructed from context)</em></span></p>
+</section>
+<section id="cfg-design-balanced-parentheses" data-idx="CFG Design — Balanced Parentheses">
+<h2>CFG Design — Balanced Parentheses</h2>
+<p><em>Handwritten notes, p. 9 (top)</em></p>
+<div class="callout sh" style="--bg-c:#f1eaf8;--bl:#5b2a86"><p><span class="tc" style="--c:#5b2a86"><strong>Question:  </strong></span>L<sub>3</sub>: language of parentheses.   L<sub>3</sub> = { w ∈ {(, )}* | the parentheses are matched }.</p></div>
+</section>
+<section id="examples-given-in-the-notes" data-idx="Examples given in the notes">
+<h4>Examples given in the notes</h4>
+<div class="tw"><table><colgroup><col style="width:30.8%"><col style="width:20.5%"><col style="width:48.7%"></colgroup><tr><th class="sh dk" style="background:#5b2a86;vertical-align:middle"><p><strong>String</strong></p></th><th class="sh dk" style="background:#5b2a86;vertical-align:middle"><p style="text-align:center"><strong>Matched?</strong></p></th><th class="sh dk" style="background:#5b2a86;vertical-align:middle"><p><strong>Reason (reconstructed)</strong></p></th></tr><tr><th style="vertical-align:middle"><p>(())()</p></th><th style="vertical-align:middle"><p style="text-align:center"><span class="tc" style="--c:#1b7f3b"><strong>✓</strong></span></p></th><th style="vertical-align:middle"><p><span class="tc" style="--c:#1565c0">each ( is closed in order</span></p></th></tr><tr><th style="vertical-align:middle"><p>()()()</p></th><th style="vertical-align:middle"><p style="text-align:center"><span class="tc" style="--c:#1b7f3b"><strong>✓</strong></span></p></th><th style="vertical-align:middle"><p><span class="tc" style="--c:#1565c0">each ( is closed in order</span></p></th></tr><tr><th style="vertical-align:middle"><p>())(</p></th><th style="vertical-align:middle"><p style="text-align:center"><span class="tc" style="--c:#c00000"><strong>✗</strong></span></p></th><th style="vertical-align:middle"><p><span class="tc" style="--c:#1565c0">a ) appears before its (</span></p></th></tr><tr><th style="vertical-align:middle"><p>(()</p></th><th style="vertical-align:middle"><p style="text-align:center"><span class="tc" style="--c:#c00000"><strong>✗</strong></span></p></th><th style="vertical-align:middle"><p><span class="tc" style="--c:#1565c0">one ( is never closed</span></p></th></tr></table></div>
+<div class="callout sh" style="--bg-c:#fff3d6;--bl:#b26a00"><p><span class="tc" style="--c:#b26a00"><strong>⚠  Handwriting.  </strong></span><span class="tc" style="--c:#5a3b00">The mark next to “())(” is a scribble; it is read as ✗ (not matched), which is the correct verdict.</span></p></div>
+<p><span class="tc" style="--c:#0f7c7c"><strong>Solution:</strong></span></p>
+<div class="callout sh" style="--bg-c:#e8f4f4;--bl:#0f7c7c"><p>S → (S) | SS | ε</p></div>
+</section>
+<section id="i-derivation-of" data-idx="i) Derivation of (())()">
+<h4>i)  Derivation of (())()</h4>
+<p class="sh" style="background:#fdecec;padding:.3rem .6rem;border-radius:6px"><span class="tc" style="--c:#c00000"><strong>In the notes:  </strong></span><span class="tc" style="--c:#c00000"><del>S → SS → (S)S → ((S))S → (())()</del></span></p>
+<p class="sh" style="background:#e8f5ec;padding:.3rem .6rem;border-radius:6px"><span class="tc" style="--c:#1b7f3b"><strong>Corrected:  </strong></span><span class="tc" style="--c:#1b7f3b">S ⇒ SS ⇒ (S)S ⇒ ((S))S ⇒ (())S ⇒ (())(S) ⇒ (())()</span></p>
+<p><em>Why: Derivation steps are written ⇒ (the arrow → is for rules). The last jump in the notes silently performs three substitutions (S → ε, S → (S), S → ε); they are written out here.</em></p>
+</section>
+<section id="regular-languages-are-context-free" data-idx="Regular Languages are Context-Free">
+<h2>Regular Languages are Context-Free</h2>
+<p><em>Handwritten notes, p. 9 (bottom) and p. 10</em></p>
+<div class="callout sh" style="--bg-c:#f1eaf8;--bl:#5b2a86"><p><span class="tc" style="--c:#5b2a86"><strong>Question:  </strong></span>Show that regular languages are also context-free languages using formal definitions.</p></div>
+<p><span class="tc" style="--c:#0f7c7c"><strong>Solution:</strong></span></p>
+</section>
+<section id="setup" data-idx="Setup">
+<h4>Setup</h4>
+<p>Let L be regular, so L = L(M) for some DFA M = (Q, Σ, δ, q<sub>0</sub>, F).</p>
+</section>
+<section id="construction-of-the-cfg" data-idx="Construction of the CFG">
+<h4>Construction of the CFG</h4>
+<div class="callout sh" style="--bg-c:#e8f4f4;--bl:#0f7c7c"><p>G′ = (V, Σ, P, S)  with  V = Q,  S = q<sub>0</sub></p><p>rules:  q → a δ(q, a)   for every q ∈ Q and a ∈ Σ</p><p>            q → ε   for every q ∈ F</p></div>
+<p class="sh" style="background:#eaf2fc;padding:.3rem .6rem;border-radius:6px"><span class="tc" style="--c:#1565c0">The notes’ rule line is smudged (it reads like “q = aδ(a,q)”); it is read as q → aδ(q,a), which is the form the notes themselves use inside the proof of the lemma.</span><span class="tc" style="--c:#1565c0"><em>  (reconstructed from context)</em></span></p>
+</section>
+<section id="lemma" data-idx="Lemma">
+<h4>Lemma</h4>
+<div class="callout sh" style="--bg-c:#e8f4f4;--bl:#0f7c7c"><p>For all q ∈ Q and w ∈ Σ*:   q ⇒* w·p   if and only if   δ*(q, w) = p</p><p>(p ∈ Q is the only variable left at the end)</p></div>
+<p><strong>Proof by induction on |w|.</strong></p>
+<ul>
+<li>For w = ε: both sides say p = q.
+</li>
+<li>For w = ax: the only rule that starts with the terminal a is q → aδ(q,a). By the induction hypothesis on x, from r = δ(q,a), and since δ*(q,ax) = δ*(r,x), the lemma follows.
+</li></ul>
+</section>
+<section id="conclusion-notes-p-10" data-idx="Conclusion (notes p. 10)">
+<h4>Conclusion (notes p. 10)</h4>
+<div class="callout sh" style="--bg-c:#e8f4f4;--bl:#0f7c7c"><p>w ∈ L(G)  ⟺  q<sub>0</sub> ⇒* w·p, followed by p → ε with p ∈ F</p><p>           ⟺  δ*(q<sub>0</sub>, w) ∈ F</p><p>           ⟺  w ∈ L(M) = L</p></div>
+<p><span class="tc" style="--c:#5b2a86"><strong>So L = L(G) is a CFL.  ∎</strong></span></p>
+</section>
+<section id="parse-trees" data-idx="Parse Trees">
+<h2>Parse Trees</h2>
+<p><em>Handwritten notes, p. 11</em></p>
+<p><span class="tc" style="--c:#5b2a86"><strong>Parsing = breaking.</strong></span></p>
+<div class="callout sh" style="--bg-c:#f1eaf8;--bl:#5b2a86"><p>Let G be a CFG and w a string, w ∈ L(G). A parse tree of w with respect to G is a rooted, ordered tree that represents a derivation of w with respect to G. It is the “syntactic” structure of w w.r.t. G.</p></div>
+<p>“Breaking” means breaking a string down into its grammatical (syntactic) parts. Added property: the root of the tree is labelled with the start variable S.</p>
+</section>
+<section id="properties-of-a-parse-tree" data-idx="Properties of a parse tree">
+<h3>Properties of a parse tree</h3>
+<div class="tw"><table><colgroup><col style="width:7.2%"><col style="width:92.8%"></colgroup><tr><th class="sh dk" style="background:#0f7c7c;vertical-align:middle"><p style="text-align:center"><strong>1</strong></p></th><th style="vertical-align:middle"><p>Every internal node is a variable.</p></th></tr><tr><th class="sh dk" style="background:#0f7c7c;vertical-align:middle"><p style="text-align:center"><strong>2</strong></p></th><th style="vertical-align:middle"><p>Every leaf node is either a terminal or ε. If it is ε, then it is the only child of its parent.</p></th></tr><tr><th class="sh dk" style="background:#0f7c7c;vertical-align:middle"><p style="text-align:center"><strong>3</strong></p></th><th style="vertical-align:middle"><p>If an internal node is labelled R and A<sub>1</sub>, A<sub>2</sub>, …, A<sub>k</sub> are the children of R from left to right, then R → A<sub>1</sub>A<sub>2</sub>…A<sub>k</sub> is a production rule in G.</p></th></tr><tr><th class="sh dk" style="background:#0f7c7c;vertical-align:middle"><p style="text-align:center"><strong>4</strong></p></th><th style="vertical-align:middle"><p>Concatenation of the leaves of the parse tree from left to right gives the string w.</p></th></tr></table></div>
+<p>Property 3, as written in the notes, then corrected:</p>
+<p class="sh" style="background:#fdecec;padding:.3rem .6rem;border-radius:6px"><span class="tc" style="--c:#c00000"><strong>In the notes:  </strong></span><span class="tc" style="--c:#c00000"><del>children A</del></span><span class="tc" style="--c:#c00000"><del><sub>1</sub></del></span><span class="tc" style="--c:#c00000"><del>, A</del></span><span class="tc" style="--c:#c00000"><del><sub>2</sub></del></span><span class="tc" style="--c:#c00000"><del>, …, A</del></span><span class="tc" style="--c:#c00000"><del><sub>n</sub></del></span><span class="tc" style="--c:#c00000"><del>  …  then R → A</del></span><span class="tc" style="--c:#c00000"><del><sub>1</sub></del></span><span class="tc" style="--c:#c00000"><del>, A</del></span><span class="tc" style="--c:#c00000"><del><sub>2</sub></del></span><span class="tc" style="--c:#c00000"><del>, …, A</del></span><span class="tc" style="--c:#c00000"><del><sub>k</sub></del></span></p>
+<p class="sh" style="background:#e8f5ec;padding:.3rem .6rem;border-radius:6px"><span class="tc" style="--c:#1b7f3b"><strong>Corrected:  </strong></span><span class="tc" style="--c:#1b7f3b">children A</span><span class="tc" style="--c:#1b7f3b"><sub>1</sub></span><span class="tc" style="--c:#1b7f3b">, A</span><span class="tc" style="--c:#1b7f3b"><sub>2</sub></span><span class="tc" style="--c:#1b7f3b">, …, A</span><span class="tc" style="--c:#1b7f3b"><sub>k</sub></span><span class="tc" style="--c:#1b7f3b">  …  then R → A</span><span class="tc" style="--c:#1b7f3b"><sub>1</sub></span><span class="tc" style="--c:#1b7f3b">A</span><span class="tc" style="--c:#1b7f3b"><sub>2</sub></span><span class="tc" style="--c:#1b7f3b">…A</span><span class="tc" style="--c:#1b7f3b"><sub>k</sub></span></p>
+<p><em>Why: The last child’s index must match the length of the rule (k, not n).</em></p>
+</section>
+<section id="parse-tree-g-and-0-1" data-idx="Parse Tree — G₁ and 0³1³">
+<h2>Parse Tree — G₁ and 0³1³</h2>
+<p><em>Handwritten notes, p. 12 (top)</em></p>
+<div class="callout sh" style="--bg-c:#f1eaf8;--bl:#5b2a86"><p><span class="tc" style="--c:#5b2a86"><strong>Question:  </strong></span>G<sub>1</sub>: S → 0S1 | ε.  Write the parse tree of w = 0<sup>3</sup>1<sup>3</sup>   (w = 000111).</p></div>
+<p><span class="tc" style="--c:#0f7c7c"><strong>Solution:</strong></span></p>
+<p style="text-align:center"><img src="../assets/notes/n-minimize-cfg/image4.png" alt="Parse tree: S with children 0, S, 1, repeated three times; innermost S derives epsilon" width="230" loading="lazy"></p>
+<p style="text-align:center"><em>Fig. 4 — Parse tree of 000111 in G₁. Circled S = variable, teal = terminal, grey ε = empty string.</em></p>
+<p>Leaves, left to right:  0 0 0 ε 1 1 1  =  000111 ✓</p>
+<p class="sh" style="background:#eaf2fc;padding:.3rem .6rem;border-radius:6px"><span class="tc" style="--c:#1565c0">Corresponding derivation: S ⇒ 0S1 ⇒ 00S11 ⇒ 000S111 ⇒ 000111.</span><span class="tc" style="--c:#1565c0"><em>  (reconstructed from context)</em></span></p>
+</section>
+<section id="parse-trees-g-and-010110" data-idx="Parse Trees — G₂ and 010110">
+<h2>Parse Trees — G₂ and 010110</h2>
+<p><em>Handwritten notes, p. 12 (bottom)</em></p>
+<div class="callout sh" style="--bg-c:#f1eaf8;--bl:#5b2a86"><p><span class="tc" style="--c:#5b2a86"><strong>Question:  </strong></span>G<sub>2</sub>: S → 0S1S | 1S0S | ε,   w = 010110.   (The notes draw two different parse trees, labelled i) and ii).)</p></div>
+<p><span class="tc" style="--c:#0f7c7c"><strong>Solution:</strong></span></p>
+</section>
+<section id="i" data-idx="i)">
+<h4>i)</h4>
+<p style="text-align:center"><img src="../assets/notes/n-minimize-cfg/image5.png" alt="Parse tree i of 010110 in G2" width="440" loading="lazy"></p>
+<p style="text-align:center">Leaves: 0 ε 1 · 0 ε 1 · 1 ε 0 ε  =  010110 ✓</p>
+<div class="callout sh" style="--bg-c:#fff3d6;--bl:#b26a00"><p><span class="tc" style="--c:#b26a00"><strong>⚠  Handwriting.  </strong></span><span class="tc" style="--c:#5a3b00">In the photo, the left child of the third S (bottom right) is hard to read and can look like a 0. It must be 1, rule S → 1S0S: the tree needs to end in “10”, and G₂ has no rule that starts with 0S0. It is drawn as 1.</span></p></div>
+</section>
+<section id="ii" data-idx="ii)">
+<h4>ii)</h4>
+<p style="text-align:center"><img src="../assets/notes/n-minimize-cfg/image6.png" alt="Parse tree ii of 010110 in G2" width="440" loading="lazy"></p>
+<p style="text-align:center">Leaves: 0 · 1 ε 0 ε · 1 · 1 ε 0 ε  =  010110 ✓</p>
+<p class="sh" style="background:#eaf2fc;padding:.3rem .6rem;border-radius:6px"><span class="tc" style="--c:#1565c0">Observation: w = 010110 has two different parse trees in G₂, so w is ambiguous and G₂ is an ambiguous grammar (see the Ambiguity page).</span><span class="tc" style="--c:#1565c0"><em>  (reconstructed from context)</em></span></p>
+</section>
+<section id="derivations-and-ambiguity" data-idx="Derivations and Ambiguity">
+<h2>Derivations and Ambiguity</h2>
+<p><em>Handwritten notes, p. 13</em></p>
+</section>
+<section id="derivations" data-idx="Derivations">
+<h3>Derivations</h3>
+<div class="callout sh" style="--bg-c:#f1eaf8;--bl:#5b2a86"><p>A derivation of a string w with respect to G is a sequence of substitutions that yields w.</p></div>
+<div class="callout sh" style="--bg-c:#f1eaf8;--bl:#5b2a86"><p>A leftmost derivation of w with respect to G is a derivation in which, at each step, the leftmost variable is replaced.</p></div>
+</section>
+<section id="ambiguity" data-idx="Ambiguity">
+<h3>Ambiguity</h3>
+<div class="callout sh" style="--bg-c:#f1eaf8;--bl:#5b2a86"><p>A string w ∈ L(G) is ambiguous if it has 2 or more leftmost derivations. Alternatively: it has more than one parse tree.</p></div>
+<div class="callout sh" style="--bg-c:#f1eaf8;--bl:#5b2a86"><p>A grammar G is ambiguous if there exists some string w ∈ L(G) that is ambiguous.</p></div>
+<div class="callout sh" style="--bg-c:#f1eaf8;--bl:#5b2a86"><p>A CFL L is inherently ambiguous if all CFGs generating L are ambiguous.</p></div>
+<div class="callout sh" style="--bg-c:#fff3d6;--bl:#b26a00"><p><span class="tc" style="--c:#b26a00"><strong>⚠  Handwriting.  </strong></span><span class="tc" style="--c:#5a3b00">The first line of the ambiguity definition reads like “h or more”; it is read as “2 or more”.</span></p></div>
+</section>
+<section id="chomsky-normal-form-cnf" data-idx="Chomsky Normal Form (CNF)">
+<h2>Chomsky Normal Form (CNF)</h2>
+<p><em>Handwritten notes, p. 14</em></p>
+<p>Normal forms of CFGs follow a specific type of production rules, or a specific type of nature.</p>
+<div class="callout sh" style="--bg-c:#f1eaf8;--bl:#5b2a86"><p>A CFG G = (V, Σ, P, S) is said to be in CNF if:</p></div>
+<div class="tw"><table><colgroup><col style="width:7.2%"><col style="width:92.8%"></colgroup><tr><th class="sh dk" style="background:#0f7c7c;vertical-align:middle"><p style="text-align:center"><strong>1</strong></p></th><th style="vertical-align:middle"><p>every production rule has one of the following types:</p><p>a)  A → BC,  where B, C ∈ V</p><p>b)  A → a,  where a ∈ Σ</p></th></tr><tr><th class="sh dk" style="background:#0f7c7c;vertical-align:middle"><p style="text-align:center"><strong>2</strong></p></th><th style="vertical-align:middle"><p>S does not appear on the right-hand side of any production rule.</p></th></tr><tr><th class="sh dk" style="background:#0f7c7c;vertical-align:middle"><p style="text-align:center"><strong>3</strong></p></th><th style="vertical-align:middle"><p>The rule S → ε may be present or not, depending on whether ε ∈ L(G).</p></th></tr></table></div>
+<p><span class="tc" style="--c:#5b2a86"><strong>Note: </strong></span>every CFL has a CNF grammar.</p>
+</section>
+<section id="which-rules-are-in-cnf" data-idx="Which rules are in CNF?">
+<h3>Which rules are in CNF?</h3>
+<div class="tw"><table><colgroup><col style="width:22.6%"><col style="width:15.4%"><col style="width:62.0%"></colgroup><tr><th class="sh dk" style="background:#5b2a86;vertical-align:middle"><p><strong>Rule</strong></p></th><th class="sh dk" style="background:#5b2a86;vertical-align:middle"><p style="text-align:center"><strong>In CNF?</strong></p></th><th class="sh dk" style="background:#5b2a86;vertical-align:middle"><p><strong>Reason</strong></p></th></tr><tr><th style="vertical-align:middle"><p>A → BC</p></th><th style="vertical-align:middle"><p style="text-align:center"><span class="tc" style="--c:#1b7f3b"><strong>✓</strong></span></p></th><th style="vertical-align:middle"><p>two variables</p></th></tr><tr><th style="vertical-align:middle"><p>A → a</p></th><th style="vertical-align:middle"><p style="text-align:center"><span class="tc" style="--c:#1b7f3b"><strong>✓</strong></span></p></th><th style="vertical-align:middle"><p>one terminal</p></th></tr><tr><th style="vertical-align:middle"><p>A → aB</p></th><th style="vertical-align:middle"><p style="text-align:center"><span class="tc" style="--c:#c00000"><strong>✗</strong></span></p></th><th style="vertical-align:middle"><p>mixes a terminal with a variable</p></th></tr><tr><th style="vertical-align:middle"><p>A → BCD</p></th><th style="vertical-align:middle"><p style="text-align:center"><span class="tc" style="--c:#c00000"><strong>✗</strong></span></p></th><th style="vertical-align:middle"><p>right-hand side too long</p></th></tr><tr><th style="vertical-align:middle"><p>A → B</p></th><th style="vertical-align:middle"><p style="text-align:center"><span class="tc" style="--c:#c00000"><strong>✗</strong></span></p></th><th style="vertical-align:middle"><p>unit rule</p></th></tr><tr><th style="vertical-align:middle"><p>A → ε</p></th><th style="vertical-align:middle"><p style="text-align:center"><span class="tc" style="--c:#c00000"><strong>✗</strong></span></p></th><th style="vertical-align:middle"><p>only S → ε is allowed</p></th></tr></table></div>
+</section>
+<section id="converting-a-cfg-to-cnf-five-steps" data-idx="Converting a CFG to CNF — Five Steps">
+<h2>Converting a CFG to CNF — Five Steps</h2>
+<p><em>Handwritten notes, p. 15</em></p>
+<div class="tw"><table><colgroup><col style="width:6.7%"><col style="width:22.1%"><col style="width:32.8%"><col style="width:38.4%"></colgroup><tr><th class="sh dk" style="background:#5b2a86;vertical-align:middle"><p><strong>#</strong></p></th><th class="sh dk" style="background:#5b2a86;vertical-align:middle"><p><strong>Step</strong></p></th><th class="sh dk" style="background:#5b2a86;vertical-align:middle"><p><strong>Rule</strong></p></th><th class="sh dk" style="background:#5b2a86;vertical-align:middle"><p><strong>Example (before → after)</strong></p></th></tr><tr><th class="sh dk" style="background:#0f7c7c;vertical-align:middle"><p style="text-align:center"><strong>1</strong></p></th><th style="vertical-align:middle"><p><strong>Remove S from the right-hand side</strong></p></th><th style="vertical-align:middle"><p>If S appears on the RHS of any rule, add the rule S₀ → S (new start variable).</p></th><th style="vertical-align:middle"><p>—</p></th></tr><tr><th class="sh dk" style="background:#0f7c7c;vertical-align:middle"><p style="text-align:center"><strong>2</strong></p></th><th style="vertical-align:middle"><p><strong>Remove ε-transitions</strong></p></th><th style="vertical-align:middle"><p>Remove A → ε. For every occurrence of A on the RHS of any rule, also add the rule with that occurrence removed.</p></th><th style="vertical-align:middle"><p>Before: A → ε,  B → uAv,  C → u<sub>1</sub>Au<sub>2</sub>Au<sub>3</sub></p><p>After:  B → uAv | uv</p><p>C → u<sub>1</sub>Au<sub>2</sub>Au<sub>3</sub> | u<sub>1</sub>u<sub>2</sub>Au<sub>3</sub> | u<sub>1</sub>Au<sub>2</sub>u<sub>3</sub> | u<sub>1</sub>u<sub>2</sub>u<sub>3</sub></p></th></tr><tr><th class="sh dk" style="background:#0f7c7c;vertical-align:middle"><p style="text-align:center"><strong>3</strong></p></th><th style="vertical-align:middle"><p><strong>Remove unit rules</strong></p></th><th style="vertical-align:middle"><p>Replace A → B by the right-hand sides of B.</p></th><th style="vertical-align:middle"><p>Before: A → B,  B → u</p><p>After:  B → u,  A → u</p></th></tr><tr><th class="sh dk" style="background:#0f7c7c;vertical-align:middle"><p style="text-align:center"><strong>4</strong></p></th><th style="vertical-align:middle"><p><strong>Add variables</strong></p></th><th style="vertical-align:middle"><p>Replace a terminal inside a longer RHS by a new variable.</p></th><th style="vertical-align:middle"><p>Before: A → uV,  u ∈ Σ,  V ∈ V</p><p>After:  A → U<sub>1</sub>V,  U<sub>1</sub> → u,  U<sub>1</sub> ∈ V</p></th></tr><tr><th class="sh dk" style="background:#0f7c7c;vertical-align:middle"><p style="text-align:center"><strong>5</strong></p></th><th style="vertical-align:middle"><p><strong>Shorten the RHS</strong></p></th><th style="vertical-align:middle"><p>Break any RHS longer than 2 variables into binary rules.</p></th><th style="vertical-align:middle"><p>Before: A → U<sub>1</sub>U<sub>2</sub>U<sub>3</sub>…U<sub>k</sub>  (k ≥ 3)</p><p>After:  A → X<sub>1</sub>U<sub>3</sub>U<sub>4</sub>…U<sub>k</sub>,  X<sub>1</sub> → U<sub>1</sub>U<sub>2</sub></p></th></tr></table></div>
+</section>
+<section id="cfg-cnf-worked-conversion-steps-1-2" data-idx="CFG → CNF: Worked Conversion (Steps 1–2)">
+<h2>CFG → CNF: Worked Conversion (Steps 1–2)</h2>
+<p><em>Handwritten notes, p. 16 (top and middle)</em></p>
+<div class="callout sh" style="--bg-c:#f1eaf8;--bl:#5b2a86"><p><span class="tc" style="--c:#5b2a86"><strong>Question:  </strong></span>Conversion of CFG to its CNF.</p></div>
+<div class="callout sh" style="--bg-c:#e8f4f4;--bl:#0f7c7c"><p>S → ASB</p><p>A → aASA | a | ε</p><p>B → SbS | A | bb</p><p>V = { S, A, B },   Σ = { a, b },   start variable = S</p></div>
+<p><span class="tc" style="--c:#0f7c7c"><strong>Solution:</strong></span></p>
+</section>
+<section id="step-1-new-start-variable" data-idx="Step 1 — new start variable">
+<h4>Step 1 — new start variable</h4>
+<div class="tw"><table><colgroup><col style="width:68.7%"><col style="width:31.3%"></colgroup><tr><td class="sh" style="background:#e8f4f4"><p>S<sub>0</sub> → S</p><p>S → ASB</p><p>A → aASA | a | ε</p><p>B → SbS | A | bb</p></td><td style="vertical-align:middle"><p><span class="tc" style="--c:#5b2a86"><strong>Add S₀ → S (S appears on a right-hand side)</strong></span></p></td></tr></table></div>
+</section>
+<section id="step-2-remove-rules" data-idx="Step 2 — remove ε-rules">
+<h4>Step 2 — remove ε-rules</h4>
+<div class="tw"><table><colgroup><col style="width:68.7%"><col style="width:31.3%"></colgroup><tr><td class="sh" style="background:#e8f4f4"><p>S<sub>0</sub> → S</p><p>S → ASB | SB</p><p>A → aASA | aSA | aAS | aS | a</p><p>B → SbS | A | ε | bb</p></td><td style="vertical-align:middle"><p><span class="tc" style="--c:#5b2a86"><strong>(i) Remove A → ε</strong></span></p></td></tr></table></div>
+<div class="callout sh" style="--bg-c:#fff3d6;--bl:#b26a00"><p><span class="tc" style="--c:#b26a00"><strong>⚠  Handwriting.  </strong></span><span class="tc" style="--c:#5a3b00">The notes’ second line reads like “S → ASA | SB”; the third letter is hard to tell from an A. It must be B (S → ASB with A deleted gives SB), and the next step uses ASB.</span></p></div>
+<div class="tw"><table><colgroup><col style="width:68.7%"><col style="width:31.3%"></colgroup><tr><td class="sh" style="background:#e8f4f4"><p>S<sub>0</sub> → S</p><p>S → ASB | SB | AS | S</p><p>A → aASA | aSA | aAS | aS | a</p><p>B → SbS | A | bb</p></td><td style="vertical-align:middle"><p><span class="tc" style="--c:#5b2a86"><strong>(ii) Remove B → ε</strong></span></p></td></tr></table></div>
+<p>The line S₀ → S above, as written in the notes, then corrected:</p>
+<p class="sh" style="background:#fdecec;padding:.3rem .6rem;border-radius:6px"><span class="tc" style="--c:#c00000"><strong>In the notes:  </strong></span><span class="tc" style="--c:#c00000"><del>S</del></span><span class="tc" style="--c:#c00000"><del><sub>0</sub></del></span><span class="tc" style="--c:#c00000"><del> → S</del></span></p>
+<p class="sh" style="background:#e8f5ec;padding:.3rem .6rem;border-radius:6px"><span class="tc" style="--c:#1b7f3b"><strong>Corrected:  </strong></span><span class="tc" style="--c:#1b7f3b">S</span><span class="tc" style="--c:#1b7f3b"><sub>0</sub></span><span class="tc" style="--c:#1b7f3b"> → S | ε</span></p>
+<p><em>Why: ε ∈ L(G): S ⇒ ASB ⇒* ε, because A → ε and B → A → ε. CNF rule 3 says S₀ → ε must stay when ε ∈ L(G). The notes drop it here and in the final grammar; it is added back in green below.</em></p>
+</section>
+<section id="cfg-cnf-worked-conversion-step-3" data-idx="CFG → CNF: Worked Conversion (Step 3)">
+<h2>CFG → CNF: Worked Conversion (Step 3)</h2>
+<p><em>Handwritten notes, p. 16 (bottom)</em></p>
+</section>
+<section id="step-3-remove-unit-rules" data-idx="Step 3 — remove unit rules">
+<h4>Step 3 — remove unit rules</h4>
+<div class="tw"><table><colgroup><col style="width:68.7%"><col style="width:31.3%"></colgroup><tr><td class="sh" style="background:#e8f4f4"><p>S<sub>0</sub> → ASB | SB | AS</p><p>S → ASB | SB | AS</p><p>A → aASA | aSA | aAS | aS | a</p><p>B → SbS | A | bb</p></td><td style="vertical-align:middle"><p><span class="tc" style="--c:#5b2a86"><strong>(i) Remove S₀ → S (and the trivial S → S)</strong></span></p></td></tr></table></div>
+<div class="tw"><table><colgroup><col style="width:68.7%"><col style="width:31.3%"></colgroup><tr><td class="sh" style="background:#e8f4f4"><p>S<sub>0</sub> → ASB | SB | AS<span class="tc" style="--c:#1b7f3b"><strong> | ε</strong></span></p><p>S → ASB | SB | AS</p><p>A → aASA | aSA | aAS | aS | a</p><p>B → SbS | aASA | aSA | aAS | aS | a | bb</p></td><td style="vertical-align:middle"><p><span class="tc" style="--c:#5b2a86"><strong>(ii) Remove B → A (copy A’s rules into B)</strong></span></p></td></tr></table></div>
+<p><em>In the notes, pieces of these rules are underlined and named (SB = U₁, SA = U₂, AS = U₄, bS = U₅, and a = V_a); this prepares steps 4–5 on the next page. The green “| ε” is the correction above.</em></p>
+</section>
+<section id="cfg-cnf-worked-conversion-steps-4-5" data-idx="CFG → CNF: Worked Conversion (Steps 4 &amp; 5)">
+<h2>CFG → CNF: Worked Conversion (Steps 4 &amp; 5)</h2>
+<p><em>Handwritten notes, p. 17</em></p>
+<p><span class="tc" style="--c:#0f7c7c"><strong>Solution:</strong></span></p>
+</section>
+<section id="final-grammar-in-cnf" data-idx="Final grammar in CNF">
+<h4>Final grammar in CNF</h4>
+<div class="tw"><table><colgroup><col style="width:68.7%"><col style="width:31.3%"></colgroup><tr><td class="sh" style="background:#e8f4f4"><p>S<sub>0</sub> → AU<sub>1</sub> | SB | AS<span class="tc" style="--c:#1b7f3b"><strong> | ε</strong></span></p><p>S → AU<sub>1</sub> | SB | AS</p><p>A → V<sub>a</sub>U<sub>3</sub> | V<sub>a</sub>U<sub>2</sub> | V<sub>a</sub>U<sub>4</sub> | V<sub>a</sub>S | a</p><p>B → SU<sub>5</sub> | V<sub>a</sub>U<sub>3</sub> | V<sub>a</sub>U<sub>2</sub> | V<sub>a</sub>U<sub>4</sub> | V<sub>a</sub>S | a | V<sub>b</sub>V<sub>b</sub></p><p>V<sub>a</sub> → a</p><p>V<sub>b</sub> → b</p><p>U<sub>1</sub> → SB</p><p>U<sub>2</sub> → SA</p><p>U<sub>3</sub> → AU<sub>2</sub></p><p>U<sub>4</sub> → AS</p><p>U<sub>5</sub> → V<sub>b</sub>S</p></td><td style="vertical-align:middle"><p><span class="tc" style="--c:#5b2a86"><strong>Steps 4 &amp; 5: add V_a, V_b; shorten with U₁…U₅</strong></span></p></td></tr></table></div>
+<p><em>The green “| ε” is the correction from the previous page (the notes omit it).</em></p>
+</section>
+<section id="how-each-long-rule-was-shortened" data-idx="How each long rule was shortened">
+<h4>How each long rule was shortened</h4>
+<div class="tw"><table><colgroup><col style="width:29.8%"><col style="width:32.8%"><col style="width:37.4%"></colgroup><tr><th class="sh dk" style="background:#5b2a86;vertical-align:middle"><p><strong>Rule before step 4</strong></p></th><th class="sh dk" style="background:#5b2a86;vertical-align:middle"><p><strong>After steps 4 and 5</strong></p></th><th class="sh dk" style="background:#5b2a86;vertical-align:middle"><p><strong>New variables</strong></p></th></tr><tr><th style="vertical-align:middle"><p>S → ASB</p></th><th style="vertical-align:middle"><p>S → AU<sub>1</sub></p></th><th style="vertical-align:middle"><p>U<sub>1</sub> → SB</p></th></tr><tr><th style="vertical-align:middle"><p>A → aASA</p></th><th style="vertical-align:middle"><p>A → V<sub>a</sub>U<sub>3</sub></p></th><th style="vertical-align:middle"><p>U<sub>3</sub> → AU<sub>2</sub>,  U<sub>2</sub> → SA</p></th></tr><tr><th style="vertical-align:middle"><p>A → aSA</p></th><th style="vertical-align:middle"><p>A → V<sub>a</sub>U<sub>2</sub></p></th><th style="vertical-align:middle"><p>U<sub>2</sub> → SA</p></th></tr><tr><th style="vertical-align:middle"><p>A → aAS</p></th><th style="vertical-align:middle"><p>A → V<sub>a</sub>U<sub>4</sub></p></th><th style="vertical-align:middle"><p>U<sub>4</sub> → AS</p></th></tr><tr><th style="vertical-align:middle"><p>A → aS</p></th><th style="vertical-align:middle"><p>A → V<sub>a</sub>S</p></th><th style="vertical-align:middle"><p>V<sub>a</sub> → a</p></th></tr><tr><th style="vertical-align:middle"><p>B → SbS</p></th><th style="vertical-align:middle"><p>B → SU<sub>5</sub></p></th><th style="vertical-align:middle"><p>U<sub>5</sub> → V<sub>b</sub>S</p></th></tr><tr><th style="vertical-align:middle"><p>B → bb</p></th><th style="vertical-align:middle"><p>B → V<sub>b</sub>V<sub>b</sub></p></th><th style="vertical-align:middle"><p>V<sub>b</sub> → b</p></th></tr></table></div>
+<p class="sh" style="background:#eaf2fc;padding:.3rem .6rem;border-radius:6px"><span class="tc" style="--c:#1565c0">This mapping table is read off the notes’ final grammar to show where each new variable comes from.</span><span class="tc" style="--c:#1565c0"><em>  (reconstructed from context)</em></span></p>
+<div class="callout sh" style="--bg-c:#f4fafa;--bl:#0f7c7c"><p><span class="tc" style="--c:#0f7c7c"><strong>✓  Verified  </strong></span>Every rule is now A → BC (two variables) or A → a (one terminal); S₀ does not occur on any right-hand side, and S₀ → ε is kept because ε ∈ L(G).</p></div>
+</section>
+<section id="review-checklist" data-idx="Review Checklist">
+<h2>Review Checklist</h2>
+<p><em>Everything that was corrected, reconstructed or rebuilt — for double-checking against the notebook</em></p>
+</section>
+<section id="corrections-red-green" data-idx="Corrections (red → green)">
+<h3>Corrections (red → green)</h3>
+<div class="tw"><table><colgroup><col style="width:5.1%"><col style="width:10.3%"><col style="width:84.6%"></colgroup><tr><th class="sh dk" style="background:#5b2a86;vertical-align:middle"><p><strong>#</strong></p></th><th class="sh dk" style="background:#5b2a86;vertical-align:middle"><p><strong>Notes p.</strong></p></th><th class="sh dk" style="background:#5b2a86;vertical-align:middle"><p><strong>What was corrected</strong></p></th></tr><tr><th style="vertical-align:middle"><p>1</p></th><th style="vertical-align:middle"><p>1</p></th><th style="vertical-align:middle"><p>Remark “2,6 —a→ 5,6” → “2,6 —b→ 5,6” (on a it is 4,6); the split conclusion is unchanged.</p></th></tr><tr><th style="vertical-align:middle"><p>2</p></th><th style="vertical-align:middle"><p>2</p></th><th style="vertical-align:middle"><p>Minimised DFA: missing a,b self-loop on state {6} added.</p></th></tr><tr><th style="vertical-align:middle"><p>3</p></th><th style="vertical-align:middle"><p>3</p></th><th style="vertical-align:middle"><p>Pigeonhole case i): “p = t+1 ⇒ every state visited exactly once” → p+1 = t+2 visits among t+1 states, so a repeat is forced.</p></th></tr><tr><th style="vertical-align:middle"><p>4</p></th><th style="vertical-align:middle"><p>4</p></th><th style="vertical-align:middle"><p>Contrapositive form iii): xy^i z ∈ L → ∉ L  (handwriting ambiguous).</p></th></tr><tr><th style="vertical-align:middle"><p>5</p></th><th style="vertical-align:middle"><p>4</p></th><th style="vertical-align:middle"><p>Example B: “choose i such that xy^i z ∈ B” → ∉ B  (handwriting ambiguous).</p></th></tr><tr><th style="vertical-align:middle"><p>6</p></th><th style="vertical-align:middle"><p>4</p></th><th style="vertical-align:middle"><p>Example B: “xy⁰z = xy” → xz.</p></th></tr><tr><th style="vertical-align:middle"><p>7</p></th><th style="vertical-align:middle"><p>4</p></th><th style="vertical-align:middle"><p>“L₁ is not regular” → “B is not regular”.</p></th></tr><tr><th style="vertical-align:middle"><p>8</p></th><th style="vertical-align:middle"><p>7</p></th><th style="vertical-align:middle"><p>Derivation of abb: rule “b → bb” → B → bb.</p></th></tr><tr><th style="vertical-align:middle"><p>9</p></th><th style="vertical-align:middle"><p>9</p></th><th style="vertical-align:middle"><p>Parentheses derivation: → written for ⇒, and a three-substitution jump written out.</p></th></tr><tr><th style="vertical-align:middle"><p>10</p></th><th style="vertical-align:middle"><p>11</p></th><th style="vertical-align:middle"><p>Parse-tree property 3: child index n vs rule length k made consistent (k).</p></th></tr><tr><th style="vertical-align:middle"><p>11</p></th><th style="vertical-align:middle"><p>16</p></th><th style="vertical-align:middle"><p>ε ∈ L(G) but S₀ → ε was dropped: S₀ → S | ε and … | ε in the final grammar.</p></th></tr></table></div>
+</section>
+<section id="flagged-readings-no-change-made-please-c" data-idx="Flagged readings (no change made — please check the notebook)">
+<h3>Flagged readings (no change made — please check the notebook)</h3>
+<ul>
+<li>p. 3–4: “p ≥ 0” — typed as written, but p must be ≥ 1 (amber note).
+</li>
+<li>p. 4/12: handwritten “&gt;/” read as ≥; “i ≥ 0” read as ≥ 0.
+</li>
+<li>p. 9: rule line “q = aδ(a,q)” read as q → aδ(q,a); mark beside “())(” read as ✗.
+</li>
+<li>p. 12: left child of the third S in tree i) looks like 0; drawn as 1.
+</li>
+<li>p. 13: “h or more” read as “2 or more”.
+</li>
+<li>p. 16: “S → ASA | SB” read as S → ASB | SB.
+</li></ul>
+</section>
+<section id="reconstructed-gaps-blue" data-idx="Reconstructed gaps (blue)">
+<h3>Reconstructed gaps (blue)</h3>
+<div class="tw"><table><colgroup><col style="width:5.1%"><col style="width:10.3%"><col style="width:84.6%"></colgroup><tr><th class="sh dk" style="background:#5b2a86;vertical-align:middle"><p><strong>#</strong></p></th><th class="sh dk" style="background:#5b2a86;vertical-align:middle"><p><strong>Notes p.</strong></p></th><th class="sh dk" style="background:#5b2a86;vertical-align:middle"><p><strong>What was filled in</strong></p></th></tr><tr><th style="vertical-align:middle"><p>1</p></th><th style="vertical-align:middle"><p>1</p></th><th style="vertical-align:middle"><p>No question sentence is written for the DFA example; stated as “not written out”. Header cell of the table (δ), start arrows, and the other pair comparisons / “why” column for the partitions.</p></th></tr><tr><th style="vertical-align:middle"><p>2</p></th><th style="vertical-align:middle"><p>2</p></th><th style="vertical-align:middle"><p>Transition table of the minimised DFA.</p></th></tr><tr><th style="vertical-align:middle"><p>3</p></th><th style="vertical-align:middle"><p>4</p></th><th style="vertical-align:middle"><p>Remaining three splits of the p = 3 table (the page is cut off).</p></th></tr><tr><th style="vertical-align:middle"><p>4</p></th><th style="vertical-align:middle"><p>6</p></th><th style="vertical-align:middle"><p>u, v ∈ (V ∪ Σ)* in the derivation step.</p></th></tr><tr><th style="vertical-align:middle"><p>5</p></th><th style="vertical-align:middle"><p>8</p></th><th style="vertical-align:middle"><p>Where each rule is applied in the 101010 derivation; rules used for 01.</p></th></tr><tr><th style="vertical-align:middle"><p>6</p></th><th style="vertical-align:middle"><p>9</p></th><th style="vertical-align:middle"><p>Rule q → aδ(q,a) in the CFG built from a DFA (smudged line).</p></th></tr><tr><th style="vertical-align:middle"><p>7</p></th><th style="vertical-align:middle"><p>12</p></th><th style="vertical-align:middle"><p>Derivation S ⇒ 0S1 ⇒ … ⇒ 000111 for tree G₁; the ambiguity observation for w = 010110.</p></th></tr><tr><th style="vertical-align:middle"><p>8</p></th><th style="vertical-align:middle"><p>17</p></th><th style="vertical-align:middle"><p>Mapping table showing how each long rule was shortened.</p></th></tr></table></div>
+</section>
+<section id="diagrams-rebuilt" data-idx="Diagrams rebuilt">
+<h3>Diagrams rebuilt</h3>
+<div class="tw"><table><colgroup><col style="width:5.1%"><col style="width:10.3%"><col style="width:84.6%"></colgroup><tr><th class="sh dk" style="background:#5b2a86;vertical-align:middle"><p><strong>#</strong></p></th><th class="sh dk" style="background:#5b2a86;vertical-align:middle"><p><strong>Notes p.</strong></p></th><th class="sh dk" style="background:#5b2a86;vertical-align:middle"><p><strong>Diagram</strong></p></th></tr><tr><th style="vertical-align:middle"><p>1</p></th><th style="vertical-align:middle"><p>1</p></th><th style="vertical-align:middle"><p>Fig. 1 — six-state DFA (1→2 a, 1→3 b, 2→4 a, 2→5 b, 3→5 a, 3→4 b, 4,5→6 on a,b, loop on 6; accepting 2, 3, 6) plus the transition table.</p></th></tr><tr><th style="vertical-align:middle"><p>2</p></th><th style="vertical-align:middle"><p>2</p></th><th style="vertical-align:middle"><p>Fig. 2 — minimised DFA 1 → {2,3} → {4,5} → {6} with the corrected loop on {6}.</p></th></tr><tr><th style="vertical-align:middle"><p>3</p></th><th style="vertical-align:middle"><p>3</p></th><th style="vertical-align:middle"><p>Fig. 3 — state-chain box q₀ … q_t (t+1 states) for the pigeonhole argument.</p></th></tr><tr><th style="vertical-align:middle"><p>4</p></th><th style="vertical-align:middle"><p>12</p></th><th style="vertical-align:middle"><p>Fig. 4 — parse tree of 000111 in G₁ (three levels of 0 S 1, innermost S → ε).</p></th></tr><tr><th style="vertical-align:middle"><p>5</p></th><th style="vertical-align:middle"><p>12</p></th><th style="vertical-align:middle"><p>Parse tree i) of 010110 in G₂ (0 S 1 S; 0 S 1 S; 1 S 0 S, with ε leaves).</p></th></tr><tr><th style="vertical-align:middle"><p>6</p></th><th style="vertical-align:middle"><p>12</p></th><th style="vertical-align:middle"><p>Parse tree ii) of 010110 in G₂ (0 S 1 S whose two S’s are each 1 S 0 S).</p></th></tr><tr><th style="vertical-align:middle"><p>7</p></th><th style="vertical-align:middle"><p>various</p></th><th style="vertical-align:middle"><p>Real tables for: transitions, pair comparisons, partitions, derivations, CNF rule check, five-step conversion.</p></th></tr></table></div>
+</section>
+</article>
+</div>
+<script src="../assets/ref.js"></script>
+</body>
+</html>

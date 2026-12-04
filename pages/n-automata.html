@@ -1,0 +1,390 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@700&family=Patrick+Hand&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/ref.css">
+<title>Automata and Regular Languages – COMP202 Notes</title>
+</head>
+<body>
+<header class="nhead">
+<div class="kicker">Notes</div>
+<h1>Automata and Regular Languages</h1>
+<p class="sub">Strings, DFA design, Myhill–Nerode counting, minimum-state formulas</p>
+<a class="dl" href="../notes/Automata_Regular_Languages_Notes.docx" download>Download the original Word file</a>
+<div class="key" aria-label="Colour key"><span class="k-bad">struck red = mistake in the handwritten notes</span><span class="k-good">green = correction</span><span class="k-blue">blue = reconstructed</span><span class="k-amber">amber box = uncertain</span><span class="k-teal">shaded box = definition or formula</span></div>
+</header>
+<div class="nwrap">
+<details class="toc" open><summary>Contents</summary>
+<ol>
+<li><a href="#how-to-read-this-document">How to read this document</a>
+<ul>
+<li><a href="#contents">Contents</a></li>
+</ul></li>
+<li><a href="#1-three-branches-of-the-theory-of-comput">1 Three branches of the theory of computation</a>
+</li>
+<li><a href="#2-applications-of-computation">2 Applications of computation</a>
+<ul>
+<li><a href="#everyday-computations">Everyday computations</a></li>
+<li><a href="#graph-computability-problem">Graph computability problem</a></li>
+<li><a href="#tools-of-computation">Tools of computation</a></li>
+</ul></li>
+<li><a href="#3-alphabets-strings-substrings">3 Alphabets, strings, substrings</a>
+<ul>
+<li><a href="#alphabet">Alphabet</a></li>
+<li><a href="#strings">Strings</a></li>
+</ul></li>
+<li><a href="#4-and-languages">4 Σⁱ, Σ*, Σ⁺ and languages</a>
+</li>
+<li><a href="#5-finite-automata-the-family-tree">5 Finite automata: the family tree</a>
+</li>
+<li><a href="#6-do-all-variants-recognise-regular-lang">6 Do all variants recognise regular languages?</a>
+</li>
+<li><a href="#7-deterministic-finite-automaton-dfa">7 Deterministic finite automaton (DFA)</a>
+<ul>
+<li><a href="#acceptance">Acceptance</a></li>
+<li><a href="#notes-in-red-in-the-original">Notes (in red in the original)</a></li>
+</ul></li>
+<li><a href="#8-reading-a-dfa-worked-example">8 Reading a DFA: worked example</a>
+</li>
+<li><a href="#9-dfa-that-accepts-or-strings-ending-in-">9 DFA that accepts ε or strings ending in 0</a>
+</li>
+<li><a href="#10-even-number-of-1s">10 Even number of 1s</a>
+</li>
+<li><a href="#11-strings-ending-with-ab">11 Strings ending with “ab”</a>
+</li>
+<li><a href="#12-myhill-nerode-idea-counting-states">12 Myhill–Nerode idea: counting states</a>
+</li>
+<li><a href="#13-the-six-step-state-finding-method">13 The six-step state-finding method</a>
+</li>
+<li><a href="#14-minimum-state-formulas-by-statement-t">14 Minimum-state formulas by statement type</a>
+</li>
+<li><a href="#15-four-problem-families">15 Four problem families</a>
+</li>
+<li><a href="#16-odd-multiples-of-2-in-binary">16 Odd multiples of 2 in binary</a>
+</li>
+<li><a href="#17-even-number-of-0s-and-odd-number-of-1">17 Even number of 0s and odd number of 1s</a>
+</li>
+<li><a href="#18-binary-numbers-divisible-by-3">18 Binary numbers divisible by 3</a>
+</li>
+<li><a href="#19-begins-and-ends-with-the-same-symbol">19 Begins and ends with the same symbol</a>
+</li>
+<li><a href="#20-a-non-regular-language-0-1">20 A non-regular language: 0ⁿ1ⁿ</a>
+</li>
+<li><a href="#21-strings-with-no-substring-11-and-the-">21 Strings with no substring 11, and the dead state</a>
+<ul>
+<li><a href="#state-meanings-notes-p-18">State meanings (notes p. 18)</a></li>
+</ul></li>
+<li><a href="#22-strings-of-length-exactly-3">22 Strings of length exactly 3</a>
+</li>
+</ol>
+</details>
+<article class="doc">
+<section id="intro" data-idx="Introduction">
+<p><span class="tc" style="--c:#0f8b8d"><strong>THEORY OF COMPUTATION</strong></span></p>
+<p class="doc-title"><span class="tc" style="--c:#1f3a5f"><strong>Automata and Regular Languages</strong></span></p>
+<p>Module 3  ·  typeset from handwritten notes (pages 1–18)</p>
+</section>
+<section id="how-to-read-this-document" data-idx="How to read this document">
+<h3>How to read this document</h3>
+<p>Every correction and every gap is marked, so you can check my changes against your original notes.</p>
+<div class="tw"><table><colgroup><col style="width:27.0%"><col style="width:73.0%"></colgroup><tr><th class="sh dk" style="background:#1f3a5f;vertical-align:middle"><p><strong>Marking</strong></p></th><th class="sh dk" style="background:#1f3a5f;vertical-align:middle"><p><strong>Meaning</strong></p></th></tr><tr><td style="vertical-align:middle"><p><span class="tc" style="--c:#c62828"><del>✗  Original text</del></span></p></td><td style="vertical-align:middle"><p>Statement as written in the notes that is wrong or over-stated.</p></td></tr><tr><td class="sh" style="background:#f4f8fb;vertical-align:middle"><p><span class="tc" style="--c:#2e7d32">✓  Corrected text</span></p></td><td class="sh" style="background:#f4f8fb;vertical-align:middle"><p>The corrected version, shown immediately below the struck-out original.</p></td></tr><tr><td style="vertical-align:middle"><p><span class="tc" style="--c:#1565c0">Blue text</span></p></td><td style="vertical-align:middle"><p>Content missing or hard to read in the photo that I filled in from context, always tagged “(reconstructed from context)”.</p></td></tr><tr><td class="sh" style="background:#f4f8fb;vertical-align:middle"><p><span class="tc" style="--c:#9a6b00"><strong>Amber dashed box</strong></span></p></td><td class="sh" style="background:#f4f8fb;vertical-align:middle"><p>A gap or an uncertainty that could not be reliably inferred. Nothing was invented there.</p></td></tr><tr><td style="vertical-align:middle"><p><span class="tc" style="--c:#0f8b8d"><strong>Teal shaded box</strong></span></p></td><td style="vertical-align:middle"><p>Definitions and formulas taken from the notes.</p></td></tr></table></div>
+</section>
+<section id="contents" data-idx="Contents">
+<h3>Contents</h3>
+<div class="tw"><table><colgroup><col style="width:50.0%"><col style="width:50.0%"></colgroup><tr><td><p>1  Three branches of the theory of computation</p><p>2  Applications of computation</p><p>3  Alphabets, strings, substrings</p><p>4  Σⁱ, Σ*, Σ⁺ and languages</p><p>5  Finite automata: the family tree</p><p>6  Do all variants recognise regular languages?</p><p>7  Deterministic finite automaton (DFA)</p><p>8  Reading a DFA: worked example</p><p>9  DFA that accepts ε or strings ending in 0</p><p>10  Even number of 1s</p><p>11  Strings ending with “ab”</p></td><td><p>12  Myhill–Nerode idea: counting states</p><p>13  The six-step state-finding method</p><p>14  Minimum-state formulas</p><p>15  Four problem families</p><p>16  Odd multiples of 2 (binary)</p><p>17  Even 0s and odd 1s</p><p>18  Binary numbers divisible by 3</p><p>19  Begins and ends with the same symbol</p><p>20  A non-regular language: 0ⁿ1ⁿ</p><p>21  Strings with no substring 11 (and the dead state)</p><p>22  Strings of length exactly 3</p></td></tr></table></div>
+</section>
+<section id="1-three-branches-of-the-theory-of-comput" data-idx="1 Three branches of the theory of computation">
+<h2>1  Three branches of the theory of computation</h2>
+<p><em>Notes p. 1  ·  Module 3: Automata and Regular Languages</em></p>
+<p>The theory of computation is studied through three connected branches: complexity, computability and automata.</p>
+<div class="tw"><table><colgroup><col style="width:19.7%"><col style="width:40.5%"><col style="width:39.8%"></colgroup><tr><th class="sh dk" style="background:#1f3a5f;vertical-align:middle"><p><strong>Branch</strong></p></th><th class="sh dk" style="background:#1f3a5f;vertical-align:middle"><p><strong>What it studies (from the notes)</strong></p></th><th class="sh dk" style="background:#1f3a5f;vertical-align:middle"><p><strong>Goal, examples, applications</strong></p></th></tr><tr><td style="vertical-align:middle"><p><span class="tc" style="--c:#1f3a5f"><strong>① Complexity theory</strong></span></p></td><td style="vertical-align:middle"><p>Studies how hard or easy a computational problem is.  Ex: sorting, scheduling.</p></td><td style="vertical-align:middle"><p>Goal: classify problems by difficulty level, like P, NP, NP-hard, NP-complete. P is the class solvable in O(nᵏ) time. The classes are laid out like a “periodic table”.  <strong>Major application: cryptography.</strong></p></td></tr><tr><td class="sh" style="background:#f4f8fb;vertical-align:middle"><p><span class="tc" style="--c:#1f3a5f"><strong>② Computability theory</strong></span></p></td><td class="sh" style="background:#f4f8fb;vertical-align:middle"><p>Investigates what can or cannot be solved by any algorithm.</p></td><td class="sh" style="background:#f4f8fb;vertical-align:middle"><p>Some problems are unsolvable, like “the sentence cannot be decided as true”.</p></td></tr><tr><td style="vertical-align:middle"><p><span class="tc" style="--c:#1f3a5f"><strong>③ Automata theory</strong></span></p></td><td style="vertical-align:middle"><p>Deals with definitions and properties of mathematical computation.</p></td><td style="vertical-align:middle"><p>Finite automata: used in text processing, compilers and hardware design.  Context-free grammar (CFG): used in programming languages and AI.</p></td></tr></table></div>
+<div class="callout sh" style="--bg-c:#fff6dd;--bl:#d99a00"><p><span class="tc" style="--c:#9a6b00"><strong>UNCLEAR WORDING —  </strong></span>The example under computability (“the sentence cannot be decided as true”) is only partly written.</p></div>
+<p><span class="tc" style="--c:#1565c0">Commonly cited examples of such unsolvable problems: the halting problem (can an algorithm decide, for every program and input, whether the program stops?) and deciding whether an arbitrary mathematical statement is true.</span><span class="tc" style="--c:#1565c0"><em>  (reconstructed from context)</em></span></p>
+</section>
+<section id="2-applications-of-computation" data-idx="2 Applications of computation">
+<h2>2  Applications of computation</h2>
+<p><em>Notes p. 2 (top)</em></p>
+</section>
+<section id="everyday-computations" data-idx="Everyday computations">
+<h3>Everyday computations</h3>
+<ul>
+<li>Multiplication of 2 numbers
+</li>
+<li>Finding a word in a dictionary
+</li>
+<li>Finding a path between two nodes in a graph
+</li></ul>
+</section>
+<section id="graph-computability-problem" data-idx="Graph computability problem">
+<h3>Graph computability problem</h3>
+<p>The notes describe this as a problem that is solved with a step-by-step solution.</p>
+</section>
+<section id="tools-of-computation" data-idx="Tools of computation">
+<h3>Tools of computation</h3>
+<div class="tw"><table><colgroup><col style="width:16.6%"><col style="width:16.6%"><col style="width:16.6%"><col style="width:16.6%"><col style="width:16.6%"><col style="width:17.0%"></colgroup><tr><td style="vertical-align:middle"><p style="text-align:center">Pen</p></td><td style="vertical-align:middle"><p style="text-align:center">Paper</p></td><td style="vertical-align:middle"><p style="text-align:center">Calculators</p></td><td style="vertical-align:middle"><p style="text-align:center">Mobile</p></td><td style="vertical-align:middle"><p style="text-align:center">Computer</p></td><td style="vertical-align:middle"><p style="text-align:center">AI tools</p></td></tr></table></div>
+</section>
+<section id="3-alphabets-strings-substrings" data-idx="3 Alphabets, strings, substrings">
+<h2>3  Alphabets, strings, substrings</h2>
+<p><em>Notes p. 2 (bottom)</em></p>
+</section>
+<section id="alphabet" data-idx="Alphabet">
+<h3>Alphabet</h3>
+<div class="callout sh" style="--bg-c:#e6f3f3;--bl:#0f8b8d"><p>An alphabet is any non-empty finite set; its members are <strong>symbols</strong>.</p><p><span class="tc" style="--c:#1f3a5f">Examples:  Σ₁ = {0, 1},   Σ₂ = {a, b, c, … z},   Γ = {0, 1, x, y}</span></p></div>
+</section>
+<section id="strings" data-idx="Strings">
+<h3>Strings</h3>
+<div class="callout sh" style="--bg-c:#e6f3f3;--bl:#0f8b8d"><p>A string over Σ is a finite sequence of symbols from Σ written next to each other without separators.</p><p><span class="tc" style="--c:#1f3a5f">Examples:  w = 01001 over Σ₁;   w = mississippi over Σ₂</span></p></div>
+<div class="tw"><table><colgroup><col style="width:30.1%"><col style="width:69.9%"></colgroup><tr><th class="sh dk" style="background:#1f3a5f;vertical-align:middle"><p><strong>Term</strong></p></th><th class="sh dk" style="background:#1f3a5f;vertical-align:middle"><p><strong>Definition (from the notes)</strong></p></th></tr><tr><td style="vertical-align:middle"><p><strong>Length |w|</strong></p></td><td style="vertical-align:middle"><p>The number of symbols in w.</p></td></tr><tr><td class="sh" style="background:#f4f8fb;vertical-align:middle"><p><strong>Empty string ε</strong></p></td><td class="sh" style="background:#f4f8fb;vertical-align:middle"><p>Has length |ε| = 0.</p></td></tr><tr><td style="vertical-align:middle"><p><strong>Reverse wᴿ</strong></p></td><td style="vertical-align:middle"><p>If w = w₁w₂…wₙ, then wᴿ = wₙwₙ₋₁…w₁.</p></td></tr><tr><td class="sh" style="background:#f4f8fb;vertical-align:middle"><p><strong>Substring</strong></p></td><td class="sh" style="background:#f4f8fb;vertical-align:middle"><p>A block of consecutive symbols of w.</p></td></tr><tr><td style="vertical-align:middle"><p><strong>Prefix</strong></p></td><td style="vertical-align:middle"><p>A substring at the start of w.</p></td></tr><tr><td class="sh" style="background:#f4f8fb;vertical-align:middle"><p><strong>Suffix</strong></p></td><td class="sh" style="background:#f4f8fb;vertical-align:middle"><p>A substring at the end of w.</p></td></tr></table></div>
+<p><span class="tc" style="--c:#2e7d32"><strong>Example check: </strong></span>for w = 01001: |w| = 5, wᴿ = 10010, prefix “010”, suffix “001”, substring “100”.</p>
+</section>
+<section id="4-and-languages" data-idx="4 Σⁱ, Σ*, Σ⁺ and languages">
+<h2>4  Σⁱ, Σ*, Σ⁺ and languages</h2>
+<p><em>Notes p. 3</em></p>
+<div class="callout sh" style="--bg-c:#e6f3f3;--bl:#0f8b8d"><p><strong>Σⁱ = { w | w is a string over Σ of length i }</strong>      Ex: Σ¹ = {0, 1};  Σ² = {00, 01, 10, 11}</p><p><strong>Σ* = ⋃ᵢ≥₀ Σⁱ</strong>   all strings, including ε</p><p><strong>Σ⁺ = ⋃ᵢ≥₁ Σⁱ</strong>   all non-empty strings, excluding ε</p><p><strong>A language is any subset of Σ*.</strong></p></div>
+<p><span class="tc" style="--c:#0f8b8d"><strong>Question:</strong></span></p>
+<div class="callout sh" style="--bg-c:#f1f5f9;--bl:#1f3a5f"><p><em>List Σ³ for Σ = {0, 1}. How many strings does Σⁿ have?</em></p></div>
+<p><span class="tc" style="--c:#1f3a5f"><strong>Solution:</strong></span></p>
+<p>Σ³ is every binary string of length 3:</p>
+<div class="tw"><table><colgroup><col style="width:25.0%"><col style="width:25.0%"><col style="width:25.0%"><col style="width:25.0%"></colgroup><tr><td style="vertical-align:middle"><p style="text-align:center">000</p></td><td style="vertical-align:middle"><p style="text-align:center">001</p></td><td style="vertical-align:middle"><p style="text-align:center">010</p></td><td style="vertical-align:middle"><p style="text-align:center">011</p></td></tr><tr><td class="sh" style="background:#f4f8fb;vertical-align:middle"><p style="text-align:center">100</p></td><td class="sh" style="background:#f4f8fb;vertical-align:middle"><p style="text-align:center">101</p></td><td class="sh" style="background:#f4f8fb;vertical-align:middle"><p style="text-align:center">110</p></td><td class="sh" style="background:#f4f8fb;vertical-align:middle"><p style="text-align:center">111</p></td></tr></table></div>
+<div class="callout sh" style="--bg-c:#e6f3f3;--bl:#0f8b8d"><p><span class="tc" style="--c:#1f3a5f"><strong>∴  |Σⁿ| = 2ⁿ</strong></span>      (each of the n positions has 2 choices; for n = 3 this gives 8 strings)</p></div>
+</section>
+<section id="5-finite-automata-the-family-tree" data-idx="5 Finite automata: the family tree">
+<h2>5  Finite automata: the family tree</h2>
+<p><em>Notes p. 4</em></p>
+<p>Automata are abstract computing machines used to recognise patterns and process strings of input symbols. They are broadly categorised into finite automata without output and finite automata with output.</p>
+<div class="callout sh" style="--bg-c:#fff6dd;--bl:#d99a00"><p><span class="tc" style="--c:#9a6b00"><strong>CORRECTION —  </strong></span>The notes’ first line reads “Automata is a plural word of ‘Automation’”.</p></div>
+<div class="callout sh" style="--bg-c:#f8fafc;--bl:#94a3b8"><p><span class="tc" style="--c:#c62828"><strong>✗  </strong></span><span class="tc" style="--c:#c62828"><del>Automata is a plural word of “Automation”.</del></span></p><p><span class="tc" style="--c:#2e7d32"><strong>✓  </strong></span><span class="tc" style="--c:#2e7d32">Automata is the plural of “automaton” (a self-operating machine); “automation” is a different word.</span></p><p><span class="tc" style="--c:#6b7280"><em>The notes add: mechanical devices designed to imitate humans.</em></span></p></div>
+<div class="tw"><table><colgroup><col style="width:7.3%"><col style="width:31.1%"><col style="width:61.6%"></colgroup><tr><th class="sh dk" style="background:#1f3a5f;vertical-align:middle"></th><th class="sh dk" style="background:#1f3a5f;vertical-align:middle"><p><strong>Category</strong></p></th><th class="sh dk" style="background:#1f3a5f;vertical-align:middle"><p><strong>Variants</strong></p></th></tr><tr><td style="vertical-align:middle"><p style="text-align:center"><strong>I</strong></p></td><td style="vertical-align:middle"><p><strong>Finite automata without output</strong></p></td><td style="vertical-align:middle"><p>① Deterministic FA (DFA)   ② Non-deterministic FA (NFA)   ③ ε-NFA   ④ Generalised FA (GDFA / GNFA)</p></td></tr><tr><td class="sh" style="background:#f4f8fb;vertical-align:middle"><p style="text-align:center"><strong>II</strong></p></td><td class="sh" style="background:#f4f8fb;vertical-align:middle"><p><strong>Finite automata with output</strong></p></td><td class="sh" style="background:#f4f8fb;vertical-align:middle"><p>① Moore machine   ② Mealy machine   ③ Finite-state transducer (FST)</p></td></tr><tr><td style="vertical-align:middle"><p style="text-align:center"><strong>III</strong></p></td><td style="vertical-align:middle"><p><strong>Structural and directional extensions</strong></p></td><td style="vertical-align:middle"><p>① Two-way FA (2DFA / 2NFA)   ② Alternating FA (AFA)   ③ Multi-tape / multi-head FA</p></td></tr><tr><td class="sh" style="background:#f4f8fb;vertical-align:middle"><p style="text-align:center"><strong>IV</strong></p></td><td class="sh" style="background:#f4f8fb;vertical-align:middle"><p><strong>Quantitative, probabilistic and infinity extensions</strong></p></td><td class="sh" style="background:#f4f8fb;vertical-align:middle"><p><span class="tc" style="--c:#9a6b00"><em>“(Refer)” — the notes only point to another source.</em></span></p></td></tr></table></div>
+<div class="callout sh" style="--bg-c:#fff6dd;--bl:#d99a00"><p><span class="tc" style="--c:#9a6b00"><strong>GAP IN NOTES —  </strong></span>Group IV lists no variants; the notes just say “(Refer)”. The numeral for the structural-extensions group is hard to read in the photo (it looks like III) and has been typeset as III.</p></div>
+</section>
+<section id="6-do-all-variants-recognise-regular-lang" data-idx="6 Do all variants recognise regular languages?">
+<h2>6  Do all variants recognise regular languages?</h2>
+<p><em>Notes p. 5</em></p>
+<p>The notes close the overview with one claim:</p>
+<div class="callout sh" style="--bg-c:#f8fafc;--bl:#94a3b8"><p><span class="tc" style="--c:#c62828"><strong>✗  </strong></span><span class="tc" style="--c:#c62828"><del>All these variants recognise the exact same class of regular language, though some offer more compact representations or specialised functions.</del></span></p><p><span class="tc" style="--c:#2e7d32"><strong>✓  </strong></span><span class="tc" style="--c:#2e7d32">The listed variants that accept or reject strings with a finite memory (DFA, NFA, ε-NFA, GNFA, 2DFA/2NFA, AFA) all recognise exactly the regular languages. The claim does not hold for every item in the list on the previous page (see table).</span></p><p><span class="tc" style="--c:#6b7280"><em>Moore, Mealy and FST machines produce output rather than accept/reject, and multi-head variants can be strictly stronger.</em></span></p></div>
+<div class="tw"><table><colgroup><col style="width:30.1%"><col style="width:23.9%"><col style="width:46.0%"></colgroup><tr><th class="sh dk" style="background:#1f3a5f;vertical-align:middle"><p><strong>Variant</strong></p></th><th class="sh dk" style="background:#1f3a5f;vertical-align:middle"><p style="text-align:center"><strong>Recognises exactly regular languages?</strong></p></th><th class="sh dk" style="background:#1f3a5f;vertical-align:middle"><p><strong>Remark</strong></p></th></tr><tr><td style="vertical-align:middle"><p>DFA, NFA, ε-NFA, GNFA</p></td><td style="vertical-align:middle"><p style="text-align:center"><span class="tc" style="--c:#2e7d32"><strong>✓ Yes</strong></span></p></td><td style="vertical-align:middle"><p>Differ in convenience and size, not in power.</p></td></tr><tr><td class="sh" style="background:#f4f8fb;vertical-align:middle"><p>2DFA / 2NFA (two-way)</p></td><td class="sh" style="background:#f4f8fb;vertical-align:middle"><p style="text-align:center"><span class="tc" style="--c:#2e7d32"><strong>✓ Yes</strong></span></p></td><td class="sh" style="background:#f4f8fb;vertical-align:middle"><p>Moving both ways on the input adds no power.</p></td></tr><tr><td style="vertical-align:middle"><p>AFA (alternating)</p></td><td style="vertical-align:middle"><p style="text-align:center"><span class="tc" style="--c:#2e7d32"><strong>✓ Yes</strong></span></p></td><td style="vertical-align:middle"><p>Can be exponentially more compact.</p></td></tr><tr><td class="sh" style="background:#f4f8fb;vertical-align:middle"><p>Moore, Mealy, FST</p></td><td class="sh" style="background:#f4f8fb;vertical-align:middle"><p style="text-align:center"><span class="tc" style="--c:#9a6b00"><strong>n/a</strong></span></p></td><td class="sh" style="background:#f4f8fb;vertical-align:middle"><p>They compute output strings, so they are not language recognisers.</p></td></tr><tr><td style="vertical-align:middle"><p>Multi-head FA</p></td><td style="vertical-align:middle"><p style="text-align:center"><span class="tc" style="--c:#c62828"><strong>✗ Not always</strong></span></p></td><td style="vertical-align:middle"><p>e.g. a one-way 2-head automaton can accept {0ⁿ1ⁿ}, which is not regular (see section 20).</p></td></tr></table></div>
+</section>
+<section id="7-deterministic-finite-automaton-dfa" data-idx="7 Deterministic finite automaton (DFA)">
+<h2>7  Deterministic finite automaton (DFA)</h2>
+<p><em>Notes p. 6</em></p>
+<p>A DFA has exactly one move for each state and input symbol.</p>
+<div class="callout sh" style="--bg-c:#e6f3f3;--bl:#0f8b8d"><p><span class="tc" style="--c:#1f3a5f"><strong>M = (Q, Σ, δ, q₀, F)</strong></span></p><p><strong>Q</strong>  finite set of states</p><p><strong>Σ</strong>  alphabet</p><p><strong>δ : Q × Σ → Q</strong>  transition function (one unique next state)</p><p><strong>q₀ ∈ Q</strong>  start state (drawn with an incoming arrow)</p><p><strong>F ⊆ Q</strong>  set of accept states (drawn as double circles)</p></div>
+</section>
+<section id="acceptance" data-idx="Acceptance">
+<h3>Acceptance</h3>
+<p>Let w = w₁w₂…wₙ be a string over Σ. M accepts w if there is a sequence of states r₀, r₁, …, rₙ in Q with:</p>
+<ul>
+<li>r₀ = q₀
+</li>
+<li>rᵢ₊₁ = δ(rᵢ, wᵢ₊₁)  for  i = 0 … n−1
+</li>
+<li>rₙ ∈ F
+</li></ul>
+<div class="callout sh" style="--bg-c:#fff6dd;--bl:#d99a00"><p><span class="tc" style="--c:#9a6b00"><strong>READING UNCERTAINTY —  </strong></span>The index range on the second condition looks like “i = 1 … (n−1)” in the photo. The standard range that makes the conditions work is i = 0 … n−1 (r₁ = δ(r₀, w₁) is the first move). Please compare with your notebook.</p></div>
+<div class="callout sh" style="--bg-c:#f8fafc;--bl:#94a3b8"><p><span class="tc" style="--c:#c62828"><strong>✗  </strong></span><span class="tc" style="--c:#c62828"><del>rᵢ₊₁ = δ(rᵢ, wᵢ₊₁),  i = 1 … (n−1)</del></span></p><p><span class="tc" style="--c:#2e7d32"><strong>✓  </strong></span><span class="tc" style="--c:#2e7d32">rᵢ₊₁ = δ(rᵢ, wᵢ₊₁),  i = 0 … n−1</span></p><p><span class="tc" style="--c:#6b7280"><em>Starting at i = 1 would skip the first transition r₁ = δ(r₀, w₁).</em></span></p></div>
+<p>If A is the set of all strings that M accepts, then A is the language of M, written <strong>L(M) = A</strong>, and we say M recognises A. A language is <strong>regular</strong> if some finite automaton recognises it.</p>
+</section>
+<section id="notes-in-red-in-the-original" data-idx="Notes (in red in the original)">
+<h3>Notes (in red in the original)</h3>
+<ul>
+<li>A language can have infinitely many different DFAs.
+</li>
+<li>A given DFA recognises exactly one language.
+</li>
+<li>The states of a DFA partition Σ*: every string ends in exactly one state.
+</li></ul>
+</section>
+<section id="8-reading-a-dfa-worked-example" data-idx="8 Reading a DFA: worked example">
+<h2>8  Reading a DFA: worked example</h2>
+<p><em>Notes p. 7 (top)</em></p>
+<p><span class="tc" style="--c:#0f8b8d"><strong>Question:</strong></span></p>
+<div class="callout sh" style="--bg-c:#f1f5f9;--bl:#1f3a5f"><p><em>(No question text is written in the notes. The example gives a state diagram, then reads off Q, Σ, δ, q₀ and F.)</em></p></div>
+<p><span class="tc" style="--c:#1f3a5f"><strong>Solution:</strong></span></p>
+<p style="text-align:center"><img src="../assets/notes/n-automata/image1.png" alt="State diagram with states q1, q2, q3" width="520" loading="lazy"></p>
+<p style="text-align:center"><em>Rebuilt state diagram (notes p. 7).</em></p>
+<div class="tw"><table><colgroup><col style="width:49.8%"><col style="width:50.2%"></colgroup><tr><th class="sh dk" style="background:#1f3a5f;vertical-align:middle"><p><strong>Component</strong></p></th><th class="sh dk" style="background:#1f3a5f;vertical-align:middle"><p><strong>Value</strong></p></th></tr><tr><td style="vertical-align:middle"><p>Q</p></td><td style="vertical-align:middle"><p>{q₁, q₂, q₃}</p></td></tr><tr><td class="sh" style="background:#f4f8fb;vertical-align:middle"><p>Σ</p></td><td class="sh" style="background:#f4f8fb;vertical-align:middle"><p>{0, 1}</p></td></tr><tr><td style="vertical-align:middle"><p>Start state</p></td><td style="vertical-align:middle"><p>q₁</p></td></tr><tr><td class="sh" style="background:#f4f8fb;vertical-align:middle"><p>F (accept states)</p></td><td class="sh" style="background:#f4f8fb;vertical-align:middle"><p>{q₂}</p></td></tr></table></div>
+<p><span class="tc" style="--c:#1f3a5f"><strong>δ  (transition table)</strong></span></p>
+<div class="tw"><table><colgroup><col style="width:33.3%"><col style="width:33.3%"><col style="width:33.3%"></colgroup><tr><th class="sh dk" style="background:#1f3a5f;vertical-align:middle"><p style="text-align:center"><strong>δ</strong></p></th><th class="sh dk" style="background:#1f3a5f;vertical-align:middle"><p style="text-align:center"><strong>0</strong></p></th><th class="sh dk" style="background:#1f3a5f;vertical-align:middle"><p style="text-align:center"><strong>1</strong></p></th></tr><tr><td style="vertical-align:middle"><p style="text-align:center">q₁</p></td><td style="vertical-align:middle"><p style="text-align:center">q₁</p></td><td style="vertical-align:middle"><p style="text-align:center">q₂</p></td></tr><tr><td class="sh" style="background:#f4f8fb;vertical-align:middle"><p style="text-align:center">q₂</p></td><td class="sh" style="background:#f4f8fb;vertical-align:middle"><p style="text-align:center">q₃</p></td><td class="sh" style="background:#f4f8fb;vertical-align:middle"><p style="text-align:center">q₂</p></td></tr><tr><td style="vertical-align:middle"><p style="text-align:center">q₃</p></td><td style="vertical-align:middle"><p style="text-align:center">q₂</p></td><td style="vertical-align:middle"><p style="text-align:center">q₂</p></td></tr></table></div>
+<p>The notes write the start state as a set:</p>
+<div class="callout sh" style="--bg-c:#f8fafc;--bl:#94a3b8"><p><span class="tc" style="--c:#c62828"><strong>✗  </strong></span><span class="tc" style="--c:#c62828"><del>q₀ = {q₁}  (start state)</del></span></p><p><span class="tc" style="--c:#2e7d32"><strong>✓  </strong></span><span class="tc" style="--c:#2e7d32">q₀ = q₁  (the start state is one element of Q, not a set)</span></p></div>
+<p><strong>Language of this machine: </strong>not written in the notes.</p>
+<p><span class="tc" style="--c:#1565c0">L(M) = { w | w contains at least one 1, and an even number of 0s follow the last 1 }.   Check: 1 → q₂ ✓ accepted; 100 → q₂,q₃,q₂ ✓ accepted; 10 → q₃ ✗ rejected.</span><span class="tc" style="--c:#1565c0"><em>  (reconstructed from context)</em></span></p>
+</section>
+<section id="9-dfa-that-accepts-or-strings-ending-in-" data-idx="9 DFA that accepts ε or strings ending in 0">
+<h2>9  DFA that accepts ε or strings ending in 0</h2>
+<p><em>Notes p. 7 (bottom)</em></p>
+<p><span class="tc" style="--c:#0f8b8d"><strong>Question:</strong></span></p>
+<div class="callout sh" style="--bg-c:#f1f5f9;--bl:#1f3a5f"><p><em>(Question text not written in the notes; only the machine and its language are given.)</em></p></div>
+<p><span class="tc" style="--c:#1f3a5f"><strong>Solution:</strong></span></p>
+<p style="text-align:center"><img src="../assets/notes/n-automata/image2.png" alt="Two-state DFA accepting empty string or strings ending in 0" width="440" loading="lazy"></p>
+<p style="text-align:center"><em>Rebuilt state diagram (notes p. 7). q₁ is both the start state and an accept state.</em></p>
+<div class="callout sh" style="--bg-c:#e6f3f3;--bl:#0f8b8d"><p><strong>L(M) = { w | w is the empty string ε or ends in a 0 }</strong></p></div>
+<div class="tw"><table><colgroup><col style="width:35.7%"><col style="width:32.1%"><col style="width:32.1%"></colgroup><tr><th class="sh dk" style="background:#1f3a5f;vertical-align:middle"><p style="text-align:center"><strong>δ</strong></p></th><th class="sh dk" style="background:#1f3a5f;vertical-align:middle"><p style="text-align:center"><strong>0</strong></p></th><th class="sh dk" style="background:#1f3a5f;vertical-align:middle"><p style="text-align:center"><strong>1</strong></p></th></tr><tr><td style="vertical-align:middle"><p style="text-align:center">q₁</p></td><td style="vertical-align:middle"><p style="text-align:center">q₁</p></td><td style="vertical-align:middle"><p style="text-align:center">q₂</p></td></tr><tr><td class="sh" style="background:#f4f8fb;vertical-align:middle"><p style="text-align:center">q₂</p></td><td class="sh" style="background:#f4f8fb;vertical-align:middle"><p style="text-align:center">q₁</p></td><td class="sh" style="background:#f4f8fb;vertical-align:middle"><p style="text-align:center">q₂</p></td></tr></table></div>
+<p><strong>Why it works: </strong>the machine only remembers the last symbol read. q₁ means “nothing read yet, or the last symbol was 0”; q₂ means “the last symbol was 1”.</p>
+<p><span class="tc" style="--c:#2e7d32"><strong>Check: </strong></span>ε → q₁ accepted.  10 → q₁,q₂,q₁ accepted.  01 → q₁,q₁,q₂ rejected.</p>
+<div class="callout sh" style="--bg-c:#fff6dd;--bl:#d99a00"><p><span class="tc" style="--c:#9a6b00"><strong>GAP IN NOTES —  </strong></span>The transition table is not written in the notes for this machine; it is read directly from the diagram.</p></div>
+</section>
+<section id="10-even-number-of-1s" data-idx="10 Even number of 1s">
+<h2>10  Even number of 1s</h2>
+<p><em>Notes p. 8 (top)</em></p>
+<p><span class="tc" style="--c:#0f8b8d"><strong>Question:</strong></span></p>
+<div class="callout sh" style="--bg-c:#f1f5f9;--bl:#1f3a5f"><p><em>Even numbers of 1s over {0, 1}</em></p></div>
+<p><span class="tc" style="--c:#1f3a5f"><strong>Solution:</strong></span></p>
+<p><span class="tc" style="--c:#1f3a5f">Accepted strings = { ε, 0, 11, 011, 110, 101, … }</span>  — any string that has an even number of 1s (zero 1s counts as even, so ε is accepted).</p>
+<p style="text-align:center"><img src="../assets/notes/n-automata/image3.png" alt="Two-state DFA tracking parity of 1s" width="440" loading="lazy"></p>
+<p style="text-align:center"><em>Rebuilt state diagram (notes p. 8). q₀ = even number of 1s so far (start and accept), q₁ = odd.</em></p>
+<div class="tw"><table><colgroup><col style="width:35.7%"><col style="width:32.1%"><col style="width:32.1%"></colgroup><tr><th class="sh dk" style="background:#1f3a5f;vertical-align:middle"><p style="text-align:center"><strong>δ</strong></p></th><th class="sh dk" style="background:#1f3a5f;vertical-align:middle"><p style="text-align:center"><strong>0</strong></p></th><th class="sh dk" style="background:#1f3a5f;vertical-align:middle"><p style="text-align:center"><strong>1</strong></p></th></tr><tr><td style="vertical-align:middle"><p style="text-align:center">q₀</p></td><td style="vertical-align:middle"><p style="text-align:center">q₀</p></td><td style="vertical-align:middle"><p style="text-align:center">q₁</p></td></tr><tr><td class="sh" style="background:#f4f8fb;vertical-align:middle"><p style="text-align:center">q₁</p></td><td class="sh" style="background:#f4f8fb;vertical-align:middle"><p style="text-align:center">q₁</p></td><td class="sh" style="background:#f4f8fb;vertical-align:middle"><p style="text-align:center">q₀</p></td></tr></table></div>
+<p><span class="tc" style="--c:#2e7d32"><strong>Check: </strong></span>011 → q₀,q₀,q₁,q₀ accepted.  101 → q₀,q₁,q₁,q₀ accepted.  10 → q₁ rejected.</p>
+</section>
+<section id="11-strings-ending-with-ab" data-idx="11 Strings ending with “ab”">
+<h2>11  Strings ending with “ab”</h2>
+<p><em>Notes p. 8 (bottom)</em></p>
+<p><span class="tc" style="--c:#0f8b8d"><strong>Question:</strong></span></p>
+<div class="callout sh" style="--bg-c:#f1f5f9;--bl:#1f3a5f"><p><em>Strings over {a, b} that end with “ab”</em></p></div>
+<p><span class="tc" style="--c:#1f3a5f"><strong>Solution:</strong></span></p>
+<div class="callout sh" style="--bg-c:#e6f3f3;--bl:#0f8b8d"><p><strong>L(M) = { w ∈ {a, b}* | w ends with ab }</strong></p></div>
+<p style="text-align:center"><img src="../assets/notes/n-automata/image4.png" alt="Three-state DFA for strings ending with ab" width="540" loading="lazy"></p>
+<p style="text-align:center"><em>Rebuilt state diagram (notes p. 8). The notes’ margin tip: “use your memory and understand where to draw direction”.</em></p>
+<p><span class="tc" style="--c:#1f3a5f">Q = {q₀, q₁, q₂},   Σ = {a, b},   start state q₀,   F = {q₂}</span></p>
+<div class="tw"><table><colgroup><col style="width:33.3%"><col style="width:33.3%"><col style="width:33.3%"></colgroup><tr><th class="sh dk" style="background:#1f3a5f;vertical-align:middle"><p style="text-align:center"><strong>δ</strong></p></th><th class="sh dk" style="background:#1f3a5f;vertical-align:middle"><p style="text-align:center"><strong>a</strong></p></th><th class="sh dk" style="background:#1f3a5f;vertical-align:middle"><p style="text-align:center"><strong>b</strong></p></th></tr><tr><td style="vertical-align:middle"><p style="text-align:center">q₀</p></td><td style="vertical-align:middle"><p style="text-align:center">q₁</p></td><td style="vertical-align:middle"><p style="text-align:center">q₀</p></td></tr><tr><td class="sh" style="background:#f4f8fb;vertical-align:middle"><p style="text-align:center">q₁</p></td><td class="sh" style="background:#f4f8fb;vertical-align:middle"><p style="text-align:center">q₁</p></td><td class="sh" style="background:#f4f8fb;vertical-align:middle"><p style="text-align:center">q₂</p></td></tr><tr><td style="vertical-align:middle"><p style="text-align:center">q₂</p></td><td style="vertical-align:middle"><p style="text-align:center">q₁</p></td><td style="vertical-align:middle"><p style="text-align:center">q₀</p></td></tr></table></div>
+<div class="callout sh" style="--bg-c:#f8fafc;--bl:#94a3b8"><p><span class="tc" style="--c:#c62828"><strong>✗  </strong></span><span class="tc" style="--c:#c62828"><del>q₀ = {q₀}   and   F = q₂</del></span></p><p><span class="tc" style="--c:#2e7d32"><strong>✓  </strong></span><span class="tc" style="--c:#2e7d32">q₀ = q₀   and   F = {q₂}</span></p><p><span class="tc" style="--c:#6b7280"><em>The start state is an element; F is a set of accept states.</em></span></p></div>
+<p><span class="tc" style="--c:#2e7d32"><strong>Check: </strong></span>aab → q₁,q₁,q₂ accepted.  abb → q₁,q₂,q₀ rejected.</p>
+</section>
+<section id="12-myhill-nerode-idea-counting-states" data-idx="12 Myhill–Nerode idea: counting states">
+<h2>12  Myhill–Nerode idea: counting states</h2>
+<p><em>Notes p. 9</em></p>
+<p>There is no single universal formula that works for every possible English statement, because every language requires the machine to remember different things.</p>
+<p>Instead of one magic formula, computer science uses one core principle, the Myhill–Nerode theorem, which becomes a single mental trick you can apply to any problem.</p>
+<div class="callout sh" style="--bg-c:#e6f3f3;--bl:#0f8b8d"><p><strong>To find the exact minimum number of states, ask yourself:</strong></p><p><span class="tc" style="--c:#1f3a5f"><strong>“How many distinct groups of prefixes have different futures?”</strong></span></p><p><em>(equivalently: how many distinct situations do I need to track?)</em></p></div>
+<div class="tw"><table><colgroup><col style="width:28.0%"><col style="width:72.0%"></colgroup><tr><th class="sh dk" style="background:#1f3a5f;vertical-align:middle"><p><strong>Rule</strong></p></th><th class="sh dk" style="background:#1f3a5f;vertical-align:middle"><p><strong>Meaning</strong></p></th></tr><tr><td style="vertical-align:middle"><p><span class="tc" style="--c:#2e7d32"><strong>① Same future = same state</strong></span></p></td><td style="vertical-align:middle"><p>Suppose two different partial inputs (prefixes) need the exact same remaining characters to become valid. Those two prefixes belong to the same state.</p></td></tr><tr><td class="sh" style="background:#f4f8fb;vertical-align:middle"><p><span class="tc" style="--c:#c62828"><strong>② Different future = different state</strong></span></p></td><td class="sh" style="background:#f4f8fb;vertical-align:middle"><p>Suppose two different partial inputs require different remaining characters to become valid. They must be separated into different states.</p></td></tr></table></div>
+</section>
+<section id="13-the-six-step-state-finding-method" data-idx="13 The six-step state-finding method">
+<h2>13  The six-step state-finding method</h2>
+<p><em>Notes p. 10  ·  “In simple language”</em></p>
+<div class="tw"><table><colgroup><col style="width:9.3%"><col style="width:90.7%"></colgroup><tr><td class="sh dk" style="background:#1f3a5f;vertical-align:middle"><p style="text-align:center"><strong>1</strong></p></td><td class="sh" style="background:#f4f8fb;vertical-align:middle"><p><span class="tc" style="--c:#1f3a5f"><strong>Start with the empty string ε.</strong></span></p><p>This is q₀. Write down what it still needs.</p></td></tr><tr><td class="sh dk" style="background:#0f8b8d;vertical-align:middle"><p style="text-align:center"><strong>2</strong></p></td><td class="sh" style="background:#f4f8fb;vertical-align:middle"><p><span class="tc" style="--c:#1f3a5f"><strong>Try each input symbol from that state.</strong></span></p><p>Append 0, then 1 (or a, then b). For each new prefix write down what it still needs.</p></td></tr><tr><td class="sh dk" style="background:#1f3a5f;vertical-align:middle"><p style="text-align:center"><strong>3</strong></p></td><td class="sh" style="background:#f4f8fb;vertical-align:middle"><p><span class="tc" style="--c:#1f3a5f"><strong>Compare the “still needs” with existing states.</strong></span></p><p>If it is the same as an existing state, draw an arrow to that state. If it is new, create a new state.</p></td></tr><tr><td class="sh dk" style="background:#0f8b8d;vertical-align:middle"><p style="text-align:center"><strong>4</strong></p></td><td class="sh" style="background:#f4f8fb;vertical-align:middle"><p><span class="tc" style="--c:#1f3a5f"><strong>Repeat for every new state until no new “still needs” appear.</strong></span></p><p>The count at that point is the minimum number of states.</p></td></tr><tr><td class="sh dk" style="background:#1f3a5f;vertical-align:middle"><p style="text-align:center"><strong>5</strong></p></td><td class="sh" style="background:#f4f8fb;vertical-align:middle"><p><span class="tc" style="--c:#1f3a5f"><strong>Mark the accepting states.</strong></span></p><p>These are the ones whose “still needs” is “nothing”, meaning the prefix is already valid.</p></td></tr><tr><td class="sh dk" style="background:#0f8b8d;vertical-align:middle"><p style="text-align:center"><strong>6</strong></p></td><td class="sh" style="background:#f4f8fb;vertical-align:middle"><p><span class="tc" style="--c:#1f3a5f"><strong>Add a dead state if needed.</strong></span></p><p>If some prefix can never become valid, its “still needs” is “impossible”.</p></td></tr></table></div>
+</section>
+<section id="14-minimum-state-formulas-by-statement-t" data-idx="14 Minimum-state formulas by statement type">
+<h2>14  Minimum-state formulas by statement type</h2>
+<p><em>Notes p. 11</em></p>
+<div class="tw"><table><colgroup><col style="width:7.3%"><col style="width:54.0%"><col style="width:38.8%"></colgroup><tr><th class="sh dk" style="background:#1f3a5f;vertical-align:middle"><p style="text-align:center"><strong>#</strong></p></th><th class="sh dk" style="background:#1f3a5f;vertical-align:middle"><p><strong>Statement / language pattern</strong></p></th><th class="sh dk" style="background:#1f3a5f;vertical-align:middle"><p><strong>Min. states formula</strong></p></th></tr><tr><td style="vertical-align:middle"><p style="text-align:center">1</p></td><td style="vertical-align:middle"><p>Exact length = n</p></td><td style="vertical-align:middle"><p>n + 2 states</p></td></tr><tr><td class="sh" style="background:#f4f8fb;vertical-align:middle"><p style="text-align:center">2</p></td><td class="sh" style="background:#f4f8fb;vertical-align:middle"><p>At least length n</p></td><td class="sh" style="background:#f4f8fb;vertical-align:middle"><p>n + 1 states</p></td></tr><tr><td style="vertical-align:middle"><p style="text-align:center">3</p></td><td style="vertical-align:middle"><p>At most length n</p></td><td style="vertical-align:middle"><p>n + 2 states</p></td></tr><tr><td class="sh" style="background:#f4f8fb;vertical-align:middle"><p style="text-align:center">4</p></td><td class="sh" style="background:#f4f8fb;vertical-align:middle"><p>Starts with a substring of length n</p></td><td class="sh" style="background:#f4f8fb;vertical-align:middle"><p>n + 2 states</p></td></tr><tr><td style="vertical-align:middle"><p style="text-align:center">5</p></td><td style="vertical-align:middle"><p>Ends with a substring of length n</p></td><td style="vertical-align:middle"><p>n + 1 states</p></td></tr><tr><td class="sh" style="background:#f4f8fb;vertical-align:middle"><p style="text-align:center">6</p></td><td class="sh" style="background:#f4f8fb;vertical-align:middle"><p>Contains a substring of length n</p></td><td class="sh" style="background:#f4f8fb;vertical-align:middle"><p>n + 1 states</p></td></tr><tr><td style="vertical-align:middle"><p style="text-align:center">7</p></td><td style="vertical-align:middle"><p>Divisibility by K (binary / decimal number)</p></td><td style="vertical-align:middle"><p>K states</p></td></tr><tr><td class="sh" style="background:#f4f8fb;vertical-align:middle"><p style="text-align:center">8</p></td><td class="sh" style="background:#f4f8fb;vertical-align:middle"><p>Length divisible by K</p></td><td class="sh" style="background:#f4f8fb;vertical-align:middle"><p>K states</p></td></tr><tr><td style="vertical-align:middle"><p style="text-align:center">9</p></td><td style="vertical-align:middle"><p>Multiple of K</p></td><td style="vertical-align:middle"><p>K states</p></td></tr><tr><td class="sh" style="background:#f4f8fb;vertical-align:middle"><p style="text-align:center">10</p></td><td class="sh" style="background:#f4f8fb;vertical-align:middle"><p>Length multiple of K</p></td><td class="sh" style="background:#f4f8fb;vertical-align:middle"><p>K states</p></td></tr></table></div>
+<p><span class="tc" style="--c:#2e7d32"><strong>Checked: </strong></span>rows 1–6 and 8, 10 are correct for one specific pattern (n+2 includes a dead state; n+1 counts “matched 0 … n symbols”).</p>
+<div class="callout sh" style="--bg-c:#fff6dd;--bl:#d99a00"><p><span class="tc" style="--c:#9a6b00"><strong>CAUTION —  </strong></span>Rows 7 and 9 hold only in general, not for every K. “K states” is the size of the standard mod-K construction. It is minimal when K is odd (binary numbers), but fewer states can suffice when K has factors of 2 (binary) or 2 and 5 (decimal).</p></div>
+<div class="callout sh" style="--bg-c:#f8fafc;--bl:#94a3b8"><p><span class="tc" style="--c:#c62828"><strong>✗  </strong></span><span class="tc" style="--c:#c62828"><del>Divisibility by K  →  K states</del></span></p><p><span class="tc" style="--c:#2e7d32"><strong>✓  </strong></span><span class="tc" style="--c:#2e7d32">Divisibility by K  →  at most K states (exactly K for odd K in binary)</span></p><p><span class="tc" style="--c:#6b7280"><em>Counter-example: binary multiples of 4 are exactly the strings ending in 00, which needs only 3 states.</em></span></p></div>
+</section>
+<section id="15-four-problem-families" data-idx="15 Four problem families">
+<h2>15  Four problem families</h2>
+<p><em>Notes p. 12  ·  “Almost all problems fall into one of these”</em></p>
+<div class="tw"><table><colgroup><col style="width:6.2%"><col style="width:34.2%"><col style="width:59.5%"></colgroup><tr><th class="sh dk" style="background:#1f3a5f;vertical-align:middle"></th><th class="sh dk" style="background:#1f3a5f;vertical-align:middle"><p><strong>Family</strong></p></th><th class="sh dk" style="background:#1f3a5f;vertical-align:middle"><p><strong>What to track</strong></p></th></tr><tr><td style="vertical-align:middle"><p style="text-align:center"><strong>①</strong></p></td><td style="vertical-align:middle"><p><span class="tc" style="--c:#1f3a5f"><strong>Pattern problem</strong></span>  (starts with, ends with, contains)</p></td><td style="vertical-align:middle"><p>Track how much of the pattern is matched.</p></td></tr><tr><td class="sh" style="background:#f4f8fb;vertical-align:middle"><p style="text-align:center"><strong>②</strong></p></td><td class="sh" style="background:#f4f8fb;vertical-align:middle"><p><span class="tc" style="--c:#1f3a5f"><strong>Counting</strong></span>  (length, number of a’s up to a limit)</p></td><td class="sh" style="background:#f4f8fb;vertical-align:middle"><p>Track the count, capped at the limit.</p></td></tr><tr><td style="vertical-align:middle"><p style="text-align:center"><strong>③</strong></p></td><td style="vertical-align:middle"><p><span class="tc" style="--c:#1f3a5f"><strong>Remainders</strong></span>  (even/odd, divisible by K)</p></td><td style="vertical-align:middle"><p>Track the value mod K.</p></td></tr><tr><td class="sh" style="background:#f4f8fb;vertical-align:middle"><p style="text-align:center"><strong>④</strong></p></td><td class="sh" style="background:#f4f8fb;vertical-align:middle"><p><span class="tc" style="--c:#1f3a5f"><strong>Combined condition</strong></span>  (AND / OR)</p></td><td class="sh" style="background:#f4f8fb;vertical-align:middle"><p>Take the product of the individual trackers, then merge states that behave the same.</p></td></tr></table></div>
+</section>
+<section id="16-odd-multiples-of-2-in-binary" data-idx="16 Odd multiples of 2 in binary">
+<h2>16  Odd multiples of 2 in binary</h2>
+<p><em>Notes p. 13 (top)</em></p>
+<p><span class="tc" style="--c:#0f8b8d"><strong>Question:</strong></span></p>
+<div class="callout sh" style="--bg-c:#f1f5f9;--bl:#1f3a5f"><p><em>L(M) = { w ∈ {1, 0}* | binary numbers that are odd multiples of 2 }</em></p></div>
+<p><span class="tc" style="--c:#1f3a5f"><strong>Solution:</strong></span></p>
+<p>That means { 2×1, 2×3, 2×5, 2×7, … } = { 2, 6, 10, 14, … }.</p>
+<div class="tw"><table><colgroup><col style="width:50.0%"><col style="width:50.0%"></colgroup><tr><th class="sh dk" style="background:#1f3a5f;vertical-align:middle"><p style="text-align:center"><strong>Number</strong></p></th><th class="sh dk" style="background:#1f3a5f;vertical-align:middle"><p style="text-align:center"><strong>Binary</strong></p></th></tr><tr><td style="vertical-align:middle"><p style="text-align:center">2</p></td><td style="vertical-align:middle"><p style="text-align:center">10</p></td></tr><tr><td class="sh" style="background:#f4f8fb;vertical-align:middle"><p style="text-align:center">6</p></td><td class="sh" style="background:#f4f8fb;vertical-align:middle"><p style="text-align:center">110</p></td></tr><tr><td style="vertical-align:middle"><p style="text-align:center">10</p></td><td style="vertical-align:middle"><p style="text-align:center">1010</p></td></tr><tr><td class="sh" style="background:#f4f8fb;vertical-align:middle"><p style="text-align:center">14</p></td><td class="sh" style="background:#f4f8fb;vertical-align:middle"><p style="text-align:center">1110</p></td></tr><tr><td style="vertical-align:middle"><p style="text-align:center">18</p></td><td style="vertical-align:middle"><p style="text-align:center">10010</p></td></tr></table></div>
+<div class="callout sh" style="--bg-c:#e6f3f3;--bl:#0f8b8d"><p><strong>Common pattern: </strong>every one ends with 10.</p><p><strong>Ends-with rule: </strong>length n = 2, so n + 1 = 2 + 1 = 3 states.</p></div>
+<p style="text-align:center"><img src="../assets/notes/n-automata/image5.png" alt="Three-state DFA for binary strings ending in 10" width="540" loading="lazy"></p>
+<p style="text-align:center"><em>Rebuilt state diagram (notes p. 13). q₀ = no progress, q₁ = last symbol 1, q₂ = ends with 10 (accept).</em></p>
+<p><span class="tc" style="--c:#2e7d32"><strong>Check: </strong></span>110 (6) → q₁,q₁,q₂ accepted.  101 (5) → q₁,q₂,q₁ rejected.  1010 (10) accepted.</p>
+</section>
+<section id="17-even-number-of-0s-and-odd-number-of-1" data-idx="17 Even number of 0s and odd number of 1s">
+<h2>17  Even number of 0s and odd number of 1s</h2>
+<p><em>Notes pp. 13 (bottom) – 14</em></p>
+<p><span class="tc" style="--c:#0f8b8d"><strong>Question:</strong></span></p>
+<div class="callout sh" style="--bg-c:#f1f5f9;--bl:#1f3a5f"><p><em>Binary strings with an even no. of 0’s and an odd no. of 1’s</em></p></div>
+<p><span class="tc" style="--c:#1f3a5f"><strong>Solution:</strong></span></p>
+<p>Two things matter, and each has 2 possibilities: (1) number of 0s: even or odd; (2) number of 1s: even or odd.</p>
+<div class="callout sh" style="--bg-c:#f8fafc;--bl:#94a3b8"><p><span class="tc" style="--c:#c62828"><strong>✗  </strong></span><span class="tc" style="--c:#c62828"><del>2 + 2 = 4 possible states</del></span></p><p><span class="tc" style="--c:#2e7d32"><strong>✓  </strong></span><span class="tc" style="--c:#2e7d32">2 × 2 = 4 possible states</span></p><p><span class="tc" style="--c:#6b7280"><em>Independent two-way choices multiply; the sum happens to equal 4 here only by coincidence.</em></span></p></div>
+<div class="tw"><table><colgroup><col style="width:13.5%"><col style="width:15.6%"><col style="width:15.6%"><col style="width:55.4%"></colgroup><tr><th class="sh dk" style="background:#1f3a5f;vertical-align:middle"><p style="text-align:center"><strong>Prefix</strong></p></th><th class="sh dk" style="background:#1f3a5f;vertical-align:middle"><p style="text-align:center"><strong>0s</strong></p></th><th class="sh dk" style="background:#1f3a5f;vertical-align:middle"><p style="text-align:center"><strong>1s</strong></p></th><th class="sh dk" style="background:#1f3a5f;vertical-align:middle"><p><strong>Still needs</strong></p></th></tr><tr><td style="vertical-align:middle"><p style="text-align:center">① ε</p></td><td style="vertical-align:middle"><p style="text-align:center">even</p></td><td style="vertical-align:middle"><p style="text-align:center">even</p></td><td style="vertical-align:middle"><p>an odd no. of 1s, and the 0s stay even</p></td></tr><tr><td class="sh" style="background:#f4f8fb;vertical-align:middle"><p style="text-align:center">② 0</p></td><td class="sh" style="background:#f4f8fb;vertical-align:middle"><p style="text-align:center">odd</p></td><td class="sh" style="background:#f4f8fb;vertical-align:middle"><p style="text-align:center">even</p></td><td class="sh" style="background:#f4f8fb;vertical-align:middle"><p>an odd no. of 0s more, and an odd no. of 1s</p></td></tr><tr><td style="vertical-align:middle"><p style="text-align:center">③ 1</p></td><td style="vertical-align:middle"><p style="text-align:center">even</p></td><td style="vertical-align:middle"><p style="text-align:center">odd</p></td><td style="vertical-align:middle"><p>nothing, already valid</p></td></tr><tr><td class="sh" style="background:#f4f8fb;vertical-align:middle"><p style="text-align:center">④ 01</p></td><td class="sh" style="background:#f4f8fb;vertical-align:middle"><p style="text-align:center">odd</p></td><td class="sh" style="background:#f4f8fb;vertical-align:middle"><p style="text-align:center">odd</p></td><td class="sh" style="background:#f4f8fb;vertical-align:middle"><p>an odd no. of 0s more</p></td></tr></table></div>
+<p><em>Each row needs something different, so no two can merge → 4 states.</em></p>
+<p style="text-align:center"><img src="../assets/notes/n-automata/image6.png" alt="Four-state DFA tracking parity of 0s and 1s" width="400" loading="lazy"></p>
+<p style="text-align:center"><em>Rebuilt state diagram (notes p. 14). 0 moves left–right, 1 moves up–down; q₂ (even 0s, odd 1s) is the accept state.</em></p>
+<p><span class="tc" style="--c:#2e7d32"><strong>Check: </strong></span>1 → q₂ accepted.  001 → q₀,q₁,q₀,q₂ accepted.  01 → q₃ rejected.</p>
+</section>
+<section id="18-binary-numbers-divisible-by-3" data-idx="18 Binary numbers divisible by 3">
+<h2>18  Binary numbers divisible by 3</h2>
+<p><em>Notes p. 15 (top)</em></p>
+<p><span class="tc" style="--c:#0f8b8d"><strong>Question:</strong></span></p>
+<div class="callout sh" style="--bg-c:#f1f5f9;--bl:#1f3a5f"><p><em>Binary number divisible by 3</em></p></div>
+<p><span class="tc" style="--c:#1f3a5f"><strong>Solution:</strong></span></p>
+<p>Divisibility by 3 → 3 states (remainders 0, 1, 2). Reading bit b after remainder r gives the new remainder (2r + b) mod 3.</p>
+<p style="text-align:center"><img src="../assets/notes/n-automata/image7.png" alt="Three-state DFA for binary numbers divisible by 3" width="540" loading="lazy"></p>
+<p style="text-align:center"><em>Rebuilt state diagram (notes p. 15; the author wrote “Perfect” beside it).</em></p>
+<div class="tw"><table><colgroup><col style="width:17.4%"><col style="width:23.3%"><col style="width:19.8%"><col style="width:19.8%"><col style="width:19.8%"></colgroup><tr><th class="sh dk" style="background:#1f3a5f;vertical-align:middle"><p style="text-align:center"><strong>Number</strong></p></th><th class="sh dk" style="background:#1f3a5f;vertical-align:middle"><p style="text-align:center"><strong>Binary</strong></p></th><th class="sh dk" style="background:#1f3a5f;vertical-align:middle"><p style="text-align:center"><strong>q₀ (rem 0)</strong></p></th><th class="sh dk" style="background:#1f3a5f;vertical-align:middle"><p style="text-align:center"><strong>q₁ (rem 1)</strong></p></th><th class="sh dk" style="background:#1f3a5f;vertical-align:middle"><p style="text-align:center"><strong>q₂ (rem 2)</strong></p></th></tr><tr><td style="vertical-align:middle"><p style="text-align:center">0</p></td><td style="vertical-align:middle"><p style="text-align:center">0</p></td><td style="vertical-align:middle"><p style="text-align:center"><span class="tc" style="--c:#1565c0"><strong>✓</strong></span></p></td><td style="vertical-align:middle"></td><td style="vertical-align:middle"></td></tr><tr><td class="sh" style="background:#f4f8fb;vertical-align:middle"><p style="text-align:center">1</p></td><td class="sh" style="background:#f4f8fb;vertical-align:middle"><p style="text-align:center">1</p></td><td class="sh" style="background:#f4f8fb;vertical-align:middle"></td><td class="sh" style="background:#f4f8fb;vertical-align:middle"><p style="text-align:center"><span class="tc" style="--c:#1565c0"><strong>✓</strong></span></p></td><td class="sh" style="background:#f4f8fb;vertical-align:middle"></td></tr><tr><td style="vertical-align:middle"><p style="text-align:center">2</p></td><td style="vertical-align:middle"><p style="text-align:center">10</p></td><td style="vertical-align:middle"></td><td style="vertical-align:middle"></td><td style="vertical-align:middle"><p style="text-align:center"><span class="tc" style="--c:#1565c0"><strong>✓</strong></span></p></td></tr><tr><td class="sh" style="background:#f4f8fb;vertical-align:middle"><p style="text-align:center">3</p></td><td class="sh" style="background:#f4f8fb;vertical-align:middle"><p style="text-align:center">11</p></td><td class="sh" style="background:#f4f8fb;vertical-align:middle"><p style="text-align:center"><span class="tc" style="--c:#1565c0"><strong>✓</strong></span></p></td><td class="sh" style="background:#f4f8fb;vertical-align:middle"></td><td class="sh" style="background:#f4f8fb;vertical-align:middle"></td></tr><tr><td style="vertical-align:middle"><p style="text-align:center">4</p></td><td style="vertical-align:middle"><p style="text-align:center">100</p></td><td style="vertical-align:middle"></td><td style="vertical-align:middle"><p style="text-align:center"><span class="tc" style="--c:#1565c0"><strong>✓</strong></span></p></td><td style="vertical-align:middle"></td></tr><tr><td class="sh" style="background:#f4f8fb;vertical-align:middle"><p style="text-align:center">5</p></td><td class="sh" style="background:#f4f8fb;vertical-align:middle"><p style="text-align:center">101</p></td><td class="sh" style="background:#f4f8fb;vertical-align:middle"></td><td class="sh" style="background:#f4f8fb;vertical-align:middle"></td><td class="sh" style="background:#f4f8fb;vertical-align:middle"><p style="text-align:center"><span class="tc" style="--c:#1565c0"><strong>✓</strong></span></p></td></tr><tr><td style="vertical-align:middle"><p style="text-align:center">6</p></td><td style="vertical-align:middle"><p style="text-align:center">110</p></td><td style="vertical-align:middle"><p style="text-align:center"><span class="tc" style="--c:#1565c0"><strong>✓</strong></span></p></td><td style="vertical-align:middle"></td><td style="vertical-align:middle"></td></tr><tr><td class="sh" style="background:#f4f8fb;vertical-align:middle"><p style="text-align:center">7</p></td><td class="sh" style="background:#f4f8fb;vertical-align:middle"><p style="text-align:center">111</p></td><td class="sh" style="background:#f4f8fb;vertical-align:middle"></td><td class="sh" style="background:#f4f8fb;vertical-align:middle"><p style="text-align:center"><span class="tc" style="--c:#1565c0"><strong>✓</strong></span></p></td><td class="sh" style="background:#f4f8fb;vertical-align:middle"></td></tr><tr><td style="vertical-align:middle"><p style="text-align:center">8</p></td><td style="vertical-align:middle"><p style="text-align:center">1000</p></td><td style="vertical-align:middle"></td><td style="vertical-align:middle"></td><td style="vertical-align:middle"><p style="text-align:center"><span class="tc" style="--c:#1565c0"><strong>✓</strong></span></p></td></tr></table></div>
+<p><em>Notes beside the table: “all possible; if x is true then x+1 is true by induction.”</em></p>
+<p><span class="tc" style="--c:#1565c0">Tick positions are the remainder of each number mod 3, which is what the state means.</span><span class="tc" style="--c:#1565c0"><em>  (reconstructed from context)</em></span></p>
+<div class="callout sh" style="--bg-c:#fff6dd;--bl:#d99a00"><p><span class="tc" style="--c:#9a6b00"><strong>PARTIALLY CUT OFF —  </strong></span>A margin note at the page edge begins “Negative statement l… not divisible by 3, just com… state, accept ↔ non…”.</p></div>
+<p><span class="tc" style="--c:#1565c0">Negative statement (e.g. “not divisible by 3”): keep the same machine and complement the accept states (accept ↔ non-accept).</span><span class="tc" style="--c:#1565c0"><em>  (reconstructed from context)</em></span></p>
+</section>
+<section id="19-begins-and-ends-with-the-same-symbol" data-idx="19 Begins and ends with the same symbol">
+<h2>19  Begins and ends with the same symbol</h2>
+<p><em>Notes pp. 15 (bottom) – 16</em></p>
+<p><span class="tc" style="--c:#0f8b8d"><strong>Question:</strong></span></p>
+<div class="callout sh" style="--bg-c:#f1f5f9;--bl:#1f3a5f"><p><em>String that begins and ends with same symbol</em></p><p><em>L(M) = { w ∈ {1, 0}* | w begins &amp; ends with same symbol }</em></p></div>
+<p><span class="tc" style="--c:#1f3a5f"><strong>Solution (as written in the notes):</strong></span></p>
+<p>There are two statements: begins → length is 1 → 1 + 2 = 3;  ends → length is 1 → 1 + 2 = 3;  ∴ 6 states required.</p>
+<div class="callout sh" style="--bg-c:#f8fafc;--bl:#94a3b8"><p><span class="tc" style="--c:#c62828"><strong>✗  </strong></span><span class="tc" style="--c:#c62828"><del>ends → length is 1 → 1 + 2 = 3 …  ∴ 6 states required.</del></span></p><p><span class="tc" style="--c:#2e7d32"><strong>✓  </strong></span><span class="tc" style="--c:#2e7d32">ends with → n + 1 = 1 + 1 = 2 (formula row 5), and the true minimum is 5 states.</span></p><p><span class="tc" style="--c:#6b7280"><em>The notes’ own diagram on the next page uses 5 states (q₅ is crossed out). 5 classes: ε; begins 0 &amp; last 0; begins 0 &amp; last 1; begins 1 &amp; last 1; begins 1 &amp; last 0. No dead state is needed, since either first symbol is allowed.</em></span></p></div>
+<p><span class="tc" style="--c:#1f3a5f"><strong>Prefix classes</strong></span></p>
+<div class="tw"><table><colgroup><col style="width:17.6%"><col style="width:19.7%"><col style="width:23.9%"><col style="width:38.8%"></colgroup><tr><th class="sh dk" style="background:#1f3a5f;vertical-align:middle"><p style="text-align:center"><strong>Prefix</strong></p></th><th class="sh dk" style="background:#1f3a5f;vertical-align:middle"><p style="text-align:center"><strong>State</strong></p></th><th class="sh dk" style="background:#1f3a5f;vertical-align:middle"><p style="text-align:center"><strong>Final?</strong></p></th><th class="sh dk" style="background:#1f3a5f;vertical-align:middle"><p><strong>Meaning</strong></p></th></tr><tr><td style="vertical-align:middle"><p style="text-align:center">ε</p></td><td style="vertical-align:middle"><p style="text-align:center">q₀</p></td><td style="vertical-align:middle"><p style="text-align:center">no</p></td><td style="vertical-align:middle"><p>start</p></td></tr><tr><td class="sh" style="background:#f4f8fb;vertical-align:middle"><p style="text-align:center">1, 11, 101</p></td><td class="sh" style="background:#f4f8fb;vertical-align:middle"><p style="text-align:center">q₁</p></td><td class="sh" style="background:#f4f8fb;vertical-align:middle"><p style="text-align:center">final</p></td><td class="sh" style="background:#f4f8fb;vertical-align:middle"><p>begins 1, last symbol 1</p></td></tr><tr><td style="vertical-align:middle"><p style="text-align:center">0, 00, 010</p></td><td style="vertical-align:middle"><p style="text-align:center">q₂</p></td><td style="vertical-align:middle"><p style="text-align:center">final</p></td><td style="vertical-align:middle"><p>begins 0, last symbol 0</p></td></tr><tr><td class="sh" style="background:#f4f8fb;vertical-align:middle"><p style="text-align:center">10, 100, 110</p></td><td class="sh" style="background:#f4f8fb;vertical-align:middle"><p style="text-align:center">q₃</p></td><td class="sh" style="background:#f4f8fb;vertical-align:middle"><p style="text-align:center">non-final</p></td><td class="sh" style="background:#f4f8fb;vertical-align:middle"><p>begins 1, last symbol 0</p></td></tr><tr><td style="vertical-align:middle"><p style="text-align:center">01, 011</p></td><td style="vertical-align:middle"><p style="text-align:center">q₄</p></td><td style="vertical-align:middle"><p style="text-align:center">non-final</p></td><td style="vertical-align:middle"><p>begins 0, last symbol 1</p></td></tr></table></div>
+<p><span class="tc" style="--c:#1565c0">The table above is rebuilt from the state definitions. The photo’s tick marks (rows ε, 0, 1, 10, 11, 00, 01, 100, 101, 110, 010, 011 against columns q₀–q₅) are hard to read, and a margin note says “we can remove one state”.</span><span class="tc" style="--c:#1565c0"><em>  (reconstructed from context)</em></span></p>
+<p style="text-align:center"><img src="../assets/notes/n-automata/image8.png" alt="Five-state DFA for strings that begin and end with the same symbol" width="480" loading="lazy"></p>
+<p style="text-align:center"><em>Rebuilt state diagram (notes p. 16). q₁, q₂ accept; the header notes “final state for 1 / for 0”, “non-final for 1 / for 0”.</em></p>
+<p><span class="tc" style="--c:#2e7d32"><strong>Check: </strong></span>010 → q₂,q₄,q₂ accepted.  01 → q₄ rejected.  1 → q₁ accepted (single symbol begins and ends with itself).</p>
+</section>
+<section id="20-a-non-regular-language-0-1" data-idx="20 A non-regular language: 0ⁿ1ⁿ">
+<h2>20  A non-regular language: 0ⁿ1ⁿ</h2>
+<p><em>Notes p. 17 (top)  ·  “There exist languages which are not regular”</em></p>
+<p><span class="tc" style="--c:#0f8b8d"><strong>Question:</strong></span></p>
+<div class="callout sh" style="--bg-c:#f1f5f9;--bl:#1f3a5f"><p><em>L(M) = { 0ⁿ1ⁿ | n ≥ 0 }</em></p></div>
+<p><span class="tc" style="--c:#1f3a5f"><strong>Solution:</strong></span></p>
+<p>The language is { ε, 01, 0011, 000111, … }.</p>
+<div class="callout sh" style="--bg-c:#e6f3f3;--bl:#0f8b8d"><p><span class="tc" style="--c:#1f3a5f"><strong>∴  No DFA, with any number of states, accepts it.</strong></span></p></div>
+<p><strong>Why (supporting idea, not written in the notes): </strong>the prefixes 0, 00, 000, … all have different futures (0ⁱ needs exactly i ones), so by Myhill–Nerode they need infinitely many states. A finite automaton has only finitely many.</p>
+</section>
+<section id="21-strings-with-no-substring-11-and-the-" data-idx="21 Strings with no substring 11, and the dead state">
+<h2>21  Strings with no substring 11, and the dead state</h2>
+<p><em>Notes pp. 17 (bottom) – 18 (top)</em></p>
+<p><span class="tc" style="--c:#0f8b8d"><strong>Question:</strong></span></p>
+<div class="callout sh" style="--bg-c:#f1f5f9;--bl:#1f3a5f"><p><em>L(M) = { w | w does not contain 11 as substring and w ∈ {0, 1}* }</em></p></div>
+<p><span class="tc" style="--c:#1f3a5f"><strong>Solution:</strong></span></p>
+<p>Negative statement: first solve “w contains 11 as a substring”. Substring length = 2, so 2 + 1 = 3 states.</p>
+<div class="tw"><table><colgroup><col style="width:13.5%"><col style="width:10.8%"><col style="width:10.8%"><col style="width:10.8%"><col style="width:10.8%"><col style="width:10.8%"><col style="width:10.8%"><col style="width:10.8%"><col style="width:10.8%"></colgroup><tr><th class="sh dk" style="background:#1f3a5f;vertical-align:middle"><p style="text-align:center"><strong>Prefix</strong></p></th><th class="sh dk" style="background:#1f3a5f;vertical-align:middle"><p style="text-align:center"><strong>ε</strong></p></th><th class="sh dk" style="background:#1f3a5f;vertical-align:middle"><p style="text-align:center"><strong>0</strong></p></th><th class="sh dk" style="background:#1f3a5f;vertical-align:middle"><p style="text-align:center"><strong>1</strong></p></th><th class="sh dk" style="background:#1f3a5f;vertical-align:middle"><p style="text-align:center"><strong>01</strong></p></th><th class="sh dk" style="background:#1f3a5f;vertical-align:middle"><p style="text-align:center"><strong>11</strong></p></th><th class="sh dk" style="background:#1f3a5f;vertical-align:middle"><p style="text-align:center"><strong>10</strong></p></th><th class="sh dk" style="background:#1f3a5f;vertical-align:middle"><p style="text-align:center"><strong>110</strong></p></th><th class="sh dk" style="background:#1f3a5f;vertical-align:middle"><p style="text-align:center"><strong>101</strong></p></th></tr><tr><td style="vertical-align:middle"><p style="text-align:center">State</p></td><td style="vertical-align:middle"><p style="text-align:center">q₀</p></td><td style="vertical-align:middle"><p style="text-align:center">q₀</p></td><td style="vertical-align:middle"><p style="text-align:center">q₁</p></td><td style="vertical-align:middle"><p style="text-align:center">q₁</p></td><td style="vertical-align:middle"><p style="text-align:center">q₂</p></td><td style="vertical-align:middle"><p style="text-align:center">q₀</p></td><td style="vertical-align:middle"><p style="text-align:center">q₂</p></td><td style="vertical-align:middle"><p style="text-align:center">q₁</p></td></tr></table></div>
+<p><em>In the notes the header over q₂ reads “accepted”; that belongs to the contains-11 machine (q₂ = “11 seen”).</em></p>
+<p><span class="tc" style="--c:#1565c0">Tick positions in the photo are faint; the 101 tick is rebuilt as q₁ (last symbol 1, no 11 yet).</span><span class="tc" style="--c:#1565c0"><em>  (reconstructed from context)</em></span></p>
+<p style="text-align:center"><img src="../assets/notes/n-automata/image9.png" alt="DFA for strings containing 11" width="520" loading="lazy"></p>
+<p style="text-align:center"><em>Rebuilt diagram (notes p. 17): contains 11. q₂ is the accept state.</em></p>
+<p><strong>Now complement it: </strong>make q₀ and q₁ accepting and q₂ non-accepting. This gives the machine for “does not contain 11”.</p>
+<p style="text-align:center"><img src="../assets/notes/n-automata/image10.png" alt="DFA for strings that do not contain 11" width="520" loading="lazy"></p>
+<p style="text-align:center"><em>Rebuilt diagram (notes p. 17): does not contain 11. q₂ is the dead / dump state.</em></p>
+</section>
+<section id="state-meanings-notes-p-18" data-idx="State meanings (notes p. 18)">
+<h3>State meanings (notes p. 18)</h3>
+<div class="callout sh" style="--bg-c:#e6f3f3;--bl:#0f8b8d"><p><strong>q₂ — dead / dump state: </strong>a state from which we cannot reach an accept state. It contains all strings which have 11 as a substring.</p></div>
+<div class="callout sh" style="--bg-c:#fff6dd;--bl:#d99a00"><p><span class="tc" style="--c:#9a6b00"><strong>LABEL HARD TO READ —  </strong></span>The second state description (“String which don’t have 11 as substring and that contain start with n no. of 0 and if has contain 1 in middle and ends with 1”) has a label that looks like q₂, but the text describes q₁.</p></div>
+<div class="callout sh" style="--bg-c:#f8fafc;--bl:#94a3b8"><p><span class="tc" style="--c:#c62828"><strong>✗  </strong></span><span class="tc" style="--c:#c62828"><del>q₁: strings which don’t have 11, that start with n 0s and, if they contain a 1 in the middle, end with 1.</del></span></p><p><span class="tc" style="--c:#2e7d32"><strong>✓  </strong></span><span class="tc" style="--c:#2e7d32">q₁: strings with no 11 whose last symbol is 1 (e.g. 1, 01, 101, 0101).</span></p><p><span class="tc" style="--c:#6b7280"><em>The strings do not have to start with 0s (101 ends in q₁ without starting with 0).</em></span></p></div>
+<p><span class="tc" style="--c:#1565c0">q₀: strings with no 11 that are empty or end in 0 (e.g. ε, 0, 10, 100); both q₀ and q₁ accept.</span><span class="tc" style="--c:#1565c0"><em>  (reconstructed from context)</em></span></p>
+<p><span class="tc" style="--c:#2e7d32"><strong>Check: </strong></span>101 → q₀,q₁,q₀,q₁ accepted.  1011 → …q₂ rejected.</p>
+</section>
+<section id="22-strings-of-length-exactly-3" data-idx="22 Strings of length exactly 3">
+<h2>22  Strings of length exactly 3</h2>
+<p><em>Notes p. 18 (bottom)</em></p>
+<p><span class="tc" style="--c:#0f8b8d"><strong>Question:</strong></span></p>
+<div class="callout sh" style="--bg-c:#f1f5f9;--bl:#1f3a5f"><p><em>L = { x | |x| = 3 },  x ⊆ {0, 1}*</em></p></div>
+<p><span class="tc" style="--c:#1f3a5f"><strong>Solution:</strong></span></p>
+<div class="callout sh" style="--bg-c:#f8fafc;--bl:#94a3b8"><p><span class="tc" style="--c:#c62828"><strong>✗  </strong></span><span class="tc" style="--c:#c62828"><del>x ⊆ {0, 1}*</del></span></p><p><span class="tc" style="--c:#2e7d32"><strong>✓  </strong></span><span class="tc" style="--c:#2e7d32">x ∈ {0, 1}*</span></p><p><span class="tc" style="--c:#6b7280"><em>x is a single string, so it is an element of {0,1}*, not a subset.</em></span></p></div>
+<p>Exact length = 3, so 3 + 2 = 5 states (counters for 0, 1, 2, 3 symbols read, plus a dead state).</p>
+<p style="text-align:center"><img src="../assets/notes/n-automata/image11.png" alt="Five-state chain DFA for strings of length exactly 3" width="600" loading="lazy"></p>
+<p style="text-align:center"><em>Rebuilt state diagram (notes p. 18). Every transition is labelled 0,1; q₃ accepts; q₄ is the dead state.</em></p>
+<p><span class="tc" style="--c:#2e7d32"><strong>Check: </strong></span>010 → q₃ accepted.  01 → q₂ rejected.  0101 → q₄ rejected.</p>
+</section>
+</article>
+</div>
+<script src="../assets/ref.js"></script>
+</body>
+</html>

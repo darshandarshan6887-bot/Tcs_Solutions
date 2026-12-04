@@ -1,0 +1,320 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@700&family=Patrick+Hand&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/ref.css">
+<title>Converting Between Automata and Regex – COMP202 Notes</title>
+</head>
+<body>
+<header class="nhead">
+<div class="kicker">Notes</div>
+<h1>Converting Between Automata and Regex</h1>
+<p class="sub">Regex to NFA, GNFA, state elimination, Arden, ε-NFA to DFA</p>
+<a class="dl" href="../notes/TCS_Notes_Part3_Clean.docx" download>Download the original Word file</a>
+<div class="key" aria-label="Colour key"><span class="k-bad">struck red = mistake in the handwritten notes</span><span class="k-good">green = correction</span><span class="k-blue">blue = reconstructed</span><span class="k-amber">amber box = uncertain</span><span class="k-teal">shaded box = definition or formula</span></div>
+</header>
+<div class="nwrap">
+<details class="toc" open><summary>Contents</summary>
+<ol>
+<li><a href="#converting-one-form-to-another">Converting One Form to Another</a>
+</li>
+<li><a href="#conversion-methods-key-to-the-map">Conversion Methods — Key to the Map</a>
+</li>
+<li><a href="#regular-expression-regular-language">Regular Expression ⟷ Regular Language</a>
+<ul>
+<li><a href="#from-r-e-to-r-l">From R.E to R.L</a></li>
+<li><a href="#from-r-l-to-r-e">From R.L to R.E</a></li>
+</ul></li>
+<li><a href="#regular-expression-regular-language-defi">Regular Expression ⟷ Regular Language (definitions)</a>
+<ul>
+<li><a href="#conventions-for-r-e">Conventions for R.E</a></li>
+<li><a href="#precedence-of-operators-high-low">Precedence of operators (high → low)</a></li>
+</ul></li>
+<li><a href="#regular-expression-to-nfa-proof-by-cases">Regular Expression to NFA — Proof by Cases</a>
+</li>
+<li><a href="#worked-example-ab-a-nfa">Worked Example: (ab + a)* → NFA</a>
+</li>
+<li><a href="#worked-example-0-1-010-nfa">Worked Example: (0 + 1)*010 → NFA</a>
+</li>
+<li><a href="#generalized-nfa-gnfa">Generalized NFA (GNFA)</a>
+<ul>
+<li><a href="#example">Example</a></li>
+<li><a href="#formal-acceptance">Formal acceptance</a></li>
+<li><a href="#standard-form">Standard form</a></li>
+</ul></li>
+<li><a href="#converting-a-dfa-to-a-regular-expression">Converting a DFA to a Regular Expression</a>
+<ul>
+<li><a href="#algorithm">Algorithm</a></li>
+<li><a href="#example-removing-q-rip">Example (removing q rip )</a></li>
+</ul></li>
+<li><a href="#alternative-method-arden-s-theorem">Alternative Method — Arden’s Theorem</a>
+<ul>
+<li><a href="#transition-equations">Transition equations</a></li>
+<li><a href="#substitute-in-the-end-state">Substitute in the end state</a></li>
+</ul></li>
+<li><a href="#worked-example-dfa-regular-expression-st">Worked Example: DFA → Regular Expression (State Elimination)</a>
+</li>
+<li><a href="#worked-example-dfa-regular-expression-3-">Worked Example: DFA → Regular Expression (3 states)</a>
+</li>
+<li><a href="#worked-example-3-states-corrections">Worked Example (3 states) — Corrections</a>
+</li>
+<li><a href="#converting-nfa-to-dfa-worked-example">Converting NFA to DFA — Worked Example</a>
+<ul>
+<li><a href="#nfa-transition-table">NFA transition table</a></li>
+<li><a href="#dfa-transition-table-subset-construction">DFA transition table (subset construction)</a></li>
+<li><a href="#resulting-dfa">Resulting DFA</a></li>
+</ul></li>
+<li><a href="#nfa-to-dfa-worked-example">ε-NFA to DFA — Worked Example</a>
+<ul>
+<li><a href="#resulting-dfa-2">Resulting DFA</a></li>
+</ul>
+</li>
+</ol>
+</details>
+<article class="doc">
+<section id="converting-one-form-to-another" data-idx="Converting One Form to Another">
+<h2>Converting One Form to Another</h2>
+<p><em>What we have learned and what we are going to learn.</em></p>
+<p style="text-align:center"><img src="../assets/notes/n-conversions/image1.png" alt="Map of conversions between regular language, regular expression, epsilon-NFA, NFA, DFA, minimized DFA and GNFA, numbered 1 to 10" width="538" loading="lazy"></p>
+<p style="text-align:center"><em>Numbers ①–⑩ are explained on the next page. Red ⊆ arrows = trivial inclusion; dashed arrows 5 and 6 = shortcut conversions.</em></p>
+<p class="sh" style="background:#fff6dd;padding:.3rem .6rem;border-radius:6px"><span class="tc" style="--c:#b9770e"><strong>⚠ Note:  </strong></span>The arrow from DFA to GNFA is labelled “9” in the photo; the other three arrows into the GNFA are labelled 7, and 7 (“any automaton → GNFA”) is the only meaning that fits. It is drawn as 7 here.</p>
+</section>
+<section id="conversion-methods-key-to-the-map" data-idx="Conversion Methods — Key to the Map">
+<h2>Conversion Methods — Key to the Map</h2>
+<div class="tw"><table><colgroup><col style="width:7.2%"><col style="width:33.9%"><col style="width:59.0%"></colgroup><tr><th class="sh dk" style="background:#1f3a5f;vertical-align:middle"><p><strong>#</strong></p></th><th class="sh dk" style="background:#1f3a5f;vertical-align:middle"><p><strong>Conversion</strong></p></th><th class="sh dk" style="background:#1f3a5f;vertical-align:middle"><p><strong>Method</strong></p></th></tr><tr><td style="vertical-align:middle"><p style="text-align:center"><strong>1</strong></p></td><td style="vertical-align:middle"><p><strong>RE → ε-NFA</strong></p></td><td style="vertical-align:middle"><p>Thompson’s construction</p></td></tr><tr><td style="vertical-align:middle"><p style="text-align:center"><strong>2</strong></p></td><td style="vertical-align:middle"><p><strong>ε-NFA → NFA</strong></p></td><td style="vertical-align:middle"><p>ε-closure elimination</p></td></tr><tr><td style="vertical-align:middle"><p style="text-align:center"><strong>3</strong></p></td><td style="vertical-align:middle"><p><strong>NFA → DFA</strong></p></td><td style="vertical-align:middle"><p>Subset construction</p></td></tr><tr><td style="vertical-align:middle"><p style="text-align:center"><strong>4</strong></p></td><td style="vertical-align:middle"><p><strong>DFA → min DFA</strong></p></td><td style="vertical-align:middle"><p>Table-filling / Hopcroft</p></td></tr><tr><td style="vertical-align:middle"><p style="text-align:center"><strong>5</strong></p></td><td style="vertical-align:middle"><p><strong>RE → DFA</strong></p></td><td style="vertical-align:middle"><p>Syntax-tree method  (dashed)</p></td></tr><tr><td style="vertical-align:middle"><p style="text-align:center"><strong>6</strong></p></td><td style="vertical-align:middle"><p><strong>ε-NFA → DFA</strong></p></td><td style="vertical-align:middle"><p>Subset + ε-closure  (dashed)</p></td></tr><tr><td style="vertical-align:middle"><p style="text-align:center"><strong>7</strong></p></td><td style="vertical-align:middle"><p><strong>any automaton → GNFA</strong></p></td><td style="vertical-align:middle"><p>new start + accept</p></td></tr><tr><td style="vertical-align:middle"><p style="text-align:center"><strong>8</strong></p></td><td style="vertical-align:middle"><p><strong>GNFA → RE</strong></p></td><td style="vertical-align:middle"><p>state elimination</p></td></tr><tr><td style="vertical-align:middle"><p style="text-align:center"><strong>9</strong></p></td><td style="vertical-align:middle"><p><strong>RE → GNFA</strong></p></td><td style="vertical-align:middle"><p>whole RE as one edge</p></td></tr><tr><td style="vertical-align:middle"><p style="text-align:center"><strong>10</strong></p></td><td style="vertical-align:middle"><p><strong>RL ⇄ RE</strong></p></td><td style="vertical-align:middle"><p>denotes / synthesise</p></td></tr></table></div>
+<p class="sh" style="background:#e8f4f2;padding:.3rem .6rem;border-radius:6px"><span class="tc" style="--c:#2a8c82"><strong>Note:  </strong></span>⊆  trivial inclusion:  DFA ⊆ NFA ⊆ ε-NFA  (every DFA is an NFA, every NFA is an ε-NFA).</p>
+</section>
+<section id="regular-expression-regular-language" data-idx="Regular Expression ⟷ Regular Language">
+<h2>Regular Expression ⟷ Regular Language</h2>
+</section>
+<section id="from-r-e-to-r-l" data-idx="From R.E to R.L">
+<h3>From R.E to R.L</h3>
+<div class="tw"><table><colgroup><col style="width:43.1%"><col style="width:56.9%"></colgroup><tr><th class="sh dk" style="background:#1f3a5f;vertical-align:middle"><p><strong>R.E</strong></p></th><th class="sh dk" style="background:#1f3a5f;vertical-align:middle"><p><strong>R.L</strong></p></th></tr><tr><td style="vertical-align:middle"><p><span class="tc" style="--c:#2471a3">0</span></p></td><td style="vertical-align:middle"><p>{ 0 }</p></td></tr><tr><td style="vertical-align:middle"><p><span class="tc" style="--c:#2471a3">0 + 1</span></p></td><td style="vertical-align:middle"><p><span class="tc" style="--c:#1e8449">{ 0, 1 }</span></p></td></tr><tr><td style="vertical-align:middle"><p>(01 + ε)1</p></td><td style="vertical-align:middle"><p>{ 011, 1 }</p></td></tr><tr><td style="vertical-align:middle"><p>(0 + 10)<sup>*</sup>(ε + 1)</p></td><td style="vertical-align:middle"><p>{ ε, 1, 0, 01, 10, … }</p></td></tr><tr><td style="vertical-align:middle"><p>1<sup>*</sup></p></td><td style="vertical-align:middle"><p>{ ε, 1, 11, 111, 1111, … }</p></td></tr><tr><td style="vertical-align:middle"><p>(1 + 0)<sup>*</sup></p></td><td style="vertical-align:middle"><p>{ ε, 0, 1, 10, 01, 11, 00, … }</p></td></tr></table></div>
+<p class="sh" style="background:#fff6dd;padding:.3rem .6rem;border-radius:6px"><span class="tc" style="--c:#b9770e"><strong>⚠ Note:  </strong></span>Rows 1–2: the second character of the R.E is unclear in the photo (it reads like “01” and “01 + 1”). Read literally, 01 would denote {01} and 01 + 1 would denote {01, 1}, which do not match the languages written beside them. The languages fit “0” and “0 + 1”, shown in blue (reconstructed from context). In row 2 the set {0, 1, 1} lists 1 twice; a set lists each element once.</p>
+</section>
+<section id="from-r-l-to-r-e" data-idx="From R.L to R.E">
+<h3>From R.L to R.E</h3>
+<div class="tw"><table><colgroup><col style="width:63.6%"><col style="width:36.4%"></colgroup><tr><th class="sh dk" style="background:#1f3a5f;vertical-align:middle"><p><strong>R.L</strong></p></th><th class="sh dk" style="background:#1f3a5f;vertical-align:middle"><p><strong>R.E</strong></p></th></tr><tr><td style="vertical-align:middle"><p>①  { w ∈ {0,1}<sup>*</sup> | w has single 1 }</p></td><td style="vertical-align:middle"><p>0<sup>*</sup>10<sup>*</sup></p></td></tr><tr><td style="vertical-align:middle"><p>②  { w ∈ {0,1}<sup>*</sup> | w has at most single 1 }</p></td><td style="vertical-align:middle"><p>0<sup>*</sup> + 0<sup>*</sup>10<sup>*</sup></p></td></tr><tr><td style="vertical-align:middle"><p>③  { w ∈ {0,1}<sup>*</sup> | |w| is divisible by 3 }</p></td><td style="vertical-align:middle"><p>((0 + 1)(0 + 1)(0 + 1))<sup>*</sup></p></td></tr><tr><td style="vertical-align:middle"><p>④  { w ∈ {0,1}<sup>*</sup> | w has 1 at every odd position  (|w| is odd) }</p></td><td style="vertical-align:middle"><p>1((0 + 1)1)<sup>*</sup></p></td></tr></table></div>
+<p>… and so on.</p>
+<p><em>Checked: every row except the two flagged above is correct (“single 1” means exactly one 1).</em></p>
+</section>
+<section id="regular-expression-regular-language-defi" data-idx="Regular Expression ⟷ Regular Language (definitions)">
+<h2>Regular Expression ⟷ Regular Language (definitions)</h2>
+<div class="tw"><table><colgroup><col style="width:13.3%"><col style="width:6.2%"><col style="width:27.7%"><col style="width:33.9%"><col style="width:18.9%"></colgroup><tr><th class="sh dk" style="background:#1f3a5f;vertical-align:middle"></th><th class="sh dk" style="background:#1f3a5f;vertical-align:middle"><p><strong>#</strong></p></th><th class="sh dk" style="background:#1f3a5f;vertical-align:middle"><p><strong>Regular Expression</strong></p></th><th class="sh dk" style="background:#1f3a5f;vertical-align:middle"><p><strong>Regular Language</strong></p></th><th class="sh dk" style="background:#1f3a5f;vertical-align:middle"><p><strong>Meaning</strong></p></th></tr><tr><td rowspan="3" class="sh" style="background:#eaf1f8;vertical-align:middle"><p style="text-align:center"><span class="tc" style="--c:#1f3a5f"><strong>Base cases</strong></span></p></td><td style="vertical-align:middle"><p style="text-align:center">①</p></td><td style="vertical-align:middle"><p>∅</p></td><td style="vertical-align:middle"><p>{ }</p></td><td style="vertical-align:middle"><p><em>Null</em></p></td></tr><tr><td style="vertical-align:middle"><p style="text-align:center">②</p></td><td style="vertical-align:middle"><p>ε</p></td><td style="vertical-align:middle"><p>{ ε }</p></td><td style="vertical-align:middle"><p><em>Empty</em></p></td></tr><tr><td style="vertical-align:middle"><p style="text-align:center">③</p></td><td style="vertical-align:middle"><p>a</p></td><td style="vertical-align:middle"><p>{ a }</p></td><td style="vertical-align:middle"><p><em>a ∈ Σ</em></p></td></tr><tr><td rowspan="4" class="sh" style="background:#f7f9fc;vertical-align:middle"></td><td style="vertical-align:middle"><p style="text-align:center">④</p></td><td style="vertical-align:middle"><p>R<sub>1</sub> ∪ R<sub>2</sub></p></td><td style="vertical-align:middle"><p>L(R<sub>1</sub>) ∪ L(R<sub>2</sub>)</p></td><td style="vertical-align:middle"></td></tr><tr><td style="vertical-align:middle"><p style="text-align:center">⑤</p></td><td style="vertical-align:middle"><p>R<sub>1</sub> · R<sub>2</sub></p></td><td style="vertical-align:middle"><p>L(R<sub>1</sub>) · L(R<sub>2</sub>)</p></td><td style="vertical-align:middle"></td></tr><tr><td style="vertical-align:middle"><p style="text-align:center">⑥</p></td><td style="vertical-align:middle"><p>R<sub>1</sub><sup>*</sup></p></td><td style="vertical-align:middle"><p>( L(R<sub>1</sub>) )<sup>*</sup></p></td><td style="vertical-align:middle"></td></tr><tr><td style="vertical-align:middle"><p style="text-align:center">⑦</p></td><td style="vertical-align:middle"><p>R<sub>1</sub></p></td><td style="vertical-align:middle"><p>L(R<sub>1</sub>)</p></td><td style="vertical-align:middle"></td></tr></table></div>
+<p class="sh" style="background:#fff6dd;padding:.3rem .6rem;border-radius:6px"><span class="tc" style="--c:#b9770e"><strong>⚠ Note:  </strong></span>Row ⑦ reads “R₁” in the notes; it is presumably the bracketed case (R₁), which is why its language is just L(R₁).</p>
+</section>
+<section id="conventions-for-r-e" data-idx="Conventions for R.E">
+<h3>Conventions for R.E</h3>
+<ul>
+<li>For every regular expression there is a unique language, but the converse is not true (a language can have many regular expressions).
+</li>
+<li>We often replace the union operation ‘∪’ with the symbol ‘+’, and we drop the symbol ‘·’ for concatenation.
+</li></ul>
+</section>
+<section id="precedence-of-operators-high-low" data-idx="Precedence of operators (high → low)">
+<h3>Precedence of operators (high → low)</h3>
+<p class="sh" style="background:#eaf1f8;padding:.3rem .6rem;border-radius:6px">( )  Bracket   →   *  Star   →   ·  Concatenation   →   +  Union</p>
+<ul>
+<li>∅ ≠ ε
+</li>
+<li>∅<sup>*</sup> = { ε }
+</li></ul>
+<p class="sh" style="background:#fff6dd;padding:.3rem .6rem;border-radius:6px"><span class="tc" style="--c:#b9770e"><strong>⚠ Note:  </strong></span>The sub-heading is hard to read (it looks like “Conversition for R.E”); it is read here as “Conventions”. The end of the first bullet (“…that regular converse is not true”) is read as “but the converse is not true”.</p>
+</section>
+<section id="regular-expression-to-nfa-proof-by-cases" data-idx="Regular Expression to NFA — Proof by Cases">
+<h2>Regular Expression to NFA — Proof by Cases</h2>
+<div class="tw"><table><colgroup><col style="width:6.2%"><col style="width:23.6%"><col style="width:70.2%"></colgroup><tr><th class="sh dk" style="background:#1f3a5f;vertical-align:middle"><p><strong>#</strong></p></th><th class="sh dk" style="background:#1f3a5f;vertical-align:middle"><p><strong>R.E</strong></p></th><th class="sh dk" style="background:#1f3a5f;vertical-align:middle"><p><strong>NFA</strong></p></th></tr><tr><td style="vertical-align:middle"><p style="text-align:center"><strong>①</strong></p></td><td style="vertical-align:middle"><p>∅</p></td><td style="vertical-align:middle"><p style="text-align:center"><img src="../assets/notes/n-conversions/image2.png" alt="Single non-accepting start state" width="123" loading="lazy"></p></td></tr><tr><td style="vertical-align:middle"><p style="text-align:center"><strong>②</strong></p></td><td style="vertical-align:middle"><p>ε</p></td><td style="vertical-align:middle"><p style="text-align:center"><img src="../assets/notes/n-conversions/image3.png" alt="Single accepting start state" width="116" loading="lazy"></p></td></tr><tr><td style="vertical-align:middle"><p style="text-align:center"><strong>③</strong></p></td><td style="vertical-align:middle"><p>a,  a ∈ Σ</p></td><td style="vertical-align:middle"><p style="text-align:center"><img src="../assets/notes/n-conversions/image4.png" alt="Start state, edge a, accepting state" width="239" loading="lazy"></p></td></tr><tr><td style="vertical-align:middle"><p style="text-align:center"><strong>④</strong></p></td><td style="vertical-align:middle"><p>R<sub>1</sub> + R<sub>2</sub></p></td><td style="vertical-align:middle"><p style="text-align:center"><img src="../assets/notes/n-conversions/image5.png" alt="Union: new start with epsilon to NFAs for L(R1) and L(R2), both epsilon to new accept" width="330" loading="lazy"></p></td></tr><tr><td style="vertical-align:middle"><p style="text-align:center"><strong>⑤</strong></p></td><td style="vertical-align:middle"><p>R<sub>1</sub>R<sub>2</sub></p></td><td style="vertical-align:middle"><p style="text-align:center"><img src="../assets/notes/n-conversions/image6.png" alt="Concatenation: start, epsilon, L(R1), epsilon, L(R2), epsilon, accept" width="440" loading="lazy"></p></td></tr><tr><td style="vertical-align:middle"><p style="text-align:center"><strong>⑥</strong></p></td><td style="vertical-align:middle"><p>R<sub>1</sub><sup>*</sup></p></td><td style="vertical-align:middle"><p style="text-align:center"><img src="../assets/notes/n-conversions/image7.png" alt="Star: start epsilon to L(R1) epsilon to accept, with epsilon loop on L(R1) and added epsilon bypass from start to accept" width="292" loading="lazy"></p></td></tr></table></div>
+<p class="sh" style="background:#fdecea;padding:.3rem .6rem;border-radius:6px"><span class="tc" style="--c:#c0392b"><strong>✗ As written in notes:  </strong></span><span class="tc" style="--c:#c0392b"><del>⑥  R₁*: start →ε L(R₁) →ε accept, plus one ε-arc over L(R₁); no ε-path from start to accept that skips L(R₁)</del></span></p>
+<p class="sh" style="background:#e8f6ec;padding:.3rem .6rem;border-radius:6px"><span class="tc" style="--c:#1e8449"><strong>✓ Corrected:  </strong></span><span class="tc" style="--c:#1e8449">⑥  Add an ε-edge from start to accept (green dashed): then ε ∈ L(R₁)* is accepted.</span></p>
+<p><em>Without it the NFA accepts ε only when ε ∈ L(R₁). (Same fix as the star construction on page 8 of Part 2.)</em></p>
+<p class="sh" style="background:#fff6dd;padding:.3rem .6rem;border-radius:6px"><span class="tc" style="--c:#b9770e"><strong>⚠ Note:  </strong></span>In the notes’ ⑥ the arc has its arrowhead at the left end, so it is read as the repeat loop from L(R₁)’s end back to its start.</p>
+</section>
+<section id="worked-example-ab-a-nfa" data-idx="Worked Example: (ab + a)* → NFA">
+<h2>Worked Example: (ab + a)* → NFA</h2>
+<p class="sh" style="background:#eaf1f8;padding:.3rem .6rem;border-radius:6px"><span class="tc" style="--c:#1f3a5f"><strong>Question:  </strong></span>(ab + a)<sup>*</sup>  to NFA</p>
+<p><span class="tc" style="--c:#2a8c82"><strong>Solution:</strong></span></p>
+<div class="tw"><table><colgroup><col style="width:20.5%"><col style="width:79.5%"></colgroup><tr><th class="sh dk" style="background:#1f3a5f;vertical-align:middle"><p><strong>Expression</strong></p></th><th class="sh dk" style="background:#1f3a5f;vertical-align:middle"><p><strong>NFA</strong></p></th></tr><tr><td style="vertical-align:middle"><p style="text-align:center"><strong>a</strong></p></td><td style="vertical-align:middle"><p style="text-align:center"><img src="../assets/notes/n-conversions/image8.png" alt="NFA for a" width="205" loading="lazy"></p></td></tr><tr><td style="vertical-align:middle"><p style="text-align:center"><strong>b</strong></p></td><td style="vertical-align:middle"><p style="text-align:center"><img src="../assets/notes/n-conversions/image9.png" alt="NFA for b" width="205" loading="lazy"></p></td></tr><tr><td style="vertical-align:middle"><p style="text-align:center"><strong>ab</strong></p></td><td style="vertical-align:middle"><p style="text-align:center"><img src="../assets/notes/n-conversions/image10.png" alt="NFA for ab: a, epsilon, b" width="441" loading="lazy"></p></td></tr><tr><td style="vertical-align:middle"><p style="text-align:center"><strong>ab + a</strong></p></td><td style="vertical-align:middle"><p style="text-align:center"><img src="../assets/notes/n-conversions/image11.png" alt="NFA for ab + a: union of the ab NFA and the a NFA" width="480" loading="lazy"></p></td></tr><tr><td style="vertical-align:middle"><p style="text-align:center"><strong>(ab + a)*</strong></p></td><td style="vertical-align:middle"><p style="text-align:center"><img src="../assets/notes/n-conversions/image12.png" alt="NFA for (ab+a)*: epsilon loop from accept to start, plus added epsilon bypass from start to accept" width="389" loading="lazy"></p></td></tr></table></div>
+<p class="sh" style="background:#fdecea;padding:.3rem .6rem;border-radius:6px"><span class="tc" style="--c:#c0392b"><strong>✗ As written in notes:  </strong></span><span class="tc" style="--c:#c0392b"><del>(ab + a)*: ε-loop from accept back to start, but no ε-path from start to accept</del></span></p>
+<p class="sh" style="background:#e8f6ec;padding:.3rem .6rem;border-radius:6px"><span class="tc" style="--c:#1e8449"><strong>✓ Corrected:  </strong></span><span class="tc" style="--c:#1e8449">Add ε-edge start → accept (green dashed) so that ε ∈ L((ab + a)*).</span></p>
+<p><em>Same fix as the star construction (page 5, case ⑥).</em></p>
+<p class="sh" style="background:#fff6dd;padding:.3rem .6rem;border-radius:6px"><span class="tc" style="--c:#b9770e"><strong>⚠ Note:  </strong></span>In the notes’ “ab + a” drawing the new start state overlaps the start of the “ab” branch (an ε and an a are written on top of each other). It is rebuilt here as the standard union: new start —ε→ each branch.</p>
+</section>
+<section id="worked-example-0-1-010-nfa" data-idx="Worked Example: (0 + 1)*010 → NFA">
+<h2>Worked Example: (0 + 1)*010 → NFA</h2>
+<p class="sh" style="background:#eaf1f8;padding:.3rem .6rem;border-radius:6px"><span class="tc" style="--c:#1f3a5f"><strong>Question:  </strong></span>(0 + 1)<sup>*</sup> 010</p>
+<p><span class="tc" style="--c:#2a8c82"><strong>Solution:</strong></span></p>
+<div class="tw"><table><colgroup><col style="width:14.2%"><col style="width:85.8%"></colgroup><tr><th class="sh dk" style="background:#1f3a5f;vertical-align:middle"><p><strong>Expression</strong></p></th><th class="sh dk" style="background:#1f3a5f;vertical-align:middle"><p><strong>NFA</strong></p></th></tr><tr><td style="vertical-align:middle"><p style="text-align:center"><strong>0 + 1</strong></p></td><td style="vertical-align:middle"><p style="text-align:center"><img src="../assets/notes/n-conversions/image13.png" alt="Union of NFA for 1 and NFA for 0" width="400" loading="lazy"></p></td></tr><tr><td style="vertical-align:middle"><p style="text-align:center"><strong>(0 + 1)*</strong></p></td><td style="vertical-align:middle"><p style="text-align:center"><img src="../assets/notes/n-conversions/image14.png" alt="Star of the union with epsilon loop and added bypass" width="263" loading="lazy"></p></td></tr><tr><td style="vertical-align:middle"><p style="text-align:center"><strong>(0 + 1)*010</strong></p></td><td style="vertical-align:middle"><p style="text-align:center"><img src="../assets/notes/n-conversions/image15.png" alt="Star part followed by NFA chain for 0, 1, 0 joined with epsilon edges" width="560" loading="lazy"></p></td></tr></table></div>
+<p class="sh" style="background:#fdecea;padding:.3rem .6rem;border-radius:6px"><span class="tc" style="--c:#c0392b"><strong>✗ As written in notes:  </strong></span><span class="tc" style="--c:#c0392b"><del>(0 + 1)* and (0 + 1)*010: ε-loop from the end node back to start only; no ε-path from start to that end node</del></span></p>
+<p class="sh" style="background:#e8f6ec;padding:.3rem .6rem;border-radius:6px"><span class="tc" style="--c:#1e8449"><strong>✓ Corrected:  </strong></span><span class="tc" style="--c:#1e8449">Add ε-edge start → end node of the star part (green dashed).</span></p>
+<p><em>As drawn, the NFA could not accept 010 itself (every path must first read a 0 or 1 before reaching the node that leads into “010”), although 010 ∈ (0 + 1)*010.</em></p>
+<p class="sh" style="background:#fff6dd;padding:.3rem .6rem;border-radius:6px"><span class="tc" style="--c:#b9770e"><strong>⚠ Note:  </strong></span>The bottom of the notes’ last diagram is cramped. The chain after the star part is read as 0 · 1 · 0, with ε-links between the three pieces.</p>
+</section>
+<section id="generalized-nfa-gnfa" data-idx="Generalized NFA (GNFA)">
+<h2>Generalized NFA (GNFA)</h2>
+<ul>
+<li>A GNFA is an NFA whose transitions are labelled with regular expressions instead of single symbols.
+</li>
+<li>It reads a block of input at each step.
+</li></ul>
+</section>
+<section id="example" data-idx="Example">
+<h3>Example</h3>
+<p style="text-align:center"><img src="../assets/notes/n-conversions/image16.png" alt="GNFA: q_start to q1 labelled 0 union 011, q1 loop 11, q1 to q_accept labelled 01, q_start to q_accept labelled 000" width="355" loading="lazy"></p>
+<p class="sh" style="background:#fff6dd;padding:.3rem .6rem;border-radius:6px"><span class="tc" style="--c:#b9770e"><strong>⚠ Note:  </strong></span>Edge labels are read as best as the handwriting allows: 0∪011, 11 (loop), 01 and 000.</p>
+</section>
+<section id="formal-acceptance" data-idx="Formal acceptance">
+<h3>Formal acceptance</h3>
+<p>A GNFA accepts w ∈ Σ<sup>*</sup> if w = w<sub>1</sub>w<sub>2</sub><span class="tc" style="--c:#2471a3">…w</span><span class="tc" style="--c:#2471a3"><sub>k</sub></span>, where each w<sub>i</sub> ∈ Σ<sup>*</sup>, and there is a sequence of states q<sub>0</sub>, q<sub>1</sub>, …, q<sub>k</sub> such that:</p>
+<ol>
+<li>q<sub>0</sub> = q<sub>start</sub>
+</li>
+<li>q<sub>k</sub> = q<sub>accept</sub>
+</li>
+<li>for each i, w<sub>i</sub> ∈ L(R<sub>i</sub>), where R<sub>i</sub> = δ(q<sub>i−1</sub>, q<sub>i</sub>) is the label of the edge from q<sub>i−1</sub> to q<sub>i</sub>.
+</li></ol>
+<p><span class="tc" style="--c:#2471a3"><em>“…w_k” and the subscript k are cut off at the page edge and reconstructed from context.</em></span></p>
+</section>
+<section id="standard-form" data-idx="Standard form">
+<h3>Standard form</h3>
+<ol>
+<li>A GNFA has a unique accept state.
+</li>
+<li>The start state has no incoming edges and the accept state has no outgoing edges.
+</li>
+<li>There is an edge from the start state to every other state, and from every other state to the accept state.
+</li>
+<li>There is an edge between every other pair of states (including each state to itself). Where there was no edge, the label is ∅.
+</li></ol>
+</section>
+<section id="converting-a-dfa-to-a-regular-expression" data-idx="Converting a DFA to a Regular Expression">
+<h2>Converting a DFA to a Regular Expression</h2>
+</section>
+<section id="algorithm" data-idx="Algorithm">
+<h3>Algorithm</h3>
+<p><span class="tc" style="--c:#1f3a5f"><strong>①  </strong></span>Convert the DFA to a GNFA in standard form:</p>
+<ul>
+<li>add a new start state with an ε-edge to the old start;
+</li>
+<li>add a new accept state with ε-edges from every old accept state;
+</li>
+<li>put ∅ on missing edges and combine parallel edges with +.
+</li></ul>
+<p class="sh" style="background:#e9f1f9;padding:.3rem .6rem;border-radius:6px"><span class="tc" style="--c:#2471a3">The old accept states stop being accept states — only the new q</span><span class="tc" style="--c:#2471a3"><sub>accept</sub></span><span class="tc" style="--c:#2471a3"> accepts. (reconstructed from context)</span></p>
+<p><span class="tc" style="--c:#1f3a5f"><strong>②  </strong></span>Remove the other states one at a time, in any order. To remove q<sub>rip</sub>, replace the label of every edge q<sub>i</sub> → q<sub>j</sub> by the label below.</p>
+<p><span class="tc" style="--c:#1f3a5f"><strong>③  </strong></span>When only the start and accept states are left, the single label between them is the regular expression.</p>
+</section>
+<section id="example-removing-q-rip" data-idx="Example (removing q rip )">
+<h3>Example (removing q<sub>rip</sub>)</h3>
+<p style="text-align:center"><img src="../assets/notes/n-conversions/image17.png" alt="q_i to q_rip labelled R1, q_rip loop R2, q_rip to q_j labelled R3, q_i to q_j labelled R4" width="332" loading="lazy"></p>
+<p class="sh" style="background:#eaf1f8;padding:.3rem .6rem;border-radius:6px">δ′(q<sub>i</sub>, q<sub>j</sub>) = (R<sub>1</sub>)(R<sub>2</sub>)<sup>*</sup>(R<sub>3</sub>) ∪ (R<sub>4</sub>)</p>
+<p class="sh" style="background:#fff6dd;padding:.3rem .6rem;border-radius:6px"><span class="tc" style="--c:#b9770e"><strong>⚠ Note:  </strong></span>The loop on q<sub>rip</sub> looks like “R₂*” in the photo. The star comes from the formula (R₂)*, so the loop is labelled R₂ here. The formula itself is correct.</p>
+</section>
+<section id="alternative-method-arden-s-theorem" data-idx="Alternative Method — Arden’s Theorem">
+<h2>Alternative Method — Arden’s Theorem</h2>
+<p class="sh" style="background:#eaf1f8;padding:.3rem .6rem;border-radius:6px">R = Q + RP   ⟹   R = QP<sup>*</sup></p>
+<p class="sh" style="background:#e9f1f9;padding:.3rem .6rem;border-radius:6px"><span class="tc" style="--c:#2471a3">Condition: P must not contain ε (Arden’s theorem, page 9 of Part 2). (reconstructed from context)</span></p>
+<p class="sh" style="background:#eaf1f8;padding:.3rem .6rem;border-radius:6px"><span class="tc" style="--c:#1f3a5f"><strong>Question:  </strong></span>Ex: the DFA below. (The notes give only the DFA; the task — find its regular expression — is reconstructed from context.)</p>
+<p style="text-align:center"><img src="../assets/notes/n-conversions/image18.png" alt="DFA with states q1 (start, accepting), q2, q3, q4; q1 a to q2, q2 b to q1, q1 b to q3, q3 a to q1, q2 a to q4, q3 b to q4, q4 loops on a,b" width="252" loading="lazy"></p>
+<p><span class="tc" style="--c:#2a8c82"><strong>Solution:</strong></span></p>
+</section>
+<section id="transition-equations" data-idx="Transition equations">
+<h3>Transition equations</h3>
+<p class="sh" style="background:#eaf1f8;padding:.3rem .6rem;border-radius:6px">q<sub>1</sub> = ε + q<sub>2</sub>b + q<sub>3</sub>a</p>
+<p class="sh" style="background:#eaf1f8;padding:.3rem .6rem;border-radius:6px">q<sub>2</sub> = q<sub>1</sub>a</p>
+<p class="sh" style="background:#eaf1f8;padding:.3rem .6rem;border-radius:6px">q<sub>3</sub> = q<sub>1</sub>b</p>
+<p class="sh" style="background:#eaf1f8;padding:.3rem .6rem;border-radius:6px">q<sub>4</sub> = q<sub>2</sub>a + q<sub>3</sub>b + q<sub>4</sub>a + q<sub>4</sub>b</p>
+</section>
+<section id="substitute-in-the-end-state" data-idx="Substitute in the end state">
+<h3>Substitute in the end state</h3>
+<p class="sh" style="background:#eaf1f8;padding:.3rem .6rem;border-radius:6px">q<sub>1</sub> = ε + q<sub>1</sub>ab + q<sub>1</sub>ba</p>
+<p class="sh" style="background:#eaf1f8;padding:.3rem .6rem;border-radius:6px">q<sub>1</sub> = ε + q<sub>1</sub>(ab + ba)        [ R = q<sub>1</sub>,  Q = ε,  P = (ab + ba) ]</p>
+<p class="sh" style="background:#eaf1f8;padding:.3rem .6rem;border-radius:6px">q<sub>1</sub> = ε(ab + ba)<sup>*</sup></p>
+<p class="sh" style="background:#e9f1f9;padding:.3rem .6rem;border-radius:6px"><span class="tc" style="--c:#2471a3">= (ab + ba)</span><span class="tc" style="--c:#2471a3"><sup>*</sup></span><span class="tc" style="--c:#2471a3">, since εR = R, and ε ∉ (ab + ba), so Arden’s condition holds. (reconstructed from context)</span></p>
+<p><em>Checked: all four equations match the diagram and the substitutions are correct.</em></p>
+</section>
+<section id="worked-example-dfa-regular-expression-st" data-idx="Worked Example: DFA → Regular Expression (State Elimination)">
+<h2>Worked Example: DFA → Regular Expression (State Elimination)</h2>
+<p class="sh" style="background:#eaf1f8;padding:.3rem .6rem;border-radius:6px"><span class="tc" style="--c:#1f3a5f"><strong>Question:  </strong></span>Find R.E for the DFA below  (q<sub>1</sub> – start, q<sub>2</sub> – accept).</p>
+<p style="text-align:center"><img src="../assets/notes/n-conversions/image19.png" alt="DFA: q1 loops on a, q1 to q2 on b, q2 accepting loops on a,b" width="224" loading="lazy"></p>
+<p><span class="tc" style="--c:#2a8c82"><strong>Solution:</strong></span></p>
+<div class="tw"><table><colgroup><col style="width:11.5%"><col style="width:88.5%"></colgroup><tr><th class="sh dk" style="background:#1f3a5f;vertical-align:middle"><p><strong>Step</strong></p></th><th class="sh dk" style="background:#1f3a5f;vertical-align:middle"><p><strong>GNFA</strong></p></th></tr><tr><td style="vertical-align:middle"><p style="text-align:center"><strong>Step 1</strong></p></td><td style="vertical-align:middle"><p style="text-align:center"><img src="../assets/notes/n-conversions/image20.png" alt="Standard GNFA: q_start epsilon q1 loop a, q1 b q2 loop a union b, q2 epsilon q_accept" width="559" loading="lazy"></p><p><em>Add new start and accept states.</em></p></td></tr><tr><td style="vertical-align:middle"><p style="text-align:center"><strong>Step 2</strong></p></td><td style="vertical-align:middle"><p style="text-align:center"><img src="../assets/notes/n-conversions/image21.png" alt="After removing q1: q_start a*b q2" width="428" loading="lazy"></p><p><em>Remove q₁:  ε · a</em><em><sup>*</sup></em><em> · b = a</em><em><sup>*</sup></em><em>b.</em></p></td></tr><tr><td style="vertical-align:middle"><p style="text-align:center"><strong>Step 3</strong></p></td><td style="vertical-align:middle"><p style="text-align:center"><img src="../assets/notes/n-conversions/image22.png" alt="After removing q2: single edge a*b(a union b)*" width="480" loading="lazy"></p><p><em>Remove q₂:  a</em><em><sup>*</sup></em><em>b · (a ∪ b)</em><em><sup>*</sup></em><em> · ε.</em></p></td></tr></table></div>
+<p class="sh" style="background:#eaf1f8;padding:.3rem .6rem;border-radius:6px"><strong>R.E = a</strong><strong><sup>*</sup></strong><strong>b(a ∪ b)</strong><strong><sup>*</sup></strong></p>
+<p class="sh" style="background:#fdecea;padding:.3rem .6rem;border-radius:6px"><span class="tc" style="--c:#c0392b"><strong>✗ As written in notes:  </strong></span><span class="tc" style="--c:#c0392b"><del>Steps 1–2: q₂ still drawn as an accept state (double circle)</del></span></p>
+<p class="sh" style="background:#e8f6ec;padding:.3rem .6rem;border-radius:6px"><span class="tc" style="--c:#1e8449"><strong>✓ Corrected:  </strong></span><span class="tc" style="--c:#1e8449">In a GNFA only q_accept accepts; q₂ is an ordinary state (drawn that way here).</span></p>
+<p><em>The final answer is unaffected.</em></p>
+<p><em>Checked: the DFA accepts exactly the strings containing at least one b, which is a*b(a ∪ b)*.</em></p>
+</section>
+<section id="worked-example-dfa-regular-expression-3-" data-idx="Worked Example: DFA → Regular Expression (3 states)">
+<h2>Worked Example: DFA → Regular Expression (3 states)</h2>
+<p class="sh" style="background:#eaf1f8;padding:.3rem .6rem;border-radius:6px"><span class="tc" style="--c:#1f3a5f"><strong>Question:  </strong></span>(The question is not written out — the page starts with only “Q” and the DFA below. Presumably: find a regular expression for this DFA. The start state is not marked in the notes; q<sub>1</sub> is inferred from Step 1, where q<sub>start</sub> → q<sub>1</sub>.)</p>
+<p style="text-align:center"><img src="../assets/notes/n-conversions/image23.png" alt="DFA: q1 to q2 on a,b; q2 loops on a; q2 to q3 on b; q3 to q2 on b; q3 to q1 on a; q3 accepting" width="340" loading="lazy"></p>
+<p><span class="tc" style="--c:#2a8c82"><strong>Solution:</strong></span></p>
+<div class="tw"><table><colgroup><col style="width:11.7%"><col style="width:88.3%"></colgroup><tr><th class="sh dk" style="background:#1f3a5f;vertical-align:middle"><p><strong>Step</strong></p></th><th class="sh dk" style="background:#1f3a5f;vertical-align:middle"><p><strong>GNFA</strong></p></th></tr><tr><td style="vertical-align:middle"><p style="text-align:center"><strong>Step 1</strong></p></td><td style="vertical-align:middle"><p style="text-align:center"><img src="../assets/notes/n-conversions/image24.png" alt="Standard GNFA for the DFA" width="428" loading="lazy"></p><p><em>Standard form; remaining ∅ edges omitted (grey, dashed = ∅ shown in the notes).</em></p></td></tr><tr><td style="vertical-align:middle"><p style="text-align:center"><strong>Remove q₁</strong></p></td><td style="vertical-align:middle"><p style="text-align:center"><img src="../assets/notes/n-conversions/image25.png" alt="After removing q1" width="516" loading="lazy"></p><p><em>q</em><em><sub>start</sub></em><em>→q₂ = ε(a ∪ b);  q₃→q₂ = b ∪ a(a ∪ b).</em></p></td></tr><tr><td style="vertical-align:middle"><p style="text-align:center"><strong>Remove q₂</strong></p></td><td style="vertical-align:middle"><p style="text-align:center"><img src="../assets/notes/n-conversions/image26.png" alt="After removing q2" width="424" loading="lazy"></p><p><em>q</em><em><sub>start</sub></em><em>→q₃ = (a ∪ b)a</em><em><sup>*</sup></em><em>b;  loop on q₃ = (b ∪ a(a ∪ b))a</em><em><sup>*</sup></em><em>b.</em></p></td></tr><tr><td style="vertical-align:middle"><p style="text-align:center"><strong>Remove q₃</strong></p></td><td style="vertical-align:middle"><p style="text-align:center"><img src="../assets/notes/n-conversions/image27.png" alt="After removing q3: one edge" width="558" loading="lazy"></p></td></tr></table></div>
+<p class="sh" style="background:#eaf1f8;padding:.3rem .6rem;border-radius:6px"><strong>R.E = (a + b)a</strong><strong><sup>*</sup></strong><strong>b((b + a(a + b))a</strong><strong><sup>*</sup></strong><strong>b)</strong><strong><sup>*</sup></strong></p>
+</section>
+<section id="worked-example-3-states-corrections" data-idx="Worked Example (3 states) — Corrections">
+<h2>Worked Example (3 states) — Corrections</h2>
+<p>The notes’ steps contain the following errors; the diagrams and result on the previous page are the corrected versions.</p>
+<p class="sh" style="background:#fdecea;padding:.3rem .6rem;border-radius:6px"><span class="tc" style="--c:#c0392b"><strong>✗ As written in notes:  </strong></span><span class="tc" style="--c:#c0392b"><del>q₃ drawn as an accept state (double circle) in the GNFA steps</del></span></p>
+<p class="sh" style="background:#e8f6ec;padding:.3rem .6rem;border-radius:6px"><span class="tc" style="--c:#1e8449"><strong>✓ Corrected:  </strong></span><span class="tc" style="--c:#1e8449">q₃ is an ordinary state; only q_accept accepts (as in the example before).</span></p>
+<p class="sh" style="background:#fdecea;padding:.3rem .6rem;border-radius:6px"><span class="tc" style="--c:#c0392b"><strong>✗ As written in notes:  </strong></span><span class="tc" style="--c:#c0392b"><del>An extra ε-arc from q_start to q_accept in Steps “remove q₁” and “remove q₂”</del></span></p>
+<p class="sh" style="background:#e8f6ec;padding:.3rem .6rem;border-radius:6px"><span class="tc" style="--c:#1e8449"><strong>✓ Corrected:  </strong></span><span class="tc" style="--c:#1e8449">q_start → q_accept stays ∅ (not drawn): ε ∉ L, because q₁ is not an accept state.</span></p>
+<p><em>The start of this arc is unclear in the photo, so this correction is of moderate confidence. q₃ → q_accept = ε is drawn in the rebuilt diagrams.</em></p>
+<p class="sh" style="background:#fdecea;padding:.3rem .6rem;border-radius:6px"><span class="tc" style="--c:#c0392b"><strong>✗ As written in notes:  </strong></span><span class="tc" style="--c:#c0392b"><del>q₃ → q_accept :  ε + a</del></span></p>
+<p class="sh" style="background:#e8f6ec;padding:.3rem .6rem;border-radius:6px"><span class="tc" style="--c:#1e8449"><strong>✓ Corrected:  </strong></span><span class="tc" style="--c:#1e8449">q₃ → q_accept :  ε</span></p>
+<p><em>Removing q₂ adds q₃ →(b ∪ a(a ∪ b)) q₂ →(a</em><em><sup>*</sup></em><em>) q₂ →(∅) q_accept = ∅, so the label stays ε. Test: “aba” — ab ends in q₃, then a goes to q₁ (not accepting), so aba is rejected.</em></p>
+<p class="sh" style="background:#fdecea;padding:.3rem .6rem;border-radius:6px"><span class="tc" style="--c:#c0392b"><strong>✗ As written in notes:  </strong></span><span class="tc" style="--c:#c0392b"><del>q_start → q₃ :  a ∪ b (a)* b</del></span></p>
+<p class="sh" style="background:#fdecea;padding:.3rem .6rem;border-radius:6px"><span class="tc" style="--c:#c0392b"><strong>                                       </strong></span><span class="tc" style="--c:#c0392b"><del>loop on q₃ :  b ∪ (a(a ∪ b))a*b   (also inside the final box)</del></span></p>
+<p class="sh" style="background:#e8f6ec;padding:.3rem .6rem;border-radius:6px"><span class="tc" style="--c:#1e8449"><strong>✓ Corrected:  </strong></span><span class="tc" style="--c:#1e8449">q_start → q₃ :  (a ∪ b)a*b</span></p>
+<p class="sh" style="background:#e8f6ec;padding:.3rem .6rem;border-radius:6px"><span class="tc" style="--c:#1e8449"><strong>                          </strong></span><span class="tc" style="--c:#1e8449">loop on q₃ :  (b ∪ a(a ∪ b))a*b</span></p>
+<p><em>Without these brackets the precedence (star &gt; concatenation &gt; union) gives a different expression.</em></p>
+<p class="sh" style="background:#fdecea;padding:.3rem .6rem;border-radius:6px"><span class="tc" style="--c:#c0392b"><strong>✗ As written in notes:  </strong></span><span class="tc" style="--c:#c0392b"><del>R.E = (a+b)a*b((b + a(a+b))a*b)*(ε + a)   (the final box also ends in (ε + a))</del></span></p>
+<p class="sh" style="background:#e8f6ec;padding:.3rem .6rem;border-radius:6px"><span class="tc" style="--c:#1e8449"><strong>✓ Corrected:  </strong></span><span class="tc" style="--c:#1e8449">R.E = (a+b)a*b((b + a(a+b))a*b)*</span></p>
+<p><em>The (ε + a) factor would make the NFA accept strings such as “aba”, which the DFA rejects.</em></p>
+<p><em>Verified: ab, bb, aab, abbb and abaab are accepted by both the DFA and the corrected expression.</em></p>
+</section>
+<section id="converting-nfa-to-dfa-worked-example" data-idx="Converting NFA to DFA — Worked Example">
+<h2>Converting NFA to DFA — Worked Example</h2>
+<p class="sh" style="background:#eaf1f8;padding:.3rem .6rem;border-radius:6px"><span class="tc" style="--c:#1f3a5f"><strong>Question:  </strong></span>Converting NFA to DFA. (Only the heading and the NFA are written; the task is to convert this NFA into a DFA.)</p>
+<p style="text-align:center"><img src="../assets/notes/n-conversions/image28.png" alt="NFA: q0 loops on 0,1 (added), q0 to q1 on 1, q1 to q2 on 0,1, q2 accepting" width="429" loading="lazy"></p>
+<p class="sh" style="background:#fdecea;padding:.3rem .6rem;border-radius:6px"><span class="tc" style="--c:#c0392b"><strong>✗ As written in notes:  </strong></span><span class="tc" style="--c:#c0392b"><del>NFA diagram: q₀ has no self-loop (only q₀ —1→ q₁)</del></span></p>
+<p class="sh" style="background:#e8f6ec;padding:.3rem .6rem;border-radius:6px"><span class="tc" style="--c:#1e8449"><strong>✓ Corrected:  </strong></span><span class="tc" style="--c:#1e8449">q₀ has a self-loop on 0,1 (green dashed).</span></p>
+<p><em>The notes’ own NFA table (q₀ on 0 → q₀; q₀ on 1 → {q₀, q₁}) and their DFA both need this loop.</em></p>
+<p><span class="tc" style="--c:#2a8c82"><strong>Solution:</strong></span></p>
+</section>
+<section id="nfa-transition-table" data-idx="NFA transition table">
+<h3>NFA transition table</h3>
+<div class="tw"><table><colgroup><col style="width:30.8%"><col style="width:34.6%"><col style="width:34.6%"></colgroup><tr><th class="sh dk" style="background:#1f3a5f;vertical-align:middle"><p><strong>NFA</strong></p></th><th class="sh dk" style="background:#1f3a5f;vertical-align:middle"><p><strong>0</strong></p></th><th class="sh dk" style="background:#1f3a5f;vertical-align:middle"><p><strong>1</strong></p></th></tr><tr><td style="vertical-align:middle"><p><strong>→ q</strong><strong><sub>0</sub></strong></p></td><td style="vertical-align:middle"><p>q<sub>0</sub></p></td><td style="vertical-align:middle"><p>q<sub>0</sub>, q<sub>1</sub></p></td></tr><tr><td style="vertical-align:middle"><p><strong>q</strong><strong><sub>1</sub></strong></p></td><td style="vertical-align:middle"><p>q<sub>2</sub></p></td><td style="vertical-align:middle"><p>q<sub>2</sub></p></td></tr><tr><td style="vertical-align:middle"><p><strong>* q</strong><strong><sub>2</sub></strong></p></td><td style="vertical-align:middle"><p>—</p></td><td style="vertical-align:middle"><p>—</p></td></tr></table></div>
+</section>
+<section id="dfa-transition-table-subset-construction" data-idx="DFA transition table (subset construction)">
+<h3>DFA transition table (subset construction)</h3>
+<div class="tw"><table><colgroup><col style="width:30.8%"><col style="width:34.6%"><col style="width:34.6%"></colgroup><tr><th class="sh dk" style="background:#1f3a5f;vertical-align:middle"><p><strong>DFA</strong></p></th><th class="sh dk" style="background:#1f3a5f;vertical-align:middle"><p><strong>0</strong></p></th><th class="sh dk" style="background:#1f3a5f;vertical-align:middle"><p><strong>1</strong></p></th></tr><tr><td style="vertical-align:middle"><p><strong>→ { q</strong><strong><sub>0</sub></strong><strong> }</strong></p></td><td style="vertical-align:middle"><p>{ q<sub>0</sub> }</p></td><td style="vertical-align:middle"><p>{ q<sub>0</sub>, q<sub>1</sub> }</p></td></tr><tr><td style="vertical-align:middle"><p><strong>{ q</strong><strong><sub>0</sub></strong><strong>, q</strong><strong><sub>1</sub></strong><strong> }</strong></p></td><td style="vertical-align:middle"><p>{ q<sub>0</sub>, q<sub>2</sub> }</p></td><td style="vertical-align:middle"><p>{ q<sub>0</sub>, q<sub>1</sub>, q<sub>2</sub> }</p></td></tr><tr><td style="vertical-align:middle"><p><strong>* { q</strong><strong><sub>0</sub></strong><strong>, q</strong><strong><sub>2</sub></strong><strong> }</strong></p></td><td style="vertical-align:middle"><p>{ q<sub>0</sub> }</p></td><td style="vertical-align:middle"><p>{ q<sub>0</sub>, q<sub>1</sub> }</p></td></tr><tr><td style="vertical-align:middle"><p><strong>* { q</strong><strong><sub>0</sub></strong><strong>, q</strong><strong><sub>1</sub></strong><strong>, q</strong><strong><sub>2</sub></strong><strong> }</strong></p></td><td style="vertical-align:middle"><p>{ q<sub>0</sub>, q<sub>2</sub> }</p></td><td style="vertical-align:middle"><p>{ q<sub>0</sub>, q<sub>1</sub>, q<sub>2</sub> }</p></td></tr></table></div>
+<p style="text-align:center"><em>→ = start;  * = accepting (contains q₂).  All eight entries checked and correct.</em></p>
+</section>
+<section id="resulting-dfa" data-idx="Resulting DFA">
+<h3>Resulting DFA</h3>
+<p style="text-align:center"><img src="../assets/notes/n-conversions/image29.png" alt="DFA with four states: {q0}, {q0,q1}, {q0,q2} accepting, {q0,q1,q2} accepting" width="380" loading="lazy"></p>
+<p class="sh" style="background:#e9f1f9;padding:.3rem .6rem;border-radius:6px"><span class="tc" style="--c:#2471a3">The language is: strings whose second-last symbol is 1.  4 of the 2</span><span class="tc" style="--c:#2471a3"><sup>3</sup></span><span class="tc" style="--c:#2471a3"> = 8 subsets are reachable. (added remark, not in notes)</span></p>
+</section>
+<section id="nfa-to-dfa-worked-example" data-idx="ε-NFA to DFA — Worked Example">
+<h2>ε-NFA to DFA — Worked Example</h2>
+<p class="sh" style="background:#eaf1f8;padding:.3rem .6rem;border-radius:6px"><span class="tc" style="--c:#1f3a5f"><strong>Question:  </strong></span>ε-NFA to DFA. (Only the heading and the ε-NFA are written; the task is to convert this ε-NFA into a DFA.)</p>
+<p style="text-align:center"><img src="../assets/notes/n-conversions/image30.png" alt="epsilon-NFA: q0 loops on a, epsilon to q1, q1 loops on b, q1 to q2 on a, q2 accepting loops on a,b" width="348" loading="lazy"></p>
+<p><span class="tc" style="--c:#2a8c82"><strong>Solution:</strong></span></p>
+<p>Initial state:  ε-closure of q₀ = { q₀, q₁ }.</p>
+<div class="tw"><table><colgroup><col style="width:30.8%"><col style="width:34.6%"><col style="width:34.6%"></colgroup><tr><th class="sh dk" style="background:#1f3a5f;vertical-align:middle"><p><strong>DFA</strong></p></th><th class="sh dk" style="background:#1f3a5f;vertical-align:middle"><p><strong>a</strong></p></th><th class="sh dk" style="background:#1f3a5f;vertical-align:middle"><p><strong>b</strong></p></th></tr><tr><td style="vertical-align:middle"><p><strong>→ { q</strong><strong><sub>0</sub></strong><strong>, q</strong><strong><sub>1</sub></strong><strong> }</strong></p></td><td style="vertical-align:middle"><p>{ q<sub>0</sub>, q<sub>1</sub>, q<sub>2</sub> }</p></td><td style="vertical-align:middle"><p>{ q<sub>1</sub> }</p></td></tr><tr><td style="vertical-align:middle"><p><strong>{ q</strong><strong><sub>1</sub></strong><strong> }</strong></p></td><td style="vertical-align:middle"><p>{ q<sub>2</sub> }</p></td><td style="vertical-align:middle"><p>{ q<sub>1</sub> }</p></td></tr><tr><td style="vertical-align:middle"><p><strong>* { q</strong><strong><sub>2</sub></strong><strong> }</strong></p></td><td style="vertical-align:middle"><p>{ q<sub>2</sub> }</p></td><td style="vertical-align:middle"><p>{ q<sub>2</sub> }</p></td></tr><tr><td style="vertical-align:middle"><p><strong>* { q</strong><strong><sub>0</sub></strong><strong>, q</strong><strong><sub>1</sub></strong><strong>, q</strong><strong><sub>2</sub></strong><strong> }</strong></p></td><td style="vertical-align:middle"><p>{ q<sub>0</sub>, q<sub>1</sub>, q<sub>2</sub> }</p></td><td style="vertical-align:middle"><p>{ q<sub>1</sub>, q<sub>2</sub> }</p></td></tr><tr><td style="vertical-align:middle"><p><strong>* { q</strong><strong><sub>1</sub></strong><strong>, q</strong><strong><sub>2</sub></strong><strong> }</strong></p></td><td style="vertical-align:middle"><p>{ q<sub>2</sub> }</p></td><td style="vertical-align:middle"><p>{ q<sub>1</sub>, q<sub>2</sub> }</p></td></tr></table></div>
+<p style="text-align:center"><em>→ = start;  * = accepting (contains q₂).  All ten entries checked and correct.</em></p>
+</section>
+<section id="resulting-dfa-2" data-idx="Resulting DFA">
+<h3>Resulting DFA</h3>
+<p style="text-align:center"><img src="../assets/notes/n-conversions/image31.png" alt="DFA with five states built from the epsilon-NFA" width="401" loading="lazy"></p>
+</section>
+</article>
+</div>
+<script src="../assets/ref.js"></script>
+</body>
+</html>

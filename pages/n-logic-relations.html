@@ -1,0 +1,1152 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@700&family=Patrick+Hand&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/ref.css">
+<title>Logic, Induction, Relations and Automata – COMP202 Notes</title>
+</head>
+<body>
+<header class="nhead">
+<div class="kicker">Notes</div>
+<h1>Logic, Induction, Relations and Automata</h1>
+<p class="sub">Merged notebooks: logic, proofs, induction, relations, then automata</p>
+<a class="dl" href="../notes/TCS_Typed_Study_Notes.docx" download>Download the original Word file</a>
+<div class="key" aria-label="Colour key"><span class="k-bad">struck red = mistake in the handwritten notes</span><span class="k-good">green = correction</span><span class="k-blue">blue = reconstructed</span><span class="k-amber">amber box = uncertain</span><span class="k-teal">shaded box = definition or formula</span></div>
+</header>
+<div class="nwrap">
+<details class="toc" open><summary>Contents</summary>
+<ol>
+<li><a href="#how-to-read-this-document">How to read this document</a>
+<ul>
+<li><a href="#notation-follows-the-course-textbooks">Notation: follows the course textbooks</a></li>
+<li><a href="#contents">Contents</a></li>
+</ul></li>
+<li><a href="#module-1-mathematical-induction">MODULE 1 · MATHEMATICAL INDUCTION</a>
+<ul>
+<li><a href="#1-1-the-principle">1.1 The principle</a></li>
+<li><a href="#1-2-worked-examples">1.2 Worked examples</a></li>
+</ul></li>
+<li><a href="#module-2-logic-quantifiers-rules-of-infe">MODULE 2 · LOGIC, QUANTIFIERS &amp; RULES OF INFERENCE</a>
+<ul>
+<li><a href="#2-1-propositional-logic-and-truth-tables">2.1 Propositional logic and truth tables</a></li>
+<li><a href="#2-2-predicates-and-quantifiers">2.2 Predicates and quantifiers</a></li>
+<li><a href="#2-3-rules-of-inference">2.3 Rules of inference</a></li>
+</ul></li>
+<li><a href="#module-3-proof-strategies">MODULE 3 · PROOF STRATEGIES</a>
+<ul>
+<li><a href="#3-1-terminology-and-overview">3.1 Terminology and overview</a></li>
+<li><a href="#3-2-direct-proof">3.2 Direct proof</a></li>
+<li><a href="#3-3-proof-by-contraposition">3.3 Proof by contraposition</a></li>
+<li><a href="#3-4-vacuous-and-trivial-proofs">3.4 Vacuous and trivial proofs</a></li>
+<li><a href="#3-5-proof-by-contradiction">3.5 Proof by contradiction</a></li>
+<li><a href="#3-6-proving-and-disproving-universal-sta">3.6 Proving and disproving universal statements</a></li>
+<li><a href="#3-7-proof-by-cases-exhaustive-proof">3.7 Proof by cases (exhaustive proof)</a></li>
+<li><a href="#3-8-existence-and-uniqueness-proofs">3.8 Existence and uniqueness proofs</a></li>
+<li><a href="#3-9-backward-reasoning">3.9 Backward reasoning</a></li>
+<li><a href="#3-10-if-and-only-if-proofs">3.10 If and only if proofs</a></li>
+</ul></li>
+<li><a href="#module-4-relations">MODULE 4 · RELATIONS</a>
+<ul>
+<li><a href="#4-1-cross-product-and-relations">4.1 Cross product and relations</a></li>
+<li><a href="#4-2-three-ways-to-represent-a-relation">4.2 Three ways to represent a relation</a></li>
+<li><a href="#4-3-counting-relations">4.3 Counting relations</a></li>
+<li><a href="#4-4-reflexive-relations">4.4 Reflexive relations</a></li>
+<li><a href="#4-5-symmetric-relations">4.5 Symmetric relations</a></li>
+<li><a href="#4-6-transitive-relations">4.6 Transitive relations</a></li>
+<li><a href="#4-7-antisymmetric-relations">4.7 Antisymmetric relations</a></li>
+<li><a href="#4-8-quick-reference-conditions-on-the-ma">4.8 Quick reference: conditions on the matrix</a></li>
+<li><a href="#4-9-combining-relations">4.9 Combining relations</a></li>
+<li><a href="#4-10-composition-and-powers">4.10 Composition and powers</a></li>
+<li><a href="#4-11-equivalence-relations-and-partition">4.11 Equivalence relations and partitions</a></li>
+<li><a href="#4-12-closures-and-partial-orders">4.12 Closures and partial orders</a></li>
+</ul></li>
+<li><a href="#module-5-automata-and-regular-languages">MODULE 5 · AUTOMATA AND REGULAR LANGUAGES</a>
+<ul>
+<li><a href="#5-1-computation-alphabets-and-strings">5.1 Computation, alphabets and strings</a></li>
+<li><a href="#5-2-deterministic-finite-automata-dfa">5.2 Deterministic finite automata (DFA)</a></li>
+<li><a href="#5-3-operations-on-dfas">5.3 Operations on DFAs</a></li>
+<li><a href="#5-4-regular-operations">5.4 Regular operations</a></li>
+<li><a href="#5-5-nondeterministic-finite-automata-nfa">5.5 Nondeterministic finite automata (NFA)</a></li>
+<li><a href="#5-6-equivalence-of-dfas-and-nfas">5.6 Equivalence of DFAs and NFAs</a></li>
+<li><a href="#5-7-closure-properties-of-regular-langua">5.7 Closure properties of regular languages</a></li>
+<li><a href="#5-8-regular-expressions">5.8 Regular expressions</a></li>
+<li><a href="#5-9-converting-a-regular-expression-to-a">5.9 Converting a regular expression to an NFA</a></li>
+<li><a href="#5-10-generalized-nfa-gnfa">5.10 Generalized NFA (GNFA)</a></li>
+<li><a href="#5-11-converting-a-dfa-to-a-regular-expre">5.11 Converting a DFA to a regular expression</a></li>
+<li><a href="#5-12-non-regular-languages-and-the-pumpi">5.12 Non-regular languages and the pumping lemma</a></li>
+<li><a href="#5-13-dfa-minimization">5.13 DFA minimization</a></li>
+<li><a href="#5-14-practice-questions-with-answers">5.14 Practice questions with answers</a></li>
+</ul></li>
+<li><a href="#appendix-a-corrections-made-to-the-notes">APPENDIX A · Corrections made to the notes</a>
+</li>
+<li><a href="#appendix-b-reconstructed-and-completed-s">APPENDIX B · Reconstructed and completed statements</a>
+</li>
+<li><a href="#appendix-c-topics-added-that-are-not-in-">APPENDIX C · Topics added that are not in the notes</a>
+</li>
+<li><a href="#appendix-d-diagrams-redrawn">APPENDIX D · Diagrams redrawn</a>
+</li>
+</ol>
+</details>
+<article class="doc">
+<section id="intro" data-idx="Introduction">
+<p><span class="tc" style="--c:#1f3a5f"><strong>THEORY OF COMPUTATION</strong></span></p>
+<p>Typed, corrected and completed study notes</p>
+<p>Discrete mathematics foundations  ·  Relations  ·  Automata and regular languages</p>
+<p>Built from two handwritten notebooks: <strong>TCS1</strong> (blue-ink COMPASS notebook) and <strong>Quiz notes</strong> (PAPER AGE notebook). The two sets of notes are merged by topic, every statement is retyped cleanly, each problem is written as a <strong>Question → Solution</strong>, and diagrams are redrawn. The page “AOA” in the quiz notes belongs to a different subject and is left out.</p>
+</section>
+<section id="how-to-read-this-document" data-idx="How to read this document">
+<h3>How to read this document</h3>
+<div class="tw"><table><colgroup><col style="width:23.9%"><col style="width:76.1%"></colgroup><tr><td class="sh" style="background:#fdecea"><p><span class="tc" style="--c:#b42318"><strong>NOTES SAY</strong></span></p></td><td><p><span class="tc" style="--c:#b42318"><del>Struck-through red text</del></span> is what the handwritten notes contain and what is wrong in it.</p></td></tr><tr><td class="sh" style="background:#e8f5e9"><p><span class="tc" style="--c:#1e7b34"><strong>CORRECT</strong></span></p></td><td><p>The corrected statement, with the reason in brackets.</p></td></tr><tr><td class="sh" style="background:#e8f0fb"><p><span class="tc" style="--c:#1f4e9c"><strong>RECONSTRUCTED</strong></span></p></td><td><p>Text that was cut off or hard to read in the notes and was completed from context.</p></td></tr><tr><td class="sh" style="background:#e8f0fb"><p><span class="tc" style="--c:#1f4e9c"><strong>ADDED</strong></span></p></td><td><p>A topic that is <strong>not</strong> in your notes at all and is added so that the set is complete. Look for the blue “ADDED” line.</p></td></tr><tr><td class="sh" style="background:#fff4d6"><p><span class="tc" style="--c:#8a5a00"><strong>CHECK</strong></span></p></td><td><p>A reading or interpretation that is worth checking against your own notebook.</p></td></tr><tr><td class="sh" style="background:#e0f5f3"><p><span class="tc" style="--c:#0f766e"><strong>KEY NOTE</strong></span></p></td><td><p>A rule or idea worth memorising.</p></td></tr><tr><td class="sh" style="background:#eef2f7"><p><span class="tc" style="--c:#1f3a5f"><strong>Question / Solution</strong></span></p></td><td><p>Every worked problem is laid out the same way. Diagrams were redrawn and are captioned.</p></td></tr></table></div>
+</section>
+<section id="notation-follows-the-course-textbooks" data-idx="Notation: follows the course textbooks">
+<h3>Notation: follows the course textbooks</h3>
+<p>Symbols and terms follow <strong>Sipser</strong> (automata and regular languages) and <strong>Rosen</strong> (logic, proofs, induction, relations). The handwritten notes sometimes use a different style; the left column shows it.</p>
+<div class="tw"><table><colgroup><col style="width:28.0%"><col style="width:23.9%"><col style="width:48.1%"></colgroup><tr><th class="sh" style="background:#dce6f2"><p><strong>Concept</strong></p></th><th class="sh" style="background:#dce6f2"><p><strong>Your notes</strong></p></th><th class="sh" style="background:#dce6f2"><p><strong>This document</strong></p></th></tr><tr><td><p>Union of languages / regular expressions</p></td><td><p>R<sub>1</sub> + R<sub>2</sub></p></td><td><p>R<sub>1</sub> ∪ R<sub>2</sub>  (Sipser)</p></td></tr><tr><td><p>Concatenation</p></td><td><p>R<sub>1</sub>R<sub>2</sub>,  A·B</p></td><td><p>R<sub>1</sub> ◦ R<sub>2</sub>,  A ◦ B  (usually written without ◦)</p></td></tr><tr><td><p>Truth values</p></td><td><p>1 and 0</p></td><td><p>T and F  (Rosen)</p></td></tr><tr><td><p>Machine and language</p></td><td><p>“accepts”, L(M)</p></td><td><p>M accepts w; M <strong>recognizes</strong> A = L(M)  (Sipser)</p></td></tr><tr><td><p>GNFA start / accept states</p></td><td><p>q<sub>s</sub>, q<sub>acc</sub></p></td><td><p>q<sub>start</sub>, q<sub>accept</sub>  (Sipser)</p></td></tr><tr><td><p>Pumping lemma</p></td><td><p>w = xyz</p></td><td><p>s = xyz, with conditions (1) xy<sup>i</sup>z ∈ A, (2) |y| &gt; 0, (3) |xy| ≤ p  (Sipser)</p></td></tr><tr><td><p>State elimination</p></td><td><p>q<sub>in</sub>, q<sub>out</sub></p></td><td><p>q<sub>i</sub>, q<sub>j</sub>, q<sub>rip</sub>,  δ′(q<sub>i</sub>, q<sub>j</sub>) = (R<sub>1</sub>)(R<sub>2</sub>)<sup>*</sup>(R<sub>3</sub>) ∪ (R<sub>4</sub>)  (Sipser)</p></td></tr><tr><td><p>Proof method</p></td><td><p>“contrapositive method”</p></td><td><p>proof by <strong>contraposition</strong>; proof by contradiction; vacuous and trivial proofs  (Rosen)</p></td></tr><tr><td><p>Equivalence relations</p></td><td><p>[a]</p></td><td><p>[a]<sub>R</sub>,  a ∼ b,  a ≡ b (mod m)  (Rosen)</p></td></tr><tr><td><p>Set of all subsets</p></td><td><p>“subsets of S”</p></td><td><p>power set P(S)  (Rosen)</p></td></tr><tr><td><p>Partial orders</p></td><td><p>partial order</p></td><td><p>poset (S, ≼)  (Rosen)</p></td></tr></table></div>
+</section>
+<section id="contents" data-idx="Contents">
+<h3>Contents</h3>
+<p><strong>Module 1</strong>  ·  Mathematical induction</p>
+<p><strong>Module 2</strong>  ·  Logic, quantifiers and rules of inference</p>
+<p><strong>Module 3</strong>  ·  Proof strategies</p>
+<p><strong>Module 4</strong>  ·  Relations</p>
+<p><strong>Module 5</strong>  ·  Automata and regular languages</p>
+<p><strong>Appendix A</strong>  ·  Corrections made to the notes</p>
+<p><strong>Appendix B</strong>  ·  Reconstructed and completed statements</p>
+<p><strong>Appendix C</strong>  ·  Topics added that are not in the notes</p>
+<p><strong>Appendix D</strong>  ·  Diagrams redrawn</p>
+<p><em>Source tags such as “TCS1 · induction pages” name the notebook and topic the content came from (page numbers are not used, because the photographed pages are not numbered). Each section also names the matching section in the two textbooks, Rosen’s Discrete Mathematics (8th ed.) and Sipser’s Introduction to the Theory of Computation (3rd ed.), where definitions and proofs were cross-checked.</em></p>
+</section>
+<section id="module-1-mathematical-induction" data-idx="MODULE 1 · MATHEMATICAL INDUCTION">
+<h2>MODULE 1  ·  MATHEMATICAL INDUCTION</h2>
+<p><em>Proving a statement P(n) for every integer n ≥ some starting value.</em></p>
+</section>
+<section id="1-1-the-principle" data-idx="1.1 The principle">
+<h3>1.1  The principle</h3>
+<p>Source: TCS1 · induction pages  ·  Textbook: Rosen, Discrete Mathematics 8e §5.1</p>
+<p>Think of a row of dominoes. If the <strong>first domino falls</strong>, and <strong>every domino that falls knocks over the next one</strong>, then all dominoes fall.</p>
+<ul>
+<li><strong>Basis step:</strong> show P(n<sub>0</sub>) is true for the starting value (usually 0 or 1).
+</li>
+<li><strong>Inductive step:</strong> show that for every k ≥ n<sub>0</sub>, P(k) → P(k+1) is true.
+</li>
+<li><strong>Inductive hypothesis (IH):</strong> the assumption that P(k) is true. It is used only to prove P(k+1).
+</li>
+<li><strong>Conclusion:</strong> by the principle of mathematical induction, P(n) is true for all n ≥ n<sub>0</sub>.
+</li></ul>
+<p class="sh" style="text-align:center;background:#f5f7fa;padding:.3rem .6rem;border-radius:6px">[ P(n<sub>0</sub>) ∧ ∀k ≥ n<sub>0</sub> ( P(k) → P(k+1) ) ]  →  ∀n ≥ n<sub>0</sub>  P(n)</p>
+<div class="callout sh" style="--bg-c:#e0f5f3;--bl:#0f766e"><p><span class="tc" style="--c:#0f766e"><strong>KEY NOTE  </strong></span>Never write the starting value and the inductive step loosely. State the basis value, then say clearly “Assume P(k)” and “We must show P(k+1)”.</p></div>
+</section>
+<section id="1-2-worked-examples" data-idx="1.2 Worked examples">
+<h3>1.2  Worked examples</h3>
+<p>Source: TCS1 · induction pages  ·  Textbook: Rosen, Discrete Mathematics 8e §5.1–5.2 (strong induction §5.2)</p>
+</section>
+<section id="example-1-sum-of-the-first-n-odd-integer" data-idx="Example 1 · Sum of the first n odd integers">
+<h4>Example 1 · Sum of the first n odd integers</h4>
+<p class="sh" style="background:#eef2f7;padding:.3rem .6rem;border-radius:6px"><span class="tc" style="--c:#1f3a5f"><strong>Question  </strong></span>Conjecture and prove a formula for 1 + 3 + 5 + … + (2n − 1).</p>
+<p><span class="tc" style="--c:#1e7b34"><strong>Solution  </strong></span></p>
+<p>Small cases: 1, 1+3 = 4, 1+3+5 = 9. The pattern suggests the sum is n².</p>
+<p class="sh" style="text-align:center;background:#f5f7fa;padding:.3rem .6rem;border-radius:6px">Σ<sub>k=1</sub><sup>n</sup> (2k − 1) = n<sup>2</sup></p>
+<ul>
+<li><strong>Basis (n = 1):</strong> LHS = 1, RHS = 1<sup>2</sup> = 1. True.
+</li>
+<li><strong>IH:</strong> assume 1 + 3 + … + (2k − 1) = k<sup>2</sup>.
+</li>
+<li><strong>Step:</strong> 1 + 3 + … + (2k − 1) + (2k + 1) = k<sup>2</sup> + (2k + 1) = (k + 1)<sup>2</sup>. This is the RHS for n = k + 1.
+</li>
+<li>So P(k) → P(k+1), and P(n) holds for all n ≥ 1. ∎
+</li></ul>
+</section>
+<section id="example-2-sum-of-powers-of-2" data-idx="Example 2 · Sum of powers of 2">
+<h4>Example 2 · Sum of powers of 2</h4>
+<p class="sh" style="background:#eef2f7;padding:.3rem .6rem;border-radius:6px"><span class="tc" style="--c:#1f3a5f"><strong>Question  </strong></span>Use induction to show 1 + 2 + 2<sup>2</sup> + … + 2<sup>n</sup> = 2<sup>n+1</sup> − 1 for all integers n ≥ 0.</p>
+<div class="callout sh" style="--bg-c:#fdecea;--bl:#b42318"><p><span class="tc" style="--c:#b42318"><strong>NOTES SAY  </strong></span><span class="tc" style="--c:#b42318"><del>1 + 2 + 2² + … + 2ⁿ = 2</del></span><span class="tc" style="--c:#b42318"><del><sup>n+1</sup></del></span></p></div>
+<div class="callout sh" style="--bg-c:#e8f5e9;--bl:#1e7b34"><p><span class="tc" style="--c:#1e7b34"><strong>CORRECT  </strong></span>1 + 2 + 2<sup>2</sup> + … + 2<sup>n</sup> = 2<sup>n+1</sup> − 1  (the “− 1” is dropped in the problem statement but used in every later line)</p></div>
+<p><span class="tc" style="--c:#1e7b34"><strong>Solution  </strong></span></p>
+<ul>
+<li><strong>Basis (n = 0):</strong> LHS = 1, RHS = 2<sup>1</sup> − 1 = 1. True.
+</li>
+<li><strong>IH:</strong> assume 1 + 2 + … + 2<sup>k</sup> = 2<sup>k+1</sup> − 1.
+</li>
+<li><strong>Step:</strong> 1 + 2 + … + 2<sup>k</sup> + 2<sup>k+1</sup> = (2<sup>k+1</sup> − 1) + 2<sup>k+1</sup> = 2·2<sup>k+1</sup> − 1 = 2<sup>k+2</sup> − 1.
+</li>
+<li>This is P(k+1), so P(n) is true for all n ≥ 0. ∎
+</li></ul>
+</section>
+<section id="example-3-n-2-n" data-idx="Example 3 · n &lt; 2 n">
+<h4>Example 3 · n &lt; 2<sup>n</sup></h4>
+<p class="sh" style="background:#eef2f7;padding:.3rem .6rem;border-radius:6px"><span class="tc" style="--c:#1f3a5f"><strong>Question  </strong></span>Use induction to show n &lt; 2<sup>n</sup> for every integer n ≥ 0.</p>
+<div class="callout sh" style="--bg-c:#fdecea;--bl:#b42318"><p><span class="tc" style="--c:#b42318"><strong>NOTES SAY  </strong></span><span class="tc" style="--c:#b42318"><del>Basis step: “P(1) is true, 0 &lt; 1”</del></span></p></div>
+<div class="callout sh" style="--bg-c:#e8f5e9;--bl:#1e7b34"><p><span class="tc" style="--c:#1e7b34"><strong>CORRECT  </strong></span>Basis step: P(0) is true, since 0 &lt; 2<sup>0</sup> = 1  (the check 0 &lt; 1 is P(0), not P(1); the claim starts at n = 0)</p></div>
+<p><span class="tc" style="--c:#1e7b34"><strong>Solution  </strong></span></p>
+<ul>
+<li><strong>IH:</strong> assume k &lt; 2<sup>k</sup>.
+</li>
+<li><strong>Step:</strong> k + 1 &lt; 2<sup>k</sup> + 1. For k ≥ 0 we have 1 ≤ 2<sup>k</sup>, so 2<sup>k</sup> + 1 ≤ 2<sup>k</sup> + 2<sup>k</sup> = 2<sup>k+1</sup>.
+</li>
+<li>Hence k + 1 &lt; 2<sup>k+1</sup>, which is P(k+1). ∎
+</li></ul>
+</section>
+<section id="example-4-n-2-2n-1" data-idx="Example 4 · n 2 &gt; 2n + 1">
+<h4>Example 4 · n<sup>2</sup> &gt; 2n + 1</h4>
+<p class="sh" style="background:#eef2f7;padding:.3rem .6rem;border-radius:6px"><span class="tc" style="--c:#1f3a5f"><strong>Question  </strong></span>Use induction to prove n<sup>2</sup> &gt; 2n + 1.</p>
+<div class="callout sh" style="--bg-c:#fdecea;--bl:#b42318"><p><span class="tc" style="--c:#b42318"><strong>NOTES SAY  </strong></span><span class="tc" style="--c:#b42318"><del>Prove n² &gt; 2n + 1 for all n ≥ 0</del></span></p></div>
+<div class="callout sh" style="--bg-c:#e8f5e9;--bl:#1e7b34"><p><span class="tc" style="--c:#1e7b34"><strong>CORRECT  </strong></span>Prove n<sup>2</sup> &gt; 2n + 1 for all integers n ≥ 3  (the statement is false for n = 0, 1, 2 (e.g. n = 2 gives 4 &gt; 5))</p></div>
+<p><span class="tc" style="--c:#1e7b34"><strong>Solution  </strong></span></p>
+<ul>
+<li><strong>Basis (n = 3):</strong> 9 &gt; 7. True.
+</li>
+<li><strong>IH:</strong> assume k<sup>2</sup> &gt; 2k + 1 for some k ≥ 3.
+</li>
+<li><strong>Step:</strong> (k + 1)<sup>2</sup> = k<sup>2</sup> + 2k + 1 &gt; (2k + 1) + 2k + 1 = 4k + 2.
+</li>
+<li>Since k ≥ 3, 4k + 2 ≥ 2k + 3 = 2(k + 1) + 1. So (k + 1)<sup>2</sup> &gt; 2(k + 1) + 1. ∎
+</li></ul>
+<div class="callout sh" style="--bg-c:#fff4d6;--bl:#8a5a00"><p><span class="tc" style="--c:#8a5a00"><strong>CHECK  </strong></span>The notes’ working for this step is scattered (“k² &gt; 2”, “substitute k = 3”, “NA”). The clean version above uses 4k + 2 ≥ 2k + 3, which needs only k ≥ 1.</p></div>
+</section>
+<section id="example-5-strong-induction-every-integer" data-idx="Example 5 · Strong induction: every integer n ≥ 2 is a product of primes">
+<h4>Example 5 · Strong induction: every integer n ≥ 2 is a product of primes</h4>
+<p class="sh" style="background:#eef2f7;padding:.3rem .6rem;border-radius:6px"><span class="tc" style="--c:#1f3a5f"><strong>Question  </strong></span>Show that every integer n ≥ 2 can be written as a product of primes.</p>
+<p><span class="tc" style="--c:#1e7b34"><strong>Solution  </strong></span></p>
+<ul>
+<li><strong>Basis:</strong> n = 2 is prime, so it is a product of one prime. P(2) is true.
+</li>
+<li><strong>Strong IH:</strong> assume P(j) holds for every j with 2 ≤ j ≤ k.
+</li>
+<li><strong>To show:</strong> P(k+1) is true. There are two cases.
+</li>
+<li><strong>Case 1:</strong> k + 1 is prime. Then it is a product of one prime.
+</li>
+<li><strong>Case 2:</strong> k + 1 is composite. Then k + 1 = a·b with 2 ≤ a ≤ b ≤ k. By the IH, a and b are each products of primes, so k + 1 is too. ∎
+</li></ul>
+<div class="callout sh" style="--bg-c:#fdecea;--bl:#b42318"><p><span class="tc" style="--c:#b42318"><strong>NOTES SAY  </strong></span><span class="tc" style="--c:#b42318"><del>2 ≤ a &lt; b &lt; k + 1</del></span></p></div>
+<div class="callout sh" style="--bg-c:#e8f5e9;--bl:#1e7b34"><p><span class="tc" style="--c:#1e7b34"><strong>CORRECT  </strong></span>2 ≤ a ≤ b ≤ k  (a = b is possible (e.g. 4 = 2·2), and a, b ≤ k so that the IH applies)</p></div>
+<p class="sh" style="text-align:center;background:#f5f7fa;padding:.3rem .6rem;border-radius:6px">Strong induction step:   [P(1) ∧ P(2) ∧ … ∧ P(k)] → P(k+1)</p>
+<div class="callout sh" style="--bg-c:#e0f5f3;--bl:#0f766e"><p><span class="tc" style="--c:#0f766e"><strong>KEY NOTE  </strong></span>Strong induction assumes P(j) for <strong>all</strong> j from the base up to k, not just P(k). It is needed when k + 1 depends on smaller values that are not k.</p></div>
+</section>
+<section id="example-6-a-set-with-n-elements-has-2-n-" data-idx="Example 6 · A set with n elements has 2 n subsets">
+<h4>Example 6 · A set with n elements has 2<sup>n</sup> subsets</h4>
+<p class="sh" style="background:#eef2f7;padding:.3rem .6rem;border-radius:6px"><span class="tc" style="--c:#1f3a5f"><strong>Question  </strong></span>Let P(n): “if S is a set with n elements, its power set P(S) (the set of all subsets of S) has 2<sup>n</sup> elements”. Prove P(n) for all n ≥ 1.</p>
+<p><span class="tc" style="--c:#1e7b34"><strong>Solution  </strong></span></p>
+<ul>
+<li><strong>Basis (n = 1):</strong> A = {a} has subsets ∅ and {a}. That is 2 = 2<sup>1</sup>. True.
+</li>
+<li><strong>IH:</strong> every set with k elements has 2<sup>k</sup> subsets.
+</li>
+<li><strong>Step:</strong> let B have k + 1 elements. Pick an element x ∈ B and let B′ = B − {x}, so |B′| = k.
+</li>
+<li>Every subset of B either does <strong>not</strong> contain x (these are exactly the subsets of B′: 2<sup>k</sup> by the IH) or <strong>does</strong> contain x (these are C ∪ {x} for each subset C of B′: also 2<sup>k</sup>).
+</li>
+<li>Total = 2<sup>k</sup> + 2<sup>k</sup> = 2<sup>k+1</sup>. ∎
+</li></ul>
+<p style="text-align:center"><img src="../assets/notes/n-logic-relations/image1.png" alt="Each element is either left out or put in, so every new element doubles the count (here 2 × 2 × 2 = 8 subsets of {a, b, c})." width="499" loading="lazy"></p>
+<p style="text-align:center"><em>Each element is either left out or put in, so every new element doubles the count (here 2 × 2 × 2 = 8 subsets of {a, b, c}).</em></p>
+</section>
+<section id="module-2-logic-quantifiers-rules-of-infe" data-idx="MODULE 2 · LOGIC, QUANTIFIERS &amp; RULES OF INFERENCE">
+<h2>MODULE 2  ·  LOGIC, QUANTIFIERS &amp; RULES OF INFERENCE</h2>
+</section>
+<section id="2-1-propositional-logic-and-truth-tables" data-idx="2.1 Propositional logic and truth tables">
+<h3>2.1  Propositional logic and truth tables</h3>
+<p>Source: TCS1 · logic pages; basics added  ·  Textbook: Rosen, Discrete Mathematics 8e §1.1, §1.3</p>
+<p>A <strong>proposition</strong> is a statement that is either true (T) or false (F). The connectives are listed below.</p>
+<div class="tw"><table><colgroup><col style="width:12.5%"><col style="width:12.5%"><col style="width:12.5%"><col style="width:12.5%"><col style="width:12.5%"><col style="width:12.5%"><col style="width:12.5%"><col style="width:12.5%"></colgroup><tr><th class="sh" style="background:#dce6f2"><p style="text-align:center"><strong>p</strong></p></th><th class="sh" style="background:#dce6f2"><p style="text-align:center"><strong>q</strong></p></th><th class="sh" style="background:#dce6f2"><p style="text-align:center"><strong>¬p</strong></p></th><th class="sh" style="background:#dce6f2"><p style="text-align:center"><strong>p ∧ q</strong></p></th><th class="sh" style="background:#dce6f2"><p style="text-align:center"><strong>p ∨ q</strong></p></th><th class="sh" style="background:#dce6f2"><p style="text-align:center"><strong>p ⊕ q</strong></p></th><th class="sh" style="background:#dce6f2"><p style="text-align:center"><strong>p → q</strong></p></th><th class="sh" style="background:#dce6f2"><p style="text-align:center"><strong>p ↔ q</strong></p></th></tr><tr><td><p style="text-align:center">F</p></td><td><p style="text-align:center">F</p></td><td><p style="text-align:center">T</p></td><td><p style="text-align:center">F</p></td><td><p style="text-align:center">F</p></td><td><p style="text-align:center">F</p></td><td><p style="text-align:center">T</p></td><td><p style="text-align:center">T</p></td></tr><tr><td><p style="text-align:center">F</p></td><td><p style="text-align:center">T</p></td><td><p style="text-align:center">T</p></td><td><p style="text-align:center">F</p></td><td><p style="text-align:center">T</p></td><td><p style="text-align:center">T</p></td><td><p style="text-align:center">T</p></td><td><p style="text-align:center">F</p></td></tr><tr><td><p style="text-align:center">T</p></td><td><p style="text-align:center">F</p></td><td><p style="text-align:center">F</p></td><td><p style="text-align:center">F</p></td><td><p style="text-align:center">T</p></td><td><p style="text-align:center">T</p></td><td><p style="text-align:center">F</p></td><td><p style="text-align:center">F</p></td></tr><tr><td><p style="text-align:center">T</p></td><td><p style="text-align:center">T</p></td><td><p style="text-align:center">F</p></td><td><p style="text-align:center">T</p></td><td><p style="text-align:center">T</p></td><td><p style="text-align:center">F</p></td><td><p style="text-align:center">T</p></td><td><p style="text-align:center">T</p></td></tr></table></div>
+<ul>
+<li><strong>XOR (exclusive or):</strong> p ⊕ q = (p ∧ ¬q) ∨ (¬p ∧ q). True when exactly one of p, q is true. In the notes this is written p q̄ + p̄ q.
+</li>
+<li><strong>Conditional p → q:</strong> false only when p is true and q is false. p is the hypothesis, q the conclusion.
+</li>
+<li><strong>Biconditional:</strong> p ↔ q ≡ (p → q) ∧ (q → p). True when p and q have the same truth value.
+</li></ul>
+</section>
+<section id="xor-of-three-variables" data-idx="XOR of three variables">
+<h4>XOR of three variables</h4>
+<div class="tw"><table><colgroup><col style="width:21.7%"><col style="width:21.7%"><col style="width:21.7%"><col style="width:34.8%"></colgroup><tr><th class="sh" style="background:#dce6f2"><p style="text-align:center"><strong>p</strong></p></th><th class="sh" style="background:#dce6f2"><p style="text-align:center"><strong>q</strong></p></th><th class="sh" style="background:#dce6f2"><p style="text-align:center"><strong>r</strong></p></th><th class="sh" style="background:#dce6f2"><p style="text-align:center"><strong>p ⊕ q ⊕ r</strong></p></th></tr><tr><td><p style="text-align:center">F</p></td><td><p style="text-align:center">F</p></td><td><p style="text-align:center">F</p></td><td><p style="text-align:center">F</p></td></tr><tr><td><p style="text-align:center">F</p></td><td><p style="text-align:center">F</p></td><td><p style="text-align:center">T</p></td><td><p style="text-align:center">T</p></td></tr><tr><td><p style="text-align:center">F</p></td><td><p style="text-align:center">T</p></td><td><p style="text-align:center">F</p></td><td><p style="text-align:center">T</p></td></tr><tr><td><p style="text-align:center">F</p></td><td><p style="text-align:center">T</p></td><td><p style="text-align:center">T</p></td><td><p style="text-align:center">F</p></td></tr><tr><td><p style="text-align:center">T</p></td><td><p style="text-align:center">F</p></td><td><p style="text-align:center">F</p></td><td><p style="text-align:center">T</p></td></tr><tr><td><p style="text-align:center">T</p></td><td><p style="text-align:center">F</p></td><td><p style="text-align:center">T</p></td><td><p style="text-align:center">F</p></td></tr><tr><td><p style="text-align:center">T</p></td><td><p style="text-align:center">T</p></td><td><p style="text-align:center">F</p></td><td><p style="text-align:center">F</p></td></tr><tr><td><p style="text-align:center">T</p></td><td><p style="text-align:center">T</p></td><td><p style="text-align:center">T</p></td><td><p style="text-align:center">T</p></td></tr></table></div>
+<p>The result is T exactly when an <strong>odd</strong> number of the inputs are T.</p>
+</section>
+<section id="variants-of-a-conditional" data-idx="Variants of a conditional">
+<h4>Variants of a conditional</h4>
+<div class="tw"><table><colgroup><col style="width:31.7%"><col style="width:31.7%"><col style="width:36.6%"></colgroup><tr><th class="sh" style="background:#dce6f2"><p style="text-align:center"><strong>Name</strong></p></th><th class="sh" style="background:#dce6f2"><p style="text-align:center"><strong>Form</strong></p></th><th class="sh" style="background:#dce6f2"><p style="text-align:center"><strong>Equivalent to p → q?</strong></p></th></tr><tr><td><p style="text-align:center">Converse</p></td><td><p style="text-align:center">q → p</p></td><td><p style="text-align:center">No</p></td></tr><tr><td><p style="text-align:center">Inverse</p></td><td><p style="text-align:center">¬p → ¬q</p></td><td><p style="text-align:center">No</p></td></tr><tr><td><p style="text-align:center">Contrapositive</p></td><td><p style="text-align:center">¬q → ¬p</p></td><td><p style="text-align:center"><strong>Yes</strong></p></td></tr></table></div>
+</section>
+<section id="tautology-contradiction-contingency" data-idx="Tautology, contradiction, contingency">
+<h4>Tautology, contradiction, contingency</h4>
+<ul>
+<li><strong>Tautology:</strong> always true (e.g. p ∨ ¬p ≡ T).
+</li>
+<li><strong>Contradiction:</strong> always false (e.g. p ∧ ¬p ≡ F).
+</li>
+<li><strong>Contingency:</strong> sometimes true, sometimes false.
+</li></ul>
+<p class="sh" style="background:#eef2f7;padding:.3rem .6rem;border-radius:6px"><span class="tc" style="--c:#1f3a5f"><strong>Question  </strong></span>Show that ¬(p → q) ∧ q is a contradiction.</p>
+<p><span class="tc" style="--c:#1e7b34"><strong>Solution  </strong></span></p>
+<div class="tw"><table><colgroup><col style="width:20.0%"><col style="width:20.0%"><col style="width:20.0%"><col style="width:20.0%"><col style="width:20.0%"></colgroup><tr><th class="sh" style="background:#dce6f2"><p style="text-align:center"><strong>p</strong></p></th><th class="sh" style="background:#dce6f2"><p style="text-align:center"><strong>q</strong></p></th><th class="sh" style="background:#dce6f2"><p style="text-align:center"><strong>p → q</strong></p></th><th class="sh" style="background:#dce6f2"><p style="text-align:center"><strong>¬(p → q)</strong></p></th><th class="sh" style="background:#dce6f2"><p style="text-align:center"><strong>¬(p → q) ∧ q</strong></p></th></tr><tr><td><p style="text-align:center">F</p></td><td><p style="text-align:center">F</p></td><td><p style="text-align:center">T</p></td><td><p style="text-align:center">F</p></td><td><p style="text-align:center">F</p></td></tr><tr><td><p style="text-align:center">F</p></td><td><p style="text-align:center">T</p></td><td><p style="text-align:center">T</p></td><td><p style="text-align:center">F</p></td><td><p style="text-align:center">F</p></td></tr><tr><td><p style="text-align:center">T</p></td><td><p style="text-align:center">F</p></td><td><p style="text-align:center">F</p></td><td><p style="text-align:center">T</p></td><td><p style="text-align:center">F</p></td></tr><tr><td><p style="text-align:center">T</p></td><td><p style="text-align:center">T</p></td><td><p style="text-align:center">T</p></td><td><p style="text-align:center">F</p></td><td><p style="text-align:center">F</p></td></tr></table></div>
+<p>The last column is always F, so the statement is a contradiction. ∎</p>
+<p class="sh" style="background:#eef2f7;padding:.3rem .6rem;border-radius:6px"><span class="tc" style="--c:#1f3a5f"><strong>Question  </strong></span>Show that (p ∧ (p → q)) → q is a tautology.</p>
+<p><span class="tc" style="--c:#1e7b34"><strong>Solution  </strong></span></p>
+<div class="tw"><table><colgroup><col style="width:20.0%"><col style="width:20.0%"><col style="width:20.0%"><col style="width:20.0%"><col style="width:20.0%"></colgroup><tr><th class="sh" style="background:#dce6f2"><p style="text-align:center"><strong>p</strong></p></th><th class="sh" style="background:#dce6f2"><p style="text-align:center"><strong>q</strong></p></th><th class="sh" style="background:#dce6f2"><p style="text-align:center"><strong>p → q</strong></p></th><th class="sh" style="background:#dce6f2"><p style="text-align:center"><strong>p ∧ (p → q)</strong></p></th><th class="sh" style="background:#dce6f2"><p style="text-align:center"><strong>(p ∧ (p → q)) → q</strong></p></th></tr><tr><td><p style="text-align:center">F</p></td><td><p style="text-align:center">F</p></td><td><p style="text-align:center">T</p></td><td><p style="text-align:center">F</p></td><td><p style="text-align:center">T</p></td></tr><tr><td><p style="text-align:center">F</p></td><td><p style="text-align:center">T</p></td><td><p style="text-align:center">T</p></td><td><p style="text-align:center">F</p></td><td><p style="text-align:center">T</p></td></tr><tr><td><p style="text-align:center">T</p></td><td><p style="text-align:center">F</p></td><td><p style="text-align:center">F</p></td><td><p style="text-align:center">F</p></td><td><p style="text-align:center">T</p></td></tr><tr><td><p style="text-align:center">T</p></td><td><p style="text-align:center">T</p></td><td><p style="text-align:center">T</p></td><td><p style="text-align:center">T</p></td><td><p style="text-align:center">T</p></td></tr></table></div>
+<p>The last column is always T. This tautology is exactly the rule <strong>modus ponens</strong>.</p>
+<p><span class="tc" style="--c:#1f4e9c"><strong>ADDED  ·  not in your handwritten notes: the standard equivalence laws (Rosen, Tables 6 and 7)</strong></span></p>
+<div class="tw"><table><colgroup><col style="width:25.5%"><col style="width:74.5%"></colgroup><tr><th class="sh" style="background:#dce6f2"><p style="text-align:center"><strong>Law</strong></p></th><th class="sh" style="background:#dce6f2"><p style="text-align:center"><strong>Equivalence</strong></p></th></tr><tr><td><p style="text-align:center">Identity</p></td><td><p>p ∧ T ≡ p;  p ∨ F ≡ p</p></td></tr><tr><td><p style="text-align:center">Domination</p></td><td><p>p ∨ T ≡ T;  p ∧ F ≡ F</p></td></tr><tr><td><p style="text-align:center">Idempotent</p></td><td><p>p ∨ p ≡ p;  p ∧ p ≡ p</p></td></tr><tr><td><p style="text-align:center">Double negation</p></td><td><p>¬(¬p) ≡ p</p></td></tr><tr><td><p style="text-align:center">Commutative</p></td><td><p>p ∨ q ≡ q ∨ p;  p ∧ q ≡ q ∧ p</p></td></tr><tr><td><p style="text-align:center">Associative</p></td><td><p>(p ∨ q) ∨ r ≡ p ∨ (q ∨ r);  (p ∧ q) ∧ r ≡ p ∧ (q ∧ r)</p></td></tr><tr><td><p style="text-align:center">Distributive</p></td><td><p>p ∨ (q ∧ r) ≡ (p ∨ q) ∧ (p ∨ r);  p ∧ (q ∨ r) ≡ (p ∧ q) ∨ (p ∧ r)</p></td></tr><tr><td><p style="text-align:center">De Morgan</p></td><td><p>¬(p ∧ q) ≡ ¬p ∨ ¬q;  ¬(p ∨ q) ≡ ¬p ∧ ¬q</p></td></tr><tr><td><p style="text-align:center">Absorption</p></td><td><p>p ∨ (p ∧ q) ≡ p;  p ∧ (p ∨ q) ≡ p</p></td></tr><tr><td><p style="text-align:center">Negation</p></td><td><p>p ∨ ¬p ≡ T;  p ∧ ¬p ≡ F</p></td></tr><tr><td><p style="text-align:center">Conditional</p></td><td><p>p → q ≡ ¬p ∨ q;  p → q ≡ ¬q → ¬p;  p ∨ q ≡ ¬p → q;  ¬(p → q) ≡ p ∧ ¬q</p></td></tr><tr><td><p style="text-align:center">Biconditional</p></td><td><p>p ↔ q ≡ (p → q) ∧ (q → p);  p ↔ q ≡ ¬p ↔ ¬q</p></td></tr></table></div>
+</section>
+<section id="2-2-predicates-and-quantifiers" data-idx="2.2 Predicates and quantifiers">
+<h3>2.2  Predicates and quantifiers</h3>
+<p>Source: TCS1 · quantifier pages  ·  Textbook: Rosen, Discrete Mathematics 8e §1.4–1.5</p>
+<p>A <strong>predicate</strong> P(x<sub>1</sub>, …, x<sub>n</sub>) becomes a proposition when its variables get values or are quantified. There is no restriction on the number of variables.</p>
+<ul>
+<li><strong>Method 1:</strong> assign explicit values to the variables (mathematicians found this the less interesting method).
+</li>
+<li><strong>Method 2:</strong> quantification, either universal or existential.
+</li></ul>
+</section>
+<section id="universal-quantifier" data-idx="Universal quantifier">
+<h4>Universal quantifier</h4>
+<p><strong>∀x P(x)</strong> asserts that P(x) is true for <strong>every</strong> x in the domain (the universe of discourse). Changing the domain can change the truth value, so a quantifier is incomplete until its domain is stated.</p>
+<p class="sh" style="background:#eef2f7;padding:.3rem .6rem;border-radius:6px"><span class="tc" style="--c:#1f3a5f"><strong>Question  </strong></span>Let P(x) be “x + 1 &gt; x”. What is the truth value of ∀x P(x) when the domain is all real numbers?</p>
+<p><span class="tc" style="--c:#1e7b34"><strong>Solution  </strong></span>True. Adding 1 to any real number makes it larger.</p>
+</section>
+<section id="existential-quantifier" data-idx="Existential quantifier">
+<h4>Existential quantifier</h4>
+<p><strong>∃x P(x)</strong> asserts that there is <strong>at least one</strong> x in the domain with P(x) true. Over a finite domain {x<sub>1</sub>, …, x<sub>n</sub>}:</p>
+<p class="sh" style="text-align:center;background:#f5f7fa;padding:.3rem .6rem;border-radius:6px">∃x P(x) ≡ P(x<sub>1</sub>) ∨ P(x<sub>2</sub>) ∨ … ∨ P(x<sub>n</sub>)          ∀x P(x) ≡ P(x<sub>1</sub>) ∧ P(x<sub>2</sub>) ∧ … ∧ P(x<sub>n</sub>)</p>
+<p>Read ∃x P(x) as “there is an x such that P(x)”.</p>
+<p class="sh" style="background:#eef2f7;padding:.3rem .6rem;border-radius:6px"><span class="tc" style="--c:#1f3a5f"><strong>Question  </strong></span>What is the truth value of ∃x P(x) where P(x) is “x<sup>2</sup> &gt; 10” and the domain is the positive integers not exceeding 4?</p>
+<p><span class="tc" style="--c:#1e7b34"><strong>Solution  </strong></span>∃x P(x) ≡ P(1) ∨ P(2) ∨ P(3) ∨ P(4). Since P(4) is 16 &gt; 10, which is true, the whole statement is <strong>true</strong>. (The notes stop after writing the disjunction.)</p>
+</section>
+<section id="bound-and-free-variables" data-idx="Bound and free variables">
+<h4>Bound and free variables</h4>
+<p>In ∃x (x + y = 1), x is <strong>bound</strong> by the quantifier and y is <strong>free</strong>. In ∃x P(x) ∨ ∀x Q(x), the two x’s are different variables, each bound by its own quantifier.</p>
+</section>
+<section id="logical-equivalences-for-quantifiers" data-idx="Logical equivalences for quantifiers">
+<h4>Logical equivalences for quantifiers</h4>
+<p class="sh" style="background:#eef2f7;padding:.3rem .6rem;border-radius:6px"><span class="tc" style="--c:#1f3a5f"><strong>Question  </strong></span>Show that ∀x (P(x) ∧ Q(x)) ≡ (∀x P(x)) ∧ (∀x Q(x)).</p>
+<p><span class="tc" style="--c:#1e7b34"><strong>Solution  </strong></span>Take the domain {x<sub>1</sub>, …, x<sub>n</sub>}.</p>
+<ul>
+<li>LHS ≡ [P(x<sub>1</sub>) ∧ Q(x<sub>1</sub>)] ∧ [P(x<sub>2</sub>) ∧ Q(x<sub>2</sub>)] ∧ … ∧ [P(x<sub>n</sub>) ∧ Q(x<sub>n</sub>)]
+</li>
+<li>≡ [P(x<sub>1</sub>) ∧ … ∧ P(x<sub>n</sub>)] ∧ [Q(x<sub>1</sub>) ∧ … ∧ Q(x<sub>n</sub>)]   (regroup, ∧ is associative and commutative)
+</li>
+<li>≡ (∀x P(x)) ∧ (∀x Q(x)) = RHS. ∎
+</li></ul>
+<div class="callout sh" style="--bg-c:#fdecea;--bl:#b42318"><p><span class="tc" style="--c:#b42318"><strong>NOTES SAY  </strong></span><span class="tc" style="--c:#b42318"><del>[P(x₁) ∧ P(x₂) ∧ … ∧ P(xₙ)] ∧ [Q(x₁) ∧ Q(x₂) ∧ … ∧ P(xₙ)]</del></span></p></div>
+<div class="callout sh" style="--bg-c:#e8f5e9;--bl:#1e7b34"><p><span class="tc" style="--c:#1e7b34"><strong>CORRECT  </strong></span>[P(x<sub>1</sub>) ∧ … ∧ P(x<sub>n</sub>)] ∧ [Q(x<sub>1</sub>) ∧ … ∧ Q(x<sub>n</sub>)]  (the last term of the second bracket should be Q(x<sub>n</sub>), not P(x<sub>n</sub>))</p></div>
+<p><span class="tc" style="--c:#1f4e9c"><strong>ADDED  ·  not in your handwritten notes: companion equivalence</strong></span></p>
+<p>Similarly ∃x (P(x) ∨ Q(x)) ≡ (∃x P(x)) ∨ (∃x Q(x)). But ∀ does <strong>not</strong> distribute over ∨, and ∃ does not distribute over ∧.</p>
+</section>
+<section id="de-morgan-s-laws-for-quantifiers" data-idx="De Morgan’s laws for quantifiers">
+<h4>De Morgan’s laws for quantifiers</h4>
+<p class="sh" style="text-align:center;background:#f5f7fa;padding:.3rem .6rem;border-radius:6px">¬∀x P(x) ≡ ∃x ¬P(x)          ¬∃x P(x) ≡ ∀x ¬P(x)</p>
+<p>Proof for finite domains: ¬(P(x<sub>1</sub>) ∧ … ∧ P(x<sub>n</sub>)) ≡ ¬P(x<sub>1</sub>) ∨ … ∨ ¬P(x<sub>n</sub>) ≡ ∃x ¬P(x). The second law follows the same way with ∨ and ∧ swapped.</p>
+<p class="sh" style="background:#eef2f7;padding:.3rem .6rem;border-radius:6px"><span class="tc" style="--c:#1f3a5f"><strong>Question  </strong></span>Negate: “Every student passed the quiz.”</p>
+<p><span class="tc" style="--c:#1e7b34"><strong>Solution  </strong></span>¬∀x Pass(x) ≡ ∃x ¬Pass(x): “Some student did not pass the quiz.”</p>
+<p><span class="tc" style="--c:#1f4e9c"><strong>ADDED  ·  not in your handwritten notes: nested quantifiers</strong></span></p>
+<p>The <strong>order</strong> of different quantifiers matters. Over the real numbers:</p>
+<ul>
+<li>∀x ∃y (x + y = 0) is <strong>true</strong>: for each x choose y = −x.
+</li>
+<li>∃y ∀x (x + y = 0) is <strong>false</strong>: no single y works for every x.
+</li></ul>
+</section>
+<section id="2-3-rules-of-inference" data-idx="2.3 Rules of inference">
+<h3>2.3  Rules of inference</h3>
+<p>Source: TCS1 · mathematical deduction pages; Quiz notes · syllogism page  ·  Textbook: Rosen, Discrete Mathematics 8e §1.6</p>
+<p>An <strong>argument</strong> has premises (statements assumed true) and a conclusion (the deduction). The argument is <strong>valid</strong> exactly when (p<sub>1</sub> ∧ p<sub>2</sub> ∧ … ∧ p<sub>n</sub>) → q is a tautology.</p>
+<p><strong>Notation:</strong> premises are written one under another and the conclusion goes under a horizontal line, with “∴” before it.</p>
+<div class="tw"><table><colgroup><col style="width:24.0%"><col style="width:22.9%"><col style="width:16.7%"><col style="width:36.5%"></colgroup><tr><th class="sh" style="background:#dce6f2"><p style="text-align:center"><strong>Rule of inference</strong></p></th><th class="sh" style="background:#dce6f2"><p style="text-align:center"><strong>Premises</strong></p></th><th class="sh" style="background:#dce6f2"><p style="text-align:center"><strong>Conclusion</strong></p></th><th class="sh" style="background:#dce6f2"><p style="text-align:center"><strong>Tautology</strong></p></th></tr><tr><td><p>Modus ponens</p></td><td><p style="text-align:center">p,  p → q</p></td><td><p style="text-align:center">∴ q</p></td><td><p>[p ∧ (p → q)] → q</p></td></tr><tr><td><p>Modus tollens</p></td><td><p style="text-align:center">¬q,  p → q</p></td><td><p style="text-align:center">∴ ¬p</p></td><td><p>[¬q ∧ (p → q)] → ¬p</p></td></tr><tr><td><p>Hypothetical syllogism</p></td><td><p style="text-align:center">p → q,  q → r</p></td><td><p style="text-align:center">∴ p → r</p></td><td><p>[(p → q) ∧ (q → r)] → (p → r)</p></td></tr><tr><td><p>Disjunctive syllogism</p></td><td><p style="text-align:center">p ∨ q,  ¬p</p></td><td><p style="text-align:center">∴ q</p></td><td><p>[(p ∨ q) ∧ ¬p] → q</p></td></tr><tr><td><p>Addition</p></td><td><p style="text-align:center">p</p></td><td><p style="text-align:center">∴ p ∨ q</p></td><td><p>p → (p ∨ q)</p></td></tr><tr><td><p>Simplification</p></td><td><p style="text-align:center">p ∧ q</p></td><td><p style="text-align:center">∴ p</p></td><td><p>(p ∧ q) → p</p></td></tr><tr><td><p>Conjunction</p></td><td><p style="text-align:center">p,  q</p></td><td><p style="text-align:center">∴ p ∧ q</p></td><td><p>[(p) ∧ (q)] → (p ∧ q)</p></td></tr><tr><td><p>Resolution</p></td><td><p style="text-align:center">p ∨ q,  ¬p ∨ r</p></td><td><p style="text-align:center">∴ q ∨ r</p></td><td><p>[(p ∨ q) ∧ (¬p ∨ r)] → (q ∨ r)</p></td></tr></table></div>
+<p><span class="tc" style="--c:#1f4e9c"><strong>ADDED  ·  not in your handwritten notes: named rules not listed in your notes: addition, simplification, conjunction, disjunctive syllogism, resolution (Rosen, Table 1)</strong></span></p>
+</section>
+<section id="example-1-modus-ponens-in-words" data-idx="Example 1 · Modus ponens in words">
+<h4>Example 1 · Modus ponens in words</h4>
+<p>p: Raj does yoga regularly.  q: Raj’s blood pressure is normal.</p>
+<ul>
+<li>p → q,  p  ∴ q  <strong>valid</strong> (modus ponens).
+</li>
+<li>p → q,  q  ∴ p  <strong>invalid</strong> (affirming the conclusion; see fallacies below).
+</li></ul>
+</section>
+<section id="example-2-a-chain-of-rules" data-idx="Example 2 · A chain of rules">
+<h4>Example 2 · A chain of rules</h4>
+<p class="sh" style="background:#eef2f7;padding:.3rem .6rem;border-radius:6px"><span class="tc" style="--c:#1f3a5f"><strong>Question  </strong></span>From the premises p ∧ q,  q → r,  r → s, conclude s.</p>
+<p><span class="tc" style="--c:#1e7b34"><strong>Solution  </strong></span></p>
+<div class="tw"><table><colgroup><col style="width:9.6%"><col style="width:38.3%"><col style="width:52.1%"></colgroup><tr><th class="sh" style="background:#dce6f2"><p style="text-align:center"><strong>Step</strong></p></th><th class="sh" style="background:#dce6f2"><p style="text-align:center"><strong>Statement</strong></p></th><th class="sh" style="background:#dce6f2"><p style="text-align:center"><strong>Reason</strong></p></th></tr><tr><td><p style="text-align:center">1</p></td><td><p>p ∧ q</p></td><td><p>Premise</p></td></tr><tr><td><p style="text-align:center">2</p></td><td><p>q</p></td><td><p>Simplification of 1</p></td></tr><tr><td><p style="text-align:center">3</p></td><td><p>q → r</p></td><td><p>Premise</p></td></tr><tr><td><p style="text-align:center">4</p></td><td><p>r</p></td><td><p>Modus ponens on 2, 3</p></td></tr><tr><td><p style="text-align:center">5</p></td><td><p>r → s</p></td><td><p>Premise</p></td></tr><tr><td><p style="text-align:center">6</p></td><td><p>s</p></td><td><p>Modus ponens on 4, 5</p></td></tr></table></div>
+<div class="callout sh" style="--bg-c:#e8f0fb;--bl:#1f4e9c"><p><span class="tc" style="--c:#1f4e9c"><strong>RECONSTRUCTED  </strong></span>The notes’ examples 2, 3, 4, 6 and 8 are only partly legible. They were rebuilt as these standard cases:</p><p>Example 2: ¬p, p ∨ q ∴ q (disjunctive syllogism).  Example 4: p ∨ q, q ∨ r gives <strong>no</strong> valid conclusion about p, r alone.  Examples 5 and 5.1: the chain above.</p></div>
+</section>
+<section id="example-3-modus-tollens" data-idx="Example 3 · Modus tollens">
+<h4>Example 3 · Modus tollens</h4>
+<p>If it rains, the match is cancelled. The match was not cancelled. ∴ It did not rain.</p>
+<ul>
+<li>p: it rains, q: the match is cancelled.
+</li>
+<li>p → q,  ¬q  ∴ ¬p.
+</li></ul>
+</section>
+<section id="fallacies" data-idx="Fallacies">
+<h4>Fallacies</h4>
+<div class="callout sh" style="--bg-c:#fdecea;--bl:#b42318"><p><span class="tc" style="--c:#b42318"><strong>NOTES SAY  </strong></span><span class="tc" style="--c:#b42318"><del>Fallacy of affirming the conclusion:  p → q,  ¬p  ∴ ¬q</del></span></p></div>
+<div class="callout sh" style="--bg-c:#e8f5e9;--bl:#1e7b34"><p><span class="tc" style="--c:#1e7b34"><strong>CORRECT  </strong></span>Affirming the conclusion:  p → q,  q  ∴ p.  Denying the hypothesis:  p → q,  ¬p  ∴ ¬q.  (the notes put the denying-the-hypothesis argument under the other heading, and the second heading has no content)</p></div>
+<p>Both forms are <strong>invalid</strong>. Counter-case for both: p false, q true makes p → q true yet the conclusion false.</p>
+<p class="sh" style="background:#eef2f7;padding:.3rem .6rem;border-radius:6px"><span class="tc" style="--c:#1f3a5f"><strong>Question  </strong></span>p<sub>1</sub>: If you have done all the tutorial questions, you have learned discrete math.  p<sub>2</sub>: You have learned discrete math.  q: Therefore you did every tutorial question. Is the argument valid?</p>
+<p><span class="tc" style="--c:#1e7b34"><strong>Solution  </strong></span>Let t = “did all tutorial questions”, d = “learned discrete math”. The premises are t → d and d, and the conclusion is t. This is <strong>affirming the conclusion</strong>, so (p<sub>1</sub> ∧ p<sub>2</sub>) → q is <strong>not</strong> a tautology. The argument is invalid: you may have learned the material another way.</p>
+<div class="callout sh" style="--bg-c:#e0f5f3;--bl:#0f766e"><p><span class="tc" style="--c:#0f766e"><strong>KEY NOTE  </strong></span>A fallacy is not the same as a false conclusion. The conclusion can even be true, but the argument does not force it.</p></div>
+</section>
+<section id="module-3-proof-strategies" data-idx="MODULE 3 · PROOF STRATEGIES">
+<h2>MODULE 3  ·  PROOF STRATEGIES</h2>
+<p><em>A proof establishes the validity of a mathematical argument.</em></p>
+</section>
+<section id="3-1-terminology-and-overview" data-idx="3.1 Terminology and overview">
+<h3>3.1  Terminology and overview</h3>
+<p>Source: TCS1 · proof strategy pages; Quiz notes · proof strategies  ·  Textbook: Rosen, Discrete Mathematics 8e §1.7</p>
+<ul>
+<li><strong>Theorem:</strong> a statement proved true.  <strong>Lemma:</strong> a helper theorem.  <strong>Corollary:</strong> a result that follows easily from a theorem.
+</li>
+<li><strong>Hypothesis:</strong> an assumption in the statement.  <strong>Conjecture:</strong> a statement believed true but not yet proved.
+</li>
+<li>Most theorems have the form ∀x (P(x) → Q(x)). Example: for positive reals x, y, if x &gt; y then x<sup>2</sup> &gt; y<sup>2</sup>.
+</li></ul>
+<div class="tw"><table><colgroup><col style="width:18.1%"><col style="width:45.7%"><col style="width:36.2%"></colgroup><tr><th class="sh" style="background:#dce6f2"><p style="text-align:center"><strong>Type</strong></p></th><th class="sh" style="background:#dce6f2"><p style="text-align:center"><strong>Method</strong></p></th><th class="sh" style="background:#dce6f2"><p style="text-align:center"><strong>Idea</strong></p></th></tr><tr><td><p style="text-align:center">Direct</p></td><td><p>Assume p, derive q</p></td><td><p>p → q</p></td></tr><tr><td><p style="text-align:center">Indirect</p></td><td><p>Proof by contraposition</p></td><td><p>p → q ≡ ¬q → ¬p</p></td></tr><tr><td><p style="text-align:center">Indirect</p></td><td><p>Vacuous and trivial proofs</p></td><td><p>p → q is true whenever p is false (or q is true)</p></td></tr><tr><td><p style="text-align:center">Indirect</p></td><td><p>Contradiction</p></td><td><p>p → q ≡ (p ∧ ¬q) → F</p></td></tr><tr><td><p style="text-align:center">Other</p></td><td><p>Cases, WLOG, existence, uniqueness, backward reasoning, counterexample, iff</p></td><td><p>—</p></td></tr></table></div>
+</section>
+<section id="3-2-direct-proof" data-idx="3.2 Direct proof">
+<h3>3.2  Direct proof</h3>
+<p>Source: TCS1 · direct proof; Quiz notes · proof strategies  ·  Textbook: Rosen, Discrete Mathematics 8e §1.7</p>
+<p>Start from the hypothesis p, apply definitions and known facts, and arrive at q.</p>
+<p class="sh" style="background:#eef2f7;padding:.3rem .6rem;border-radius:6px"><span class="tc" style="--c:#1f3a5f"><strong>Question  </strong></span>Show that if n is an odd integer, then n<sup>2</sup> is odd.</p>
+<p><span class="tc" style="--c:#1e7b34"><strong>Solution  </strong></span></p>
+<ul>
+<li>n odd means n = 2k + 1 for some integer k.
+</li>
+<li>n<sup>2</sup> = (2k + 1)<sup>2</sup> = 4k<sup>2</sup> + 4k + 1 = 2(2k<sup>2</sup> + 2k) + 1.
+</li>
+<li>With k′ = 2k<sup>2</sup> + 2k an integer, n<sup>2</sup> = 2k′ + 1, so n<sup>2</sup> is odd. ∎
+</li></ul>
+<p class="sh" style="background:#eef2f7;padding:.3rem .6rem;border-radius:6px"><span class="tc" style="--c:#1f3a5f"><strong>Question  </strong></span>Show that if x &gt; y &gt; 0, then x<sup>2</sup> &gt; y<sup>2</sup>.</p>
+<p><span class="tc" style="--c:#1e7b34"><strong>Solution  </strong></span>x<sup>2</sup> − y<sup>2</sup> = (x − y)(x + y). Both factors are positive, so the product is positive and x<sup>2</sup> &gt; y<sup>2</sup>. ∎</p>
+</section>
+<section id="3-3-proof-by-contraposition" data-idx="3.3 Proof by contraposition">
+<h3>3.3  Proof by contraposition</h3>
+<p>Source: TCS1 · contrapositive; Quiz notes · indirect proofs  ·  Textbook: Rosen, Discrete Mathematics 8e §1.7</p>
+<p>A <strong>proof by contraposition</strong> proves p → q by proving its <strong>contrapositive</strong> ¬q → ¬p, which is equivalent to it.</p>
+<p class="sh" style="background:#eef2f7;padding:.3rem .6rem;border-radius:6px"><span class="tc" style="--c:#1f3a5f"><strong>Question  </strong></span>Show that for every integer n, if 3n + 2 is odd then n is odd.</p>
+<div class="callout sh" style="--bg-c:#fdecea;--bl:#b42318"><p><span class="tc" style="--c:#b42318"><strong>NOTES SAY  </strong></span><span class="tc" style="--c:#b42318"><del>Show that ∀n, if 3n + 12 then n is odd</del></span></p></div>
+<div class="callout sh" style="--bg-c:#e8f5e9;--bl:#1e7b34"><p><span class="tc" style="--c:#1e7b34"><strong>CORRECT  </strong></span>Show that for every integer n, if 3n + 2 is odd then n is odd  (typo: 12 should be 2, as in the later working)</p></div>
+<p><span class="tc" style="--c:#1e7b34"><strong>Solution  </strong></span>A direct attempt starts with 3n + 2 = 2k + 1 and gets n = (2k − 1)/3, but it is not clear that this is an odd integer, so the direct route stalls.</p>
+<div class="callout sh" style="--bg-c:#fdecea;--bl:#b42318"><p><span class="tc" style="--c:#b42318"><strong>NOTES SAY  </strong></span><span class="tc" style="--c:#b42318"><del>n = ⅓(2k + 1)</del></span></p></div>
+<div class="callout sh" style="--bg-c:#e8f5e9;--bl:#1e7b34"><p><span class="tc" style="--c:#1e7b34"><strong>CORRECT  </strong></span>n = (2k − 1)/3  (3n = 2k + 1 − 2 = 2k − 1)</p></div>
+<p>Use proof by contraposition instead:</p>
+<ul>
+<li>p: 3n + 2 is odd.  q: n is odd.  ¬q: n is even.  ¬p: 3n + 2 is even.
+</li>
+<li>Assume n is even: n = 2k for some integer k.
+</li>
+<li>3n + 2 = 3(2k) + 2 = 6k + 2 = 2(3k + 1), which is even.
+</li>
+<li>So ¬q → ¬p holds, hence p → q. ∎
+</li></ul>
+</section>
+<section id="3-4-vacuous-and-trivial-proofs" data-idx="3.4 Vacuous and trivial proofs">
+<h3>3.4  Vacuous and trivial proofs</h3>
+<p>Source: TCS1 and Quiz notes · vacuous proof  ·  Textbook: Rosen, Discrete Mathematics 8e §1.7</p>
+<p>If p is false, then p → q is true no matter what q is.</p>
+<p class="sh" style="background:#eef2f7;padding:.3rem .6rem;border-radius:6px"><span class="tc" style="--c:#1f3a5f"><strong>Question  </strong></span>Let P(n) be “if n &gt; 1 then n<sup>2</sup> &gt; n” over the integers. Is P(0) true?</p>
+<p><span class="tc" style="--c:#1e7b34"><strong>Solution  </strong></span>P(0) is “if 0 &gt; 1 then 0 &gt; 0”. The hypothesis 0 &gt; 1 is false, so P(0) is true <strong>vacuously</strong>.</p>
+<p class="sh" style="background:#eef2f7;padding:.3rem .6rem;border-radius:6px"><span class="tc" style="--c:#1f3a5f"><strong>Question  </strong></span>Prove: if n is an integer with 10 ≤ n ≤ 15 and n is a perfect square, then n is divisible by 7 (any conclusion q works).</p>
+<p><span class="tc" style="--c:#1e7b34"><strong>Solution  </strong></span>The hypothesis is false: the perfect squares near this range are 9 and 16, so there is no perfect square with 10 ≤ n ≤ 15. Since p is false, p → q is true whatever q is. ∎</p>
+<div class="callout sh" style="--bg-c:#e8f0fb;--bl:#1f4e9c"><p><span class="tc" style="--c:#1f4e9c"><strong>RECONSTRUCTED  </strong></span>The notes’ conclusion for this example is hard to read, so a concrete q is used. The method (p is false, so p → q is true) is what matters.</p></div>
+<p><span class="tc" style="--c:#1f4e9c"><strong>ADDED  ·  not in your handwritten notes: trivial proof (the mirror case)</strong></span></p>
+<p>If q is true, then p → q is true regardless of p. This is called a <strong>trivial proof</strong>.</p>
+</section>
+<section id="3-5-proof-by-contradiction" data-idx="3.5 Proof by contradiction">
+<h3>3.5  Proof by contradiction</h3>
+<p>Source: TCS1 and Quiz notes · contradiction  ·  Textbook: Rosen, Discrete Mathematics 8e §1.7</p>
+<p>To prove p → q, assume p is true and q is false, and derive a contradiction (F). This works because:</p>
+<p class="sh" style="text-align:center;background:#f5f7fa;padding:.3rem .6rem;border-radius:6px">p → q  ≡  (p ∧ ¬q) → F</p>
+<div class="tw"><table><colgroup><col style="width:17.6%"><col style="width:17.6%"><col style="width:27.0%"><col style="width:37.8%"></colgroup><tr><th class="sh" style="background:#dce6f2"><p style="text-align:center"><strong>p</strong></p></th><th class="sh" style="background:#dce6f2"><p style="text-align:center"><strong>q</strong></p></th><th class="sh" style="background:#dce6f2"><p style="text-align:center"><strong>p → q</strong></p></th><th class="sh" style="background:#dce6f2"><p style="text-align:center"><strong>(p ∧ ¬q) → F</strong></p></th></tr><tr><td><p style="text-align:center">F</p></td><td><p style="text-align:center">F</p></td><td><p style="text-align:center">T</p></td><td><p style="text-align:center">T</p></td></tr><tr><td><p style="text-align:center">F</p></td><td><p style="text-align:center">T</p></td><td><p style="text-align:center">T</p></td><td><p style="text-align:center">T</p></td></tr><tr><td><p style="text-align:center">T</p></td><td><p style="text-align:center">F</p></td><td><p style="text-align:center">F</p></td><td><p style="text-align:center">F</p></td></tr><tr><td><p style="text-align:center">T</p></td><td><p style="text-align:center">T</p></td><td><p style="text-align:center">T</p></td><td><p style="text-align:center">T</p></td></tr></table></div>
+<p class="sh" style="background:#eef2f7;padding:.3rem .6rem;border-radius:6px"><span class="tc" style="--c:#1f3a5f"><strong>Question  </strong></span>Prove by contradiction: for every integer n, if 3n + 2 is odd, then n is odd.</p>
+<p><span class="tc" style="--c:#1e7b34"><strong>Solution  </strong></span>Assume 3n + 2 is odd and n is <strong>even</strong>. Then n = 2k, so 3n + 2 = 6k + 2 = 2(3k + 1), which is even. This contradicts “3n + 2 is odd”. Hence n is odd. ∎</p>
+</section>
+<section id="proof-by-contradiction-for-a-single-stat" data-idx="Proof by contradiction for a single statement: √2 is irrational">
+<h4>Proof by contradiction for a single statement: √2 is irrational</h4>
+<p>Idea: to prove p, show that ¬p → (r ∧ ¬r) for some statement r.</p>
+<ul>
+<li>p: √2 is irrational.  ¬p: √2 is rational.
+</li>
+<li>r: every rational number can be written as a/b with gcd(a, b) = 1 (lowest terms).
+</li>
+<li>Assume √2 = a/b in lowest terms. Squaring: a<sup>2</sup> = 2b<sup>2</sup>, so a<sup>2</sup> is even, hence a is even.
+</li>
+<li>Write a = 2c. Then 4c<sup>2</sup> = 2b<sup>2</sup>, so b<sup>2</sup> = 2c<sup>2</sup>, so b<sup>2</sup> is even, hence b is even.
+</li>
+<li>Both a and b are even, so gcd(a, b) ≠ 1. This contradicts r (¬r). So ¬p is false and √2 is irrational. ∎
+</li></ul>
+<div class="callout sh" style="--bg-c:#fdecea;--bl:#b42318"><p><span class="tc" style="--c:#b42318"><strong>NOTES SAY  </strong></span><span class="tc" style="--c:#b42318"><del>b² is even ⇒ b is even (b is a perfect square)</del></span></p></div>
+<div class="callout sh" style="--bg-c:#e8f5e9;--bl:#1e7b34"><p><span class="tc" style="--c:#1e7b34"><strong>CORRECT  </strong></span>b<sup>2</sup> is even ⇒ b is even  (being a perfect square is not the reason; an integer whose square is even is itself even)</p></div>
+</section>
+<section id="3-6-proving-and-disproving-universal-sta" data-idx="3.6 Proving and disproving universal statements">
+<h3>3.6  Proving and disproving universal statements</h3>
+<p>Source: TCS1 and Quiz notes · counterexample  ·  Textbook: Rosen, Discrete Mathematics 8e §1.7–1.8</p>
+<p>To <strong>disprove</strong> ∀x P(x), find one value c in the domain with P(c) false. This is a <strong>counterexample</strong>.</p>
+<p class="sh" style="background:#eef2f7;padding:.3rem .6rem;border-radius:6px"><span class="tc" style="--c:#1f3a5f"><strong>Question  </strong></span>Disprove: every positive integer can be written as a sum of the squares of two integers.</p>
+<p><span class="tc" style="--c:#1e7b34"><strong>Solution  </strong></span>Take c = 3. The squares available are 0, 1, 4, …; the sums 0+0, 0+1, 1+1 give 0, 1, 2 and the next sums are at least 4. So 3 cannot be written as a sum of two squares. P(3) is false, hence the universal statement is false. ∎</p>
+<p><span class="tc" style="--c:#1f4e9c"><strong>ADDED  ·  not in your handwritten notes: second counterexample</strong></span></p>
+<p>“Every prime is odd” is disproved by c = 2.</p>
+</section>
+<section id="3-7-proof-by-cases-exhaustive-proof" data-idx="3.7 Proof by cases (exhaustive proof)">
+<h3>3.7  Proof by cases (exhaustive proof)</h3>
+<p>Source: TCS1 and Quiz notes · cases  ·  Textbook: Rosen, Discrete Mathematics 8e §1.8 (the WLOG example matches this one)</p>
+<p>If the hypothesis splits as p ≡ p<sub>1</sub> ∨ p<sub>2</sub> ∨ … ∨ p<sub>n</sub>, then prove each case separately:</p>
+<p class="sh" style="text-align:center;background:#f5f7fa;padding:.3rem .6rem;border-radius:6px">(p<sub>1</sub> ∨ … ∨ p<sub>n</sub>) → q   ≡   (p<sub>1</sub> → q) ∧ (p<sub>2</sub> → q) ∧ … ∧ (p<sub>n</sub> → q)</p>
+<div class="callout sh" style="--bg-c:#fdecea;--bl:#b42318"><p><span class="tc" style="--c:#b42318"><strong>NOTES SAY  </strong></span><span class="tc" style="--c:#b42318"><del>p ≡ p₁ ∧ p₂ ∧ … ∧ pₙ</del></span></p></div>
+<div class="callout sh" style="--bg-c:#e8f5e9;--bl:#1e7b34"><p><span class="tc" style="--c:#1e7b34"><strong>CORRECT  </strong></span>p ≡ p<sub>1</sub> ∨ p<sub>2</sub> ∨ … ∨ p<sub>n</sub>  (the cases are joined by OR (the hypothesis is one of the cases), not AND)</p></div>
+<p class="sh" style="background:#eef2f7;padding:.3rem .6rem;border-radius:6px"><span class="tc" style="--c:#1f3a5f"><strong>Question  </strong></span>Show that for every integer n, n<sup>2</sup> ≥ n.</p>
+<p><span class="tc" style="--c:#1e7b34"><strong>Solution  </strong></span></p>
+<ul>
+<li><strong>Case I (n = 0):</strong> 0<sup>2</sup> = 0 ≥ 0. True.
+</li>
+<li><strong>Case II (n ≥ 1):</strong> n<sup>2</sup> = n·n ≥ n·1 = n. True.
+</li>
+<li><strong>Case III (n &lt; 0):</strong> n<sup>2</sup> &gt; 0 &gt; n. True.
+</li>
+<li>All cases hold, so n<sup>2</sup> ≥ n for every integer n. ∎
+</li></ul>
+</section>
+<section id="without-loss-of-generality-wlog" data-idx="Without loss of generality (WLOG)">
+<h4>Without loss of generality (WLOG)</h4>
+<p class="sh" style="background:#eef2f7;padding:.3rem .6rem;border-radius:6px"><span class="tc" style="--c:#1f3a5f"><strong>Question  </strong></span>If x and y are integers and both xy and x + y are even, show that x and y are both even.</p>
+<p><span class="tc" style="--c:#1e7b34"><strong>Solution  </strong></span>Use the contrapositive: if x or y is odd, then xy is odd or x + y is odd.</p>
+<ul>
+<li>The roles of x and y are symmetric, so assume <strong>without loss of generality</strong> that x is odd, x = 2k + 1.
+</li>
+<li><strong>Case I: y even,</strong> y = 2m. Then xy = (2k + 1)(2m) = 4km + 2m is even, and x + y = 2k + 2m + 1 is <strong>odd</strong>.
+</li>
+<li><strong>Case II: y odd,</strong> y = 2m + 1. Then xy = (2k + 1)(2m + 1) = 4km + 2k + 2m + 1 is <strong>odd</strong>.
+</li>
+<li>In both cases xy is odd or x + y is odd, so the contrapositive holds. ∎
+</li></ul>
+<div class="callout sh" style="--bg-c:#fdecea;--bl:#b42318"><p><span class="tc" style="--c:#b42318"><strong>NOTES SAY  </strong></span><span class="tc" style="--c:#b42318"><del>Case II: x is even, y is odd; xy → odd ✓, x + y → even</del></span></p></div>
+<div class="callout sh" style="--bg-c:#e8f5e9;--bl:#1e7b34"><p><span class="tc" style="--c:#1e7b34"><strong>CORRECT  </strong></span>x even, y odd: xy is even and x + y is odd  (this is Case I with x and y swapped, which WLOG already covers)</p></div>
+</section>
+<section id="3-8-existence-and-uniqueness-proofs" data-idx="3.8 Existence and uniqueness proofs">
+<h3>3.8  Existence and uniqueness proofs</h3>
+<p>Source: TCS1 · uniqueness; Quiz notes · constructive proof  ·  Textbook: Rosen, Discrete Mathematics 8e §1.8</p>
+</section>
+<section id="constructive-existence-proof" data-idx="Constructive existence proof">
+<h4>Constructive existence proof</h4>
+<p>To prove ∃x P(x), exhibit a specific element c with P(c) true.</p>
+<p class="sh" style="background:#eef2f7;padding:.3rem .6rem;border-radius:6px"><span class="tc" style="--c:#1f3a5f"><strong>Question  </strong></span>Show that there is a positive integer that can be written as the sum of two cubes in two different ways.</p>
+<p><span class="tc" style="--c:#1e7b34"><strong>Solution  </strong></span>1729 = 1<sup>3</sup> + 12<sup>3</sup> = 9<sup>3</sup> + 10<sup>3</sup>. (Check: 1 + 1728 = 729 + 1000 = 1729.) This is the Hardy–Ramanujan number. ∎</p>
+<div class="callout sh" style="--bg-c:#e8f0fb;--bl:#1f4e9c"><p><span class="tc" style="--c:#1f4e9c"><strong>RECONSTRUCTED  </strong></span>The notes break off after “show that there exists an integer which can be expressed as sum of …” and then give 1729. The statement was completed as “two cubes in two different ways”.</p></div>
+<p><span class="tc" style="--c:#1f4e9c"><strong>ADDED  ·  not in your handwritten notes: non-constructive existence proof</strong></span></p>
+<p>A non-constructive proof shows existence without naming the element. Example: there exist irrational x, y with x<sup>y</sup> rational. Consider √2<sup>√2</sup>. If it is rational, take x = y = √2. If it is irrational, take x = √2<sup>√2</sup> and y = √2, so x<sup>y</sup> = √2<sup>2</sup> = 2. Either way such x, y exist, though we do not know which case holds.</p>
+</section>
+<section id="uniqueness-proof" data-idx="Uniqueness proof">
+<h4>Uniqueness proof</h4>
+<p>Two parts: <strong>existence</strong> (some element has the property) and <strong>uniqueness</strong> (any two elements with the property are equal).</p>
+<p class="sh" style="background:#eef2f7;padding:.3rem .6rem;border-radius:6px"><span class="tc" style="--c:#1f3a5f"><strong>Question  </strong></span>If a, b ∈ ℝ and a ≠ 0, show there is a unique real x with ax + b = 0.</p>
+<p><span class="tc" style="--c:#1e7b34"><strong>Solution  </strong></span></p>
+<ul>
+<li><strong>Existence:</strong> ax + b = 0 gives x = −b/a, which is defined since a ≠ 0.
+</li>
+<li><strong>Uniqueness:</strong> suppose x′ also satisfies ax′ + b = 0. Then x′ = −b/a = x.
+</li>
+<li>So the solution exists and is unique. ∎
+</li></ul>
+</section>
+<section id="3-9-backward-reasoning" data-idx="3.9 Backward reasoning">
+<h3>3.9  Backward reasoning</h3>
+<p>Source: TCS1 · backward reasoning  ·  Textbook: Rosen, Discrete Mathematics 8e §1.8 (AM–GM example uses positive reals, as corrected here)</p>
+<p>To prove p, find a true statement q such that q → p, working backward from p.</p>
+<p class="sh" style="background:#eef2f7;padding:.3rem .6rem;border-radius:6px"><span class="tc" style="--c:#1f3a5f"><strong>Question  </strong></span>For distinct positive integers x and y, prove AM(x, y) &gt; GM(x, y), i.e. (x + y)/2 &gt; √(xy).</p>
+<div class="callout sh" style="--bg-c:#fdecea;--bl:#b42318"><p><span class="tc" style="--c:#b42318"><strong>NOTES SAY  </strong></span><span class="tc" style="--c:#b42318"><del>For distinct integers x, y prove (x + y)/2 &gt; √(xy)</del></span></p></div>
+<div class="callout sh" style="--bg-c:#e8f5e9;--bl:#1e7b34"><p><span class="tc" style="--c:#1e7b34"><strong>CORRECT  </strong></span>For distinct <strong>positive</strong> integers (or positive reals) x, y  (for negative values it fails: x = −2, y = −8 gives AM = −5 but GM = 4)</p></div>
+<p><span class="tc" style="--c:#1e7b34"><strong>Solution  </strong></span></p>
+<ul>
+<li>Since x ≠ y, (x − y)<sup>2</sup> &gt; 0.
+</li>
+<li>Add 4xy to both sides: (x − y)<sup>2</sup> + 4xy &gt; 4xy, i.e. (x + y)<sup>2</sup> &gt; 4xy.
+</li>
+<li>Divide by 4: ((x + y)/2)<sup>2</sup> &gt; xy.
+</li>
+<li>Take positive square roots (valid because x, y &gt; 0): (x + y)/2 &gt; √(xy). ∎
+</li></ul>
+</section>
+<section id="3-10-if-and-only-if-proofs" data-idx="3.10 If and only if proofs">
+<h3>3.10  If and only if proofs</h3>
+<p>Source: Added  ·  Textbook: Rosen, Discrete Mathematics 8e §1.7</p>
+<p><span class="tc" style="--c:#1f4e9c"><strong>ADDED  ·  not in your handwritten notes: proving p ↔ q</strong></span></p>
+<p>Prove both directions: p → q and q → p (or a chain of equivalences).</p>
+<p class="sh" style="background:#eef2f7;padding:.3rem .6rem;border-radius:6px"><span class="tc" style="--c:#1f3a5f"><strong>Question  </strong></span>Show that an integer n is even if and only if n<sup>2</sup> is even.</p>
+<p><span class="tc" style="--c:#1e7b34"><strong>Solution  </strong></span></p>
+<ul>
+<li><strong>(→)</strong> n = 2k ⇒ n<sup>2</sup> = 4k<sup>2</sup> = 2(2k<sup>2</sup>), even.
+</li>
+<li><strong>(←)</strong> Contrapositive: if n is odd then n<sup>2</sup> is odd (shown in the direct proof above), so n<sup>2</sup> even ⇒ n even.
+</li>
+<li>Both directions hold. ∎
+</li></ul>
+</section>
+<section id="module-4-relations" data-idx="MODULE 4 · RELATIONS">
+<h2>MODULE 4  ·  RELATIONS</h2>
+<p><em>Pairs of elements, their properties, and how to count and combine them.</em></p>
+</section>
+<section id="4-1-cross-product-and-relations" data-idx="4.1 Cross product and relations">
+<h3>4.1  Cross product and relations</h3>
+<p>Source: TCS1 · cross product pages  ·  Textbook: Rosen, Discrete Mathematics 8e §9.1</p>
+<p class="sh" style="text-align:center;background:#f5f7fa;padding:.3rem .6rem;border-radius:6px">A × B = { (x, y) | x ∈ A, y ∈ B }          |A × B| = |A| · |B|</p>
+<p>Note that A × B ≠ B × A in general (the pairs are ordered).</p>
+<p class="sh" style="background:#eef2f7;padding:.3rem .6rem;border-radius:6px"><span class="tc" style="--c:#1f3a5f"><strong>Question  </strong></span>Let A = {1, 2, 3} and B = {a, b, c, d}. Write A × B and find |A × B|.</p>
+<p><span class="tc" style="--c:#1e7b34"><strong>Solution  </strong></span>A × B = {(1,a), (1,b), (1,c), (1,d), (2,a), (2,b), (2,c), (2,d), (3,a), (3,b), (3,c), (3,d)}.  |A × B| = 3 × 4 = <strong>12</strong>.</p>
+<p>A <strong>relation</strong> from A to B is any subset of A × B. A <strong>relation on A</strong> is any subset of A × A, and every subset of A × A is a relation.</p>
+<p class="sh" style="background:#eef2f7;padding:.3rem .6rem;border-radius:6px"><span class="tc" style="--c:#1f3a5f"><strong>Question  </strong></span>Let S = {1, 2, 3, 4, 5, 6} and R = {(a, b) | a + b ≤ 4}. List the elements of R.</p>
+<p><span class="tc" style="--c:#1e7b34"><strong>Solution  </strong></span>R = {(1,1), (1,2), (2,1), (1,3), (3,1), (2,2)}.  R ⊆ S × S.</p>
+</section>
+<section id="4-2-three-ways-to-represent-a-relation" data-idx="4.2 Three ways to represent a relation">
+<h3>4.2  Three ways to represent a relation</h3>
+<p>Source: TCS1 · representation pages  ·  Textbook: Rosen, Discrete Mathematics 8e §9.3</p>
+<p><strong>1. Set form, 2. Directed graph, 3. Matrix.</strong> Example on S = {A, B, C, D, E}:</p>
+<p>R = {(A,A), (A,B), (A,D), (B,B), (B,C), (B,D), (C,C), (D,A), (D,B), (D,D), (E,A), (E,E)}</p>
+<p style="text-align:center"><strong>Matrix M</strong><strong><sub>R</sub></strong><strong>   (rows and columns A, B, C, D, E)</strong></p>
+<div class="tw"><table><colgroup><col style="width:20.0%"><col style="width:20.0%"><col style="width:20.0%"><col style="width:20.0%"><col style="width:20.0%"></colgroup><tr><td><p style="text-align:center">1</p></td><td><p style="text-align:center">1</p></td><td><p style="text-align:center">0</p></td><td><p style="text-align:center">1</p></td><td><p style="text-align:center">0</p></td></tr><tr><td><p style="text-align:center">0</p></td><td><p style="text-align:center">1</p></td><td><p style="text-align:center">1</p></td><td><p style="text-align:center">1</p></td><td><p style="text-align:center">0</p></td></tr><tr><td><p style="text-align:center">0</p></td><td><p style="text-align:center">0</p></td><td><p style="text-align:center">1</p></td><td><p style="text-align:center">0</p></td><td><p style="text-align:center">0</p></td></tr><tr><td><p style="text-align:center">1</p></td><td><p style="text-align:center">1</p></td><td><p style="text-align:center">0</p></td><td><p style="text-align:center">1</p></td><td><p style="text-align:center">0</p></td></tr><tr><td><p style="text-align:center">1</p></td><td><p style="text-align:center">0</p></td><td><p style="text-align:center">0</p></td><td><p style="text-align:center">0</p></td><td><p style="text-align:center">1</p></td></tr></table></div>
+<p>Entry (i, j) is 1 exactly when (a<sub>i</sub>, a<sub>j</sub>) ∈ R.</p>
+<p style="text-align:center"><img src="../assets/notes/n-logic-relations/image2.png" alt="Directed graph of R: an arrow a → b for each (a, b) ∈ R; loops are the pairs (x, x)." width="346" loading="lazy"></p>
+<p style="text-align:center"><em>Directed graph of R: an arrow a → b for each (a, b) ∈ R; loops are the pairs (x, x).</em></p>
+<div class="callout sh" style="--bg-c:#fff4d6;--bl:#8a5a00"><p><span class="tc" style="--c:#8a5a00"><strong>CHECK  </strong></span>The matrix and the set in your notes match row by row, so the set above is the one the matrix encodes. In the notes the graph is only a rough sketch (“population in a city, a₁ → a₅ …”); this clean one replaces it.</p></div>
+<p>Reading this relation: it is <strong>reflexive</strong> (diagonal all 1); <strong>not symmetric</strong> ((A,B) ∈ R but (B,A) ∉ R); <strong>not antisymmetric</strong> (both (A,D) and (D,A) are in R); <strong>not transitive</strong> ((E,A), (A,B) ∈ R but (E,B) ∉ R).</p>
+</section>
+<section id="4-3-counting-relations" data-idx="4.3 Counting relations">
+<h3>4.3  Counting relations</h3>
+<p>Source: TCS1 · counting pages  ·  Textbook: Rosen, Discrete Mathematics 8e §9.1</p>
+<p>Let |S| = n. Then S × S has n<sup>2</sup> pairs and every subset is a relation.</p>
+<div class="tw"><table><colgroup><col style="width:22.9%"><col style="width:24.0%"><col style="width:53.1%"></colgroup><tr><th class="sh" style="background:#dce6f2"><p style="text-align:center"><strong>Kind of relation</strong></p></th><th class="sh" style="background:#dce6f2"><p style="text-align:center"><strong>Count</strong></p></th><th class="sh" style="background:#dce6f2"><p style="text-align:center"><strong>Why</strong></p></th></tr><tr><td><p style="text-align:center">All relations</p></td><td><p style="text-align:center">2<sup>n²</sup></p></td><td><p>each of n<sup>2</sup> pairs is in or out</p></td></tr><tr><td><p style="text-align:center">Reflexive</p></td><td><p style="text-align:center">2<sup>n²−n</sup></p></td><td><p>the n diagonal pairs are forced in; the other n<sup>2</sup> − n = n(n − 1) pairs are free</p></td></tr><tr><td><p style="text-align:center">Symmetric</p></td><td><p style="text-align:center">2<sup>n(n+1)/2</sup></p></td><td><p>choose the n diagonal cells and the n(n − 1)/2 cells above it; the mirror cells follow</p></td></tr><tr><td><p style="text-align:center">Antisymmetric</p></td><td><p style="text-align:center">2<sup>n</sup>·3<sup>n(n−1)/2</sup></p></td><td><p>diagonal: 2<sup>n</sup>; each pair {a, b}, a ≠ b: neither, (a,b) only, or (b,a) only = 3 choices</p></td></tr></table></div>
+<div class="tw"><table><colgroup><col style="width:20.0%"><col style="width:20.0%"><col style="width:20.0%"><col style="width:20.0%"><col style="width:20.0%"></colgroup><tr><th class="sh" style="background:#dce6f2"><p style="text-align:center"><strong>n</strong></p></th><th class="sh" style="background:#dce6f2"><p style="text-align:center"><strong>All 2</strong><strong><sup>n²</sup></strong></p></th><th class="sh" style="background:#dce6f2"><p style="text-align:center"><strong>Reflexive</strong></p></th><th class="sh" style="background:#dce6f2"><p style="text-align:center"><strong>Symmetric</strong></p></th><th class="sh" style="background:#dce6f2"><p style="text-align:center"><strong>Antisymmetric</strong></p></th></tr><tr><td><p style="text-align:center">1</p></td><td><p style="text-align:center">2</p></td><td><p style="text-align:center">1</p></td><td><p style="text-align:center">2</p></td><td><p style="text-align:center">2</p></td></tr><tr><td><p style="text-align:center">2</p></td><td><p style="text-align:center">16</p></td><td><p style="text-align:center">4</p></td><td><p style="text-align:center">8</p></td><td><p style="text-align:center">12</p></td></tr><tr><td><p style="text-align:center">3</p></td><td><p style="text-align:center">512</p></td><td><p style="text-align:center">64</p></td><td><p style="text-align:center">64</p></td><td><p style="text-align:center">216</p></td></tr></table></div>
+<p class="sh" style="background:#eef2f7;padding:.3rem .6rem;border-radius:6px"><span class="tc" style="--c:#1f3a5f"><strong>Question  </strong></span>How many symmetric relations exist on a set with 4 elements?</p>
+<p><span class="tc" style="--c:#1e7b34"><strong>Solution  </strong></span>2<sup>4·5/2</sup> = 2<sup>10</sup> = <strong>1024</strong>.</p>
+</section>
+<section id="4-4-reflexive-relations" data-idx="4.4 Reflexive relations">
+<h3>4.4  Reflexive relations</h3>
+<p>Source: TCS1 · reflexive; Quiz notes · relation types  ·  Textbook: Rosen, Discrete Mathematics 8e §9.1</p>
+<p>R on A is <strong>reflexive</strong> if (a, a) ∈ R for every a ∈ A. Matrix: every diagonal entry is 1 (I ≤ M<sub>R</sub>).</p>
+<p class="sh" style="background:#eef2f7;padding:.3rem .6rem;border-radius:6px"><span class="tc" style="--c:#1f3a5f"><strong>Question  </strong></span>Let A = {1,2,3,4,5} and R = {(1,1), (1,4), (2,2), (2,3), (3,3), (3,4), (4,4), (5,5), (5,1)}. Is R reflexive? Symmetric?</p>
+<p><span class="tc" style="--c:#1e7b34"><strong>Solution  </strong></span>Reflexive: yes, all of (1,1), (2,2), (3,3), (4,4), (5,5) are present. Symmetric: no, (1,4) ∈ R but (4,1) ∉ R.</p>
+<div class="callout sh" style="--bg-c:#e8f0fb;--bl:#1f4e9c"><p><span class="tc" style="--c:#1f4e9c"><strong>RECONSTRUCTED  </strong></span>The last few elements and the symmetric conclusion of this example are cut off in the notes; they were completed from the listed pairs.</p></div>
+<p class="sh" style="background:#eef2f7;padding:.3rem .6rem;border-radius:6px"><span class="tc" style="--c:#1f3a5f"><strong>Question  </strong></span>Let S = {1, …, 10} and R = {(a, b) | a divides b}. Check reflexive and symmetric.</p>
+<p><span class="tc" style="--c:#1e7b34"><strong>Solution  </strong></span>Reflexive: a divides a, so (a, a) ∈ R. Symmetric: no, (2, 4) ∈ R but 4 does not divide 2, so (4, 2) ∉ R.</p>
+</section>
+<section id="4-5-symmetric-relations" data-idx="4.5 Symmetric relations">
+<h3>4.5  Symmetric relations</h3>
+<p>Source: TCS1 · symmetric; Quiz notes · relation examples  ·  Textbook: Rosen, Discrete Mathematics 8e §9.1</p>
+<p>R is <strong>symmetric</strong> if (a, b) ∈ R implies (b, a) ∈ R. Matrix: M<sub>R</sub> = M<sub>R</sub><sup>T</sup>.</p>
+<ul>
+<li>“Shakes hands with” in a room of 50 people is symmetric: if a<sub>5</sub> shakes hands with a<sub>10</sub>, then a<sub>10</sub> shakes hands with a<sub>5</sub>.
+</li>
+<li>“Is parallel to” on lines is symmetric: l<sub>1</sub> ∥ l<sub>2</sub> ⇒ l<sub>2</sub> ∥ l<sub>1</sub>. For example R = {(l<sub>1</sub>, l<sub>2</sub>), (l<sub>2</sub>, l<sub>1</sub>), (l<sub>3</sub>, l<sub>4</sub>), (l<sub>4</sub>, l<sub>3</sub>)} (plus (l<sub>i</sub>, l<sub>i</sub>) if every line counts as parallel to itself).
+</li>
+<li>“He is my cousin” is symmetric.
+</li></ul>
+<p class="sh" style="background:#eef2f7;padding:.3rem .6rem;border-radius:6px"><span class="tc" style="--c:#1f3a5f"><strong>Question  </strong></span>Decide reflexive / symmetric for each relation.</p>
+<p><span class="tc" style="--c:#1e7b34"><strong>Solution  </strong></span></p>
+<div class="tw"><table><colgroup><col style="width:36.5%"><col style="width:13.0%"><col style="width:14.1%"><col style="width:36.5%"></colgroup><tr><th class="sh" style="background:#dce6f2"><p style="text-align:center"><strong>Relation</strong></p></th><th class="sh" style="background:#dce6f2"><p style="text-align:center"><strong>Reflexive</strong></p></th><th class="sh" style="background:#dce6f2"><p style="text-align:center"><strong>Symmetric</strong></p></th><th class="sh" style="background:#dce6f2"><p style="text-align:center"><strong>Reason</strong></p></th></tr><tr><td><p>R = {(a, b) | a, b ∈ ℕ, b = a<sup>2</sup>}</p></td><td><p style="text-align:center">No</p></td><td><p style="text-align:center">No</p></td><td><p>(2,2) ∉ R; (2,4) ∈ R but (4,2) ∉ R</p></td></tr><tr><td><p>R = {(x, y) | x, y ∈ ℝ, x<sup>2</sup> = y<sup>2</sup>}</p></td><td><p style="text-align:center">Yes</p></td><td><p style="text-align:center">Yes</p></td><td><p>x<sup>2</sup> = x<sup>2</sup>; x<sup>2</sup> = y<sup>2</sup> ⇒ y<sup>2</sup> = x<sup>2</sup></p></td></tr><tr><td><p>R = {(a, b) | a, b ∈ ℕ, a·b = 14}</p></td><td><p style="text-align:center">No</p></td><td><p style="text-align:center">Yes</p></td><td><p>(1,1) ∉ R (1 ≠ 14); a·b = b·a</p></td></tr></table></div>
+</section>
+<section id="4-6-transitive-relations" data-idx="4.6 Transitive relations">
+<h3>4.6  Transitive relations</h3>
+<p>Source: TCS1 · transitive; Quiz notes · types of relations  ·  Textbook: Rosen, Discrete Mathematics 8e §9.1</p>
+<p>R is <strong>transitive</strong> if (a, b) ∈ R and (b, c) ∈ R imply (a, c) ∈ R. Not every relation is transitive: a<sub>5</sub> shakes hands with a<sub>10</sub> and a<sub>10</sub> with a<sub>40</sub> does not mean a<sub>5</sub> shakes hands with a<sub>40</sub>.</p>
+<p class="sh" style="background:#eef2f7;padding:.3rem .6rem;border-radius:6px"><span class="tc" style="--c:#1f3a5f"><strong>Question  </strong></span>Let A = {1, 2, 3, 4}. Are R<sub>1</sub>, R<sub>2</sub>, R<sub>3</sub> transitive?  R<sub>1</sub> = {(2,1), (3,1), (3,2), (4,1), (4,2), (4,3)};  R<sub>2</sub> = {(1,1), (1,2), (1,4), (2,1), (2,2), (3,3), (4,1), (4,4)};  R<sub>3</sub> = {(3,4)}.</p>
+<p><span class="tc" style="--c:#1e7b34"><strong>Solution  </strong></span></p>
+<ul>
+<li><strong>R</strong><strong><sub>1</sub></strong><strong>: transitive.</strong> Every chain closes: (3,2),(2,1) ⇒ (3,1); (4,3),(3,1) ⇒ (4,1); (4,3),(3,2) ⇒ (4,2); (4,2),(2,1) ⇒ (4,1).
+</li>
+<li><strong>R</strong><strong><sub>2</sub></strong><strong>: not transitive.</strong> (2,1), (1,4) ∈ R but (2,4) ∉ R. (Also (4,1), (1,2) ∈ R but (4,2) ∉ R.)
+</li>
+<li><strong>R</strong><strong><sub>3</sub></strong><strong>: transitive.</strong> There is no pair (a, b), (b, c) to check, so the condition holds vacuously.
+</li></ul>
+<div class="callout sh" style="--bg-c:#e8f0fb;--bl:#1f4e9c"><p><span class="tc" style="--c:#1f4e9c"><strong>RECONSTRUCTED  </strong></span>The notes show the “R<sub>1</sub>, R<sub>2</sub>, R<sub>3</sub> transitive or not?” example with the failing pairs for R<sub>2</sub> but no conclusions for R<sub>1</sub> and R<sub>3</sub>. Those were filled in. The cut-off element of R<sub>2</sub> was read as (4,1), which agrees with the counter-example written in the notes.</p></div>
+<p class="sh" style="background:#eef2f7;padding:.3rem .6rem;border-radius:6px"><span class="tc" style="--c:#1f3a5f"><strong>Question  </strong></span>R = {(a, b) | a + b ≥ 0} on the integers. Symmetric? Transitive?</p>
+<p><span class="tc" style="--c:#1e7b34"><strong>Solution  </strong></span>Symmetric: yes, a + b = b + a. Transitive: <strong>no</strong>. (−5, 6) ∈ R and (6, −5) ∈ R, but (−5, −5) ∉ R because −10 &lt; 0. Reflexive: no, (−1, −1) ∉ R.</p>
+<p class="sh" style="background:#eef2f7;padding:.3rem .6rem;border-radius:6px"><span class="tc" style="--c:#1f3a5f"><strong>Question  </strong></span>R = {(a, b) | sin a = sin b}, a, b ∈ ℝ. Show it is reflexive and transitive.</p>
+<p><span class="tc" style="--c:#1e7b34"><strong>Solution  </strong></span>Reflexive: sin a = sin a. Transitive: sin a = sin b and sin b = sin c give sin a = sin c. It is also symmetric, so R is an <strong>equivalence relation</strong>.</p>
+</section>
+<section id="4-7-antisymmetric-relations" data-idx="4.7 Antisymmetric relations">
+<h3>4.7  Antisymmetric relations</h3>
+<p>Source: TCS1 and Quiz notes · antisymmetric  ·  Textbook: Rosen, Discrete Mathematics 8e §9.1</p>
+<p>R is <strong>antisymmetric</strong> if (a, b) ∈ R and (b, a) ∈ R together force a = b. Equivalently: if (a, b) ∈ R and a ≠ b, then (b, a) ∉ R.</p>
+<ul>
+<li>R = {(n, n+1) | n ∈ ℕ} = {(1,2), (2,3), (3,4), …} is antisymmetric (and not symmetric, not transitive).
+</li>
+<li>A = {1,2,3,4,5}, R = {(1,2), (2,1), (3,4)}: <strong>not symmetric</strong> ((3,4) has no (4,3)) and <strong>not antisymmetric</strong> ((1,2) and (2,1) with 1 ≠ 2). It is neither.
+</li></ul>
+<div class="callout sh" style="--bg-c:#e0f5f3;--bl:#0f766e"><p><span class="tc" style="--c:#0f766e"><strong>KEY NOTE  </strong></span>“Not symmetric” does <strong>not</strong> imply “antisymmetric”. The two properties are independent. (The identity relation {(a, a)} is both symmetric and antisymmetric.)</p></div>
+<p><strong>Matrix picture:</strong> in an antisymmetric relation, for each pair of positions (a, b) and (b, a) off the diagonal, at most one of the two cells holds a 1. That gives the 3 choices per pair used in the counting formula.</p>
+</section>
+<section id="4-8-quick-reference-conditions-on-the-ma" data-idx="4.8 Quick reference: conditions on the matrix">
+<h3>4.8  Quick reference: conditions on the matrix</h3>
+<p>Source: TCS1 · matrix conditions; transitive row added  ·  Textbook: Rosen, Discrete Mathematics 8e §9.3</p>
+<div class="tw"><table><colgroup><col style="width:22.9%"><col style="width:40.6%"><col style="width:36.5%"></colgroup><tr><th class="sh" style="background:#dce6f2"><p style="text-align:center"><strong>Property</strong></p></th><th class="sh" style="background:#dce6f2"><p style="text-align:center"><strong>Set condition</strong></p></th><th class="sh" style="background:#dce6f2"><p style="text-align:center"><strong>Matrix condition</strong></p></th></tr><tr><td><p style="text-align:center">Reflexive</p></td><td><p>(a, a) ∈ R for all a</p></td><td><p>I ≤ M<sub>R</sub></p></td></tr><tr><td><p style="text-align:center">Symmetric</p></td><td><p>(a, b) ∈ R ⇒ (b, a) ∈ R</p></td><td><p>M<sub>R</sub> = M<sub>R</sub><sup>T</sup></p></td></tr><tr><td><p style="text-align:center">Antisymmetric</p></td><td><p>(a, b), (b, a) ∈ R ⇒ a = b</p></td><td><p>M<sub>R</sub> ∧ M<sub>R</sub><sup>T</sup> ≤ I</p></td></tr><tr><td><p style="text-align:center">Transitive (added)</p></td><td><p>(a, b), (b, c) ∈ R ⇒ (a, c) ∈ R</p></td><td><p>M<sub>R</sub> ⊙ M<sub>R</sub> ≤ M<sub>R</sub>  (Boolean product)</p></td></tr></table></div>
+<p>Here ≤ between 0/1 matrices means “entry by entry”, I is the identity matrix, ∧ is the entrywise AND, and ⊙ is the Boolean matrix product (AND for multiply, OR for add).</p>
+<p><span class="tc" style="--c:#1f4e9c"><strong>ADDED  ·  not in your handwritten notes: the transitive matrix condition</strong></span></p>
+</section>
+<section id="4-9-combining-relations" data-idx="4.9 Combining relations">
+<h3>4.9  Combining relations</h3>
+<p>Source: TCS1 · combining relations  ·  Textbook: Rosen, Discrete Mathematics 8e §9.1, §9.3</p>
+<p>Since relations are sets of pairs, set operations apply. Let A = {1,2,3,4}, R<sub>1</sub> = {(1,1), (2,2), (3,3)}, R<sub>2</sub> = {(1,1), (1,2), (1,3), (1,4)}.</p>
+<div class="tw"><table><colgroup><col style="width:33.3%"><col style="width:41.7%"><col style="width:25.0%"></colgroup><tr><th class="sh" style="background:#dce6f2"><p style="text-align:center"><strong>Operation</strong></p></th><th class="sh" style="background:#dce6f2"><p style="text-align:center"><strong>Result</strong></p></th><th class="sh" style="background:#dce6f2"><p style="text-align:center"><strong>Matrix form</strong></p></th></tr><tr><td><p>R<sub>1</sub> ∪ R<sub>2</sub></p></td><td><p>{(1,1), (2,2), (3,3), (1,2), (1,3), (1,4)}</p></td><td><p style="text-align:center">M<sub>R1</sub> ∨ M<sub>R2</sub></p></td></tr><tr><td><p>R<sub>1</sub> ∩ R<sub>2</sub></p></td><td><p>{(1,1)}</p></td><td><p style="text-align:center">M<sub>R1</sub> ∧ M<sub>R2</sub></p></td></tr><tr><td><p>R<sub>1</sub> − R<sub>2</sub></p></td><td><p>{(2,2), (3,3)}</p></td><td></td></tr><tr><td><p>R<sub>2</sub> − R<sub>1</sub></p></td><td><p>{(1,2), (1,3), (1,4)}</p></td><td></td></tr><tr><td><p>R<sub>1</sub> ⊕ R<sub>2</sub> = (R<sub>1</sub> ∪ R<sub>2</sub>) − (R<sub>1</sub> ∩ R<sub>2</sub>)</p></td><td><p>{(2,2), (3,3), (1,2), (1,3), (1,4)}</p></td><td><p style="text-align:center">M<sub>R1</sub> ⊕ M<sub>R2</sub></p></td></tr></table></div>
+<p style="text-align:center"><strong>M</strong><strong><sub>R1</sub></strong></p>
+<div class="tw"><table><colgroup><col style="width:25.0%"><col style="width:25.0%"><col style="width:25.0%"><col style="width:25.0%"></colgroup><tr><td><p style="text-align:center">1</p></td><td><p style="text-align:center">0</p></td><td><p style="text-align:center">0</p></td><td><p style="text-align:center">0</p></td></tr><tr><td><p style="text-align:center">0</p></td><td><p style="text-align:center">1</p></td><td><p style="text-align:center">0</p></td><td><p style="text-align:center">0</p></td></tr><tr><td><p style="text-align:center">0</p></td><td><p style="text-align:center">0</p></td><td><p style="text-align:center">1</p></td><td><p style="text-align:center">0</p></td></tr></table></div>
+<p style="text-align:center"><strong>M</strong><strong><sub>R2</sub></strong></p>
+<div class="tw"><table><colgroup><col style="width:25.0%"><col style="width:25.0%"><col style="width:25.0%"><col style="width:25.0%"></colgroup><tr><td><p style="text-align:center">1</p></td><td><p style="text-align:center">1</p></td><td><p style="text-align:center">1</p></td><td><p style="text-align:center">1</p></td></tr><tr><td><p style="text-align:center">0</p></td><td><p style="text-align:center">0</p></td><td><p style="text-align:center">0</p></td><td><p style="text-align:center">0</p></td></tr><tr><td><p style="text-align:center">0</p></td><td><p style="text-align:center">0</p></td><td><p style="text-align:center">0</p></td><td><p style="text-align:center">0</p></td></tr></table></div>
+<p style="text-align:center"><strong>M</strong><strong><sub>R1</sub></strong><strong> ∨ M</strong><strong><sub>R2</sub></strong><strong>  (matrix of R</strong><strong><sub>1</sub></strong><strong> ∪ R</strong><strong><sub>2</sub></strong><strong>)</strong></p>
+<div class="tw"><table><colgroup><col style="width:25.0%"><col style="width:25.0%"><col style="width:25.0%"><col style="width:25.0%"></colgroup><tr><td><p style="text-align:center">1</p></td><td><p style="text-align:center">1</p></td><td><p style="text-align:center">1</p></td><td><p style="text-align:center">1</p></td></tr><tr><td><p style="text-align:center">0</p></td><td><p style="text-align:center">1</p></td><td><p style="text-align:center">0</p></td><td><p style="text-align:center">0</p></td></tr><tr><td><p style="text-align:center">0</p></td><td><p style="text-align:center">0</p></td><td><p style="text-align:center">1</p></td><td><p style="text-align:center">0</p></td></tr></table></div>
+<div class="callout sh" style="--bg-c:#fff4d6;--bl:#8a5a00"><p><span class="tc" style="--c:#8a5a00"><strong>CHECK  </strong></span>The notes call the sets “A = {1,2,3,4}, B = {1,2,3}”. The matrices have 3 rows and 4 columns, so R<sub>1</sub> and R<sub>2</sub> are treated as relations from {1,2,3} to {1,2,3,4}.</p></div>
+</section>
+<section id="4-10-composition-and-powers" data-idx="4.10 Composition and powers">
+<h3>4.10  Composition and powers</h3>
+<p>Source: TCS1 · composition pages  ·  Textbook: Rosen, Discrete Mathematics 8e §9.1, §9.3</p>
+<p>If R ⊆ A × B and S ⊆ B × C, then S ∘ R ⊆ A × C is defined by: (a, c) ∈ S ∘ R if there is some b with (a, b) ∈ R and (b, c) ∈ S. (Apply R first.)</p>
+<p class="sh" style="text-align:center;background:#f5f7fa;padding:.3rem .6rem;border-radius:6px">M<sub>S∘R</sub> = M<sub>R</sub> ⊙ M<sub>S</sub></p>
+<p>Powers: R<sup>1</sup> = R and R<sup>n+1</sup> = R<sup>n</sup> ∘ R.</p>
+<p class="sh" style="background:#eef2f7;padding:.3rem .6rem;border-radius:6px"><span class="tc" style="--c:#1f3a5f"><strong>Question  </strong></span>Let R = {(1,1), (1,4), (2,3), (3,1), (3,4)} ⊆ A × B and S = {(1,0), (2,0), (3,1), (3,2), (4,1)} ⊆ B × A. Find S ∘ R.</p>
+<p><span class="tc" style="--c:#1e7b34"><strong>Solution  </strong></span>Follow each pair of R through S:</p>
+<div class="tw"><table><colgroup><col style="width:29.2%"><col style="width:35.4%"><col style="width:35.4%"></colgroup><tr><th class="sh" style="background:#dce6f2"><p style="text-align:center"><strong>Pair in R</strong></p></th><th class="sh" style="background:#dce6f2"><p style="text-align:center"><strong>Matching pair in S</strong></p></th><th class="sh" style="background:#dce6f2"><p style="text-align:center"><strong>Result in S ∘ R</strong></p></th></tr><tr><td><p style="text-align:center">(1,1)</p></td><td><p style="text-align:center">(1,0)</p></td><td><p style="text-align:center">(1,0)</p></td></tr><tr><td><p style="text-align:center">(1,4)</p></td><td><p style="text-align:center">(4,1)</p></td><td><p style="text-align:center">(1,1)</p></td></tr><tr><td><p style="text-align:center">(2,3)</p></td><td><p style="text-align:center">(3,1), (3,2)</p></td><td><p style="text-align:center">(2,1), (2,2)</p></td></tr><tr><td><p style="text-align:center">(3,1)</p></td><td><p style="text-align:center">(1,0)</p></td><td><p style="text-align:center">(3,0)</p></td></tr><tr><td><p style="text-align:center">(3,4)</p></td><td><p style="text-align:center">(4,1)</p></td><td><p style="text-align:center">(3,1)</p></td></tr></table></div>
+<p>S ∘ R = {(1,0), (1,1), (2,1), (2,2), (3,0), (3,1)}, which matches the notes’ answer.</p>
+<div class="callout sh" style="--bg-c:#fdecea;--bl:#b42318"><p><span class="tc" style="--c:#b42318"><strong>NOTES SAY  </strong></span><span class="tc" style="--c:#b42318"><del>A = {1, 2, 3}, B = {1, 2, 3, 4}, R ⊆ A × B, S ⊆ B × A</del></span></p></div>
+<div class="callout sh" style="--bg-c:#e8f5e9;--bl:#1e7b34"><p><span class="tc" style="--c:#1e7b34"><strong>CORRECT  </strong></span>A = {0, 1, 2, 3}, B = {1, 2, 3, 4}  (S contains (1,0) and (2,0), so 0 must belong to A)</p></div>
+<div class="callout sh" style="--bg-c:#fff4d6;--bl:#8a5a00"><p><span class="tc" style="--c:#8a5a00"><strong>CHECK  </strong></span>The “0” in the pairs of S is read from handwriting. The final answer in the notes agrees with that reading, so it is kept.</p></div>
+</section>
+<section id="4-11-equivalence-relations-and-partition" data-idx="4.11 Equivalence relations and partitions">
+<h3>4.11  Equivalence relations and partitions</h3>
+<p>Source: TCS1 and Quiz notes · equivalence relation pages  ·  Textbook: Rosen, Discrete Mathematics 8e §9.5</p>
+<p>A relation on a set is an <strong>equivalence relation</strong> if it is <strong>reflexive, symmetric and transitive</strong>. Two elements related by an equivalence relation are called <strong>equivalent</strong>, written a ∼ b.</p>
+<ul>
+<li><strong>Town:</strong> R = {(a, b) | a and b were born in the same month}. Equivalence relation.
+</li>
+<li><strong>School:</strong> R = {(x, y) | x and y have the same blood type}. Equivalence relation.
+</li>
+<li><strong>sin a = sin b</strong> on ℝ (previous section). Equivalence relation.
+</li></ul>
+<p class="sh" style="background:#eef2f7;padding:.3rem .6rem;border-radius:6px"><span class="tc" style="--c:#1f3a5f"><strong>Question  </strong></span>On S = ℕ × ℕ let (a, b) R (c, d) iff ad = bc (i.e. a/b = c/d). Is R an equivalence relation?</p>
+<p><span class="tc" style="--c:#1e7b34"><strong>Solution  </strong></span></p>
+<ul>
+<li><strong>Reflexive:</strong> (a, b) R (a, b) since ab = ba, i.e. a/b = a/b.
+</li>
+<li><strong>Symmetric:</strong> if a/b = c/d then c/d = a/b, so (c, d) R (a, b).
+</li>
+<li><strong>Transitive:</strong> if a/b = c/d and c/d = e/f, then a/b = e/f, so (a, b) R (e, f).
+</li>
+<li>All three hold, so R is an equivalence relation. ∎
+</li></ul>
+<p class="sh" style="background:#eef2f7;padding:.3rem .6rem;border-radius:6px"><span class="tc" style="--c:#1f3a5f"><strong>Question  </strong></span>S = {1, 2, …, 100} and a R b iff a ≡ b (mod 4), i.e. a and b leave the same remainder when divided by 4. Describe the structure.</p>
+<p><span class="tc" style="--c:#1e7b34"><strong>Solution  </strong></span>R is an equivalence relation (reflexive, symmetric, transitive, because “same remainder” is an equality). The elements split into four <strong>equivalence classes</strong> by remainder 0, 1, 2, 3, each of size 25.</p>
+<p style="text-align:center"><img src="../assets/notes/n-logic-relations/image3.png" alt="S is split into four disjoint blocks; the blocks together cover S." width="146" loading="lazy"></p>
+<p style="text-align:center"><em>S is split into four disjoint blocks; the blocks together cover S.</em></p>
+</section>
+<section id="equivalence-classes-and-partitions" data-idx="Equivalence classes and partitions">
+<h4>Equivalence classes and partitions</h4>
+<p>The <strong>equivalence class</strong> of a is [a]<sub>R</sub> = {x | (a, x) ∈ R}. For congruence modulo 4, [1]<sub>R</sub> = {1, 5, 9, …, 97}. If S = S<sub>1</sub> ∪ S<sub>2</sub> ∪ … ∪ S<sub>k</sub> with S<sub>i</sub> ∩ S<sub>j</sub> = ∅ for i ≠ j (and no S<sub>i</sub> empty), this is a <strong>partition</strong> of S.</p>
+<div class="callout sh" style="--bg-c:#e0f5f3;--bl:#0f766e"><p><span class="tc" style="--c:#0f766e"><strong>KEY NOTE  </strong></span>An equivalence relation on a set induces a partition of the set. Conversely, every partition gives an equivalence relation: a R b iff a and b lie in the same block. Within a block every pair is related, in both directions (the complete directed graph on that block).</p></div>
+</section>
+<section id="4-12-closures-and-partial-orders" data-idx="4.12 Closures and partial orders">
+<h3>4.12  Closures and partial orders</h3>
+<p>Source: Added  ·  Textbook: Rosen, Discrete Mathematics 8e §9.4 (Warshall), §9.6</p>
+<p><span class="tc" style="--c:#1f4e9c"><strong>ADDED  ·  not in your handwritten notes: closures, Warshall and partial orders</strong></span></p>
+<ul>
+<li><strong>Reflexive closure:</strong> R ∪ {(a, a)}.  <strong>Symmetric closure:</strong> R ∪ R<sup>−1</sup>.
+</li>
+<li><strong>Transitive closure:</strong> R<sup>+</sup> = R ∪ R<sup>2</sup> ∪ R<sup>3</sup> ∪ … ∪ R<sup>n</sup>. <strong>Warshall’s algorithm</strong> computes it on the matrix: for k = 1…n, for each i, j set M[i][j] = M[i][j] ∨ (M[i][k] ∧ M[k][j]).
+</li>
+<li>A <strong>partial ordering</strong> on S is a relation ≼ that is reflexive, antisymmetric and transitive; (S, ≼) is a <strong>partially ordered set (poset)</strong>. Example: “divides” on {1, 2, 3, 4, 6, 12}.
+</li></ul>
+<p style="text-align:center"><img src="../assets/notes/n-logic-relations/image4.png" alt="Hasse diagram of divisibility on {1, 2, 3, 4, 6, 12}. Loops and implied edges are omitted; going up means “is divided by”." width="87" loading="lazy"></p>
+<p style="text-align:center"><em>Hasse diagram of divisibility on {1, 2, 3, 4, 6, 12}. Loops and implied edges are omitted; going up means “is divided by”.</em></p>
+</section>
+<section id="module-5-automata-and-regular-languages" data-idx="MODULE 5 · AUTOMATA AND REGULAR LANGUAGES">
+<h2>MODULE 5  ·  AUTOMATA AND REGULAR LANGUAGES</h2>
+<p><em>Theory of computation: complexity, computability and automata.</em></p>
+</section>
+<section id="5-1-computation-alphabets-and-strings" data-idx="5.1 Computation, alphabets and strings">
+<h3>5.1  Computation, alphabets and strings</h3>
+<p>Source: Quiz notes · computation, alphabet, strings  ·  Textbook: Sipser, Intro. to the Theory of Computation 3e §0.1–0.2</p>
+<p>The subject has three parts: <strong>complexity</strong> (how hard is a problem), <strong>computability</strong> (can it be solved at all) and <strong>automata</strong> (simple machine models). A <strong>computation</strong> is a systematic way of solving a problem, using resources such as pen and paper, a calculator, a mobile phone or a computer. Examples: multiplying two numbers, finding a word in a dictionary, finding a path between two nodes of a graph.</p>
+</section>
+<section id="alphabet" data-idx="Alphabet">
+<h4>Alphabet</h4>
+<p>An <strong>alphabet</strong> is any non-empty finite set; its members are <strong>symbols</strong>. Examples: Σ<sub>1</sub> = {0, 1}, Σ<sub>2</sub> = {a, b, c, …, z}, Γ = {0, 1, x, y}.</p>
+</section>
+<section id="strings-and-languages" data-idx="Strings and languages">
+<h4>Strings and languages</h4>
+<ul>
+<li>A <strong>string</strong> over Σ is a finite sequence of symbols from Σ written next to each other without separators. Examples: w = 01001 over Σ<sub>1</sub>; w = mississippi over Σ<sub>2</sub>.
+</li>
+<li>The <strong>length</strong> |w| is the number of symbols. The <strong>empty string</strong> ε has |ε| = 0.
+</li>
+<li>If w = w<sub>1</sub>w<sub>2</sub>…w<sub>n</sub>, the <strong>reverse</strong> is w<sup>R</sup> = w<sub>n</sub>w<sub>n−1</sub>…w<sub>1</sub>.
+</li>
+<li>A <strong>substring</strong> is a block of consecutive symbols of w. A <strong>prefix</strong> is a substring at the start, a <strong>suffix</strong> one at the end.
+</li>
+<li>Σ<sup>i</sup> = {w | w is a string over Σ of length i}. For Σ = {0,1}: Σ<sup>2</sup> = {00, 01, 10, 11}.
+</li>
+<li>Σ<sup>*</sup> = ⋃<sub>i ≥ 0</sub> Σ<sup>i</sup> (all strings, including ε) and Σ<sup>+</sup> = ⋃<sub>i ≥ 1</sub> Σ<sup>i</sup> (all non-empty strings).
+</li>
+<li>A <strong>language</strong> is any subset of Σ<sup>*</sup>.
+</li></ul>
+<div class="callout sh" style="--bg-c:#fdecea;--bl:#b42318"><p><span class="tc" style="--c:#b42318"><strong>NOTES SAY  </strong></span><span class="tc" style="--c:#b42318"><del>Σ* = ⋃</del></span><span class="tc" style="--c:#b42318"><del><sub>i≥0</sub></del></span><span class="tc" style="--c:#b42318"><del> Σⁱ  and  Σ⁺ = ⋃</del></span><span class="tc" style="--c:#b42318"><del><sub>i≥0</sub></del></span><span class="tc" style="--c:#b42318"><del> Σⁱ</del></span></p></div>
+<div class="callout sh" style="--bg-c:#e8f5e9;--bl:#1e7b34"><p><span class="tc" style="--c:#1e7b34"><strong>CORRECT  </strong></span>Σ<sup>*</sup> = ⋃<sub>i≥0</sub> Σ<sup>i</sup>   and   Σ<sup>+</sup> = ⋃<sub>i≥1</sub> Σ<sup>i</sup>  (the second union must start at i = 1, otherwise Σ<sup>+</sup> would contain ε)</p></div>
+<div class="callout sh" style="--bg-c:#fff4d6;--bl:#8a5a00"><p><span class="tc" style="--c:#8a5a00"><strong>CHECK  </strong></span>The notes have the heading “Substring:” with nothing under it; the definition above fills that gap.</p></div>
+<p class="sh" style="background:#eef2f7;padding:.3rem .6rem;border-radius:6px"><span class="tc" style="--c:#1f3a5f"><strong>Question  </strong></span>List Σ<sup>3</sup> for Σ = {0, 1}. How many strings does Σ<sup>n</sup> have?</p>
+<p><span class="tc" style="--c:#1e7b34"><strong>Solution  </strong></span>Σ<sup>3</sup> = {000, 001, 010, 011, 100, 101, 110, 111}. |Σ<sup>n</sup>| = 2<sup>n</sup>.</p>
+</section>
+<section id="5-2-deterministic-finite-automata-dfa" data-idx="5.2 Deterministic finite automata (DFA)">
+<h3>5.2  Deterministic finite automata (DFA)</h3>
+<p>Source: TCS1 · DFA pages  ·  Textbook: Sipser, Intro. to the Theory of Computation 3e §1.1 (Definition 1.5)</p>
+<p>A DFA has exactly one move for each state and input symbol.</p>
+<p class="sh" style="text-align:center;background:#f5f7fa;padding:.3rem .6rem;border-radius:6px">M = (Q, Σ, δ, q<sub>0</sub>, F)</p>
+<ul>
+<li><strong>Q</strong> finite set of states;  <strong>Σ</strong> alphabet;  <strong>δ: Q × Σ → Q</strong> transition function (one unique next state);
+</li>
+<li><strong>q</strong><strong><sub>0</sub></strong><strong> ∈ Q</strong> start state (drawn with an incoming arrow);  <strong>F ⊆ Q</strong> set of accept states (drawn as double circles).
+</li></ul>
+<p>Let w = w<sub>1</sub>w<sub>2</sub>…w<sub>n</sub> be a string over Σ. M <strong>accepts</strong> w if there is a sequence of states r<sub>0</sub>, r<sub>1</sub>, …, r<sub>n</sub> in Q with: (1) r<sub>0</sub> = q<sub>0</sub>; (2) r<sub>i+1</sub> = δ(r<sub>i</sub>, w<sub>i+1</sub>) for i = 0, …, n − 1; (3) r<sub>n</sub> ∈ F.</p>
+<p>If A is the set of all strings that M accepts, then A is the <strong>language of M</strong>, written L(M) = A, and we say that M <strong>recognizes</strong> A. A language is <strong>regular</strong> if some finite automaton recognizes it.</p>
+<div class="callout sh" style="--bg-c:#e0f5f3;--bl:#0f766e"><p><span class="tc" style="--c:#0f766e"><strong>KEY NOTE  </strong></span>(1) A language can have infinitely many different DFAs. (2) A given DFA recognises exactly one language. (3) The states of a DFA partition Σ<sup>*</sup>: every string ends in exactly one state.</p></div>
+</section>
+<section id="example-1-even-number-of-1s-over-0-1" data-idx="Example 1 · Even number of 1s over {0, 1}">
+<h4>Example 1 · Even number of 1s over {0, 1}</h4>
+<p style="text-align:center"><img src="../assets/notes/n-logic-relations/image5.png" alt="q_{0} (accepting) means an even number of 1s so far; reading a 1 toggles between q_{0} and q_{1}; 0 changes nothing." width="255" loading="lazy"></p>
+<p style="text-align:center"><em>q</em><em><sub>0</sub></em><em> (accepting) means an even number of 1s so far; reading a 1 toggles between q</em><em><sub>0</sub></em><em> and q</em><em><sub>1</sub></em><em>; 0 changes nothing.</em></p>
+<p>Trace of 0101: q<sub>0</sub> –0→ q<sub>0</sub> –1→ q<sub>1</sub> –0→ q<sub>1</sub> –1→ q<sub>0</sub>. It ends in the accept state, so 0101 is accepted. The accepted strings include ε, 11 and 011.</p>
+<div class="callout sh" style="--bg-c:#e8f0fb;--bl:#1f4e9c"><p><span class="tc" style="--c:#1f4e9c"><strong>RECONSTRUCTED  </strong></span>The notes’ first DFA drawing and its list of strings (ε, 011, 11, …) are hard to read. They were interpreted as “even number of 1s”, which fits the trace 0101 and all listed strings.</p></div>
+</section>
+<section id="example-2-strings-over-a-b-that-end-with" data-idx="Example 2 · Strings over {a, b} that end with “ab”">
+<h4>Example 2 · Strings over {a, b} that end with “ab”</h4>
+<p class="sh" style="background:#eef2f7;padding:.3rem .6rem;border-radius:6px"><span class="tc" style="--c:#1f3a5f"><strong>Question  </strong></span>Design a DFA for L<sub>2</sub> = {w ∈ {a, b}<sup>*</sup> | w ends with ab}.</p>
+<p><span class="tc" style="--c:#1e7b34"><strong>Solution  </strong></span>Use three states that remember the useful suffix: q<sub>2</sub>: w ends with ab (accept); q<sub>1</sub>: w ends with a; q<sub>0</sub>: everything else.</p>
+<p style="text-align:center"><img src="../assets/notes/n-logic-relations/image6.png" alt="DFA for strings ending in ab." width="351" loading="lazy"></p>
+<p style="text-align:center"><em>DFA for strings ending in ab.</em></p>
+<div class="tw"><table><colgroup><col style="width:33.3%"><col style="width:33.3%"><col style="width:33.3%"></colgroup><tr><th class="sh" style="background:#dce6f2"><p style="text-align:center"><strong>State</strong></p></th><th class="sh" style="background:#dce6f2"><p style="text-align:center"><strong>on a</strong></p></th><th class="sh" style="background:#dce6f2"><p style="text-align:center"><strong>on b</strong></p></th></tr><tr><td><p style="text-align:center">→ q<sub>0</sub></p></td><td><p style="text-align:center">q<sub>1</sub></p></td><td><p style="text-align:center">q<sub>0</sub></p></td></tr><tr><td><p style="text-align:center">q<sub>1</sub></p></td><td><p style="text-align:center">q<sub>1</sub></p></td><td><p style="text-align:center">q<sub>2</sub></p></td></tr><tr><td><p style="text-align:center">* q<sub>2</sub></p></td><td><p style="text-align:center">q<sub>1</sub></p></td><td><p style="text-align:center">q<sub>0</sub></p></td></tr></table></div>
+<ul>
+<li>Q = {q<sub>0</sub>, q<sub>1</sub>, q<sub>2</sub>},  Σ = {a, b},  δ(q<sub>1</sub>, b) = q<sub>2</sub> (and so on, as in the table),  F = {q<sub>2</sub>}.
+</li></ul>
+<div class="callout sh" style="--bg-c:#fdecea;--bl:#b42318"><p><span class="tc" style="--c:#b42318"><strong>NOTES SAY  </strong></span><span class="tc" style="--c:#b42318"><del>q</del></span><span class="tc" style="--c:#b42318"><del><sub>0</sub></del></span><span class="tc" style="--c:#b42318"><del> = {q</del></span><span class="tc" style="--c:#b42318"><del><sub>0</sub></del></span><span class="tc" style="--c:#b42318"><del>}</del></span></p></div>
+<div class="callout sh" style="--bg-c:#e8f5e9;--bl:#1e7b34"><p><span class="tc" style="--c:#1e7b34"><strong>CORRECT  </strong></span>q<sub>0</sub> ∈ Q, here the state q<sub>0</sub>  (in a DFA the start state is a single state, not a set; start states written as sets {q<sub>0</sub>} only appear after an NFA → DFA conversion)</p></div>
+</section>
+<section id="example-3-binary-numbers-divisible-by-3" data-idx="Example 3 · Binary numbers divisible by 3">
+<h4>Example 3 · Binary numbers divisible by 3</h4>
+<p class="sh" style="background:#eef2f7;padding:.3rem .6rem;border-radius:6px"><span class="tc" style="--c:#1f3a5f"><strong>Question  </strong></span>Design a DFA for L<sub>3</sub> = {w ∈ {0,1}<sup>*</sup> | w, read as a binary number, is divisible by 3}.</p>
+<p><span class="tc" style="--c:#1e7b34"><strong>Solution  </strong></span>Let the state record the remainder r = (value so far) mod 3. Reading a bit b changes the value v into 2v + b, so the new remainder is (2r + b) mod 3. Accept when r = 0.</p>
+<p style="text-align:center"><img src="../assets/notes/n-logic-relations/image7.png" alt="State q_{r} means “remainder r”." width="367" loading="lazy"></p>
+<p style="text-align:center"><em>State q</em><em><sub>r</sub></em><em> means “remainder r”.</em></p>
+<div class="tw"><table><colgroup><col style="width:33.3%"><col style="width:33.3%"><col style="width:33.3%"></colgroup><tr><th class="sh" style="background:#dce6f2"><p style="text-align:center"><strong>State</strong></p></th><th class="sh" style="background:#dce6f2"><p style="text-align:center"><strong>on 0</strong></p></th><th class="sh" style="background:#dce6f2"><p style="text-align:center"><strong>on 1</strong></p></th></tr><tr><td><p style="text-align:center">→ * q<sub>0</sub></p></td><td><p style="text-align:center">q<sub>0</sub></p></td><td><p style="text-align:center">q<sub>1</sub></p></td></tr><tr><td><p style="text-align:center">q<sub>1</sub></p></td><td><p style="text-align:center">q<sub>2</sub></p></td><td><p style="text-align:center">q<sub>0</sub></p></td></tr><tr><td><p style="text-align:center">q<sub>2</sub></p></td><td><p style="text-align:center">q<sub>1</sub></p></td><td><p style="text-align:center">q<sub>2</sub></p></td></tr></table></div>
+<p>Check: 110 (= 6) goes q<sub>0</sub> → q<sub>1</sub> → q<sub>0</sub> → q<sub>0</sub>, accepted. 100 (= 4) goes q<sub>0</sub> → q<sub>1</sub> → q<sub>2</sub> → q<sub>1</sub>, rejected.</p>
+</section>
+<section id="example-4-strings-that-begin-and-end-wit" data-idx="Example 4 · Strings that begin and end with the same symbol">
+<h4>Example 4 · Strings that begin and end with the same symbol</h4>
+<p class="sh" style="background:#eef2f7;padding:.3rem .6rem;border-radius:6px"><span class="tc" style="--c:#1f3a5f"><strong>Question  </strong></span>Design a DFA for L<sub>4</sub> = {w ∈ {0,1}<sup>*</sup> | w begins and ends with the same symbol}.</p>
+<p><span class="tc" style="--c:#1e7b34"><strong>Solution  </strong></span>Track the first symbol and the last symbol. After the first symbol there are four situations: q<sub>1</sub>: begins 0, ends 0; q<sub>3</sub>: begins 0, ends 1; q<sub>2</sub>: begins 1, ends 1; q<sub>4</sub>: begins 1, ends 0. The accept states are q<sub>1</sub> and q<sub>2</sub>.</p>
+<p style="text-align:center"><img src="../assets/notes/n-logic-relations/image8.png" alt="DFA for L_{4}. Accept states: q_{1} (0…0) and q_{2} (1…1)." width="259" loading="lazy"></p>
+<p style="text-align:center"><em>DFA for L</em><em><sub>4</sub></em><em>. Accept states: q</em><em><sub>1</sub></em><em> (0…0) and q</em><em><sub>2</sub></em><em> (1…1).</em></p>
+<div class="callout sh" style="--bg-c:#fff4d6;--bl:#8a5a00"><p><span class="tc" style="--c:#8a5a00"><strong>CHECK  </strong></span>Whether ε belongs to L<sub>4</sub> depends on the convention. In this DFA q<sub>0</sub> is not accepting, so ε is rejected.</p></div>
+</section>
+<section id="5-3-operations-on-dfas" data-idx="5.3 Operations on DFAs">
+<h3>5.3  Operations on DFAs</h3>
+<p>Source: Added  ·  Textbook: Sipser, Intro. to the Theory of Computation 3e §1.1</p>
+<p><span class="tc" style="--c:#1f4e9c"><strong>ADDED  ·  not in your handwritten notes: complement and product construction</strong></span></p>
+<ul>
+<li><strong>Complement:</strong> swap accepting and non-accepting states. The new DFA accepts exactly the strings the old one rejected. So the complement of a regular language is regular.
+</li>
+<li><strong>Product construction:</strong> for DFAs M<sub>1</sub> and M<sub>2</sub>, build states Q<sub>1</sub> × Q<sub>2</sub> running both machines in parallel. Accept if <strong>either</strong> component accepts (union) or <strong>both</strong> accept (intersection).
+</li></ul>
+<p>Example: the complement of “ends with ab” is accepted by the Example 2 DFA with F = {q<sub>0</sub>, q<sub>1</sub>}.</p>
+</section>
+<section id="5-4-regular-operations" data-idx="5.4 Regular operations">
+<h3>5.4  Regular operations</h3>
+<p>Source: Quiz notes · finite automata  ·  Textbook: Sipser, Intro. to the Theory of Computation 3e §1.1 (Definition 1.23)</p>
+<p>Let A and B be languages over Σ.</p>
+<div class="tw"><table><colgroup><col style="width:25.5%"><col style="width:74.5%"></colgroup><tr><th class="sh" style="background:#dce6f2"><p style="text-align:center"><strong>Operation</strong></p></th><th class="sh" style="background:#dce6f2"><p style="text-align:center"><strong>Definition</strong></p></th></tr><tr><td><p style="text-align:center">Union</p></td><td><p>A ∪ B = {x | x ∈ A or x ∈ B}</p></td></tr><tr><td><p style="text-align:center">Concatenation</p></td><td><p>A ◦ B = {xy | x ∈ A, y ∈ B}</p></td></tr><tr><td><p style="text-align:center">Star</p></td><td><p>A<sup>*</sup> = {x<sub>1</sub>x<sub>2</sub>…x<sub>k</sub> | k ≥ 0 and each x<sub>i</sub> ∈ A}  (ε is always in A<sup>*</sup>)</p></td></tr></table></div>
+<p class="sh" style="background:#eef2f7;padding:.3rem .6rem;border-radius:6px"><span class="tc" style="--c:#1f3a5f"><strong>Question  </strong></span>A = {1, 2} and B = {a, b}. Find A ∪ B and A ◦ B. For A = {0, 1} describe A<sup>*</sup>.</p>
+<p><span class="tc" style="--c:#1e7b34"><strong>Solution  </strong></span>A ∪ B = {1, 2, a, b}.  A ◦ B = {1a, 1b, 2a, 2b}.  For A = {0, 1}: A<sup>*</sup> = {ε, 0, 1, 00, 01, 10, 11, 000, …}, an infinite set.</p>
+</section>
+<section id="5-5-nondeterministic-finite-automata-nfa" data-idx="5.5 Nondeterministic finite automata (NFA)">
+<h3>5.5  Nondeterministic finite automata (NFA)</h3>
+<p>Source: Quiz notes · non-determinism, NFA pages  ·  Textbook: Sipser, Intro. to the Theory of Computation 3e §1.2 (Definition 1.37)</p>
+<p>In an NFA a state may have <strong>several</strong> moves (or none) on a symbol, and it may also have <strong>ε-transitions</strong>, moves that read no input. The machine follows all possibilities at once.</p>
+<p class="sh" style="text-align:center;background:#f5f7fa;padding:.3rem .6rem;border-radius:6px">DFA: (q<sub>i</sub>, a) → exactly one q<sub>j</sub>          NFA: (q<sub>i</sub>, a) → a set of states (possibly empty)</p>
+<p>An input is <strong>accepted</strong> if <strong>at least one</strong> computation path ends in an accept state.</p>
+<div class="tw"><table><colgroup><col style="width:29.8%"><col style="width:35.1%"><col style="width:35.1%"></colgroup><tr><th class="sh" style="background:#dce6f2"></th><th class="sh" style="background:#dce6f2"><p style="text-align:center"><strong>DFA</strong></p></th><th class="sh" style="background:#dce6f2"><p style="text-align:center"><strong>NFA</strong></p></th></tr><tr><td><p>Move on (state, symbol)</p></td><td><p style="text-align:center">exactly one state</p></td><td><p style="text-align:center">a set of states (≥ 0)</p></td></tr><tr><td><p>Computation</p></td><td><p style="text-align:center">a single path</p></td><td><p style="text-align:center">many paths at once</p></td></tr><tr><td><p>ε-moves</p></td><td><p style="text-align:center">no</p></td><td><p style="text-align:center">allowed</p></td></tr><tr><td><p>Acceptance</p></td><td><p style="text-align:center">the unique path ends in F</p></td><td><p style="text-align:center">some path ends in F</p></td></tr></table></div>
+</section>
+<section id="example-an-nfa-with-moves" data-idx="Example · an NFA with ε-moves">
+<h4>Example · an NFA with ε-moves</h4>
+<p style="text-align:center"><img src="../assets/notes/n-logic-relations/image9.png" alt="q_{0} loops on 0 and 1; a 1 may take it to q_{1}; q_{1} reaches q_{2} on 0 or for free (ε); q_{2} goes to q_{3} on 1; q_{3} accepts and loops. The NFA accepts strings containing 11 or 101." width="494" loading="lazy"></p>
+<p style="text-align:center"><em>q</em><em><sub>0</sub></em><em> loops on 0 and 1; a 1 may take it to q</em><em><sub>1</sub></em><em>; q</em><em><sub>1</sub></em><em> reaches q</em><em><sub>2</sub></em><em> on 0 or for free (ε); q</em><em><sub>2</sub></em><em> goes to q</em><em><sub>3</sub></em><em> on 1; q</em><em><sub>3</sub></em><em> accepts and loops. The NFA accepts strings containing 11 or 101.</em></p>
+<p>Trace for w = 10110, writing the set of current states after each symbol (ε-moves already followed):</p>
+<div class="tw"><table><colgroup><col style="width:31.8%"><col style="width:68.2%"></colgroup><tr><th class="sh" style="background:#dce6f2"><p style="text-align:center"><strong>Symbol read</strong></p></th><th class="sh" style="background:#dce6f2"><p style="text-align:center"><strong>Set of states</strong></p></th></tr><tr><td><p style="text-align:center">(start)</p></td><td><p>{q<sub>0</sub>}</p></td></tr><tr><td><p style="text-align:center">1</p></td><td><p>{q<sub>0</sub>, q<sub>1</sub>, q<sub>2</sub>}</p></td></tr><tr><td><p style="text-align:center">0</p></td><td><p>{q<sub>0</sub>, q<sub>2</sub>}</p></td></tr><tr><td><p style="text-align:center">1</p></td><td><p>{q<sub>0</sub>, q<sub>1</sub>, q<sub>2</sub>, q<sub>3</sub>}</p></td></tr><tr><td><p style="text-align:center">1</p></td><td><p>{q<sub>0</sub>, q<sub>1</sub>, q<sub>2</sub>, q<sub>3</sub>}</p></td></tr><tr><td><p style="text-align:center">0</p></td><td><p>{q<sub>0</sub>, q<sub>2</sub>, q<sub>3</sub>}  → contains q<sub>3</sub>: <strong>accepted</strong></p></td></tr></table></div>
+<div class="callout sh" style="--bg-c:#e8f0fb;--bl:#1f4e9c"><p><span class="tc" style="--c:#1f4e9c"><strong>RECONSTRUCTED  </strong></span>The notes’ trace table is partly cut off at the left edge. The table above was recomputed from the transition list; the last row (“accepted”, {q<sub>0</sub>, q<sub>2</sub>, q<sub>3</sub>}) agrees with the notes.</p></div>
+<div class="callout sh" style="--bg-c:#fff4d6;--bl:#8a5a00"><p><span class="tc" style="--c:#8a5a00"><strong>CHECK  </strong></span>One sentence in your notes is cut off: “All the transitions symbols from the …”. It most likely says that every transition is labelled with a symbol from Σ or with ε.</p></div>
+</section>
+<section id="formal-definition" data-idx="Formal definition">
+<h4>Formal definition</h4>
+<p class="sh" style="text-align:center;background:#f5f7fa;padding:.3rem .6rem;border-radius:6px">N = (Q, Σ, δ, q<sub>0</sub>, F),     δ: Q × Σ<sub>ε</sub> → 𝒫(Q),   where Σ<sub>ε</sub> = Σ ∪ {ε}</p>
+<div class="callout sh" style="--bg-c:#fdecea;--bl:#b42318"><p><span class="tc" style="--c:#b42318"><strong>NOTES SAY  </strong></span><span class="tc" style="--c:#b42318"><del>δ: Q × Σ → 2</del></span><span class="tc" style="--c:#b42318"><del><sup>Q</sup></del></span></p></div>
+<div class="callout sh" style="--bg-c:#e8f5e9;--bl:#1e7b34"><p><span class="tc" style="--c:#1e7b34"><strong>CORRECT  </strong></span>δ: Q × Σ<sub>ε</sub> → 𝒫(Q) = 2<sup>Q</sup>  (ε-transitions are allowed, so the input to δ must include ε)</p></div>
+<p>N <strong>accepts</strong> w if w can be written w = y<sub>1</sub>y<sub>2</sub>…y<sub>m</sub> with each y<sub>i</sub> ∈ Σ<sub>ε</sub> (ε’s inserted anywhere) and there is a sequence of states r<sub>0</sub>, r<sub>1</sub>, …, r<sub>m</sub> such that:</p>
+<ol>
+<li>r<sub>0</sub> = q<sub>0</sub>  (initial condition)
+</li>
+<li>r<sub>i+1</sub> ∈ δ(r<sub>i</sub>, y<sub>i+1</sub>) for i = 0, …, m − 1  (transition condition)
+</li>
+<li>r<sub>m</sub> ∈ F  (acceptance condition)
+</li></ol>
+<p>N <strong>recognizes</strong> the language A = L(N) = {w | N accepts w}.</p>
+<p class="sh" style="background:#eef2f7;padding:.3rem .6rem;border-radius:6px"><span class="tc" style="--c:#1f3a5f"><strong>Question  </strong></span>Design an NFA for L<sub>1</sub> = {w ∈ {0,1}<sup>*</sup> | the third symbol from the end of w is 1}.</p>
+<p><span class="tc" style="--c:#1e7b34"><strong>Solution  </strong></span>Guess the moment the third-last symbol is read: stay in q<sub>0</sub> reading anything; on a 1 you may jump to q<sub>1</sub>; then read exactly two more symbols to reach q<sub>3</sub>.</p>
+<p style="text-align:center"><img src="../assets/notes/n-logic-relations/image10.png" alt="NFA for “third symbol from the end is 1”." width="480" loading="lazy"></p>
+<p style="text-align:center"><em>NFA for “third symbol from the end is 1”.</em></p>
+<p>For w = 1110: q<sub>0</sub> –1→ q<sub>0</sub> –1→ q<sub>1</sub> –1→ q<sub>2</sub> –0→ q<sub>3</sub>. Accepted. For w = 1010 the third-last symbol is 0, and no path ends exactly at q<sub>3</sub> when the input is used up, so it is rejected.</p>
+<div class="callout sh" style="--bg-c:#e0f5f3;--bl:#0f766e"><p><span class="tc" style="--c:#0f766e"><strong>KEY NOTE  </strong></span>A DFA for this language needs 2<sup>3</sup> = 8 states, but the NFA needs only 4. NFAs can be much smaller.</p></div>
+</section>
+<section id="5-6-equivalence-of-dfas-and-nfas" data-idx="5.6 Equivalence of DFAs and NFAs">
+<h3>5.6  Equivalence of DFAs and NFAs</h3>
+<p>Source: Quiz notes · equivalence of DFA and NFA  ·  Textbook: Sipser, Intro. to the Theory of Computation 3e §1.2 (Theorem 1.39)</p>
+<p>Every DFA is already an NFA. The converse is the <strong>subset construction</strong>:</p>
+<div class="callout sh" style="--bg-c:#e0f5f3;--bl:#0f766e"><p><span class="tc" style="--c:#0f766e"><strong>KEY NOTE  </strong></span>Theorem. For every NFA N there is a DFA M with L(M) = L(N). So DFAs and NFAs recognise the same class of languages: the <strong>regular languages</strong>.</p></div>
+<p>Construction for N = (Q, Σ, δ, q<sub>0</sub>, F) without ε-moves:</p>
+<ul>
+<li>Q′ = 𝒫(Q), the set of all subsets of Q;
+</li>
+<li>for R ⊆ Q and a ∈ Σ: δ′(R, a) = {q ∈ Q | q ∈ δ(r, a) for some r ∈ R};
+</li>
+<li>start state {q<sub>0</sub>};
+</li>
+<li>F′ = {R ⊆ Q | R contains an accept state of N}.
+</li></ul>
+<div class="callout sh" style="--bg-c:#fff4d6;--bl:#8a5a00"><p><span class="tc" style="--c:#8a5a00"><strong>CHECK  </strong></span>The notes list Q′, δ′ and the start state but not F′ (the accept states of the DFA). It is added here.</p></div>
+<p><span class="tc" style="--c:#1f4e9c"><strong>ADDED  ·  not in your handwritten notes: ε-closure and a worked conversion</strong></span></p>
+<p>With ε-moves, for any set R of states let E(R) = {q | q can be reached from R by traveling along 0 or more ε arrows}. Then the start state is E({q<sub>0</sub>}) and δ′(R, a) = {q ∈ Q | q ∈ E(δ(r, a)) for some r ∈ R}.</p>
+<p class="sh" style="background:#eef2f7;padding:.3rem .6rem;border-radius:6px"><span class="tc" style="--c:#1f3a5f"><strong>Question  </strong></span>Convert the NFA below (strings ending in ab) into a DFA.</p>
+<p style="text-align:center"><img src="../assets/notes/n-logic-relations/image11.png" alt="NFA: q_{0} loops on a, b; a goes to q_{1}; b goes to q_{2} (accept)." width="367" loading="lazy"></p>
+<p style="text-align:center"><em>NFA: q</em><em><sub>0</sub></em><em> loops on a, b; a goes to q</em><em><sub>1</sub></em><em>; b goes to q</em><em><sub>2</sub></em><em> (accept).</em></p>
+<p><span class="tc" style="--c:#1e7b34"><strong>Solution  </strong></span>Start with {q<sub>0</sub>} and compute only the reachable subsets:</p>
+<div class="tw"><table><colgroup><col style="width:33.3%"><col style="width:33.3%"><col style="width:33.3%"></colgroup><tr><th class="sh" style="background:#dce6f2"><p style="text-align:center"><strong>DFA state</strong></p></th><th class="sh" style="background:#dce6f2"><p style="text-align:center"><strong>on a</strong></p></th><th class="sh" style="background:#dce6f2"><p style="text-align:center"><strong>on b</strong></p></th></tr><tr><td><p style="text-align:center">→ {q<sub>0</sub>}</p></td><td><p style="text-align:center">{q<sub>0</sub>, q<sub>1</sub>}</p></td><td><p style="text-align:center">{q<sub>0</sub>}</p></td></tr><tr><td><p style="text-align:center">{q<sub>0</sub>, q<sub>1</sub>}</p></td><td><p style="text-align:center">{q<sub>0</sub>, q<sub>1</sub>}</p></td><td><p style="text-align:center">{q<sub>0</sub>, q<sub>2</sub>}</p></td></tr><tr><td><p style="text-align:center">* {q<sub>0</sub>, q<sub>2</sub>}</p></td><td><p style="text-align:center">{q<sub>0</sub>, q<sub>1</sub>}</p></td><td><p style="text-align:center">{q<sub>0</sub>}</p></td></tr></table></div>
+<p style="text-align:center"><img src="../assets/notes/n-logic-relations/image12.png" alt="Resulting DFA (accepting: {q_{0}, q_{2}}). It has the same shape as the Example 2 DFA." width="393" loading="lazy"></p>
+<p style="text-align:center"><em>Resulting DFA (accepting: {q</em><em><sub>0</sub></em><em>, q</em><em><sub>2</sub></em><em>}). It has the same shape as the Example 2 DFA.</em></p>
+<p>Only 3 of the 2<sup>3</sup> = 8 possible subsets are reachable.</p>
+</section>
+<section id="5-7-closure-properties-of-regular-langua" data-idx="5.7 Closure properties of regular languages">
+<h3>5.7  Closure properties of regular languages</h3>
+<p>Source: Quiz notes · closure properties  ·  Textbook: Sipser, Intro. to the Theory of Computation 3e §1.1–1.2</p>
+<div class="callout sh" style="--bg-c:#e0f5f3;--bl:#0f766e"><p><span class="tc" style="--c:#0f766e"><strong>KEY NOTE  </strong></span>If L<sub>1</sub> and L<sub>2</sub> are regular, then L<sub>1</sub> ∪ L<sub>2</sub>, L<sub>1</sub> ◦ L<sub>2</sub> and L<sub>1</sub><sup>*</sup> are regular.</p></div>
+<p>Proof idea: take NFAs N<sub>1</sub>, N<sub>2</sub> with a single accept state each (this can be assumed: add a new accept state with ε-moves from the old ones). Let N<sub>1</sub> have start q<sub>1</sub>, accept r<sub>1</sub>; N<sub>2</sub> have start q<sub>2</sub>, accept r<sub>2</sub>. Combine them with ε-moves:</p>
+</section>
+<section id="union-l-1-l-2" data-idx="Union L 1 ∪ L 2">
+<h4>Union L<sub>1</sub> ∪ L<sub>2</sub></h4>
+<p style="text-align:center"><img src="../assets/notes/n-logic-relations/image13.png" alt="A new start state s branches by ε into N_{1} and N_{2}; both feed ε into a new accept state t." width="394" loading="lazy"></p>
+<p style="text-align:center"><em>A new start state s branches by ε into N</em><em><sub>1</sub></em><em> and N</em><em><sub>2</sub></em><em>; both feed ε into a new accept state t.</em></p>
+</section>
+<section id="concatenation-l-1-l-2" data-idx="Concatenation L 1 ◦ L 2">
+<h4>Concatenation L<sub>1</sub> ◦ L<sub>2</sub></h4>
+<p style="text-align:center"><img src="../assets/notes/n-logic-relations/image14.png" alt="The start state of N_{1} is the start; an ε-move joins the accept state of N_{1} to the start of N_{2}; the accept state of N_{2} is the only accept state." width="422" loading="lazy"></p>
+<p style="text-align:center"><em>The start state of N</em><em><sub>1</sub></em><em> is the start; an ε-move joins the accept state of N</em><em><sub>1</sub></em><em> to the start of N</em><em><sub>2</sub></em><em>; the accept state of N</em><em><sub>2</sub></em><em> is the only accept state.</em></p>
+</section>
+<section id="star-l-1" data-idx="Star L 1 *">
+<h4>Star L<sub>1</sub><sup>*</sup></h4>
+<p style="text-align:center"><img src="../assets/notes/n-logic-relations/image15.png" alt="A new start s with ε into N_{1}; the accept state of N_{1} has an ε-move back to its start (repeat) and to the new accept state t; s also has ε to t so that ε ∈ L_{1}^{*}." width="394" loading="lazy"></p>
+<p style="text-align:center"><em>A new start s with ε into N</em><em><sub>1</sub></em><em>; the accept state of N</em><em><sub>1</sub></em><em> has an ε-move back to its start (repeat) and to the new accept state t; s also has ε to t so that ε ∈ L</em><em><sub>1</sub></em><em><sup>*</sup></em><em>.</em></p>
+<p><strong>Sipser’s version</strong> (Theorems 1.45, 1.47, 1.49): for union, a new start state with ε-arrows to the two old start states, and the accept states of N<sub>1</sub> and N<sub>2</sub> stay accepting; for concatenation, an ε-arrow from every accept state of N<sub>1</sub> to the start state of N<sub>2</sub>, and only the accept states of N<sub>2</sub> accept; for star, a new start state that is also an accept state, with an ε-arrow to the old start state, and an ε-arrow from every old accept state back to the old start state. The unique-accept-state versions drawn above recognise the same languages.</p>
+<div class="callout sh" style="--bg-c:#fff4d6;--bl:#8a5a00"><p><span class="tc" style="--c:#8a5a00"><strong>CHECK  </strong></span>The notes draw these three constructions but give no explanation of them (and the star diagram has no ε-bypass from s to t). The explanations above fill that in.</p></div>
+<p><span class="tc" style="--c:#1f4e9c"><strong>ADDED  ·  not in your handwritten notes: complement and intersection</strong></span></p>
+<p>Regular languages are also closed under complement (swap accept states of a DFA) and intersection (product construction, or De Morgan: L<sub>1</sub> ∩ L<sub>2</sub> = complement of (complement of L<sub>1</sub> ∪ complement of L<sub>2</sub>)).</p>
+</section>
+<section id="5-8-regular-expressions" data-idx="5.8 Regular expressions">
+<h3>5.8  Regular expressions</h3>
+<p>Source: Quiz notes · regular expressions  ·  Textbook: Sipser, Intro. to the Theory of Computation 3e §1.3 (Definition 1.52)</p>
+<p><strong>Applications:</strong> searching for patterns in text editors, and lexical analysis in compiler design.</p>
+</section>
+<section id="formal-definition-2" data-idx="Formal definition">
+<h4>Formal definition</h4>
+<p>R is a <strong>regular expression</strong> over Σ if R is one of:</p>
+<ol>
+<li>a, for some a ∈ Σ  (language {a});
+</li>
+<li>ε  (language {ε});
+</li>
+<li>∅  (language with no strings);
+</li>
+<li>(R<sub>1</sub> ∪ R<sub>2</sub>), (R<sub>1</sub> ◦ R<sub>2</sub>) or (R<sub>1</sub><sup>*</sup>), where R<sub>1</sub>, R<sub>2</sub> are regular expressions  (union, concatenation, star).
+</li></ol>
+<div class="callout sh" style="--bg-c:#e8f0fb;--bl:#1f4e9c"><p><span class="tc" style="--c:#1f4e9c"><strong>RECONSTRUCTED  </strong></span>The notes have the heading “Formal definition of RE” with nothing under it; the standard definition above was added.</p></div>
+<p><strong>Notation (Sipser):</strong> union is ∪ (your notes write +), concatenation is ◦ and is usually left out, so R<sub>1</sub>R<sub>2</sub> means R<sub>1</sub> ◦ R<sub>2</sub>. Precedence: star first, then concatenation, then union. Useful shorthands: R<sup>+</sup> = RR<sup>*</sup>, R<sup>k</sup> = R concatenated with itself k times, and Σ stands for (0 ∪ 1) when Σ = {0, 1}.</p>
+</section>
+<section id="from-regular-languages-to-regular-expres" data-idx="From regular languages to regular expressions">
+<h4>From regular languages to regular expressions</h4>
+<div class="tw"><table><colgroup><col style="width:51.1%"><col style="width:48.9%"></colgroup><tr><th class="sh" style="background:#dce6f2"><p style="text-align:center"><strong>Language (over {0, 1})</strong></p></th><th class="sh" style="background:#dce6f2"><p style="text-align:center"><strong>Regular expression</strong></p></th></tr><tr><td><p>w contains exactly one 1</p></td><td><p>0<sup>*</sup>10<sup>*</sup></p></td></tr><tr><td><p>w contains at most one 1</p></td><td><p>0<sup>*</sup> ∪ 0<sup>*</sup>10<sup>*</sup></p></td></tr><tr><td><p>|w| is divisible by 3</p></td><td><p>((0 ∪ 1)(0 ∪ 1)(0 ∪ 1))<sup>*</sup></p></td></tr><tr><td><p>|w| is odd and w has 1 at every odd position</p></td><td><p>1((0 ∪ 1)1)<sup>*</sup></p></td></tr></table></div>
+<div class="callout sh" style="--bg-c:#fdecea;--bl:#b42318"><p><span class="tc" style="--c:#b42318"><strong>NOTES SAY  </strong></span><span class="tc" style="--c:#b42318"><del>|w| divisible by 3:  (0 + 1)(0 + 1)(0 + 1)</del></span></p></div>
+<div class="callout sh" style="--bg-c:#e8f5e9;--bl:#1e7b34"><p><span class="tc" style="--c:#1e7b34"><strong>CORRECT  </strong></span>((0 ∪ 1)(0 ∪ 1)(0 ∪ 1))<sup>*</sup>  (without the star it matches only strings of length exactly 3 (and 0 is also a multiple of 3, so ε belongs))</p></div>
+<div class="callout sh" style="--bg-c:#fdecea;--bl:#b42318"><p><span class="tc" style="--c:#b42318"><strong>NOTES SAY  </strong></span><span class="tc" style="--c:#b42318"><del>|w| odd, 1 at every odd position:  1(0 + 1)</del></span></p></div>
+<div class="callout sh" style="--bg-c:#e8f5e9;--bl:#1e7b34"><p><span class="tc" style="--c:#1e7b34"><strong>CORRECT  </strong></span>1((0 ∪ 1)1)<sup>*</sup>   (same as (1(0 ∪ 1))<sup>*</sup>1)  (the notes’ expression only generates 2-symbol strings; the pattern is 1 x 1 x 1 … 1)</p></div>
+</section>
+<section id="identities" data-idx="Identities">
+<h4>Identities</h4>
+<div class="tw"><table><colgroup><col style="width:13.8%"><col style="width:66.0%"><col style="width:20.2%"></colgroup><tr><th class="sh" style="background:#dce6f2"></th><th class="sh" style="background:#dce6f2"><p style="text-align:center"><strong>Identity</strong></p></th><th class="sh" style="background:#dce6f2"><p style="text-align:center"><strong>Name / note</strong></p></th></tr><tr><td><p style="text-align:center">1</p></td><td><p>(R<sub>1</sub> ∪ R<sub>2</sub>) ∪ R<sub>3</sub> = R<sub>1</sub> ∪ (R<sub>2</sub> ∪ R<sub>3</sub>);  R<sub>1</sub>(R<sub>2</sub>R<sub>3</sub>) = (R<sub>1</sub>R<sub>2</sub>)R<sub>3</sub></p></td><td><p>associative</p></td></tr><tr><td><p style="text-align:center">2</p></td><td><p>R<sub>1</sub>(R<sub>2</sub> ∪ R<sub>3</sub>) = R<sub>1</sub>R<sub>2</sub> ∪ R<sub>1</sub>R<sub>3</sub>;  (R<sub>1</sub> ∪ R<sub>2</sub>)R<sub>3</sub> = R<sub>1</sub>R<sub>3</sub> ∪ R<sub>2</sub>R<sub>3</sub></p></td><td><p>distributive</p></td></tr><tr><td><p style="text-align:center">3</p></td><td><p>R<sub>1</sub> ∪ R<sub>2</sub> = R<sub>2</sub> ∪ R<sub>1</sub>;  but  R<sub>1</sub>R<sub>2</sub> ≠ R<sub>2</sub>R<sub>1</sub> in general</p></td><td><p>only ∪ is commutative</p></td></tr><tr><td><p style="text-align:center">4</p></td><td><p>R ∪ ∅ = R;  R∅ = ∅;  Rε = R;  ε R = R</p></td><td><p>identity and zero</p></td></tr><tr><td><p style="text-align:center">5</p></td><td><p>(R<sup>*</sup>)<sup>*</sup> = R<sup>*</sup></p></td><td><p>star of star</p></td></tr><tr><td><p style="text-align:center">6 (added)</p></td><td><p>R ∪ R = R;  ε<sup>*</sup> = ε;  ∅<sup>*</sup> = ε;  R<sup>*</sup>R<sup>*</sup> = R<sup>*</sup>;  (R ∪ ε)<sup>*</sup> = R<sup>*</sup></p></td><td><p>idempotent etc.</p></td></tr></table></div>
+<div class="callout sh" style="--bg-c:#fff4d6;--bl:#8a5a00"><p><span class="tc" style="--c:#8a5a00"><strong>CHECK  </strong></span>Identity 4(c) in the notes reads “R<sub>1</sub> + ε = R<sub>1</sub> + ε”, which is trivially true and says nothing. It was probably meant to be R ∪ R = R or R·ε = R; both are listed above.</p></div>
+<p><span class="tc" style="--c:#1f4e9c"><strong>ADDED  ·  not in your handwritten notes: Arden’s theorem</strong></span></p>
+<p><strong>Arden’s theorem:</strong> if P does not contain ε, then the equation R = Q ∪ RP has the unique solution R = QP<sup>*</sup>. It is used to turn transition equations of a DFA into a regular expression.</p>
+</section>
+<section id="5-9-converting-a-regular-expression-to-a" data-idx="5.9 Converting a regular expression to an NFA">
+<h3>5.9  Converting a regular expression to an NFA</h3>
+<p>Source: Quiz notes · RE to NFA  ·  Textbook: Sipser, Intro. to the Theory of Computation 3e §1.3 (Lemma 1.55)</p>
+<div class="callout sh" style="--bg-c:#e0f5f3;--bl:#0f766e"><p><span class="tc" style="--c:#0f766e"><strong>KEY NOTE  </strong></span>Theorem. A language L is regular if and only if there is a regular expression R with L = L(R).</p></div>
+<p>RE → NFA is by cases on the form of R (this is a proof by induction on the structure of R):</p>
+<p style="text-align:center"><img src="../assets/notes/n-logic-relations/image16.png" alt="Base cases: ∅ (no accept state), ε (the start state accepts), and a single symbol a." width="106" loading="lazy"></p>
+<p style="text-align:center"><em>Base cases: ∅ (no accept state), ε (the start state accepts), and a single symbol a.</em></p>
+<div class="tw"><table><colgroup><col style="width:27.7%"><col style="width:72.3%"></colgroup><tr><th class="sh" style="background:#dce6f2"><p style="text-align:center"><strong>Case</strong></p></th><th class="sh" style="background:#dce6f2"><p style="text-align:center"><strong>Construction</strong></p></th></tr><tr><td><p>R = R<sub>1</sub> ∪ R<sub>2</sub></p></td><td><p>union construction (new start, ε into both machines, ε out into a new accept state)</p></td></tr><tr><td><p>R = R<sub>1</sub> ◦ R<sub>2</sub></p></td><td><p>concatenation construction (ε from accept of N(R<sub>1</sub>) to start of N(R<sub>2</sub>))</p></td></tr><tr><td><p>R = R<sub>1</sub><sup>*</sup></p></td><td><p>star construction (ε-loop back, ε-bypass)</p></td></tr></table></div>
+<p class="sh" style="background:#eef2f7;padding:.3rem .6rem;border-radius:6px"><span class="tc" style="--c:#1f3a5f"><strong>Question  </strong></span>Build an NFA for (ab ∪ a)<sup>*</sup>.</p>
+<p><span class="tc" style="--c:#1e7b34"><strong>Solution  </strong></span>Build a, b and ab first, then ab ∪ a (union), then the star. The finished NFA, with ε-moves, is:</p>
+<p style="text-align:center"><img src="../assets/notes/n-logic-relations/image17.png" alt="NFA for (ab ∪ a)^{*}. The top branch reads ab, the lower branch reads a; the loop v → u repeats; s → t accepts ε." width="557" loading="lazy"></p>
+<p style="text-align:center"><em>NFA for (ab ∪ a)</em><em><sup>*</sup></em><em>. The top branch reads ab, the lower branch reads a; the loop v → u repeats; s → t accepts ε.</em></p>
+<p class="sh" style="background:#eef2f7;padding:.3rem .6rem;border-radius:6px"><span class="tc" style="--c:#1f3a5f"><strong>Question  </strong></span>Build an NFA for (0 ∪ 1)<sup>*</sup>010 (strings over {0, 1} that end with 010).</p>
+<p><span class="tc" style="--c:#1e7b34"><strong>Solution  </strong></span>The star of (0 ∪ 1) is followed by the symbols 0, 1, 0 in sequence.</p>
+<p style="text-align:center"><img src="../assets/notes/n-logic-relations/image18.png" alt="NFA for (0 ∪ 1)^{*}010. The final three transitions read 0, 1, 0 in order." width="595" loading="lazy"></p>
+<p style="text-align:center"><em>NFA for (0 ∪ 1)</em><em><sup>*</sup></em><em>010. The final three transitions read 0, 1, 0 in order.</em></p>
+</section>
+<section id="5-10-generalized-nfa-gnfa" data-idx="5.10 Generalized NFA (GNFA)">
+<h3>5.10  Generalized NFA (GNFA)</h3>
+<p>Source: Quiz notes · GNFA pages  ·  Textbook: Sipser, Intro. to the Theory of Computation 3e §1.3 (Definition 1.64)</p>
+<p>A <strong>GNFA</strong> is an NFA whose transitions are labelled with <strong>regular expressions</strong> instead of single symbols. It reads a block of the input at each step.</p>
+<p style="text-align:center"><img src="../assets/notes/n-logic-relations/image19.png" alt="A GNFA. Missing arrows mean the label ∅ (no way to take that edge)." width="442" loading="lazy"></p>
+<p style="text-align:center"><em>A GNFA. Missing arrows mean the label ∅ (no way to take that edge).</em></p>
+<p>For w = 01101 there are two accepting routes: (i) q<sub>start</sub> –011→ q<sub>1</sub> –01→ q<sub>accept</sub> (011·01 = 01101), and (ii) q<sub>start</sub> –0→ q<sub>1</sub> –11→ q<sub>1</sub> –01→ q<sub>accept</sub> (0·11·01 = 01101). For w = 01 there is no computation path from q<sub>start</sub> to q<sub>accept</sub>, so it is rejected.</p>
+<div class="callout sh" style="--bg-c:#e8f0fb;--bl:#1f4e9c"><p><span class="tc" style="--c:#1f4e9c"><strong>RECONSTRUCTED  </strong></span>The edge labels of the GNFA in your notes are only partly readable. This diagram was rebuilt to be consistent with the two accepting paths written in the notes for w = 01101 and with the rejection of w = 01.</p></div>
+</section>
+<section id="formal-acceptance" data-idx="Formal acceptance">
+<h4>Formal acceptance</h4>
+<p>A GNFA accepts w ∈ Σ<sup>*</sup> if w = w<sub>1</sub>w<sub>2</sub>…w<sub>k</sub>, where each w<sub>i</sub> ∈ Σ<sup>*</sup>, and there is a sequence of states q<sub>0</sub>, q<sub>1</sub>, …, q<sub>k</sub> such that: (1) q<sub>0</sub> = q<sub>start</sub>, (2) q<sub>k</sub> = q<sub>accept</sub>, (3) for each i, w<sub>i</sub> ∈ L(R<sub>i</sub>), where R<sub>i</sub> = δ(q<sub>i−1</sub>, q<sub>i</sub>) is the label of the edge from q<sub>i−1</sub> to q<sub>i</sub>.</p>
+<div class="callout sh" style="--bg-c:#e8f0fb;--bl:#1f4e9c"><p><span class="tc" style="--c:#1f4e9c"><strong>RECONSTRUCTED  </strong></span>Condition 3 in the notes breaks off after “If R<sub>i</sub> is the regular expression from q<sub>i−1</sub> to q<sub>i</sub>, then w<sub>i</sub>…”; completed as above.</p></div>
+</section>
+<section id="standard-form-assumed-without-loss-of-ge" data-idx="Standard form (assumed without loss of generality)">
+<h4>Standard form (assumed without loss of generality)</h4>
+<ol>
+<li>The GNFA has a <strong>unique accept state</strong>.
+</li>
+<li>The start state has <strong>no incoming</strong> edges and the accept state has <strong>no outgoing</strong> edges.
+</li>
+<li>There is an edge from the start state to every other state, and from every other state to the accept state.
+</li>
+<li>There is an edge between every other pair of states (including each state to itself); where there was no edge, the label is ∅.
+</li></ol>
+<div class="callout sh" style="--bg-c:#e8f0fb;--bl:#1f4e9c"><p><span class="tc" style="--c:#1f4e9c"><strong>RECONSTRUCTED  </strong></span>Feature 4 is cut off in the notes (“There are transitions between any pair of states that are not …”). It is completed above as the standard rule, with ∅ labels for missing edges.</p></div>
+</section>
+<section id="5-11-converting-a-dfa-to-a-regular-expre" data-idx="5.11 Converting a DFA to a regular expression">
+<h3>5.11  Converting a DFA to a regular expression</h3>
+<p>Source: Quiz notes · DFA to RE  ·  Textbook: Sipser, Intro. to the Theory of Computation 3e §1.3 (CONVERT procedure; same rip formula)</p>
+<p><strong>Algorithm (state elimination):</strong></p>
+<ol>
+<li>Convert the DFA to a GNFA in standard form: add a new start state with an ε-edge to the old start, a new accept state with ε-edges from every old accept state, ∅ for missing edges, and combine parallel edges with +.
+</li>
+<li>Remove the other states one at a time, in any order. To remove q<sub>rip</sub>, replace the label of every edge q<sub>i</sub> → q<sub>j</sub> by the label below (Sipser’s CONVERT procedure).
+</li>
+<li>When only the start and accept states are left, the single label between them is the regular expression.
+</li></ol>
+<p style="text-align:center"><img src="../assets/notes/n-logic-relations/image20.png" alt="Removing q_{rip}: R_{1} is the edge from q_{i} into q_{rip}, R_{2} its self-loop, R_{3} the edge out to q_{j}, R_{4} the existing direct edge from q_{i} to q_{j}." width="314" loading="lazy"></p>
+<p style="text-align:center"><em>Removing q</em><em><sub>rip</sub></em><em>: R</em><em><sub>1</sub></em><em> is the edge from q</em><em><sub>i</sub></em><em> into q</em><em><sub>rip</sub></em><em>, R</em><em><sub>2</sub></em><em> its self-loop, R</em><em><sub>3</sub></em><em> the edge out to q</em><em><sub>j</sub></em><em>, R</em><em><sub>4</sub></em><em> the existing direct edge from q</em><em><sub>i</sub></em><em> to q</em><em><sub>j</sub></em><em>.</em></p>
+<p class="sh" style="text-align:center;background:#f5f7fa;padding:.3rem .6rem;border-radius:6px">δ′(q<sub>i</sub>, q<sub>j</sub>) = (R<sub>1</sub>)(R<sub>2</sub>)<sup>*</sup>(R<sub>3</sub>) ∪ (R<sub>4</sub>)</p>
+<div class="callout sh" style="--bg-c:#fff4d6;--bl:#8a5a00"><p><span class="tc" style="--c:#8a5a00"><strong>CHECK  </strong></span>The notes’ diagram for this step is sketched with letters R, R<sub>1</sub>, R<sub>2</sub>, R<sub>3</sub> but without the formula. The formula is the standard one: go in (R<sub>1</sub>), loop any number of times (R<sub>2</sub><sup>*</sup>), go out (R<sub>3</sub>), or use the old direct edge (R<sub>4</sub>). This is the same formula as Sipser’s CONVERT procedure.</p></div>
+<p class="sh" style="background:#eef2f7;padding:.3rem .6rem;border-radius:6px"><span class="tc" style="--c:#1f3a5f"><strong>Question  </strong></span>Find a regular expression for the DFA below (q<sub>1</sub> start; q<sub>2</sub> accept).</p>
+<p style="text-align:center"><img src="../assets/notes/n-logic-relations/image21.png" alt="DFA: a loops on q_{1}; b leads to the accepting q_{2}; q_{2} loops on a, b. It accepts strings containing a b." width="255" loading="lazy"></p>
+<p style="text-align:center"><em>DFA: a loops on q</em><em><sub>1</sub></em><em>; b leads to the accepting q</em><em><sub>2</sub></em><em>; q</em><em><sub>2</sub></em><em> loops on a, b. It accepts strings containing a b.</em></p>
+<p><span class="tc" style="--c:#1e7b34"><strong>Solution  </strong></span><strong>Step 1:</strong> add q<sub>start</sub> and q<sub>accept</sub> (GNFA form; the two parallel loops a and b on q<sub>2</sub> merge into a ∪ b).</p>
+<p style="text-align:center"><img src="../assets/notes/n-logic-relations/image22.png" alt="GNFA form." width="518" loading="lazy"></p>
+<p style="text-align:center"><em>GNFA form.</em></p>
+<p><strong>Step 2:</strong> remove q<sub>1</sub>. The only path through it is q<sub>start</sub> → q<sub>1</sub> → q<sub>2</sub>: ε · a<sup>*</sup> · b = a<sup>*</sup>b.</p>
+<p style="text-align:center"><img src="../assets/notes/n-logic-relations/image23.png" alt="After removing q_{1}." width="439" loading="lazy"></p>
+<p style="text-align:center"><em>After removing q</em><em><sub>1</sub></em><em>.</em></p>
+<p><strong>Step 3:</strong> remove q<sub>2</sub>: a<sup>*</sup>b · (a ∪ b)<sup>*</sup> · ε.</p>
+<p style="text-align:center"><img src="../assets/notes/n-logic-relations/image24.png" alt="After removing q_{2}." width="326" loading="lazy"></p>
+<p style="text-align:center"><em>After removing q</em><em><sub>2</sub></em><em>.</em></p>
+<p>Answer: <strong>a</strong><strong><sup>*</sup></strong><strong>b(a ∪ b)</strong><strong><sup>*</sup></strong>, all strings that contain at least one b. ∎</p>
+</section>
+<section id="5-12-non-regular-languages-and-the-pumpi" data-idx="5.12 Non-regular languages and the pumping lemma">
+<h3>5.12  Non-regular languages and the pumping lemma</h3>
+<p>Source: Added  ·  Textbook: Sipser, Intro. to the Theory of Computation 3e §1.4</p>
+<p><span class="tc" style="--c:#1f4e9c"><strong>ADDED  ·  not in your handwritten notes: pumping lemma</strong></span></p>
+<div class="callout sh" style="--bg-c:#e0f5f3;--bl:#0f766e"><p><span class="tc" style="--c:#0f766e"><strong>KEY NOTE  </strong></span>Pumping lemma (Sipser, Theorem 1.70). If A is a regular language, then there is a number p (the pumping length) such that if s is any string in A of length at least p, then s may be divided into three pieces, s = xyz, satisfying: (1) for each i ≥ 0, xy<sup>i</sup>z ∈ A; (2) |y| &gt; 0; (3) |xy| ≤ p.</p></div>
+<p>The lemma is used <strong>negatively</strong>: to show that a language is <strong>not</strong> regular, assume it is regular, choose a string s that cannot be pumped, and reach a contradiction.</p>
+<p class="sh" style="background:#eef2f7;padding:.3rem .6rem;border-radius:6px"><span class="tc" style="--c:#1f3a5f"><strong>Question  </strong></span>Show that B = {0<sup>n</sup>1<sup>n</sup> | n ≥ 0} is not regular.</p>
+<p><span class="tc" style="--c:#1e7b34"><strong>Solution  </strong></span></p>
+<ul>
+<li>Assume B is regular and let p be its pumping length. Choose s = 0<sup>p</sup>1<sup>p</sup>. Then s ∈ B and |s| ≥ p.
+</li>
+<li>By condition (3), |xy| ≤ p, so x and y lie inside the block of 0s. By condition (2), y = 0<sup>j</sup> with j ≥ 1.
+</li>
+<li>Pump with i = 2 (condition 1 says xy<sup>2</sup>z must be in B): xy<sup>2</sup>z = 0<sup>p+j</sup>1<sup>p</sup> has more 0s than 1s, so it is not in B.
+</li>
+<li>This contradicts the pumping lemma. Hence B is not regular. ∎
+</li></ul>
+<p>Intuition: a DFA has finitely many states, so it cannot count an unbounded number of 0s to compare with the 1s.</p>
+</section>
+<section id="5-13-dfa-minimization" data-idx="5.13 DFA minimization">
+<h3>5.13  DFA minimization</h3>
+<p>Source: Added  ·  Textbook: not in Sipser; standard in Hopcroft–Ullman style texts</p>
+<p><span class="tc" style="--c:#1f4e9c"><strong>ADDED  ·  not in your handwritten notes: partition refinement</strong></span></p>
+<p>Two states are <strong>equivalent</strong> if no string distinguishes them (from both, the same strings lead to acceptance). Equivalent states can be merged.</p>
+<ol>
+<li>Start with two blocks: accepting states and non-accepting states.
+</li>
+<li>Split a block if two of its states send some symbol to different blocks.
+</li>
+<li>Repeat until no block splits. Each final block becomes one state.
+</li></ol>
+<p class="sh" style="background:#eef2f7;padding:.3rem .6rem;border-radius:6px"><span class="tc" style="--c:#1f3a5f"><strong>Question  </strong></span>Minimize the DFA below (accepting: q<sub>3</sub>, q<sub>4</sub>).</p>
+<p style="text-align:center"><img src="../assets/notes/n-logic-relations/image25.png" alt="DFA with 5 states." width="461" loading="lazy"></p>
+<p style="text-align:center"><em>DFA with 5 states.</em></p>
+<p><span class="tc" style="--c:#1e7b34"><strong>Solution  </strong></span></p>
+<ul>
+<li>P<sub>0</sub> = {q<sub>0</sub>, q<sub>1</sub>, q<sub>2</sub>}, {q<sub>3</sub>, q<sub>4</sub>}.
+</li>
+<li>On 1: q<sub>0</sub> → q<sub>2</sub> (non-accepting), q<sub>1</sub> → q<sub>3</sub> (accepting), q<sub>2</sub> → q<sub>4</sub> (accepting). So {q<sub>0</sub>} is split from {q<sub>1</sub>, q<sub>2</sub>}.
+</li>
+<li>P<sub>1</sub> = {q<sub>0</sub>}, {q<sub>1</sub>, q<sub>2</sub>}, {q<sub>3</sub>, q<sub>4</sub>}. Check: q<sub>1</sub>, q<sub>2</sub> both go to q<sub>1</sub> on 0 and to the accepting block on 1; q<sub>3</sub>, q<sub>4</sub> behave the same. No more splits.
+</li></ul>
+<p style="text-align:center"><img src="../assets/notes/n-logic-relations/image26.png" alt="Minimal DFA: A = {q_{0}}, B = {q_{1}, q_{2}}, C = {q_{3}, q_{4}} (accepting). It accepts strings of length ≥ 2 that end in 1." width="382" loading="lazy"></p>
+<p style="text-align:center"><em>Minimal DFA: A = {q</em><em><sub>0</sub></em><em>}, B = {q</em><em><sub>1</sub></em><em>, q</em><em><sub>2</sub></em><em>}, C = {q</em><em><sub>3</sub></em><em>, q</em><em><sub>4</sub></em><em>} (accepting). It accepts strings of length ≥ 2 that end in 1.</em></p>
+</section>
+<section id="5-14-practice-questions-with-answers" data-idx="5.14 Practice questions with answers">
+<h3>5.14  Practice questions with answers</h3>
+<p>Source: Added</p>
+<p><span class="tc" style="--c:#1f4e9c"><strong>ADDED  ·  not in your handwritten notes: short practice set</strong></span></p>
+<p class="sh" style="background:#eef2f7;padding:.3rem .6rem;border-radius:6px"><span class="tc" style="--c:#1f3a5f"><strong>Question  </strong></span>Write a regular expression for binary strings with no two consecutive 1s.</p>
+<p><span class="tc" style="--c:#1e7b34"><strong>Solution  </strong></span>(0 ∪ 10)<sup>*</sup>(ε ∪ 1). Every 1 is either followed by a 0 inside the star, or is the last symbol.</p>
+<p class="sh" style="background:#eef2f7;padding:.3rem .6rem;border-radius:6px"><span class="tc" style="--c:#1f3a5f"><strong>Question  </strong></span>Write a regular expression for strings over {a, b} that end with ab.</p>
+<p><span class="tc" style="--c:#1e7b34"><strong>Solution  </strong></span>(a ∪ b)<sup>*</sup>ab.</p>
+<p class="sh" style="background:#eef2f7;padding:.3rem .6rem;border-radius:6px"><span class="tc" style="--c:#1f3a5f"><strong>Question  </strong></span>Is {w ∈ {0,1}<sup>*</sup> | w has equally many 0s and 1s} regular?</p>
+<p><span class="tc" style="--c:#1e7b34"><strong>Solution  </strong></span>No. Intersecting with the regular language 0<sup>*</sup>1<sup>*</sup> would give {0<sup>n</sup>1<sup>n</sup>}, which is not regular, and regular languages are closed under intersection. So the original cannot be regular either.</p>
+<p class="sh" style="background:#eef2f7;padding:.3rem .6rem;border-radius:6px"><span class="tc" style="--c:#1f3a5f"><strong>Question  </strong></span>An NFA has 5 states. At most how many states does the equivalent DFA need?</p>
+<p><span class="tc" style="--c:#1e7b34"><strong>Solution  </strong></span>2<sup>5</sup> = 32 (the number of subsets of the 5 states).</p>
+<p class="sh" style="background:#eef2f7;padding:.3rem .6rem;border-radius:6px"><span class="tc" style="--c:#1f3a5f"><strong>Question  </strong></span>Does the DFA of Example 2 (ends with ab) accept “babab”? Does it accept “abba”?</p>
+<p><span class="tc" style="--c:#1e7b34"><strong>Solution  </strong></span>babab: q<sub>0</sub> –b→ q<sub>0</sub> –a→ q<sub>1</sub> –b→ q<sub>2</sub> –a→ q<sub>1</sub> –b→ q<sub>2</sub>: accepted. abba: ends with ba: q<sub>0</sub> –a→ q<sub>1</sub> –b→ q<sub>2</sub> –b→ q<sub>0</sub> –a→ q<sub>1</sub>: rejected.</p>
+<p class="sh" style="background:#eef2f7;padding:.3rem .6rem;border-radius:6px"><span class="tc" style="--c:#1f3a5f"><strong>Question  </strong></span>Is the language {w | w ends with ab} closed under complement as a regular language? Give a DFA.</p>
+<p><span class="tc" style="--c:#1e7b34"><strong>Solution  </strong></span>Yes. Use the Example 2 DFA with accept states {q<sub>0</sub>, q<sub>1</sub>}.</p>
+<p class="sh" style="background:#eef2f7;padding:.3rem .6rem;border-radius:6px"><span class="tc" style="--c:#1f3a5f"><strong>Question  </strong></span>What does the relation “same remainder mod 4” have to do with a DFA?</p>
+<p><span class="tc" style="--c:#1e7b34"><strong>Solution  </strong></span>Both partition a set. The equivalence classes of the relation partition ℕ; the states of a DFA partition Σ<sup>*</sup> (each string ends in exactly one state). In fact, a DFA is built from an equivalence relation on strings.</p>
+</section>
+<section id="appendix-a-corrections-made-to-the-notes" data-idx="APPENDIX A · Corrections made to the notes">
+<h2>APPENDIX A  ·  Corrections made to the notes</h2>
+<p><em>18 places where the handwritten notes were wrong or inconsistent.</em></p>
+<div class="tw"><table><colgroup><col style="width:4.7%"><col style="width:20.8%"><col style="width:31.1%"><col style="width:43.5%"></colgroup><tr><th class="sh" style="background:#dce6f2"><p><strong>#</strong></p></th><th class="sh" style="background:#dce6f2"><p><strong>Where</strong></p></th><th class="sh" style="background:#dce6f2"><p><strong>Notes say</strong></p></th><th class="sh" style="background:#dce6f2"><p><strong>Correct</strong></p></th></tr><tr><td><p>1</p></td><td><p>1.2 Worked examples</p></td><td><p>1 + 2 + 2² + … + 2ⁿ = 2ⁿ⁺¹</p></td><td><p>1 + 2 + 2² + … + 2ⁿ = 2ⁿ⁺¹ − 1  (the “− 1” is dropped in the problem statement but used in every later line)</p></td></tr><tr><td><p>2</p></td><td><p>1.2 Worked examples</p></td><td><p>Basis step: “P(1) is true, 0 &lt; 1”</p></td><td><p>Basis step: P(0) is true, since 0 &lt; 2⁰ = 1  (the check 0 &lt; 1 is P(0), not P(1); the claim starts at n = 0)</p></td></tr><tr><td><p>3</p></td><td><p>1.2 Worked examples</p></td><td><p>Prove n² &gt; 2n + 1 for all n ≥ 0</p></td><td><p>Prove n² &gt; 2n + 1 for all integers n ≥ 3  (the statement is false for n = 0, 1, 2 (e.g. n = 2 gives 4 &gt; 5))</p></td></tr><tr><td><p>4</p></td><td><p>1.2 Worked examples</p></td><td><p>2 ≤ a &lt; b &lt; k + 1</p></td><td><p>2 ≤ a ≤ b ≤ k  (a = b is possible (e.g. 4 = 2·2), and a, b ≤ k so that the IH applies)</p></td></tr><tr><td><p>5</p></td><td><p>2.2 Predicates and quantifiers</p></td><td><p>[P(x₁) ∧ P(x₂) ∧ … ∧ P(xₙ)] ∧ [Q(x₁) ∧ Q(x₂) ∧ … ∧ P(xₙ)]</p></td><td><p>[P(x₁) ∧ … ∧ P(xₙ)] ∧ [Q(x₁) ∧ … ∧ Q(xₙ)]  (the last term of the second bracket should be Q(xₙ), not P(xₙ))</p></td></tr><tr><td><p>6</p></td><td><p>2.3 Rules of inference</p></td><td><p>Fallacy of affirming the conclusion:  p → q,  ¬p  ∴ ¬q</p></td><td><p>Affirming the conclusion:  p → q,  q  ∴ p.  Denying the hypothesis:  p → q,  ¬p  ∴ ¬q.  (the notes put the denying-the-hypothesis argument under the other heading, and the second heading has no content)</p></td></tr><tr><td><p>7</p></td><td><p>3.3 Proof by contraposition</p></td><td><p>Show that ∀n, if 3n + 12 then n is odd</p></td><td><p>Show that for every integer n, if 3n + 2 is odd then n is odd  (typo: 12 should be 2, as in the later working)</p></td></tr><tr><td><p>8</p></td><td><p>3.3 Proof by contraposition</p></td><td><p>n = ⅓(2k + 1)</p></td><td><p>n = (2k − 1)/3  (3n = 2k + 1 − 2 = 2k − 1)</p></td></tr><tr><td><p>9</p></td><td><p>3.5 Proof by contradiction</p></td><td><p>b² is even ⇒ b is even (b is a perfect square)</p></td><td><p>b² is even ⇒ b is even  (being a perfect square is not the reason; an integer whose square is even is itself even)</p></td></tr><tr><td><p>10</p></td><td><p>3.7 Proof by cases (exhaustive proof)</p></td><td><p>p ≡ p₁ ∧ p₂ ∧ … ∧ pₙ</p></td><td><p>p ≡ p₁ ∨ p₂ ∨ … ∨ pₙ  (the cases are joined by OR (the hypothesis is one of the cases), not AND)</p></td></tr><tr><td><p>11</p></td><td><p>3.7 Proof by cases (exhaustive proof)</p></td><td><p>Case II: x is even, y is odd; xy → odd ✓, x + y → even</p></td><td><p>x even, y odd: xy is even and x + y is odd  (this is Case I with x and y swapped, which WLOG already covers)</p></td></tr><tr><td><p>12</p></td><td><p>3.9 Backward reasoning</p></td><td><p>For distinct integers x, y prove (x + y)/2 &gt; √(xy)</p></td><td><p>For distinct positive integers (or positive reals) x, y  (for negative values it fails: x = −2, y = −8 gives AM = −5 but GM = 4)</p></td></tr><tr><td><p>13</p></td><td><p>4.10 Composition and powers</p></td><td><p>A = {1, 2, 3}, B = {1, 2, 3, 4}, R ⊆ A × B, S ⊆ B × A</p></td><td><p>A = {0, 1, 2, 3}, B = {1, 2, 3, 4}  (S contains (1,0) and (2,0), so 0 must belong to A)</p></td></tr><tr><td><p>14</p></td><td><p>5.1 Computation, alphabets and strings</p></td><td><p>Σ* = ⋃_i≥0 Σⁱ  and  Σ⁺ = ⋃_i≥0 Σⁱ</p></td><td><p>Σ* = ⋃_i≥0 Σⁱ   and   Σ⁺ = ⋃_i≥1 Σⁱ  (the second union must start at i = 1, otherwise Σ⁺ would contain ε)</p></td></tr><tr><td><p>15</p></td><td><p>5.2 Deterministic finite automata (DFA)</p></td><td><p>q₀ = {q₀}</p></td><td><p>q₀ ∈ Q, here the state q₀  (in a DFA the start state is a single state, not a set; start states written as sets {q₀} only appear after an NFA → DFA conversion)</p></td></tr><tr><td><p>16</p></td><td><p>5.5 Nondeterministic finite automata (NFA)</p></td><td><p>δ: Q × Σ → 2^Q</p></td><td><p>δ: Q × Σ_ε → 𝒫(Q) = 2^Q  (ε-transitions are allowed, so the input to δ must include ε)</p></td></tr><tr><td><p>17</p></td><td><p>5.8 Regular expressions</p></td><td><p>|w| divisible by 3:  (0 + 1)(0 + 1)(0 + 1)</p></td><td><p>((0 ∪ 1)(0 ∪ 1)(0 ∪ 1))*  (without the star it matches only strings of length exactly 3 (and 0 is also a multiple of 3, so ε belongs))</p></td></tr><tr><td><p>18</p></td><td><p>5.8 Regular expressions</p></td><td><p>|w| odd, 1 at every odd position:  1(0 + 1)</p></td><td><p>1((0 ∪ 1)1)*   (same as (1(0 ∪ 1))*1)  (the notes’ expression only generates 2-symbol strings; the pattern is 1 x 1 x 1 … 1)</p></td></tr></table></div>
+</section>
+<section id="appendix-b-reconstructed-and-completed-s" data-idx="APPENDIX B · Reconstructed and completed statements">
+<h2>APPENDIX B  ·  Reconstructed and completed statements</h2>
+<p><em>Places where the notes were cut off, illegible or had an empty heading, and what was filled in.</em></p>
+<div class="tw"><table><colgroup><col style="width:4.7%"><col style="width:29.1%"><col style="width:66.3%"></colgroup><tr><th class="sh" style="background:#dce6f2"><p><strong>#</strong></p></th><th class="sh" style="background:#dce6f2"><p><strong>Where</strong></p></th><th class="sh" style="background:#dce6f2"><p><strong>What was completed</strong></p></th></tr><tr><td><p>1</p></td><td><p>2.3 Rules of inference</p></td><td><p>Rule-of-inference examples 2–8 rebuilt from partly illegible handwriting</p></td></tr><tr><td><p>2</p></td><td><p>3.4 Vacuous and trivial proofs</p></td><td><p>The notes’ conclusion for this example is hard to read, so a concrete q is used. The method (p is false, so p → q is true) is what matters.</p></td></tr><tr><td><p>3</p></td><td><p>3.8 Existence and uniqueness proofs</p></td><td><p>The notes break off after “show that there exists an integer which can be expressed as sum of …” and then give 1729. The statement was completed as “two cubes in two different ways”.</p></td></tr><tr><td><p>4</p></td><td><p>4.4 Reflexive relations</p></td><td><p>The last few elements and the symmetric conclusion of this example are cut off in the notes; they were completed from the listed pairs.</p></td></tr><tr><td><p>5</p></td><td><p>4.6 Transitive relations</p></td><td><p>The notes show the “R₁, R₂, R₃ transitive or not?” example with the failing pairs for R₂ but no conclusions for R₁ and R₃. Those were filled in. The cut-off element of R₂ was read as (4,1), which …</p></td></tr><tr><td><p>6</p></td><td><p>5.2 Deterministic finite automata (DFA)</p></td><td><p>The notes’ first DFA drawing and its list of strings (ε, 011, 11, …) are hard to read. They were interpreted as “even number of 1s”, which fits the trace 0101 and all listed strings.</p></td></tr><tr><td><p>7</p></td><td><p>5.5 Nondeterministic finite automata (NFA)</p></td><td><p>The notes’ trace table is partly cut off at the left edge. The table above was recomputed from the transition list; the last row (“accepted”, {q₀, q₂, q₃}) agrees with the notes.</p></td></tr><tr><td><p>8</p></td><td><p>5.8 Regular expressions</p></td><td><p>The notes have the heading “Formal definition of RE” with nothing under it; the standard definition above was added.</p></td></tr><tr><td><p>9</p></td><td><p>5.10 Generalized NFA (GNFA)</p></td><td><p>GNFA example diagram rebuilt from partly legible labels</p></td></tr><tr><td><p>10</p></td><td><p>5.10 Generalized NFA (GNFA)</p></td><td><p>Condition 3 in the notes breaks off after “If Rᵢ is the regular expression from qᵢ₋₁ to qᵢ, then wᵢ…”; completed as above.</p></td></tr><tr><td><p>11</p></td><td><p>5.10 Generalized NFA (GNFA)</p></td><td><p>Feature 4 is cut off in the notes (“There are transitions between any pair of states that are not …”). It is completed above as the standard rule, with ∅ labels for missing edges.</p></td></tr></table></div>
+</section>
+<section id="appendix-c-topics-added-that-are-not-in-" data-idx="APPENDIX C · Topics added that are not in the notes">
+<h2>APPENDIX C  ·  Topics added that are not in the notes</h2>
+<p><em>Marked “ADDED” in the text so they are never confused with your own notes. Check your syllabus to see which you need.</em></p>
+<div class="tw"><table><colgroup><col style="width:4.7%"><col style="width:29.1%"><col style="width:66.3%"></colgroup><tr><th class="sh" style="background:#dce6f2"><p><strong>#</strong></p></th><th class="sh" style="background:#dce6f2"><p><strong>Where</strong></p></th><th class="sh" style="background:#dce6f2"><p><strong>Topic added</strong></p></th></tr><tr><td><p>1</p></td><td><p>2.1 Propositional logic and truth tables</p></td><td><p>the standard equivalence laws (Rosen, Tables 6 and 7)</p></td></tr><tr><td><p>2</p></td><td><p>2.2 Predicates and quantifiers</p></td><td><p>companion equivalence</p></td></tr><tr><td><p>3</p></td><td><p>2.2 Predicates and quantifiers</p></td><td><p>nested quantifiers</p></td></tr><tr><td><p>4</p></td><td><p>2.3 Rules of inference</p></td><td><p>named rules not listed in your notes: addition, simplification, conjunction, disjunctive syllogism, resolution (Rosen, Table 1)</p></td></tr><tr><td><p>5</p></td><td><p>3.4 Vacuous and trivial proofs</p></td><td><p>trivial proof (the mirror case)</p></td></tr><tr><td><p>6</p></td><td><p>3.6 Proving and disproving universal statements</p></td><td><p>second counterexample</p></td></tr><tr><td><p>7</p></td><td><p>3.8 Existence and uniqueness proofs</p></td><td><p>non-constructive existence proof</p></td></tr><tr><td><p>8</p></td><td><p>3.10 If and only if proofs</p></td><td><p>proving p ↔ q</p></td></tr><tr><td><p>9</p></td><td><p>4.8 Quick reference: conditions on the matrix</p></td><td><p>the transitive matrix condition</p></td></tr><tr><td><p>10</p></td><td><p>4.12 Closures and partial orders</p></td><td><p>closures, Warshall and partial orders</p></td></tr><tr><td><p>11</p></td><td><p>5.3 Operations on DFAs</p></td><td><p>complement and product construction</p></td></tr><tr><td><p>12</p></td><td><p>5.6 Equivalence of DFAs and NFAs</p></td><td><p>ε-closure and a worked conversion</p></td></tr><tr><td><p>13</p></td><td><p>5.7 Closure properties of regular languages</p></td><td><p>complement and intersection</p></td></tr><tr><td><p>14</p></td><td><p>5.8 Regular expressions</p></td><td><p>Arden’s theorem</p></td></tr><tr><td><p>15</p></td><td><p>5.12 Non-regular languages and the pumping lemma</p></td><td><p>pumping lemma</p></td></tr><tr><td><p>16</p></td><td><p>5.13 DFA minimization</p></td><td><p>partition refinement</p></td></tr><tr><td><p>17</p></td><td><p>5.14 Practice questions with answers</p></td><td><p>short practice set</p></td></tr></table></div>
+</section>
+<section id="appendix-d-diagrams-redrawn" data-idx="APPENDIX D · Diagrams redrawn">
+<h2>APPENDIX D  ·  Diagrams redrawn</h2>
+<p><em>Every figure in this document was redrawn cleanly.</em></p>
+<div class="tw"><table><colgroup><col style="width:4.7%"><col style="width:29.1%"><col style="width:66.3%"></colgroup><tr><th class="sh" style="background:#dce6f2"><p><strong>#</strong></p></th><th class="sh" style="background:#dce6f2"><p><strong>Where</strong></p></th><th class="sh" style="background:#dce6f2"><p><strong>Diagram</strong></p></th></tr><tr><td><p>1</p></td><td><p>1.2 Worked examples</p></td><td><p>Each element is either left out or put in, so every new element doubles the count (here 2 × 2 × 2 = 8 subsets of {a, b, c}).</p></td></tr><tr><td><p>2</p></td><td><p>4.2 Three ways to represent a relation</p></td><td><p>Directed graph of R: an arrow a → b for each (a, b) ∈ R; loops are the pairs (x, x).</p></td></tr><tr><td><p>3</p></td><td><p>4.11 Equivalence relations and partitions</p></td><td><p>S is split into four disjoint blocks; the blocks together cover S.</p></td></tr><tr><td><p>4</p></td><td><p>4.12 Closures and partial orders</p></td><td><p>Hasse diagram of divisibility on {1, 2, 3, 4, 6, 12}. Loops and implied edges are omitted; going up means “is divided by”.</p></td></tr><tr><td><p>5</p></td><td><p>5.2 Deterministic finite automata (DFA)</p></td><td><p>q₀ (accepting) means an even number of 1s so far; reading a 1 toggles between q₀ and q₁; 0 changes nothing.</p></td></tr><tr><td><p>6</p></td><td><p>5.2 Deterministic finite automata (DFA)</p></td><td><p>DFA for strings ending in ab.</p></td></tr><tr><td><p>7</p></td><td><p>5.2 Deterministic finite automata (DFA)</p></td><td><p>State qᵣ means “remainder r”.</p></td></tr><tr><td><p>8</p></td><td><p>5.2 Deterministic finite automata (DFA)</p></td><td><p>DFA for L₄. Accept states: q₁ (0…0) and q₂ (1…1).</p></td></tr><tr><td><p>9</p></td><td><p>5.5 Nondeterministic finite automata (NFA)</p></td><td><p>q₀ loops on 0 and 1; a 1 may take it to q₁; q₁ reaches q₂ on 0 or for free (ε); q₂ goes to q₃ on 1; q₃ accepts and loops. The NFA accepts strings containing 11 or 101.</p></td></tr><tr><td><p>10</p></td><td><p>5.5 Nondeterministic finite automata (NFA)</p></td><td><p>NFA for “third symbol from the end is 1”.</p></td></tr><tr><td><p>11</p></td><td><p>5.6 Equivalence of DFAs and NFAs</p></td><td><p>NFA: q₀ loops on a, b; a goes to q₁; b goes to q₂ (accept).</p></td></tr><tr><td><p>12</p></td><td><p>5.6 Equivalence of DFAs and NFAs</p></td><td><p>Resulting DFA (accepting: {q₀, q₂}). It has the same shape as the Example 2 DFA.</p></td></tr><tr><td><p>13</p></td><td><p>5.7 Closure properties of regular languages</p></td><td><p>A new start state s branches by ε into N₁ and N₂; both feed ε into a new accept state t.</p></td></tr><tr><td><p>14</p></td><td><p>5.7 Closure properties of regular languages</p></td><td><p>The start state of N₁ is the start; an ε-move joins the accept state of N₁ to the start of N₂; the accept state of N₂ is the only accept state.</p></td></tr><tr><td><p>15</p></td><td><p>5.7 Closure properties of regular languages</p></td><td><p>A new start s with ε into N₁; the accept state of N₁ has an ε-move back to its start (repeat) and to the new accept state t; s also has ε to t so that ε ∈ L₁*.</p></td></tr><tr><td><p>16</p></td><td><p>5.9 Converting a regular expression to an NFA</p></td><td><p>Base cases: ∅ (no accept state), ε (the start state accepts), and a single symbol a.</p></td></tr><tr><td><p>17</p></td><td><p>5.9 Converting a regular expression to an NFA</p></td><td><p>NFA for (ab ∪ a)*. The top branch reads ab, the lower branch reads a; the loop v → u repeats; s → t accepts ε.</p></td></tr><tr><td><p>18</p></td><td><p>5.9 Converting a regular expression to an NFA</p></td><td><p>NFA for (0 ∪ 1)*010. The final three transitions read 0, 1, 0 in order.</p></td></tr><tr><td><p>19</p></td><td><p>5.10 Generalized NFA (GNFA)</p></td><td><p>A GNFA. Missing arrows mean the label ∅ (no way to take that edge).</p></td></tr><tr><td><p>20</p></td><td><p>5.11 Converting a DFA to a regular expression</p></td><td><p>Removing qᵣᵢₚ: R₁ is the edge from qᵢ into qᵣᵢₚ, R₂ its self-loop, R₃ the edge out to qⱼ, R₄ the existing direct edge from qᵢ to qⱼ.</p></td></tr><tr><td><p>21</p></td><td><p>5.11 Converting a DFA to a regular expression</p></td><td><p>DFA: a loops on q₁; b leads to the accepting q₂; q₂ loops on a, b. It accepts strings containing a b.</p></td></tr><tr><td><p>22</p></td><td><p>5.11 Converting a DFA to a regular expression</p></td><td><p>GNFA form.</p></td></tr><tr><td><p>23</p></td><td><p>5.11 Converting a DFA to a regular expression</p></td><td><p>After removing q₁.</p></td></tr><tr><td><p>24</p></td><td><p>5.11 Converting a DFA to a regular expression</p></td><td><p>After removing q₂.</p></td></tr><tr><td><p>25</p></td><td><p>5.13 DFA minimization</p></td><td><p>DFA with 5 states.</p></td></tr><tr><td><p>26</p></td><td><p>5.13 DFA minimization</p></td><td><p>Minimal DFA: A = {q₀}, B = {q₁, q₂}, C = {q₃, q₄} (accepting). It accepts strings of length ≥ 2 that end in 1.</p></td></tr></table></div>
+</section>
+</article>
+</div>
+<script src="../assets/ref.js"></script>
+</body>
+</html>

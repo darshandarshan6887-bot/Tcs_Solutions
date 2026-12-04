@@ -1,392 +1,609 @@
 {
-  "groups": [
-    {
-      "id": "tutorial",
-      "title": "Tutorials",
-      "single": "Tutorial",
-      "desc": "Weekly tutorial solutions",
-      "color": "#e0556b",
-      "order": 1
-    },
-    {
-      "id": "minor",
-      "title": "Minor Quizzes",
-      "single": "Minor Quiz",
-      "desc": "Minor quiz solutions, all versions",
-      "color": "#2f7de1",
-      "order": 2
-    },
-    {
-      "id": "major",
-      "title": "Major Quizzes",
-      "single": "Major Quiz",
-      "desc": "Major quiz solutions, Sets A and B",
-      "color": "#14a07d",
-      "order": 3
-    },
-    {
-      "id": "exam",
-      "title": "Exam Papers",
-      "single": "Exam Paper",
-      "desc": "End term exam solutions",
-      "color": "#e59a0b",
-      "order": 4
-    },
-    {
-      "id": "ref",
-      "title": "Cheat Sheet",
-      "single": "Cheat sheet",
-      "desc": "Key formulas and definitions on one page",
-      "color": "#8b5cf6",
-      "order": 5
-    }
-  ],
-  "pages": [
-    {
-      "id": "t01",
-      "title": "Tutorial 1",
-      "file": "pages/t01.html",
-      "group": "tutorial",
-      "order": 1,
-      "color": "#e0556b",
-      "topic": "Counting",
-      "pdf": "pdfs/t01.pdf",
-      "qcount": 16,
-      "tags": [
-        "Counting"
-      ]
-    },
-    {
-      "id": "t02",
-      "title": "Tutorial 2",
-      "file": "pages/t02.html",
-      "group": "tutorial",
-      "order": 2,
-      "color": "#2f7de1",
-      "topic": "Binomials, generating functions, recurrences",
-      "pdf": "pdfs/t02.pdf",
-      "qcount": 18,
-      "tags": [
-        "Counting",
-        "Generating functions & recurrences"
-      ]
-    },
-    {
-      "id": "t03",
-      "title": "Tutorial 3",
-      "file": "pages/t03.html",
-      "group": "tutorial",
-      "order": 3,
-      "color": "#14a07d",
-      "topic": "Mathematical induction",
-      "pdf": "pdfs/t03.pdf",
-      "qcount": 6,
-      "tags": [
-        "Induction & recursion"
-      ]
-    },
-    {
-      "id": "t04",
-      "title": "Tutorial 4",
-      "file": "pages/t04.html",
-      "group": "tutorial",
-      "order": 4,
-      "color": "#e59a0b",
-      "topic": "Recursion and program correctness",
-      "pdf": "pdfs/t04.pdf",
-      "qcount": 13,
-      "tags": [
-        "Induction & recursion"
-      ]
-    },
-    {
-      "id": "t05",
-      "title": "Tutorial 5",
-      "file": "pages/t05.html",
-      "group": "tutorial",
-      "order": 5,
-      "color": "#8b5cf6",
-      "topic": "Mathematical logic",
-      "pdf": "pdfs/t05.pdf",
-      "qcount": 11,
-      "tags": [
-        "Logic & proofs"
-      ]
-    },
-    {
-      "id": "t06",
-      "title": "Tutorial 6",
-      "file": "pages/t06.html",
-      "group": "tutorial",
-      "order": 6,
-      "color": "#e0556b",
-      "topic": "Predicates, quantifiers and proofs",
-      "pdf": "pdfs/t06.pdf",
-      "qcount": 20,
-      "tags": [
-        "Logic & proofs"
-      ]
-    },
-    {
-      "id": "t07",
-      "title": "Tutorial 7",
-      "file": "pages/t07.html",
-      "group": "tutorial",
-      "order": 7,
-      "color": "#2f7de1",
-      "topic": "Relations",
-      "pdf": "pdfs/t07.pdf",
-      "qcount": 7,
-      "tags": [
-        "Relations"
-      ]
-    },
-    {
-      "id": "t08",
-      "title": "Tutorial 8",
-      "file": "pages/t08.html",
-      "group": "tutorial",
-      "order": 8,
-      "color": "#14a07d",
-      "topic": "Equivalence relations and partitions",
-      "pdf": "pdfs/t08.pdf",
-      "qcount": 5,
-      "tags": [
-        "Relations"
-      ]
-    },
-    {
-      "id": "t09",
-      "title": "Tutorial 9",
-      "file": "pages/t09.html",
-      "group": "tutorial",
-      "order": 9,
-      "color": "#e59a0b",
-      "topic": "Finite automata and regular languages",
-      "pdf": "pdfs/t09.pdf",
-      "qcount": 5,
-      "tags": [
-        "Automata & languages"
-      ]
-    },
-    {
-      "id": "t10",
-      "title": "Tutorial 10",
-      "file": "pages/t10.html",
-      "group": "tutorial",
-      "order": 10,
-      "color": "#8b5cf6",
-      "topic": "Finite automata",
-      "pdf": "pdfs/t10.pdf",
-      "qcount": 14,
-      "tags": [
-        "Automata & languages"
-      ]
-    },
-    {
-      "id": "t11",
-      "title": "Tutorial 11",
-      "file": "pages/t11.html",
-      "group": "tutorial",
-      "order": 11,
-      "color": "#e0556b",
-      "topic": "Non-regular languages, DFA minimization, CFGs, CNF",
-      "pdf": "pdfs/t11.pdf",
-      "qcount": 23,
-      "tags": [
-        "Automata & languages"
-      ]
-    },
-    {
-      "id": "t12",
-      "title": "Tutorial 12",
-      "file": "pages/t12.html",
-      "group": "tutorial",
-      "order": 12,
-      "color": "#2f7de1",
-      "topic": "PDA and Turing machines",
-      "pdf": "pdfs/t12.pdf",
-      "qcount": 4,
-      "tags": [
-        "Automata & languages"
-      ]
-    },
-    {
-      "id": "mq01",
-      "title": "Minor Quiz 1",
-      "file": "pages/mq01.html",
-      "group": "minor",
-      "order": 1,
-      "color": "#e0556b",
-      "topic": "Counting and pigeonhole",
-      "pdf": "pdfs/mq01.pdf",
-      "qcount": 13,
-      "tags": [
-        "Counting"
-      ]
-    },
-    {
-      "id": "mq02",
-      "title": "Minor Quiz 2",
-      "file": "pages/mq02.html",
-      "group": "minor",
-      "order": 2,
-      "color": "#2f7de1",
-      "topic": "Binomials and Catalan numbers",
-      "pdf": "pdfs/mq02.pdf",
-      "qcount": 16,
-      "tags": [
-        "Counting"
-      ]
-    },
-    {
-      "id": "mq03",
-      "title": "Minor Quiz 3",
-      "file": "pages/mq03.html",
-      "group": "minor",
-      "order": 3,
-      "color": "#14a07d",
-      "topic": "Generating functions and recurrences",
-      "pdf": "pdfs/mq03.pdf",
-      "qcount": 11,
-      "tags": [
-        "Generating functions & recurrences"
-      ]
-    },
-    {
-      "id": "mq04",
-      "title": "Minor Quiz 4",
-      "file": "pages/mq04.html",
-      "group": "minor",
-      "order": 4,
-      "color": "#e59a0b",
-      "topic": "Induction",
-      "pdf": "pdfs/mq04.pdf",
-      "qcount": 6,
-      "tags": [
-        "Induction & recursion"
-      ]
-    },
-    {
-      "id": "mq05",
-      "title": "Minor Quiz 5",
-      "file": "pages/mq05.html",
-      "group": "minor",
-      "order": 5,
-      "color": "#8b5cf6",
-      "topic": "Logic and relations",
-      "pdf": "pdfs/mq05.pdf",
-      "qcount": 11,
-      "tags": [
-        "Logic & proofs",
-        "Relations"
-      ]
-    },
-    {
-      "id": "mq06",
-      "title": "Minor Quiz 6",
-      "file": "pages/mq06.html",
-      "group": "minor",
-      "order": 6,
-      "color": "#e0556b",
-      "topic": "DFAs, complements and regular expressions",
-      "pdf": "pdfs/mq06.pdf",
-      "qcount": 24,
-      "tags": [
-        "Automata & languages"
-      ]
-    },
-    {
-      "id": "mq07",
-      "title": "Minor Quiz 7",
-      "file": "pages/mq07.html",
-      "group": "minor",
-      "order": 7,
-      "color": "#2f7de1",
-      "topic": "Automata and formal languages (versions 1-8)",
-      "pdf": "pdfs/mq07.pdf",
-      "qcount": 24,
-      "tags": [
-        "Automata & languages"
-      ]
-    },
-    {
-      "id": "mq08",
-      "title": "Minor Quiz 8",
-      "file": "pages/mq08.html",
-      "group": "minor",
-      "order": 8,
-      "color": "#14a07d",
-      "topic": "All 8 versions",
-      "pdf": "pdfs/mq08.pdf",
-      "qcount": 8,
-      "tags": [
-        "Automata & languages"
-      ]
-    },
-    {
-      "id": "major1",
-      "title": "Major Quiz 1",
-      "file": "pages/major1.html",
-      "group": "major",
-      "order": 1,
-      "color": "#e0556b",
-      "topic": "Sets A and B",
-      "pdf": "pdfs/major1.pdf",
-      "qcount": 30,
-      "tags": [
-        "Full papers"
-      ]
-    },
-    {
-      "id": "major2",
-      "title": "Major Quiz 2",
-      "file": "pages/major2.html",
-      "group": "major",
-      "order": 2,
-      "color": "#2f7de1",
-      "topic": "Set 1 and Set 2",
-      "pdf": "pdfs/major2.pdf",
-      "qcount": 16,
-      "tags": [
-        "Full papers"
-      ]
-    },
-    {
-      "id": "exam-dec2024",
-      "title": "End Term – Dec 2024",
-      "file": "pages/exam-dec2024.html",
-      "group": "exam",
-      "order": 1,
-      "color": "#e0556b",
-      "topic": "End term exam, 18 Dec 2024",
-      "qcount": 17,
-      "tags": [
-        "Full papers"
-      ]
-    },
-    {
-      "id": "exam-dec2025",
-      "title": "End Term – Dec 2025",
-      "file": "pages/exam-dec2025.html",
-      "group": "exam",
-      "order": 2,
-      "color": "#2f7de1",
-      "topic": "End term exam, 11 Dec 2025",
-      "qcount": 14,
-      "tags": [
-        "Full papers"
-      ]
-    },
-    {
-      "id": "cheatsheet",
-      "title": "Formula Cheat Sheet",
-      "file": "pages/cheatsheet.html",
-      "group": "ref",
-      "order": 1,
-      "color": "#8b5cf6",
-      "topic": "Counting, recurrences, induction, logic, relations, automata",
-      "tags": []
-    }
-  ]
+ "groups": [
+  {
+   "id": "tutorial",
+   "title": "Tutorials",
+   "single": "Tutorial",
+   "desc": "Weekly tutorial solutions",
+   "color": "#e0556b",
+   "order": 1
+  },
+  {
+   "id": "minor",
+   "title": "Minor Quizzes",
+   "single": "Minor Quiz",
+   "desc": "Minor quiz solutions, all versions",
+   "color": "#2f7de1",
+   "order": 2
+  },
+  {
+   "id": "major",
+   "title": "Major Quizzes",
+   "single": "Major Quiz",
+   "desc": "Major quiz solutions, Sets A and B",
+   "color": "#14a07d",
+   "order": 3
+  },
+  {
+   "id": "exam",
+   "title": "Exam Papers",
+   "single": "Exam Paper",
+   "desc": "End term exam solutions",
+   "color": "#e59a0b",
+   "order": 4
+  },
+  {
+   "id": "ref",
+   "title": "Cheat Sheets",
+   "single": "Cheat sheet",
+   "desc": "Chapter-wise formulas, ranked by exam importance",
+   "color": "#8b5cf6",
+   "order": 5
+  },
+  {
+   "id": "notes",
+   "title": "Notes",
+   "single": "Note",
+   "desc": "Your typed and corrected study notes",
+   "color": "#0ea5b7",
+   "order": 6
+  }
+ ],
+ "pages": [
+  {
+   "id": "t01",
+   "title": "Tutorial 1",
+   "file": "pages/t01.html",
+   "group": "tutorial",
+   "order": 1,
+   "color": "#e0556b",
+   "topic": "Counting",
+   "pdf": "pdfs/t01.pdf",
+   "qcount": 16,
+   "tags": [
+    "Counting"
+   ]
+  },
+  {
+   "id": "t02",
+   "title": "Tutorial 2",
+   "file": "pages/t02.html",
+   "group": "tutorial",
+   "order": 2,
+   "color": "#2f7de1",
+   "topic": "Binomials, generating functions, recurrences",
+   "pdf": "pdfs/t02.pdf",
+   "qcount": 18,
+   "tags": [
+    "Counting",
+    "Generating functions & recurrences"
+   ]
+  },
+  {
+   "id": "t03",
+   "title": "Tutorial 3",
+   "file": "pages/t03.html",
+   "group": "tutorial",
+   "order": 3,
+   "color": "#14a07d",
+   "topic": "Mathematical induction",
+   "pdf": "pdfs/t03.pdf",
+   "qcount": 6,
+   "tags": [
+    "Induction & recursion"
+   ]
+  },
+  {
+   "id": "t04",
+   "title": "Tutorial 4",
+   "file": "pages/t04.html",
+   "group": "tutorial",
+   "order": 4,
+   "color": "#e59a0b",
+   "topic": "Recursion and program correctness",
+   "pdf": "pdfs/t04.pdf",
+   "qcount": 13,
+   "tags": [
+    "Induction & recursion"
+   ]
+  },
+  {
+   "id": "t05",
+   "title": "Tutorial 5",
+   "file": "pages/t05.html",
+   "group": "tutorial",
+   "order": 5,
+   "color": "#8b5cf6",
+   "topic": "Mathematical logic",
+   "pdf": "pdfs/t05.pdf",
+   "qcount": 11,
+   "tags": [
+    "Logic & proofs"
+   ]
+  },
+  {
+   "id": "t06",
+   "title": "Tutorial 6",
+   "file": "pages/t06.html",
+   "group": "tutorial",
+   "order": 6,
+   "color": "#e0556b",
+   "topic": "Predicates, quantifiers and proofs",
+   "pdf": "pdfs/t06.pdf",
+   "qcount": 20,
+   "tags": [
+    "Logic & proofs"
+   ]
+  },
+  {
+   "id": "t07",
+   "title": "Tutorial 7",
+   "file": "pages/t07.html",
+   "group": "tutorial",
+   "order": 7,
+   "color": "#2f7de1",
+   "topic": "Relations",
+   "pdf": "pdfs/t07.pdf",
+   "qcount": 7,
+   "tags": [
+    "Relations"
+   ]
+  },
+  {
+   "id": "t08",
+   "title": "Tutorial 8",
+   "file": "pages/t08.html",
+   "group": "tutorial",
+   "order": 8,
+   "color": "#14a07d",
+   "topic": "Equivalence relations and partitions",
+   "pdf": "pdfs/t08.pdf",
+   "qcount": 5,
+   "tags": [
+    "Relations"
+   ]
+  },
+  {
+   "id": "t09",
+   "title": "Tutorial 9",
+   "file": "pages/t09.html",
+   "group": "tutorial",
+   "order": 9,
+   "color": "#e59a0b",
+   "topic": "Finite automata and regular languages",
+   "pdf": "pdfs/t09.pdf",
+   "qcount": 5,
+   "tags": [
+    "Automata & languages"
+   ]
+  },
+  {
+   "id": "t10",
+   "title": "Tutorial 10",
+   "file": "pages/t10.html",
+   "group": "tutorial",
+   "order": 10,
+   "color": "#8b5cf6",
+   "topic": "Finite automata",
+   "pdf": "pdfs/t10.pdf",
+   "qcount": 14,
+   "tags": [
+    "Automata & languages"
+   ]
+  },
+  {
+   "id": "t11",
+   "title": "Tutorial 11",
+   "file": "pages/t11.html",
+   "group": "tutorial",
+   "order": 11,
+   "color": "#e0556b",
+   "topic": "Non-regular languages, DFA minimization, CFGs, CNF",
+   "pdf": "pdfs/t11.pdf",
+   "qcount": 23,
+   "tags": [
+    "Automata & languages"
+   ]
+  },
+  {
+   "id": "t12",
+   "title": "Tutorial 12",
+   "file": "pages/t12.html",
+   "group": "tutorial",
+   "order": 12,
+   "color": "#2f7de1",
+   "topic": "PDA and Turing machines",
+   "pdf": "pdfs/t12.pdf",
+   "qcount": 4,
+   "tags": [
+    "Automata & languages"
+   ]
+  },
+  {
+   "id": "mq01",
+   "title": "Minor Quiz 1",
+   "file": "pages/mq01.html",
+   "group": "minor",
+   "order": 1,
+   "color": "#e0556b",
+   "topic": "Counting and pigeonhole",
+   "pdf": "pdfs/mq01.pdf",
+   "qcount": 13,
+   "tags": [
+    "Counting"
+   ]
+  },
+  {
+   "id": "mq02",
+   "title": "Minor Quiz 2",
+   "file": "pages/mq02.html",
+   "group": "minor",
+   "order": 2,
+   "color": "#2f7de1",
+   "topic": "Binomials and Catalan numbers",
+   "pdf": "pdfs/mq02.pdf",
+   "qcount": 16,
+   "tags": [
+    "Counting"
+   ]
+  },
+  {
+   "id": "mq03",
+   "title": "Minor Quiz 3",
+   "file": "pages/mq03.html",
+   "group": "minor",
+   "order": 3,
+   "color": "#14a07d",
+   "topic": "Generating functions and recurrences",
+   "pdf": "pdfs/mq03.pdf",
+   "qcount": 11,
+   "tags": [
+    "Generating functions & recurrences"
+   ]
+  },
+  {
+   "id": "mq04",
+   "title": "Minor Quiz 4",
+   "file": "pages/mq04.html",
+   "group": "minor",
+   "order": 4,
+   "color": "#e59a0b",
+   "topic": "Induction",
+   "pdf": "pdfs/mq04.pdf",
+   "qcount": 6,
+   "tags": [
+    "Induction & recursion"
+   ]
+  },
+  {
+   "id": "mq05",
+   "title": "Minor Quiz 5",
+   "file": "pages/mq05.html",
+   "group": "minor",
+   "order": 5,
+   "color": "#8b5cf6",
+   "topic": "Logic and relations",
+   "pdf": "pdfs/mq05.pdf",
+   "qcount": 11,
+   "tags": [
+    "Logic & proofs",
+    "Relations"
+   ]
+  },
+  {
+   "id": "mq06",
+   "title": "Minor Quiz 6",
+   "file": "pages/mq06.html",
+   "group": "minor",
+   "order": 6,
+   "color": "#e0556b",
+   "topic": "DFAs, complements and regular expressions",
+   "pdf": "pdfs/mq06.pdf",
+   "qcount": 24,
+   "tags": [
+    "Automata & languages"
+   ]
+  },
+  {
+   "id": "mq07",
+   "title": "Minor Quiz 7",
+   "file": "pages/mq07.html",
+   "group": "minor",
+   "order": 7,
+   "color": "#2f7de1",
+   "topic": "Automata and formal languages (versions 1-8)",
+   "pdf": "pdfs/mq07.pdf",
+   "qcount": 24,
+   "tags": [
+    "Automata & languages"
+   ]
+  },
+  {
+   "id": "mq08",
+   "title": "Minor Quiz 8",
+   "file": "pages/mq08.html",
+   "group": "minor",
+   "order": 8,
+   "color": "#14a07d",
+   "topic": "All 8 versions",
+   "pdf": "pdfs/mq08.pdf",
+   "qcount": 8,
+   "tags": [
+    "Automata & languages"
+   ]
+  },
+  {
+   "id": "major1",
+   "title": "Major Quiz 1",
+   "file": "pages/major1.html",
+   "group": "major",
+   "order": 1,
+   "color": "#e0556b",
+   "topic": "Sets A and B",
+   "pdf": "pdfs/major1.pdf",
+   "qcount": 30,
+   "tags": [
+    "Full papers"
+   ]
+  },
+  {
+   "id": "major2",
+   "title": "Major Quiz 2",
+   "file": "pages/major2.html",
+   "group": "major",
+   "order": 2,
+   "color": "#2f7de1",
+   "topic": "Set 1 and Set 2",
+   "pdf": "pdfs/major2.pdf",
+   "qcount": 16,
+   "tags": [
+    "Full papers"
+   ]
+  },
+  {
+   "id": "exam-dec2024",
+   "title": "End Term – Dec 2024",
+   "file": "pages/exam-dec2024.html",
+   "group": "exam",
+   "order": 1,
+   "color": "#e0556b",
+   "topic": "End term exam, 18 Dec 2024",
+   "qcount": 17,
+   "tags": [
+    "Full papers"
+   ]
+  },
+  {
+   "id": "exam-dec2025",
+   "title": "End Term – Dec 2025",
+   "file": "pages/exam-dec2025.html",
+   "group": "exam",
+   "order": 2,
+   "color": "#2f7de1",
+   "topic": "End term exam, 11 Dec 2025",
+   "qcount": 14,
+   "tags": [
+    "Full papers"
+   ]
+  },
+  {
+   "id": "n-counting",
+   "title": "Counting and Pigeonhole",
+   "file": "pages/n-counting.html",
+   "group": "notes",
+   "order": 1,
+   "color": "#e0556b",
+   "topic": "Product, sum and division rules, inclusion–exclusion, circular seating, Ramsey numbers, pigeonhole",
+   "tags": [
+    "Counting"
+   ]
+  },
+  {
+   "id": "n-binomial",
+   "title": "Permutations, Binomials and Recurrences",
+   "file": "pages/n-binomial.html",
+   "group": "notes",
+   "order": 2,
+   "color": "#2f7de1",
+   "topic": "Arrangements, combinations, binomial identities, Catalan, Fibonacci, recurrences, generating functions",
+   "tags": [
+    "Counting",
+    "Generating functions & recurrences"
+   ]
+  },
+  {
+   "id": "n-logic-relations",
+   "title": "Logic, Induction, Relations and Automata",
+   "file": "pages/n-logic-relations.html",
+   "group": "notes",
+   "order": 3,
+   "color": "#14a07d",
+   "topic": "Merged notebooks: logic, proofs, induction, relations, then automata",
+   "tags": [
+    "Logic & proofs",
+    "Induction & recursion",
+    "Relations",
+    "Automata & languages"
+   ]
+  },
+  {
+   "id": "n-automata",
+   "title": "Automata and Regular Languages",
+   "file": "pages/n-automata.html",
+   "group": "notes",
+   "order": 4,
+   "color": "#e59a0b",
+   "topic": "Strings, DFA design, Myhill–Nerode counting, minimum-state formulas",
+   "tags": [
+    "Automata & languages"
+   ]
+  },
+  {
+   "id": "n-nfa-regex",
+   "title": "NFAs, Closure and Regular Expressions",
+   "file": "pages/n-nfa-regex.html",
+   "group": "notes",
+   "order": 5,
+   "color": "#8b5cf6",
+   "topic": "DFA operations, NFAs, subset construction, closure properties, regular expressions",
+   "tags": [
+    "Automata & languages"
+   ]
+  },
+  {
+   "id": "n-conversions",
+   "title": "Converting Between Automata and Regex",
+   "file": "pages/n-conversions.html",
+   "group": "notes",
+   "order": 6,
+   "color": "#0ea5b7",
+   "topic": "Regex to NFA, GNFA, state elimination, Arden, ε-NFA to DFA",
+   "tags": [
+    "Automata & languages"
+   ]
+  },
+  {
+   "id": "n-minimize-cfg",
+   "title": "Minimisation, Pumping Lemma and CFGs",
+   "file": "pages/n-minimize-cfg.html",
+   "group": "notes",
+   "order": 7,
+   "color": "#e0556b",
+   "topic": "DFA minimisation, pumping lemma, grammars, parse trees, ambiguity, Chomsky normal form",
+   "tags": [
+    "Automata & languages",
+    "Grammars, PDAs & TMs"
+   ]
+  },
+  {
+   "id": "n-pda-tm",
+   "title": "PDAs, Turing Machines and Decidability",
+   "file": "pages/n-pda-tm.html",
+   "group": "notes",
+   "order": 8,
+   "color": "#2f7de1",
+   "topic": "Pushdown automata, Turing machines, variants, decidability of DFA problems",
+   "tags": [
+    "Grammars, PDAs & TMs"
+   ]
+  },
+  {
+   "id": "cheatsheet",
+   "title": "All formulas on one page",
+   "file": "pages/cheatsheet.html",
+   "group": "ref",
+   "order": 1,
+   "color": "#8b5cf6",
+   "topic": "Every chapter on a single printable sheet",
+   "tags": []
+  },
+  {
+   "id": "cs-counting",
+   "title": "1 · Counting rules and pigeonhole",
+   "file": "pages/cs-counting.html",
+   "group": "ref",
+   "order": 2,
+   "color": "#e0556b",
+   "topic": "Product, sum, division and subtraction rules, inclusion–exclusion, pigeonhole, Ramsey · 4 must know, 13 in total",
+   "tags": [
+    "Counting"
+   ]
+  },
+  {
+   "id": "cs-binomial",
+   "title": "2 · Permutations, combinations and binomials",
+   "file": "pages/cs-binomial.html",
+   "group": "ref",
+   "order": 3,
+   "color": "#2f7de1",
+   "topic": "Arrangements, selections, stars and bars, binomial identities, derangements, Catalan numbers · 6 must know, 19 in total",
+   "tags": [
+    "Counting"
+   ]
+  },
+  {
+   "id": "cs-recurrence",
+   "title": "3 · Recurrences and generating functions",
+   "file": "pages/cs-recurrence.html",
+   "group": "ref",
+   "order": 4,
+   "color": "#14a07d",
+   "topic": "Linear homogeneous recurrences, characteristic roots, Fibonacci, generating functions · 4 must know, 10 in total",
+   "tags": [
+    "Generating functions & recurrences"
+   ]
+  },
+  {
+   "id": "cs-induction",
+   "title": "4 · Induction, recursion and program correctness",
+   "file": "pages/cs-induction.html",
+   "group": "ref",
+   "order": 5,
+   "color": "#e59a0b",
+   "topic": "Induction, strong induction, recursive algorithms, loop invariants · 2 must know, 7 in total",
+   "tags": [
+    "Induction & recursion"
+   ]
+  },
+  {
+   "id": "cs-logic",
+   "title": "5 · Logic and proofs",
+   "file": "pages/cs-logic.html",
+   "group": "ref",
+   "order": 6,
+   "color": "#8b5cf6",
+   "topic": "Connectives, equivalences, rules of inference, quantifiers, proof methods · 5 must know, 10 in total",
+   "tags": [
+    "Logic & proofs"
+   ]
+  },
+  {
+   "id": "cs-relations",
+   "title": "6 · Relations, equivalence and order",
+   "file": "pages/cs-relations.html",
+   "group": "ref",
+   "order": 7,
+   "color": "#0ea5b7",
+   "topic": "Relation properties, equivalence classes, partitions, partial orders, closures, Warshall · 3 must know, 9 in total",
+   "tags": [
+    "Relations"
+   ]
+  },
+  {
+   "id": "cs-automata",
+   "title": "7 · Automata and regular languages",
+   "file": "pages/cs-automata.html",
+   "group": "ref",
+   "order": 8,
+   "color": "#d6336c",
+   "topic": "DFA design, NFA to DFA, regular expressions, minimisation, closure, pumping lemma · 13 must know, 19 in total",
+   "tags": [
+    "Automata & languages"
+   ]
+  },
+  {
+   "id": "cs-cfg-pda",
+   "title": "8 · Context-free grammars and pushdown automata",
+   "file": "pages/cs-cfg-pda.html",
+   "group": "ref",
+   "order": 9,
+   "color": "#2f7de1",
+   "topic": "CFG design, parse trees, ambiguity, Chomsky normal form, PDAs, pumping lemma for CFLs · 6 must know, 8 in total",
+   "tags": [
+    "Grammars, PDAs & TMs"
+   ]
+  },
+  {
+   "id": "cs-tm",
+   "title": "9 · Turing machines, decidability and complexity",
+   "file": "pages/cs-tm.html",
+   "group": "ref",
+   "order": 10,
+   "color": "#14a07d",
+   "topic": "Turing machines, recognisable vs decidable, A_DFA, E_DFA, EQ_DFA, A_TM, P, NP, PSPACE · 8 must know, 10 in total",
+   "tags": [
+    "Grammars, PDAs & TMs"
+   ]
+  }
+ ]
 }
