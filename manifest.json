@@ -31,6 +31,14 @@
       "desc": "End term exam solutions",
       "color": "#e59a0b",
       "order": 4
+    },
+    {
+      "id": "ref",
+      "title": "Cheat Sheet",
+      "single": "Cheat sheet",
+      "desc": "Key formulas and definitions on one page",
+      "color": "#8b5cf6",
+      "order": 5
     }
   ],
   "pages": [
@@ -42,7 +50,11 @@
       "order": 1,
       "color": "#e0556b",
       "topic": "Counting",
-      "pdf": "pdfs/t01.pdf"
+      "pdf": "pdfs/t01.pdf",
+      "qcount": 16,
+      "tags": [
+        "Counting"
+      ]
     },
     {
       "id": "t02",
@@ -52,7 +64,12 @@
       "order": 2,
       "color": "#2f7de1",
       "topic": "Binomials, generating functions, recurrences",
-      "pdf": "pdfs/t02.pdf"
+      "pdf": "pdfs/t02.pdf",
+      "qcount": 18,
+      "tags": [
+        "Counting",
+        "Generating functions & recurrences"
+      ]
     },
     {
       "id": "t03",
@@ -62,7 +79,11 @@
       "order": 3,
       "color": "#14a07d",
       "topic": "Mathematical induction",
-      "pdf": "pdfs/t03.pdf"
+      "pdf": "pdfs/t03.pdf",
+      "qcount": 6,
+      "tags": [
+        "Induction & recursion"
+      ]
     },
     {
       "id": "t04",
@@ -72,7 +93,11 @@
       "order": 4,
       "color": "#e59a0b",
       "topic": "Recursion and program correctness",
-      "pdf": "pdfs/t04.pdf"
+      "pdf": "pdfs/t04.pdf",
+      "qcount": 13,
+      "tags": [
+        "Induction & recursion"
+      ]
     },
     {
       "id": "t05",
@@ -82,7 +107,11 @@
       "order": 5,
       "color": "#8b5cf6",
       "topic": "Mathematical logic",
-      "pdf": "pdfs/t05.pdf"
+      "pdf": "pdfs/t05.pdf",
+      "qcount": 11,
+      "tags": [
+        "Logic & proofs"
+      ]
     },
     {
       "id": "t06",
@@ -92,7 +121,11 @@
       "order": 6,
       "color": "#e0556b",
       "topic": "Predicates, quantifiers and proofs",
-      "pdf": "pdfs/t06.pdf"
+      "pdf": "pdfs/t06.pdf",
+      "qcount": 20,
+      "tags": [
+        "Logic & proofs"
+      ]
     },
     {
       "id": "t07",
@@ -102,7 +135,11 @@
       "order": 7,
       "color": "#2f7de1",
       "topic": "Relations",
-      "pdf": "pdfs/t07.pdf"
+      "pdf": "pdfs/t07.pdf",
+      "qcount": 7,
+      "tags": [
+        "Relations"
+      ]
     },
     {
       "id": "t08",
@@ -112,7 +149,11 @@
       "order": 8,
       "color": "#14a07d",
       "topic": "Equivalence relations and partitions",
-      "pdf": "pdfs/t08.pdf"
+      "pdf": "pdfs/t08.pdf",
+      "qcount": 5,
+      "tags": [
+        "Relations"
+      ]
     },
     {
       "id": "t09",
@@ -122,7 +163,11 @@
       "order": 9,
       "color": "#e59a0b",
       "topic": "Finite automata and regular languages",
-      "pdf": "pdfs/t09.pdf"
+      "pdf": "pdfs/t09.pdf",
+      "qcount": 5,
+      "tags": [
+        "Automata & languages"
+      ]
     },
     {
       "id": "t10",
@@ -132,7 +177,11 @@
       "order": 10,
       "color": "#8b5cf6",
       "topic": "Finite automata",
-      "pdf": "pdfs/t10.pdf"
+      "pdf": "pdfs/t10.pdf",
+      "qcount": 14,
+      "tags": [
+        "Automata & languages"
+      ]
     },
     {
       "id": "t11",
@@ -142,7 +191,11 @@
       "order": 11,
       "color": "#e0556b",
       "topic": "Non-regular languages, DFA minimization, CFGs, CNF",
-      "pdf": "pdfs/t11.pdf"
+      "pdf": "pdfs/t11.pdf",
+      "qcount": 23,
+      "tags": [
+        "Automata & languages"
+      ]
     },
     {
       "id": "t12",
@@ -152,7 +205,11 @@
       "order": 12,
       "color": "#2f7de1",
       "topic": "PDA and Turing machines",
-      "pdf": "pdfs/t12.pdf"
+      "pdf": "pdfs/t12.pdf",
+      "qcount": 4,
+      "tags": [
+        "Automata & languages"
+      ]
     },
     {
       "id": "mq01",
@@ -162,7 +219,11 @@
       "order": 1,
       "color": "#e0556b",
       "topic": "Counting and pigeonhole",
-      "pdf": "pdfs/mq01.pdf"
+      "pdf": "pdfs/mq01.pdf",
+      "qcount": 13,
+      "tags": [
+        "Counting"
+      ]
     },
     {
       "id": "mq02",
@@ -172,7 +233,11 @@
       "order": 2,
       "color": "#2f7de1",
       "topic": "Binomials and Catalan numbers",
-      "pdf": "pdfs/mq02.pdf"
+      "pdf": "pdfs/mq02.pdf",
+      "qcount": 16,
+      "tags": [
+        "Counting"
+      ]
     },
     {
       "id": "mq03",
@@ -182,7 +247,11 @@
       "order": 3,
       "color": "#14a07d",
       "topic": "Generating functions and recurrences",
-      "pdf": "pdfs/mq03.pdf"
+      "pdf": "pdfs/mq03.pdf",
+      "qcount": 11,
+      "tags": [
+        "Generating functions & recurrences"
+      ]
     },
     {
       "id": "mq04",
@@ -192,7 +261,11 @@
       "order": 4,
       "color": "#e59a0b",
       "topic": "Induction",
-      "pdf": "pdfs/mq04.pdf"
+      "pdf": "pdfs/mq04.pdf",
+      "qcount": 6,
+      "tags": [
+        "Induction & recursion"
+      ]
     },
     {
       "id": "mq05",
@@ -202,7 +275,12 @@
       "order": 5,
       "color": "#8b5cf6",
       "topic": "Logic and relations",
-      "pdf": "pdfs/mq05.pdf"
+      "pdf": "pdfs/mq05.pdf",
+      "qcount": 11,
+      "tags": [
+        "Logic & proofs",
+        "Relations"
+      ]
     },
     {
       "id": "mq06",
@@ -212,7 +290,11 @@
       "order": 6,
       "color": "#e0556b",
       "topic": "DFAs, complements and regular expressions",
-      "pdf": "pdfs/mq06.pdf"
+      "pdf": "pdfs/mq06.pdf",
+      "qcount": 24,
+      "tags": [
+        "Automata & languages"
+      ]
     },
     {
       "id": "mq07",
@@ -222,7 +304,11 @@
       "order": 7,
       "color": "#2f7de1",
       "topic": "Automata and formal languages (versions 1-8)",
-      "pdf": "pdfs/mq07.pdf"
+      "pdf": "pdfs/mq07.pdf",
+      "qcount": 24,
+      "tags": [
+        "Automata & languages"
+      ]
     },
     {
       "id": "mq08",
@@ -232,7 +318,11 @@
       "order": 8,
       "color": "#14a07d",
       "topic": "All 8 versions",
-      "pdf": "pdfs/mq08.pdf"
+      "pdf": "pdfs/mq08.pdf",
+      "qcount": 8,
+      "tags": [
+        "Automata & languages"
+      ]
     },
     {
       "id": "major1",
@@ -242,7 +332,11 @@
       "order": 1,
       "color": "#e0556b",
       "topic": "Sets A and B",
-      "pdf": "pdfs/major1.pdf"
+      "pdf": "pdfs/major1.pdf",
+      "qcount": 30,
+      "tags": [
+        "Full papers"
+      ]
     },
     {
       "id": "major2",
@@ -252,7 +346,11 @@
       "order": 2,
       "color": "#2f7de1",
       "topic": "Set 1 and Set 2",
-      "pdf": "pdfs/major2.pdf"
+      "pdf": "pdfs/major2.pdf",
+      "qcount": 16,
+      "tags": [
+        "Full papers"
+      ]
     },
     {
       "id": "exam-dec2024",
@@ -261,7 +359,11 @@
       "group": "exam",
       "order": 1,
       "color": "#e0556b",
-      "topic": "End term exam, 18 Dec 2024"
+      "topic": "End term exam, 18 Dec 2024",
+      "qcount": 17,
+      "tags": [
+        "Full papers"
+      ]
     },
     {
       "id": "exam-dec2025",
@@ -270,7 +372,21 @@
       "group": "exam",
       "order": 2,
       "color": "#2f7de1",
-      "topic": "End term exam, 11 Dec 2025"
+      "topic": "End term exam, 11 Dec 2025",
+      "qcount": 14,
+      "tags": [
+        "Full papers"
+      ]
+    },
+    {
+      "id": "cheatsheet",
+      "title": "Formula Cheat Sheet",
+      "file": "pages/cheatsheet.html",
+      "group": "ref",
+      "order": 1,
+      "color": "#8b5cf6",
+      "topic": "Counting, recurrences, induction, logic, relations, automata",
+      "tags": []
     }
   ]
 }

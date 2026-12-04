@@ -1,4 +1,4 @@
-<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>Major Quiz 1 – Sets A and B</title>
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>End Term Exam, Dec 2024 · Solutions · TCS COMP202</title>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <link href="https://fonts.googleapis.com/css2?family=Patrick+Hand&amp;family=Caveat:wght@700&amp;display=swap" rel="stylesheet">
 <style>
@@ -74,4 +74,5 @@ L.forEach((o,i)=>{const id='s'+i,fin=o.fin.replace(/^Final answer: /,'');chips+=
 h+=`<section id="${id}" style="--pen:${pens[i%5]}"><h2>${o.id}</h2><div class="qb"><b>Question:</b> ${o.q}</div>${o.n?`<div class="mis">${o.n}</div>`:''}<p><b>Type:</b> ${o.t}</p><p>${Lb('G','Given:')} ${o.g.join('<br>')}</p><p>${Lb('F','Formula:')} ${o.f}</p><div class="why"><b>Why:</b> ${o.w}</div><p>${Lb('S','Solution:')}</p>`+o.s.map((s,k)=>`<div class="st"><b>Step ${k+1}:</b> ${s.split('§').map((u,j)=>j?`<div class="sub">${u}</div>`:u).join('')}</div>`).join('')+`<div class="board">${o.d}</div><p>${Lb('C','Check:')} ${o.c}</p>`+(o.e?`<div class="mis"><b>Exam tip:</b> ${o.e}</div>`:'')+`<div class="fin">${/^Proved/.test(o.fin)?o.fin:o.fin}</div></section>`;
 sum+=`<tr><td>${o.id.replace(/ \[.*/,'')}</td><td>${fin}</td></tr>`});
 document.getElementById('chips').innerHTML=chips;document.getElementById('qs').innerHTML=h;document.getElementById('st').innerHTML=sum;
-</script></body></html>
+</script><script src="../assets/enhance.js"></script>
+</body></html>

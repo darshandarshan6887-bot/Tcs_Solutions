@@ -17,21 +17,34 @@
 </header>
 <main>
   <div class="toolbar">
-    <input class="search" id="q" type="search" placeholder="Search all pages…" aria-label="Search all pages" autocomplete="off">
+    <input class="search" id="q" type="search" placeholder="Search pages and questions, e.g. pigeonhole, induction, pumping lemma…" aria-label="Search all pages" autocomplete="off">
     <span class="counter" id="count" aria-live="polite"></span>
   </div>
+  <div class="chips" id="chips" role="group" aria-label="Filter by topic"></div>
   <div id="out" class="grid wide"><p>Loading…</p></div>
+  <div id="qout"></div>
 </main>
 <footer id="foot"></footer>
 <script src="assets/app.js"></script>
 <script>
 (function(){
-  var out=document.getElementById('out'), q=document.getElementById('q'), count=document.getElementById('count'), M;
+  var tag='', out=document.getElementById('out'), qout=document.getElementById('qout'), timer, q=document.getElementById('q'), count=document.getElementById('count'), M;
   TCS.initTheme(document.getElementById('theme')); TCS.initOwner();
+  function showQuestions(term){
+    clearTimeout(timer); qout.textContent='';
+    if(term.length<2)return;
+    timer=setTimeout(function(){
+      TCS.searchQuestions(term,M.pages,30).then(function(hits){
+        if(q.value.trim()!==term)return;
+        qout.textContent=''; qout.append(TCS.questionResults(hits,term));
+      });
+    },150);
+  }
   function render(){
     out.textContent='';
     var term=q.value.trim();
-    if(!term){
+    showQuestions(term);
+    if(!term&&!tag){
       out.className='grid wide';
       if(!M.groups.length){out.append(TCS.el('div',{class:'empty',text:'Nothing here yet. Add groups to manifest.json.'}));}
       M.groups.forEach(function(g,i){
@@ -48,16 +61,29 @@
     }else{
       out.className='grid';
       var hits=TCS.filter(M.groups.reduce(function(a,g){return a.concat(TCS.sortPages(M.pages.filter(function(p){return p.group===g.id;})));},[]),term);
+      if(tag==='*saved')hits=hits.filter(function(p){return TCS.savedOf(p)>0;});
+      else if(tag==='*progress')hits=hits.filter(function(p){var s=TCS.progressOf(p);return s&&s.done>0&&s.done<s.total;});
+      else if(tag)hits=hits.filter(function(p){return (p.tags||[]).indexOf(tag)>=0;});
       hits.forEach(function(p,i){
         var g=M.groups.filter(function(x){return x.id===p.group;})[0];
         out.append(TCS.pageCard(p,i,{groupLabel:g?g.title:''}));
       });
-      if(!hits.length)out.append(TCS.el('div',{class:'empty',text:'No page matches "'+term+'". Try a topic such as "induction" or a number.'}));
+      if(!hits.length)out.append(TCS.el('div',{class:'empty',text:term?'No page title matches "'+term+'". Any matching questions are listed below.':(tag==='*saved'?'No saved questions yet. Press Save on a question inside any solution page.':(tag==='*progress'?'Nothing in progress yet. Tick Done on a question to start.':'Nothing here yet.'))}));
       count.textContent=hits.length+' of '+M.pages.length+' pages';
     }
   }
+  function chips(){
+    var box=document.getElementById('chips'), seen={}, list=[['','All topics']];
+    M.pages.forEach(function(p){(p.tags||[]).forEach(function(t){if(!seen[t]){seen[t]=1;list.push([t,t]);}});});
+    list.push(['*progress','In progress'],['*saved','\u2605 Saved']);
+    list.forEach(function(c){
+      var b=TCS.el('button',{type:'button',class:'chip',text:c[1],'aria-pressed':String(c[0]===tag)});
+      b.onclick=function(){tag=c[0];[].forEach.call(box.children,function(x){x.setAttribute('aria-pressed','false');});b.setAttribute('aria-pressed','true');render();};
+      box.append(b);
+    });
+  }
   q.addEventListener('input',render);
-  TCS.loadManifest().then(function(m){M=m;render();TCS.footer(document.getElementById('foot'),M);})
+  TCS.loadManifest().then(function(m){M=m;chips();render();TCS.footer(document.getElementById('foot'),M);})
     .catch(function(e){TCS.showLoadError(out,e);count.textContent='';});
 })();
 </script>

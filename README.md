@@ -4,7 +4,7 @@ A plain HTML/CSS/JS website for GitHub Pages. No build tools, no installs.
 
 **How it is organised**
 
-- Home page: 4 big buttons (Tutorials, Minor Quizzes, Major Quizzes, Exam Papers).
+- Home page: 5 big buttons (Tutorials, Minor Quizzes, Major Quizzes, Exam Papers, Cheat Sheet), topic filter chips, and search.
 - Each button opens a section page with one card per solution page.
 - "Open" shows the solution page inside a viewer with a floating "← Dashboard" button. The browser Back button works too.
 - `manifest.json` is the list of pages. The site reads it every time, so you never edit code to add or remove a page.
@@ -16,8 +16,43 @@ viewer.html     opens a solution page with the "← Dashboard" button
 manifest.json   the list of groups and pages
 pages/          all solution pages (t01.html, mq01.html, major1.html, exam-dec2025.html ...)
 pdfs/           question-paper PDFs (optional links on the cards)
+tools/          build_index.py (rebuilds search-index.json)
 assets/         style.css and app.js shared by every page
 ```
+
+---
+
+## New in this version
+
+For students:
+
+- **Practice mode** (button at the bottom right of every solution page). Hides each solution until you press **Show solution**. Sub-questions such as Q1(a), Q1(b) each have their own button. **Reveal all** shows everything again.
+- **Mark done** tick on every question, with a counter and a progress bar on each dashboard card. Saved only in the student's own browser.
+- **Search inside questions.** The search box on the home and section pages now finds individual questions (for example "pumping lemma"), and the result opens the page at that question.
+- **Report a mistake** link on every question. It opens a prefilled GitHub issue. This needs **Issues** to be on in the repository (Settings, General, Features).
+- **Works offline.** After the first visit the whole site is stored in the browser (needs the https:// address).
+- Dashboard dark/light choice is now also applied inside the solution pages.
+
+For you, after you add, remove or edit pages: run the index builder once so search and progress bars know about the change.
+
+```
+pip install playwright
+playwright install chromium
+python3 tools/build_index.py
+```
+
+Then commit `search-index.json` and `manifest.json`. Pages added with "+ Add page" get the practice-mode features automatically, but they appear in question search only after you run the builder.
+
+New files: `assets/enhance.js` (the page extras), `sw.js` (offline), `search-index.json` (generated), `tools/build_index.py`.
+
+## Merged version: what changed
+
+- **Practice mode is now ON by default.** Solutions stay hidden until a student presses Show solution. Students can still switch it off with the button at the bottom right, and the choice is remembered.
+- **The "Summary of final answers" is hidden too** (it has its own Show all final answers button). It used to show every answer even in practice mode.
+- **Save (star) button** on every question, next to Mark done. Cards show "★ 2 saved".
+- **Topic chips** on the home page: Counting, Generating functions & recurrences, Induction & recursion, Logic & proofs, Relations, Automata & languages, Full papers, plus **In progress** and **Saved**. Add `"tags": ["Counting"]` to a page in `manifest.json` to put it under a chip.
+- **Formula Cheat Sheet** (`pages/cheatsheet.html`, group `ref`). `tools/build_index.py` skips this group because it has no questions.
+- The offline cache name changed to `tcs-v2`, so students get the new files on their next visit.
 
 ---
 

@@ -29,9 +29,9 @@
     if(!p){fail('Page not found','There is no page called "'+(id||'')+'". It may have been removed or the link is wrong.');return;}
     document.title=p.title+' – COMP202';
     back.href='section.html?g='+encodeURIComponent(p.group);
-    return fetch(p.file,{method:'HEAD',cache:'no-store'}).then(function(r){
+    return fetch(p.file,{method:'HEAD',cache:'no-store'}).catch(function(){return {ok:true};}).then(function(r){
       if(!r.ok){fail('Page not found','The file '+p.file+' is not on the site yet. If you just added it, wait about 1 minute and refresh.');return;}
-      var f=TCS.el('iframe',{class:'viewer-frame',src:p.file,title:p.title});
+      var f=TCS.el('iframe',{class:'viewer-frame',src:p.file+location.hash,title:p.title});
       stage.textContent='';stage.append(f);
     });
   }).catch(function(e){

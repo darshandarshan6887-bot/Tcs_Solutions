@@ -108,6 +108,15 @@
     card.append(el('p', { class: 'topic', text: p.topic || '' }));
     if (opts.groupLabel) card.append(el('span', { class: 'count', text: opts.groupLabel }));
     card.append(el('a', { class: 'btn', href: 'viewer.html?page=' + encodeURIComponent(p.id), 'aria-label': 'Open ' + p.title, text: 'Open' }));
+    var prog = TCS.progressOf(p);
+    if (prog) {
+      card.append(el('div', { class: 'prog', title: prog.done + ' of ' + prog.total + ' questions marked done' }, [
+        el('div', { class: 'prog-bar' }, [el('i', { style: 'width:' + Math.round(100 * prog.done / prog.total) + '%' })]),
+        el('span', { text: prog.done + ' / ' + prog.total + ' done' })
+      ]));
+    }
+    var nSaved = TCS.savedOf(p);
+    if (nSaved) card.append(el('span', { class: 'count', text: '\u2605 ' + nSaved + ' saved' }));
     if (p.pdf) card.append(el('a', { class: 'pdf', href: p.pdf, target: '_blank', rel: 'noopener', text: 'Question paper (PDF)' }));
     var owner = el('div', { class: 'row owner-only' }, [
       el('button', { class: 'btn small ghost', text: 'Rename', onclick: function () { TCS.renamePage(p); } }),
@@ -120,8 +129,74 @@
   TCS.filter = function (pages, q) {
     q = (q || '').trim().toLowerCase();
     if (!q) return pages;
-    return pages.filter(function (p) { return (p.title + ' ' + (p.topic || '')).toLowerCase().indexOf(q) >= 0; });
+    return pages.filter(function (p) { return (p.title + ' ' + (p.topic || '') + ' ' + (p.tags || []).join(' ')).toLowerCase().indexOf(q) >= 0; });
   };
+
+  /* ---------- progress (stored only in this browser) ---------- */
+  TCS.savedOf = function (p) {
+    try { return (JSON.parse(localStorage.getItem('tcs_saved:' + p.id) || '[]') || []).length; } catch (e) { return 0; }
+  };
+  TCS.progressOf = function (p) {
+    if (!p || !p.qcount) return null;
+    var ids = []; try { ids = JSON.parse(localStorage.getItem('tcs_done:' + p.id) || '[]'); } catch (e) {}
+    var done = Math.min(ids.length, p.qcount);
+    return { done: done, total: p.qcount };
+  };
+
+  /* ---------- question-level search ---------- */
+  var indexPromise = null;
+  function loadIndex() {
+    if (!indexPromise) {
+      indexPromise = fetch('search-index.json').then(function (r) {
+        if (!r.ok) throw new Error('HTTP ' + r.status);
+        return r.json();
+      }).then(function (d) {
+        var items = Array.isArray(d.items) ? d.items : [];
+        items.forEach(function (it) { it._t = (it.h + ' ' + it.t).toLowerCase(); it._q = (it.q || '').toLowerCase(); });
+        return items;
+      }).catch(function () { indexPromise = null; return []; });
+    }
+    return indexPromise;
+  }
+  // Returns up to `limit` question hits for the typed words. Every word must appear.
+  TCS.searchQuestions = function (term, pages, limit) {
+    var words = (term || '').toLowerCase().split(/\s+/).filter(Boolean);
+    if (!words.length || term.trim().length < 2) return Promise.resolve([]);
+    var byId = {}; pages.forEach(function (p) { byId[p.id] = p; });
+    return loadIndex().then(function (items) {
+      var hits = [];
+      items.forEach(function (it) {
+        var p = byId[it.p]; if (!p) return;
+        var score = 0;
+        for (var i = 0; i < words.length; i++) {
+          var w = words[i];
+          if (it._t.indexOf(w) < 0) return;
+          score += 1 + (it._q.indexOf(w) >= 0 ? 3 : 0) + (it.h.toLowerCase().indexOf(w) >= 0 ? 2 : 0) + (p.title.toLowerCase().indexOf(w) >= 0 ? 1 : 0);
+        }
+        var q = it.q || '', at = it._q.indexOf(words[0]);
+        var snippet = at > 60 ? '…' + q.slice(at - 50, at + 130) : q.slice(0, 180);
+        hits.push({ page: p, id: it.s, heading: it.h, snippet: snippet + (q.length > 180 ? '…' : ''), score: score });
+      });
+      hits.sort(function (a, b) { return b.score - a.score; });
+      return hits.slice(0, limit || 30);
+    });
+  };
+  TCS.questionResults = function (hits, term) {
+    var box = el('section', { class: 'qhits', 'aria-label': 'Matching questions' });
+    box.append(el('h2', { text: hits.length ? 'Matching questions (' + hits.length + (hits.length === 30 ? '+' : '') + ')' : 'No question matches "' + term + '"' }));
+    hits.forEach(function (h) {
+      box.append(el('a', { class: 'qhit', href: 'viewer.html?page=' + encodeURIComponent(h.page.id) + '#' + encodeURIComponent(h.id) }, [
+        el('strong', { text: h.page.title + ' · ' + h.heading }),
+        el('span', { text: h.snippet })
+      ]));
+    });
+    return box;
+  };
+
+  /* ---------- offline support ---------- */
+  if ('serviceWorker' in navigator && window.isSecureContext) {
+    window.addEventListener('load', function () { navigator.serviceWorker.register('sw.js').catch(function () {}); });
+  }
 
   /* ---------- modal ---------- */
   function modal(title) {
@@ -309,6 +384,14 @@
         var s2, s3, bytes;
         f.arrayBuffer().then(function (buf) {
           bytes = new Uint8Array(buf);
+          try { // give new pages practice mode, progress ticks and "report a mistake"
+            var txt = new TextDecoder('utf-8').decode(bytes);
+            if (txt.indexOf('assets/enhance.js') < 0) {
+              var tag = '<script src="../assets/enhance.js"></script>', at = txt.toLowerCase().lastIndexOf('</body>');
+              txt = at >= 0 ? txt.slice(0, at) + tag + '\n' + txt.slice(at) : txt + '\n' + tag;
+              bytes = new TextEncoder().encode(txt);
+            }
+          } catch (e) {}
           return getFile(repo, token, path);
         }).then(function (existing) {
           if (existing) throw new Error('A file called ' + fname + ' is already in the repository. Rename your file and try again.');

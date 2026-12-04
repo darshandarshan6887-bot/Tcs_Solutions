@@ -127,3 +127,24 @@ footer button{font:inherit; color:var(--link); background:none; border:0; cursor
 .float-back:hover{opacity:1}
 
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
+
+/* progress bar on cards */
+.prog{display:flex; align-items:center; gap:.6rem; font-size:1rem; color:var(--muted)}
+.prog-bar{flex:1; height:10px; border-radius:99px; background:rgba(128,128,128,.25); overflow:hidden}
+.prog-bar i{display:block; height:100%; background:#14a07d; border-radius:99px}
+
+/* question search results */
+.qhits{margin-top:1.6rem}
+.qhits h2{font-size:1.7rem; margin:0 0 .6rem}
+.qhit{display:block; text-decoration:none; color:inherit; padding:.7rem 1rem; margin:0 0 .6rem; border-radius:10px;
+  background:var(--card,rgba(255,255,255,.7)); border-left:6px solid #2575fc; box-shadow:0 2px 6px rgba(0,0,0,.12)}
+.qhit:hover,.qhit:focus-visible{box-shadow:0 4px 12px rgba(0,0,0,.25); outline:2px solid #2575fc}
+.qhit strong{display:block; font-size:1.15rem}
+.qhit span{display:block; color:var(--muted); overflow-wrap:anywhere}
+
+/* topic chips */
+.chips{display:flex;flex-wrap:wrap;gap:.5rem;margin:-.4rem 0 1.4rem;position:relative;z-index:1}
+.chip{font:inherit;font-size:1.05rem;color:var(--ink);background:var(--card);border:2px solid var(--line);border-radius:999px;padding:.3rem .9rem;min-height:40px;cursor:pointer}
+.chip:hover{border-color:var(--link)}
+.chip[aria-pressed="true"]{background:var(--link);border-color:var(--link);color:var(--card)}
+.chip:focus-visible{outline:3px solid var(--link);outline-offset:2px}
