@@ -1,7 +1,7 @@
 /* COMP202 dashboard - offline support.
    Network first (so students always get your latest fixes), and the last good copy
    is used when the connection is slow or missing. Change VERSION to clear old copies. */
-var VERSION = 'tcs-v2';
+var VERSION = 'tcs-v3';
 var CORE = ['./', 'index.html', 'section.html', 'viewer.html', 'manifest.json', 'search-index.json',
             'assets/style.css', 'assets/app.js', 'assets/enhance.js'];
 

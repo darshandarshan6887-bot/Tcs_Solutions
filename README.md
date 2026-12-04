@@ -51,7 +51,7 @@ New files: `assets/enhance.js` (the page extras), `sw.js` (offline), `search-ind
 - **The "Summary of final answers" is hidden too** (it has its own Show all final answers button). It used to show every answer even in practice mode.
 - **Save (star) button** on every question, next to Mark done. Cards show "★ 2 saved".
 - **Topic chips** on the home page: Counting, Generating functions & recurrences, Induction & recursion, Logic & proofs, Relations, Automata & languages, Full papers, plus **In progress** and **Saved**. Add `"tags": ["Counting"]` to a page in `manifest.json` to put it under a chip.
-- **Formula Cheat Sheet** (`pages/cheatsheet.html`, group `ref`). `tools/build_index.py` skips this group because it has no questions.
+- **Formula Cheat Sheet** (`pages/cheatsheet.html`, group `ref`) with about 70 entries built from the Formula lines of all 24 pages, grouped by topic, with a filter box. `tools/build_index.py` skips this group because it has no questions.
 - The offline cache name changed to `tcs-v2`, so students get the new files on their next visit.
 
 ---

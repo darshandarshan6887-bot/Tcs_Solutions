@@ -6,97 +6,53 @@
 <title>COMP202 Formula Cheat Sheet</title>
 <style>
 :root{--bg:#fffef6;--ink:#2a2a3a;--muted:#585872;--line:#d9d2bd;--acc:#2f7de1;--card:#fff}
-@media (prefers-color-scheme:dark){:root{--bg:#15151f;--ink:#e6e8ff;--muted:#a8abcf;--line:#3a3c52;--acc:#8db4ff;--card:#22232f}}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#15151f;--ink:#e6e8ff;--muted:#a8abcf;--line:#3a3c52;--acc:#8db4ff;--card:#22232f}}
+:root[data-theme="dark"]{--bg:#15151f;--ink:#e6e8ff;--muted:#a8abcf;--line:#3a3c52;--acc:#8db4ff;--card:#22232f}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--ink);font:1.1rem/1.5 "Patrick Hand","Segoe Print",system-ui,sans-serif}
-main{max-width:980px;margin:0 auto;padding:1rem 1rem 4rem}
+main{max-width:1000px;margin:0 auto;padding:1rem 1rem 4rem}
 h1{font-size:2.4rem;margin:.6rem 0 .2rem}
 .sub{color:var(--muted);margin:0 0 1rem}
-nav{display:flex;flex-wrap:wrap;gap:.5rem;margin:0 0 1.2rem}
+#flt{width:100%;max-width:460px;font:inherit;padding:.6rem .9rem;min-height:46px;border:2px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink)}
+#flt:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+nav{display:flex;flex-wrap:wrap;gap:.5rem;margin:.9rem 0 1.2rem}
 nav a{color:var(--acc);border:2px solid var(--acc);border-radius:8px;padding:.3rem .7rem;text-decoration:none}
 section{background:var(--card);border:1px solid var(--line);border-left:6px solid var(--acc);border-radius:8px;padding:.2rem 1rem .8rem;margin:1rem 0}
 h2{font-size:1.7rem;margin:.6rem 0 .3rem}
-dl{margin:0;display:grid;grid-template-columns:minmax(150px,max-content) 1fr;gap:.35rem 1.2rem}
+dl{margin:0;display:grid;grid-template-columns:minmax(150px,200px) 1fr;gap:.45rem 1.2rem}
 dt{font-weight:bold}dd{margin:0;overflow-wrap:anywhere}
+.hide{display:none!important}
 code{font-family:"Cambria Math","STIX Two Math",serif;font-size:1.05em}
-.warn{color:var(--muted);font-size:1rem}
-@media (max-width:560px){dl{grid-template-columns:1fr}dt{margin-top:.5rem}}
-@media print{nav{display:none}}
+#none{color:var(--muted)}
+@media (max-width:640px){dl{grid-template-columns:1fr}dt{margin-top:.5rem}}
+@media print{nav,#flt{display:none}}
 </style>
 </head>
 <body>
 <main>
 <h1>COMP202 formula cheat sheet</h1>
-<p class="sub">Standard results used across the tutorials and quizzes. Check your lecture notes for the exact notation your instructor uses.</p>
-<nav><a href="#c">Counting</a><a href="#g">Generating functions</a><a href="#i">Induction</a><a href="#l">Logic</a><a href="#r">Relations</a><a href="#a">Automata</a></nav>
-
-<section id="c"><h2>Counting</h2><dl>
-<dt>Product rule</dt><dd>Independent stages with n₁, n₂, … options: <code>n₁ × n₂ × …</code></dd>
-<dt>Sum rule</dt><dd>Disjoint cases: add the counts.</dd>
-<dt>Permutations</dt><dd><code>P(n,r) = n!/(n−r)!</code> (order matters, no repeats)</dd>
-<dt>Combinations</dt><dd><code>C(n,r) = n!/(r!(n−r)!)</code> (order does not matter)</dd>
-<dt>Repeated letters</dt><dd>Arrangements of n items with repeat counts n₁,…,n_k: <code>n!/(n₁!⋯n_k!)</code></dd>
-<dt>Choosing with repetition</dt><dd><code>C(n+r−1, r)</code> ways to pick r items from n types (stars and bars)</dd>
-<dt>Inclusion–exclusion</dt><dd><code>|A∪B| = |A|+|B|−|A∩B|</code><br><code>|A∪B∪C| = singles − pairs + triple</code></dd>
-<dt>Pigeonhole</dt><dd>n+1 objects in n boxes: some box has at least 2. Generalised: some box has at least <code>⌈N/k⌉</code> objects.</dd>
-<dt>Binomial theorem</dt><dd><code>(x+y)ⁿ = Σ C(n,k) xⁿ⁻ᵏ yᵏ</code>, k = 0…n</dd>
-<dt>Pascal's rule</dt><dd><code>C(n,k) = C(n−1,k−1) + C(n−1,k)</code></dd>
-<dt>Row sum</dt><dd><code>Σ C(n,k) = 2ⁿ</code></dd>
-<dt>Catalan numbers</dt><dd><code>Cₙ = C(2n,n)/(n+1)</code>: 1, 1, 2, 5, 14, 42, …</dd>
-</dl></section>
-
-<section id="g"><h2>Generating functions and recurrences</h2><dl>
-<dt>Geometric series</dt><dd><code>1/(1−x) = Σ xⁿ</code>, and <code>1/(1−ax) = Σ aⁿxⁿ</code></dd>
-<dt>Binomial series</dt><dd><code>(1+x)ⁿ = Σ C(n,k) xᵏ</code></dd>
-<dt>Linear recurrence</dt><dd>For <code>aₙ = c₁aₙ₋₁ + c₂aₙ₋₂</code>, solve the characteristic equation <code>r² − c₁r − c₂ = 0</code>.</dd>
-<dt>Two distinct roots</dt><dd><code>aₙ = α r₁ⁿ + β r₂ⁿ</code></dd>
-<dt>One repeated root</dt><dd><code>aₙ = (α + βn) rⁿ</code></dd>
-<dt>Find constants</dt><dd>Substitute the initial values (such as a₀ and a₁) to get α and β.</dd>
-</dl></section>
-
-<section id="i"><h2>Induction, recursion and loops</h2><dl>
-<dt>Induction</dt><dd>Base case, then assume P(k) (the hypothesis), then prove P(k+1).</dd>
-<dt>Strong induction</dt><dd>Assume P(j) for all j ≤ k, then prove P(k+1).</dd>
-<dt>Sums</dt><dd><code>Σi = n(n+1)/2</code><br><code>Σi² = n(n+1)(2n+1)/6</code><br><code>Σi³ = [n(n+1)/2]²</code></dd>
-<dt>Geometric sum</dt><dd><code>Σ rⁱ (i=0…n) = (rⁿ⁺¹ − 1)/(r − 1)</code>, r ≠ 1</dd>
-<dt>Loop invariant</dt><dd>Show it holds before the loop (initialisation), stays true after each pass (maintenance), and gives the goal when the loop ends (termination).</dd>
-</dl></section>
-
-<section id="l"><h2>Logic and proofs</h2><dl>
-<dt>Implication</dt><dd><code>p → q ≡ ¬p ∨ q</code></dd>
-<dt>Related forms</dt><dd>Converse <code>q → p</code>. Inverse <code>¬p → ¬q</code>. Contrapositive <code>¬q → ¬p</code>, which is equivalent to p → q.</dd>
-<dt>De Morgan</dt><dd><code>¬(p∧q) ≡ ¬p∨¬q</code> and <code>¬(p∨q) ≡ ¬p∧¬q</code></dd>
-<dt>Negating implication</dt><dd><code>¬(p → q) ≡ p ∧ ¬q</code></dd>
-<dt>Biconditional</dt><dd><code>p ↔ q ≡ (p→q) ∧ (q→p)</code></dd>
-<dt>Negating quantifiers</dt><dd><code>¬∀x P(x) ≡ ∃x ¬P(x)</code> and <code>¬∃x P(x) ≡ ∀x ¬P(x)</code></dd>
-<dt>Translating</dt><dd>"Some A are B" is <code>∃x (A(x) ∧ B(x))</code>. "All A are B" is <code>∀x (A(x) → B(x))</code>.</dd>
-<dt>Proof methods</dt><dd>Direct, contrapositive, contradiction, cases.</dd>
-</dl></section>
-
-<section id="r"><h2>Relations</h2><dl>
-<dt>Reflexive</dt><dd><code>(a,a) ∈ R</code> for every a</dd>
-<dt>Symmetric</dt><dd><code>(a,b) ∈ R ⇒ (b,a) ∈ R</code></dd>
-<dt>Antisymmetric</dt><dd><code>(a,b) and (b,a) ∈ R ⇒ a = b</code></dd>
-<dt>Transitive</dt><dd><code>(a,b) and (b,c) ∈ R ⇒ (a,c) ∈ R</code></dd>
-<dt>Equivalence relation</dt><dd>Reflexive + symmetric + transitive. Its classes partition the set.</dd>
-<dt>Partial order</dt><dd>Reflexive + antisymmetric + transitive.</dd>
-<dt>Counting on an n-element set</dt><dd>All relations: <code>2^(n²)</code>. Reflexive: <code>2^(n²−n)</code>. Symmetric: <code>2^(n(n+1)/2)</code>.</dd>
-<dt>Closures</dt><dd>Reflexive: add all (a,a). Symmetric: add every (b,a). Transitive: keep adding (a,c) until nothing new appears.</dd>
-</dl></section>
-
-<section id="a"><h2>Automata and formal languages</h2><dl>
-<dt>DFA</dt><dd>5-tuple <code>(Q, Σ, δ, q₀, F)</code> with <code>δ: Q × Σ → Q</code></dd>
-<dt>NFA</dt><dd>Same, but <code>δ: Q × (Σ ∪ {ε}) → P(Q)</code></dd>
-<dt>Equivalences</dt><dd>DFA, NFA and regular expressions describe exactly the regular languages.</dd>
-<dt>Closure</dt><dd>Regular languages are closed under union, intersection, complement, concatenation and star.</dd>
-<dt>Complement a DFA</dt><dd>Complete the DFA (add a dead state), then swap accepting and non-accepting states.</dd>
-<dt>Pumping lemma (regular)</dt><dd>If L is regular there is p ≥ 1 so that every s ∈ L with |s| ≥ p splits as <code>s = xyz</code>, <code>|y| ≥ 1</code>, <code>|xy| ≤ p</code>, and <code>xyⁱz ∈ L</code> for all i ≥ 0. Use it to prove a language is not regular, by contradiction.</dd>
-<dt>DFA minimisation</dt><dd>Merge states that no string can tell apart (table-filling method).</dd>
-<dt>CFG</dt><dd>4-tuple <code>(V, Σ, R, S)</code>. Chomsky normal form: every rule is <code>A → BC</code> or <code>A → a</code>.</dd>
-<dt>CNF length</dt><dd>A string of length n ≥ 1 needs exactly <code>2n − 1</code> derivation steps.</dd>
-<dt>PDA</dt><dd>An NFA with a stack. PDAs describe exactly the context-free languages.</dd>
-<dt>Turing machine</dt><dd>Finite control with an infinite tape and a read/write head. It can accept, reject or run forever.</dd>
-</dl></section>
+<p class="sub">Built from the formulas used in the tutorials, minor quizzes, major quizzes and both end-term papers. Check your lecture notes for the exact notation your instructor uses.</p>
+<input id="flt" type="search" placeholder="Filter, e.g. pigeonhole, pumping, CNF…" aria-label="Filter formulas" autocomplete="off">
+<nav><a href="#c">Counting</a><a href="#g">Generating functions</a><a href="#i">Induction</a><a href="#l">Logic</a><a href="#r">Relations</a><a href="#a">Automata</a><a href="#f">Grammars &amp; TMs</a></nav>
+<p id="none" class="hide">No formula matches. Try a shorter word.</p>
+<section id="c"><h2>Counting</h2><dl><dt>Product rule</dt><dd>Independent stages with n₁, n₂, … options: <code>n₁ × n₂ × …</code>. Fixed bits: n bits give <code>2ⁿ</code> strings; at most M bits (including empty): <code>2^(M+1) − 1</code>.</dd><dt>Sum rule</dt><dd>Disjoint cases: add the counts.</dd><dt>Permutations</dt><dd><code>P(n,r) = n!/(n−r)!</code>. All orders of n distinct objects: <code>n!</code>.</dd><dt>Circular arrangements</dt><dd>Fix one object: <code>(n − 1)!</code>. Glue a pair that must sit together: treat it as one object, then multiply by <code>2!</code> for its internal order.</dd><dt>Combinations</dt><dd><code>C(n,r) = n!/(r!(n−r)!)</code>, and <code>C(n,2) = n(n−1)/2</code> (number of pairs).</dd><dt>Repeated letters / multinomial</dt><dd><code>n!/(k₁! k₂! ⋯ k_m!)</code>, the same number as the coefficient in <code>(a+b+c)ⁿ</code>.</dd><dt>Stars and bars</dt><dd>Non-negative solutions of <code>x₁+…+x_k = s</code>: <code>C(s+k−1, k−1)</code>. Choosing r items from n types with repetition: <code>C(n+r−1, r)</code>. Positive solutions: <code>C(s−1, k−1)</code>.</dd><dt>No two neighbours equal</dt><dd>n slots, k symbols: <code>k(k−1)^(n−1)</code>. For "at least one A", subtract the arrangements with no A.</dd><dt>Gaps method</dt><dd>m zeros make m+1 gaps. Choose r gaps for the 1s: <code>C(m+1, r)</code>.</dd><dt>Inclusion–exclusion</dt><dd><code>|A∪B| = |A|+|B|−|A∩B|</code><br><code>|A∪B∪C| = singles − pairs + triple</code><br>"Neither" = Total − |union|.</dd><dt>Pigeonhole</dt><dd>n+1 objects in n boxes: some box has two. Generalised: some box has at least <code>⌈N/k⌉</code>. To force r objects in one box: <code>N = k(r−1) + 1</code>.</dd><dt>Remainder pigeonhole</dt><dd>n+1 numbers have two with the same remainder mod n, so n divides their difference.</dd><dt>Binomial theorem</dt><dd><code>(x+y)ⁿ = Σ C(n,k) xⁿ⁻ᵏ yᵏ</code>. For <code>(u+v)ⁿ</code> with u = 2x³, v = −4y², the term is <code>C(n,k)·2ⁿ⁻ᵏ·(−4)ᵏ·x^(3(n−k))·y^(2k)</code>.</dd><dt>Pascal and sums</dt><dd><code>C(n,k) = C(n−1,k−1) + C(n−1,k)</code>; <code>Σ C(n,k) = 2ⁿ</code>.</dd><dt>Probability</dt><dd>Independent events: <code>P(A∩B) = P(A)P(B)</code>. "At least one" = <code>1 − P(none)</code>. Binomial: <code>P(X=k) = C(n,k) pᵏ (1−p)ⁿ⁻ᵏ</code>.</dd><dt>Lattice paths</dt><dd>m right and n up: <code>C(m+n, n)</code>. Paths that never cross the diagonal (m ≥ n): <code>C(m+n,n) − C(m+n,n−1)</code>.</dd><dt>Catalan numbers</dt><dd><code>Cₙ = C(2n,n)/(n+1)</code>, and <code>Cₙ = Σ Cᵢ Cₙ₋₁₋ᵢ</code> (i = 0…n−1), <code>C₀ = 1</code>. Values 1, 1, 2, 5, 14, 42. Counts non-crossing pairings of 2n points and balanced brackets.</dd><dt>Addresses</dt><dd>b host bits give <code>2ᵇ</code> patterns; usable hosts <code>2ᵇ − 2</code>.</dd></dl></section><section id="g"><h2>Generating functions and recurrences</h2><dl><dt>Basic series</dt><dd><code>1/(1−x) = Σ xⁿ</code>; <code>1/(1−ax) = Σ aⁿxⁿ</code>; <code>1+x+…+xᵐ⁻¹ = (1−xᵐ)/(1−x)</code>; <code>Σ n xⁿ = x/(1−x)²</code>; <code>(1+x)ⁿ = Σ C(n,k)xᵏ</code>.</dd><dt>Negative powers</dt><dd><code>(1−x)⁻ᵐ = Σ C(r+m−1, r) xʳ</code>. For example <code>(1−x)⁻⁴ = Σ C(r+3,3) xʳ</code>.</dd><dt>Counting with limits</dt><dd>Each variable (or server) contributes a factor such as <code>1+x+x²+x³+x⁴</code>. Multiply the factors; the answer is the coefficient of the target power.</dd><dt>First order</dt><dd><code>aₙ = r·aₙ₋₁ ⇒ aₙ = rⁿ a₀</code>.</dd><dt>Affine recurrence</dt><dd><code>aₙ = c·aₙ₋₁ + d</code>: fixed point <code>B* = d/(1−c)</code> (solve B = cB + d); then <code>aₙ = B* + (a₀ − B*)cⁿ</code>.</dd><dt>Second order</dt><dd>For <code>aₙ = c₁aₙ₋₁ + c₂aₙ₋₂</code> solve <code>r² − c₁r − c₂ = 0</code>. Distinct roots: <code>aₙ = A r₁ⁿ + B r₂ⁿ</code>. Repeated root: <code>aₙ = (A + Bn) rⁿ</code>. Use the initial values to find A and B.</dd><dt>Non-homogeneous</dt><dd><code>aₙ = c₁aₙ₋₁ + … + c_kaₙ₋ₖ + F(n)</code> with F(n) ≠ 0: general solution = homogeneous solution + one particular solution.</dd><dt>Setting up</dt><dd>Split on the last step (sum rule). Fibonacci: <code>aₙ = aₙ₋₁ + aₙ₋₂</code>, <code>F₁ = F₂ = 1</code>. Last-signal style: <code>aₙ = aₙ₋₁ + 2aₙ₋₂</code>; with three options: <code>aₙ = aₙ₋₁ + aₙ₋₂ + aₙ₋₃</code>.</dd></dl></section><section id="i"><h2>Induction, recursion and loop invariants</h2><dl><dt>Induction</dt><dd>Base case, assume P(k), prove P(k+1). Strong induction: assume P(j) for all j ≤ k.</dd><dt>Sums</dt><dd><code>Σi = n(n+1)/2</code>; <code>Σi² = n(n+1)(2n+1)/6</code>; <code>Σi³ = [n(n+1)/2]²</code>; first n odd numbers add to <code>n²</code>; <code>Σ rⁱ (i=0…n) = (rⁿ⁺¹−1)/(r−1)</code>, r ≠ 1.</dd><dt>Euclid</dt><dd><code>gcd(a,b) = gcd(b, a mod b)</code> and <code>gcd(a,0) = a</code>.</dd><dt>Fast power</dt><dd><code>x⁰ = 1</code>; <code>xⁿ = (xⁿ/²)²</code> if n is even; <code>xⁿ = x·(x^⌊n/2⌋)²</code> if n is odd.</dd><dt>Max of a list</dt><dd><code>max(a₁..aₙ) = larger of max(a₁..aₙ₋₁) and aₙ</code>.</dd><dt>Tiling</dt><dd>A 2ⁿ×2ⁿ board with one hole: split into 4 quadrants, put one L-tile at the centre touching the three quadrants without the hole, then recurse.</dd><dt>Loop invariant</dt><dd>Show it before the loop (initialisation), after each pass (maintenance), and that it gives the goal when the loop stops (termination). Example for Fibonacci: after t passes, x = Fₜ and y = Fₜ₊₁.</dd></dl></section><section id="l"><h2>Logic and proofs</h2><dl><dt>Connectives</dt><dd>"X but Y" is X ∧ Y. "A only if B" is A → B. "A is necessary for B" is B → A. "A is sufficient for B" is A → B. "A iff B" is A ↔ B. XOR p⊕q is true when p and q differ.</dd><dt>Truth rules</dt><dd>p→q is false only when p = T and q = F. p↔q is true when both agree. p∨q is false only when both are false.</dd><dt>Implication forms</dt><dd><code>p→q ≡ ¬p∨q</code>. Converse <code>q→p</code>. Inverse <code>¬p→¬q</code>. Contrapositive <code>¬q→¬p</code> (equivalent to p→q). <code>¬(p→q) ≡ p∧¬q</code>.</dd><dt>Equivalence laws</dt><dd>De Morgan: <code>¬(p∧q) ≡ ¬p∨¬q</code>, <code>¬(p∨q) ≡ ¬p∧¬q</code>. Distributive: <code>p∧(q∨r) ≡ (p∧q)∨(p∧r)</code>. Absorption: <code>p∨(p∧q) ≡ p</code>. Complement: <code>p∨¬p ≡ T</code>, <code>p∧¬p ≡ F</code>. Identity: <code>T∧x ≡ x</code>, <code>F∨x ≡ x</code>. Domination: <code>T∨x ≡ T</code>. Idempotent: <code>r∨r ≡ r</code>. Biconditional: <code>p↔q ≡ (p→q)∧(q→p) ≡ (p∧q)∨(¬p∧¬q)</code>.</dd><dt>Types of formula</dt><dd>Tautology: true under every assignment. Contradiction: false under every assignment. Contingency: both values occur.</dd><dt>Rules of inference</dt><dd>Modus ponens: p, p→q ⊢ q. Modus tollens: p→q, ¬q ⊢ ¬p. Hypothetical syllogism: p→q, q→r ⊢ p→r. Disjunctive syllogism: p∨q, ¬q ⊢ p. Resolution: p∨q, ¬p∨r ⊢ q∨r. Simplification: A∧B ⊢ B.</dd><dt>Fallacies</dt><dd>Denying the antecedent (p→q, ¬p ⊢ ¬q) is invalid. Affirming the consequent (p→q, q ⊢ p) is invalid.</dd><dt>Quantifiers</dt><dd><code>¬∀x P ≡ ∃x ¬P</code>; <code>¬∃x P ≡ ∀x ¬P</code>; <code>¬∀x¬φ ≡ ∃xφ</code>. "Some A are B": <code>∃x(A(x) ∧ B(x))</code>. "All A are B": <code>∀x(A(x) → B(x))</code>. Order matters: <code>∃y∀x P ⇒ ∀x∃y P</code>, but not the other way.</dd><dt>Valid or not</dt><dd>A formula is valid if it is true in every domain for every P, Q. One counter-model shows it is not valid.</dd><dt>Proof methods</dt><dd>Direct, contrapositive, contradiction, cases, induction.</dd></dl></section><section id="r"><h2>Relations, equivalence and order</h2><dl><dt>Properties</dt><dd>Reflexive: <code>(a,a) ∈ R</code> for all a. Symmetric: <code>(a,b) ∈ R ⇒ (b,a) ∈ R</code>. Antisymmetric: <code>(a,b),(b,a) ∈ R ⇒ a = b</code>. Transitive: <code>(a,b),(b,c) ∈ R ⇒ (a,c) ∈ R</code>.</dd><dt>Representations</dt><dd>Matrix: <code>M[i][j] = 1 ⇔ (i,j) ∈ R</code>. Digraph: arrow i→j for each pair, a loop for (i,i).</dd><dt>Equivalence relation</dt><dd>Reflexive + symmetric + transitive. Its classes partition the set.</dd><dt>Partition</dt><dd><code>{A₁,…,A_k}</code> partitions S if every Aᵢ ≠ ∅, Aᵢ ∩ Aⱼ = ∅ for i ≠ j, and <code>A₁ ∪ … ∪ A_k = S</code>.</dd><dt>Partial order</dt><dd>Reflexive + antisymmetric + transitive. Hasse diagram: join x below y only when x &lt; y and nothing lies strictly between (a covering pair); leave out loops and edges implied by transitivity. For divisibility, x is joined below y when x ∣ y, x ≠ y and nothing in the set lies between.</dd><dt>Operations</dt><dd>Composition <code>S∘R = {(a,c) | ∃b: (a,b) ∈ R and (b,c) ∈ S}</code> (check the convention used in your notes). Symmetric difference <code>R ⊕ S = (R∪S) − (R∩S)</code>.</dd><dt>Counting relations</dt><dd>On an n-element set: all relations <code>2^(n²)</code>; reflexive <code>2^(n²−n)</code>; symmetric <code>2^(n(n+1)/2)</code>. Pairs with a &gt; b: <code>C(n,2)</code>.</dd><dt>Closures</dt><dd>Reflexive: add all (a,a). Symmetric: add every (b,a). Transitive: keep adding (a,c) until nothing new appears.</dd></dl></section><section id="a"><h2>Finite automata and regular languages</h2><dl><dt>DFA</dt><dd><code>M = (Q, Σ, δ, q₀, F)</code>, <code>δ: Q×Σ → Q</code>. <code>L(M) = {w | δ*(q₀,w) ∈ F}</code>. Every state needs a transition on every symbol.</dd><dt>NFA</dt><dd><code>δ: Q×(Σ∪{ε}) → P(Q)</code>. Accepts if some path ends in an accepting state.</dd><dt>Language operations</dt><dd><code>A∪B</code>; <code>A·B = {xy | x∈A, y∈B}</code>, with <code>|A·B| ≤ |A||B|</code> (equal only when all products differ); <code>A* = {ε} ∪ A ∪ AA ∪ …</code>. Regular languages are closed under union, intersection, complement, concatenation and star.</dd><dt>DFA design tricks</dt><dd>Forbidden pattern: dead state. Exact length: counter. Contains a pattern: track the longest matched prefix, with an accepting state that never leaves. Parity: remember (count mod 2).</dd><dt>Binary numbers</dt><dd>Reading bit b turns value v into <code>2v + b</code>, so the remainder moves <code>r → (2r + b) mod m</code>. Divisible by m: accept r = 0.</dd><dt>Complement and union</dt><dd>Complement a complete DFA: swap accepting and non-accepting states. Union or intersection: product DFA running both machines.</dd><dt>Subset construction</dt><dd><code>δ_D(S,x) = E(⋃ δ(s,x))</code> over s ∈ S, where E is the ε-closure. Start state is E(start). A subset accepts if it contains an NFA accepting state. Worst case: <code>2ⁿ</code> DFA states.</dd><dt>Regex to NFA</dt><dd>Union: new start with ε-moves to both machines. Concatenation: ε-link part 1’s accept to part 2’s start. Star: new accepting start; ε from it to the old start and from the old accept back to it.</dd><dt>NFA to regex (state elimination)</dt><dd>Remove state k: <code>R′(i,j) = R(i,j) + R(i,k) R(k,k)* R(k,j)</code>. Absent edges are ∅ and ∅* = ε. For a GNFA, add a new start with only outgoing arrows and a new accept state with only incoming arrows.</dd><dt>Minimisation</dt><dd>Drop unreachable states. Start with {accepting | non-accepting} and split a block when two states send some symbol to different blocks. Myhill–Nerode: strings that can be told apart need different DFA states, which gives lower bounds on the number of states.</dd><dt>Pumping lemma</dt><dd>If L is regular there is p ≥ 1 so that every s ∈ L with |s| ≥ p splits as <code>s = xyz</code>, <code>|y| ≥ 1</code>, <code>|xy| ≤ p</code>, and <code>xyⁱz ∈ L</code> for all i ≥ 0. Use it by contradiction: pick s = 0ᵖ1ᵖ-style, show y lies in the first block, then pump (i = 0 or 2).</dd></dl></section><section id="f"><h2>Grammars, PDAs and Turing machines</h2><dl><dt>CFG</dt><dd><code>G = (V, Σ, R, S)</code>. <code>L(G) = {w ∈ Σ* | S ⇒* w}</code>. Union: <code>S → S₁ | S₂</code>. Match pairs that must stay together with recursion in between.</dd><dt>Regular to CFG</dt><dd>Variable <code>R_q</code> for each state, start <code>R_{q₀}</code>. Rule <code>R_q → aR_r</code> when δ(q,a) = r, and <code>R_q → ε</code> when q ∈ F.</dd><dt>Parse tree and ambiguity</dt><dd>Root = start variable; each internal node is a variable with its rule’s symbols as children; leaves read left to right give the string. A grammar is ambiguous if some string has two different parse trees (two leftmost derivations).</dd><dt>Chomsky normal form</dt><dd>Every rule is <code>A → BC</code> or <code>A → a</code> (start symbol may have <code>S → ε</code>). Steps: (1) new start S₀ → S; (2) remove ε-rules; (3) remove unit rules A → B; (4) replace terminals inside long rules; (5) split long right sides into pairs. A string of length n ≥ 1 needs <code>2n − 1</code> derivation steps.</dd><dt>PDA</dt><dd><code>(Q, Σ, Γ, δ, q₀, F)</code>: an NFA with a stack. A transition reads "state --read, pop → push--> next state". Use a $ to mark the stack bottom. PDAs describe exactly the context-free languages.</dd><dt>Turing machine</dt><dd><code>(Q, Σ, Γ, δ, q₀, q_accept, q_reject)</code>, <code>δ: Q×Γ → Q×Γ×{L,R}</code>, Γ is the tape alphabet and contains the blank. Deterministic: exactly one move per (state, symbol). In s steps the head moves at most s cells.</dd><dt>Decidability</dt><dd>Decidable ⊆ Turing-recognizable. <code>A_TM</code> is recognizable but not decidable. <code>A_DFA, E_DFA, EQ_DFA, A_CFG</code> are decidable; <code>EQ_CFG</code> is undecidable.</dd><dt>P and NP</dt><dd>L is NP-complete if L ∈ NP and every A ∈ NP satisfies <code>A ≤ₚ L</code> (NP-complete = NP ∩ NP-hard).</dd></dl></section>
 </main>
+<script>
+(function(){
+  var f=document.getElementById('flt'), none=document.getElementById('none');
+  var rows=[].map.call(document.querySelectorAll('dt'),function(dt){return {dt:dt,dd:dt.nextElementSibling};});
+  f.addEventListener('input',function(){
+    var q=f.value.trim().toLowerCase(), shown=0;
+    rows.forEach(function(r){
+      var ok=!q||(r.dt.textContent+' '+r.dd.textContent).toLowerCase().indexOf(q)>=0;
+      r.dt.classList.toggle('hide',!ok); r.dd.classList.toggle('hide',!ok); if(ok)shown++;
+    });
+    [].forEach.call(document.querySelectorAll('section'),function(s){
+      s.classList.toggle('hide',!!q&&!s.querySelector('dt:not(.hide)'));
+    });
+    none.classList.toggle('hide',!q||shown>0);
+  });
+})();
+</script>
 </body>
 </html>
