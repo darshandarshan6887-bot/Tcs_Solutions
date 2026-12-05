@@ -400,107 +400,6 @@
    ]
   },
   {
-   "id": "n-counting",
-   "title": "Counting and Pigeonhole",
-   "file": "pages/n-counting.html",
-   "group": "notes",
-   "order": 1,
-   "color": "#e0556b",
-   "topic": "Product, sum and division rules, inclusion–exclusion, circular seating, Ramsey numbers, pigeonhole",
-   "tags": [
-    "Counting"
-   ]
-  },
-  {
-   "id": "n-binomial",
-   "title": "Permutations, Binomials and Recurrences",
-   "file": "pages/n-binomial.html",
-   "group": "notes",
-   "order": 2,
-   "color": "#2f7de1",
-   "topic": "Arrangements, combinations, binomial identities, Catalan, Fibonacci, recurrences, generating functions",
-   "tags": [
-    "Counting",
-    "Generating functions & recurrences"
-   ]
-  },
-  {
-   "id": "n-logic-relations",
-   "title": "Logic, Induction, Relations and Automata",
-   "file": "pages/n-logic-relations.html",
-   "group": "notes",
-   "order": 3,
-   "color": "#14a07d",
-   "topic": "Merged notebooks: logic, proofs, induction, relations, then automata",
-   "tags": [
-    "Logic & proofs",
-    "Induction & recursion",
-    "Relations",
-    "Automata & languages"
-   ]
-  },
-  {
-   "id": "n-automata",
-   "title": "Automata and Regular Languages",
-   "file": "pages/n-automata.html",
-   "group": "notes",
-   "order": 4,
-   "color": "#e59a0b",
-   "topic": "Strings, DFA design, Myhill–Nerode counting, minimum-state formulas",
-   "tags": [
-    "Automata & languages"
-   ]
-  },
-  {
-   "id": "n-nfa-regex",
-   "title": "NFAs, Closure and Regular Expressions",
-   "file": "pages/n-nfa-regex.html",
-   "group": "notes",
-   "order": 5,
-   "color": "#8b5cf6",
-   "topic": "DFA operations, NFAs, subset construction, closure properties, regular expressions",
-   "tags": [
-    "Automata & languages"
-   ]
-  },
-  {
-   "id": "n-conversions",
-   "title": "Converting Between Automata and Regex",
-   "file": "pages/n-conversions.html",
-   "group": "notes",
-   "order": 6,
-   "color": "#0ea5b7",
-   "topic": "Regex to NFA, GNFA, state elimination, Arden, ε-NFA to DFA",
-   "tags": [
-    "Automata & languages"
-   ]
-  },
-  {
-   "id": "n-minimize-cfg",
-   "title": "Minimisation, Pumping Lemma and CFGs",
-   "file": "pages/n-minimize-cfg.html",
-   "group": "notes",
-   "order": 7,
-   "color": "#e0556b",
-   "topic": "DFA minimisation, pumping lemma, grammars, parse trees, ambiguity, Chomsky normal form",
-   "tags": [
-    "Automata & languages",
-    "Grammars, PDAs & TMs"
-   ]
-  },
-  {
-   "id": "n-pda-tm",
-   "title": "PDAs, Turing Machines and Decidability",
-   "file": "pages/n-pda-tm.html",
-   "group": "notes",
-   "order": 8,
-   "color": "#2f7de1",
-   "topic": "Pushdown automata, Turing machines, variants, decidability of DFA problems",
-   "tags": [
-    "Grammars, PDAs & TMs"
-   ]
-  },
-  {
    "id": "cheatsheet",
    "title": "All formulas on one page",
    "file": "pages/cheatsheet.html",
@@ -613,7 +512,120 @@
    "group": "ref",
    "order": 10,
    "color": "#14a07d",
-   "topic": "Turing machines, recognisable vs decidable, A_DFA, E_DFA, EQ_DFA, A_TM, P, NP, PSPACE · 8 must know, 10 in total",
+   "topic": "Turing machines, recognisable vs decidable, A_DFA, E_DFA, EQ_DFA, A_TM, P, NP, PSPACE · 10 must know, 15 in total",
+   "tags": [
+    "Grammars, PDAs & TMs"
+   ]
+  },
+  {
+   "id": "n-counting",
+   "title": "Counting and Pigeonhole",
+   "file": "pages/n-counting.html",
+   "group": "notes",
+   "order": 1,
+   "color": "#e0556b",
+   "topic": "Product, sum and division rules, inclusion–exclusion, circular seating, Ramsey numbers, pigeonhole",
+   "tags": [
+    "Counting"
+   ]
+  },
+  {
+   "id": "n-binomial",
+   "title": "Permutations, Binomials and Recurrences",
+   "file": "pages/n-binomial.html",
+   "group": "notes",
+   "order": 2,
+   "color": "#2f7de1",
+   "topic": "Arrangements, combinations, binomial identities, Catalan, Fibonacci, recurrences, generating functions",
+   "tags": [
+    "Counting",
+    "Generating functions & recurrences"
+   ]
+  },
+  {
+   "id": "n-logic-relations",
+   "title": "Logic, Induction, Relations and Automata",
+   "file": "pages/n-logic-relations.html",
+   "group": "notes",
+   "order": 3,
+   "color": "#14a07d",
+   "topic": "Merged notebooks: logic, proofs, induction, relations, then automata",
+   "tags": [
+    "Logic & proofs",
+    "Induction & recursion",
+    "Relations",
+    "Automata & languages"
+   ]
+  },
+  {
+   "id": "n-automata",
+   "title": "Automata and Regular Languages",
+   "file": "pages/n-automata.html",
+   "group": "notes",
+   "order": 4,
+   "color": "#e59a0b",
+   "topic": "Strings, DFA design, Myhill–Nerode counting, minimum-state formulas",
+   "tags": [
+    "Automata & languages"
+   ]
+  },
+  {
+   "id": "n-nfa-regex",
+   "title": "NFAs, Closure and Regular Expressions",
+   "file": "pages/n-nfa-regex.html",
+   "group": "notes",
+   "order": 5,
+   "color": "#8b5cf6",
+   "topic": "DFA operations, NFAs, subset construction, closure properties, regular expressions",
+   "tags": [
+    "Automata & languages"
+   ]
+  },
+  {
+   "id": "n-conversions",
+   "title": "Converting Between Automata and Regex",
+   "file": "pages/n-conversions.html",
+   "group": "notes",
+   "order": 6,
+   "color": "#0ea5b7",
+   "topic": "Regex to NFA, GNFA, state elimination, Arden, ε-NFA to DFA",
+   "tags": [
+    "Automata & languages"
+   ]
+  },
+  {
+   "id": "n-minimize-cfg",
+   "title": "Minimisation, Pumping Lemma and CFGs",
+   "file": "pages/n-minimize-cfg.html",
+   "group": "notes",
+   "order": 7,
+   "color": "#e0556b",
+   "topic": "DFA minimisation, pumping lemma, grammars, parse trees, ambiguity, Chomsky normal form",
+   "tags": [
+    "Automata & languages",
+    "Grammars, PDAs & TMs"
+   ]
+  },
+  {
+   "id": "n-pda-tm",
+   "title": "PDAs, Turing Machines and Decidability",
+   "file": "pages/n-pda-tm.html",
+   "group": "notes",
+   "order": 8,
+   "color": "#2f7de1",
+   "topic": "Pushdown automata, Turing machines, variants, decidability of DFA problems",
+   "tags": [
+    "Grammars, PDAs & TMs"
+   ]
+  },
+  {
+   "id": "n-decidability",
+   "title": "Decidability and Complexity: P and NP",
+   "file": "pages/n-decidability.html",
+   "group": "notes",
+   "order": 9,
+   "color": "#14a07d",
+   "topic": "Decidable problems for DFAs and CFGs, EQ_CFG undecidable, time and space, P, NP, verifiers, CLIQUE",
    "tags": [
     "Grammars, PDAs & TMs"
    ]

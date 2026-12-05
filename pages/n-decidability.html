@@ -1,0 +1,278 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@700&family=Patrick+Hand&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/ref.css">
+<title>Decidability and Complexity: P and NP – COMP202 Notes</title>
+</head>
+<body>
+<header class="nhead">
+<div class="kicker">Notes</div>
+<h1>Decidability and Complexity: P and NP</h1>
+<p class="sub">Decidable problems for DFAs and CFGs, EQ_CFG undecidable, time and space, P, NP, verifiers, CLIQUE</p>
+<a class="dl" href="../notes/TCS_Notes_Part4_Clean.docx" download>Download the original Word file</a>
+<div class="key" aria-label="Colour key"><span class="k-good">green = corrected</span><span class="k-blue">blue = filled in from context</span><span class="k-amber">amber box = double-check</span><span class="k-teal">shaded box = definition or formula</span></div>
+</header>
+<div class="nwrap">
+<details class="toc" open><summary>Contents</summary>
+<ol>
+<li><a href="#decidability-overview">Decidability — Overview</a>
+<ul>
+<li><a href="#computational-problems-can-be-for-testin">Computational problems can be for testing</a></li>
+<li><a href="#theorem-1-a-dfa-is-decidable">Theorem 1: A DFA is decidable</a></li>
+</ul></li>
+<li><a href="#theorems-2-and-3-e-dfa-and-eq-dfa">Theorems 2 and 3 — E DFA and EQ DFA</a>
+<ul>
+<li><a href="#theorem-2-e-dfa-is-a-decidable-language">Theorem 2: E DFA is a decidable language</a></li>
+<li><a href="#theorem-3-eq-dfa-is-a-decidable-language">Theorem 3: EQ DFA is a decidable language</a></li>
+</ul></li>
+<li><a href="#theorem-4-a-cfg">Theorem 4 — A CFG</a>
+<ul>
+<li><a href="#theorem-4-a-cfg-is-a-decidable-language">Theorem 4: A CFG is a decidable language</a></li>
+</ul></li>
+<li><a href="#theorem-5-e-cfg">Theorem 5 — E CFG</a>
+<ul>
+<li><a href="#theorem-5-e-cfg-is-a-decidable-language">Theorem 5: E CFG is a decidable language</a></li>
+</ul></li>
+<li><a href="#theorem-6-eq-cfg-is-undecidable">Theorem 6 — EQ CFG is Undecidable</a>
+<ul>
+<li><a href="#theorem-6-eq-cfg-is-an-undecidable-langu">Theorem 6: EQ CFG is an undecidable language</a></li>
+<li><a href="#hierarchy-of-language-classes">Hierarchy of language classes</a></li>
+</ul></li>
+<li><a href="#complexity-theory">Complexity Theory</a>
+<ul>
+<li><a href="#running-time">Running time</a></li>
+<li><a href="#space">Space</a></li>
+<li><a href="#complexity-classes">Complexity classes</a></li>
+</ul></li>
+<li><a href="#p-and-np-classes">P and NP Classes</a>
+<ul>
+<li><a href="#p-class">P-class</a></li>
+<li><a href="#np-class">NP-class</a></li>
+</ul></li>
+<li><a href="#alternate-definition-of-np-class">Alternate Definition of NP-class</a>
+<ul>
+<li><a href="#examples">Examples</a></li>
+</ul></li>
+<li><a href="#np-algorithm-for-clique">NP Algorithm for CLIQUE</a>
+<ul>
+<li><a href="#verifier-s-algorithm-g-k-u">Verifier’s algorithm (G, K, U)</a></li>
+</ul>
+</li>
+</ol>
+</details>
+<article class="doc">
+<section id="decidability-overview" data-idx="Decidability — Overview">
+<h2>Decidability — Overview</h2>
+<ul>
+<li>Power and limitations of algorithms.
+</li>
+<li>Shows whether some problems can be solved algorithmically or not.
+</li></ul>
+</section>
+<section id="computational-problems-can-be-for-testin" data-idx="Computational problems can be for testing">
+<h3>Computational problems can be for testing</h3>
+<div class="tw"><table><colgroup><col style="width:17.4%"><col style="width:82.6%"></colgroup><tr><th class="sh dk" style="background:#1f3a5f;vertical-align:middle"><p><strong>Theorem</strong></p></th><th class="sh dk" style="background:#1f3a5f;vertical-align:middle"><p><strong>Problem</strong></p></th></tr><tr><td style="vertical-align:middle"><p><strong>Theorem 1</strong></p></td><td style="vertical-align:middle"><p>Whether a finite automaton accepts a string</p></td></tr><tr><td style="vertical-align:middle"><p><strong>Theorem 2</strong></p></td><td style="vertical-align:middle"><p>Whether the language of a finite automaton is empty</p></td></tr><tr><td style="vertical-align:middle"><p><strong>Theorem 3</strong></p></td><td style="vertical-align:middle"><p>Whether two automata are equivalent</p></td></tr></table></div>
+</section>
+<section id="theorem-1-a-dfa-is-decidable" data-idx="Theorem 1: A DFA is decidable">
+<h3>Theorem 1:  A<sub>DFA</sub> is decidable</h3>
+<p class="sh" style="background:#eaf1f8;padding:.3rem .6rem;border-radius:6px">A<sub>DFA</sub> = { ⟨D, w⟩ | D is a DFA, w is a string, and D accepts the string w }</p>
+<p><em>⟨D, w⟩ denotes the encoding of D and w.</em></p>
+<p><span class="tc" style="--c:#2a8c82"><strong>Proof:</strong></span></p>
+<p>Consider the TM M:</p>
+<p class="sh" style="background:#eaf1f8;padding:.3rem .6rem;border-radius:6px">M = “On input ⟨D, w⟩, where D is a DFA and w is a string:</p>
+<p class="sh" style="background:#eaf1f8;padding:.3rem .6rem;border-radius:6px">   1.  Simulate D on w.</p>
+<p class="sh" style="background:#eaf1f8;padding:.3rem .6rem;border-radius:6px">   2.  If the simulation ends in an accept state, accept; if it ends in a reject (non-accepting) state, reject.”</p>
+<p class="sh" style="background:#e8f4f2;padding:.3rem .6rem;border-radius:6px"><span class="tc" style="--c:#2a8c82"><strong>Note:  </strong></span>Similarly, A<sub>NFA</sub> and A<sub>RE</sub> are also decidable.</p>
+</section>
+<section id="theorems-2-and-3-e-dfa-and-eq-dfa" data-idx="Theorems 2 and 3 — E DFA and EQ DFA">
+<h2>Theorems 2 and 3 — E<sub>DFA</sub> and EQ<sub>DFA</sub></h2>
+</section>
+<section id="theorem-2-e-dfa-is-a-decidable-language" data-idx="Theorem 2: E DFA is a decidable language">
+<h3>Theorem 2:  E<sub>DFA</sub> is a decidable language</h3>
+<p class="sh" style="background:#eaf1f8;padding:.3rem .6rem;border-radius:6px">E<sub>DFA</sub> = { ⟨D⟩ | D is a DFA and L(D) = ∅ }</p>
+<p><span class="tc" style="--c:#2a8c82"><strong>Proof:</strong></span></p>
+<p>TM input:  M = “On input ⟨D⟩, where D is a DFA:</p>
+<ol>
+<li>Mark the start state of DFA D.
+</li>
+<li>Repeat until no new states get marked.
+</li>
+<li>Mark any state that has a transition coming into it from a state that has already been marked.
+</li>
+<li>If no accept state is marked, accept; else reject.”
+</li></ol>
+</section>
+<section id="theorem-3-eq-dfa-is-a-decidable-language" data-idx="Theorem 3: EQ DFA is a decidable language">
+<h3>Theorem 3:  EQ<sub>DFA</sub> is a decidable language</h3>
+<p class="sh" style="background:#eaf1f8;padding:.3rem .6rem;border-radius:6px">EQ<sub>DFA</sub> = { ⟨D<sub>1</sub>, D<sub>2</sub>⟩ | L(D<sub>1</sub>) = L(D<sub>2</sub>), where D<sub>1</sub> and D<sub>2</sub> are two different DFAs }</p>
+<p><span class="tc" style="--c:#2a8c82"><strong>Proof:</strong></span></p>
+<p>Let L(D<sub>1</sub>) = A and L(D<sub>2</sub>) = B. A DFA D can be constructed from D<sub>1</sub> and D<sub>2</sub> with L(D) = C, where</p>
+<p class="sh" style="background:#eaf1f8;padding:.3rem .6rem;border-radius:6px">C = (A ∖ B) ∪ (B ∖ A)      (the symmetric difference)</p>
+<p>If L(D<sub>1</sub>) = L(D<sub>2</sub>), then C = ∅.</p>
+<p class="sh" style="background:#e9f1f9;padding:.3rem .6rem;border-radius:6px"><span class="tc" style="--c:#2471a3">D exists because regular languages are closed under complement, union and intersection. M then runs the decider for E</span><span class="tc" style="--c:#2471a3"><sub>DFA</sub></span><span class="tc" style="--c:#2471a3"> on ⟨D⟩ and accepts exactly when it accepts (C = ∅ ⟺ A = B).</span><span class="tc" style="--c:#2471a3"><em>   (reconstructed from context)</em></span></p>
+</section>
+<section id="theorem-4-a-cfg" data-idx="Theorem 4 — A CFG">
+<h2>Theorem 4 — A<sub>CFG</sub></h2>
+</section>
+<section id="theorem-4-a-cfg-is-a-decidable-language" data-idx="Theorem 4: A CFG is a decidable language">
+<h3>Theorem 4:  A<sub>CFG</sub> is a decidable language</h3>
+<p class="sh" style="background:#eaf1f8;padding:.3rem .6rem;border-radius:6px">A<sub>CFG</sub> = { ⟨G, w⟩ | G is a CFG that generates the string w }</p>
+<p><span class="tc" style="--c:#2a8c82"><strong>Proof:</strong></span></p>
+<p class="sh" style="background:#eaf1f8;padding:.3rem .6rem;border-radius:6px">M = “On input ⟨G, w⟩ | G is a CFG that generates string w”:</p>
+<ol>
+<li>Convert the CFG G to its CNF (Chomsky normal form).
+</li>
+<li>List all derivations with “2n − 1” steps, where n is the length of the string w. If n = 0, then instead of all derivations, list only those derivations which yield in a single step.
+</li>
+<li>If any of these derivations generates the string w, accept it; else reject.
+</li></ol>
+</section>
+<section id="theorem-5-e-cfg" data-idx="Theorem 5 — E CFG">
+<h2>Theorem 5 — E<sub>CFG</sub></h2>
+</section>
+<section id="theorem-5-e-cfg-is-a-decidable-language" data-idx="Theorem 5: E CFG is a decidable language">
+<h3>Theorem 5:  E<sub>CFG</sub> is a decidable language</h3>
+<p>i.e. we must determine whether a given CFG is empty or not.</p>
+<p class="sh" style="background:#e8f6ec;padding:.3rem .6rem;border-radius:6px"><span class="tc" style="--c:#1e8449"><strong></strong></span><span class="tc" style="--c:#1e8449">E</span><span class="tc" style="--c:#1e8449"><sub>CFG</sub></span><span class="tc" style="--c:#1e8449"> = { ⟨G⟩ | G is a CFG and L(G) = ∅ }</span></p>
+<p><span class="tc" style="--c:#2a8c82"><strong>Proof:</strong></span></p>
+<p>TM M = “On input ⟨G⟩ such that G is a CFG and L(G) = ∅:”</p>
+<ol>
+<li>Mark all the terminal symbols in G.
+</li>
+<li>Repeat until no more variables can be marked.
+</li>
+<li>Mark any variable A where A → U<sub>1</sub>U<sub>2</sub>…U<sub>k</sub> and each symbol U<sub>1</sub>, U<sub>2</sub>, …, U<sub>k</sub> has been marked in an earlier step.
+</li>
+<li>If the start variable ‘S’ is not marked, then accept it; else reject.
+</li></ol>
+</section>
+<section id="theorem-6-eq-cfg-is-undecidable" data-idx="Theorem 6 — EQ CFG is Undecidable">
+<h2>Theorem 6 — EQ<sub>CFG</sub> is Undecidable</h2>
+</section>
+<section id="theorem-6-eq-cfg-is-an-undecidable-langu" data-idx="Theorem 6: EQ CFG is an undecidable language">
+<h3>Theorem 6:  EQ<sub>CFG</sub> is an undecidable language</h3>
+<p class="sh" style="background:#e8f6ec;padding:.3rem .6rem;border-radius:6px"><span class="tc" style="--c:#1e8449"><strong></strong></span><span class="tc" style="--c:#1e8449">EQ</span><span class="tc" style="--c:#1e8449"><sub>CFG</sub></span><span class="tc" style="--c:#1e8449"> = { ⟨G, H⟩ | G and H are two CFGs and L(G) = L(H) }</span></p>
+<ul>
+<li>For EQ<sub>DFA</sub> we utilised closure properties of regular languages.
+</li></ul>
+<p class="sh" style="background:#e8f6ec;padding:.3rem .6rem;border-radius:6px"><span class="tc" style="--c:#1e8449"><strong></strong></span><span class="tc" style="--c:#1e8449">However, context-free languages are closed under union but not closed under complement and intersection.</span></p>
+<p><em>Union of two CFGs is easy to build (S → S</em><em><sub>1</sub></em><em> | S</em><em><sub>2</sub></em><em>), so CFLs are closed under union.</em></p>
+<ul>
+<li>Hence EQ<sub>CFG</sub> is not decidable.
+</li></ul>
+</section>
+<section id="hierarchy-of-language-classes" data-idx="Hierarchy of language classes">
+<h3>Hierarchy of language classes</h3>
+<p style="text-align:center"><img src="../assets/notes/n-decidability/image1.png" alt="Nested ellipses: regular inside context-free inside decidable inside Turing-recognizable" width="440" loading="lazy"></p>
+<p style="text-align:center"><em>Regular ⊂ Context-free ⊂ Decidable ⊂ Turing-recognizable</em></p>
+</section>
+<section id="complexity-theory" data-idx="Complexity Theory">
+<h2>Complexity Theory</h2>
+<ul>
+<li>Computational complexity — space and time.
+</li>
+<li>Focus on only decidable languages.
+</li></ul>
+<p>Let M be a deterministic TM.</p>
+</section>
+<section id="running-time" data-idx="Running time">
+<h3>Running time</h3>
+<p class="sh" style="background:#eaf1f8;padding:.3rem .6rem;border-radius:6px">t : ℕ → ℕ  —  M halts in at most O(t(|x|)) steps for all x ∈ Σ<sup>*</sup></p>
+<p>The running time of M is said to be t if, for every x ∈ Σ<sup>*</sup>, M halts in at most O(t(|x|)) steps.</p>
+</section>
+<section id="space" data-idx="Space">
+<h3>Space</h3>
+<p>The space required by <span class="tc" style="--c:#2471a3">M</span> is said to be S : ℕ → ℕ if, for every x ∈ Σ<sup>*</sup>, M halts <span class="tc" style="--c:#2471a3">using</span> at most O(S(|x|)) cells in its worst tape.</p>
+<p><span class="tc" style="--c:#2471a3"><em>“M” and “using” are missing in the notes (reconstructed from context).</em></span></p>
+<p class="sh" style="background:#e8f6ec;padding:.3rem .6rem;border-radius:6px"><span class="tc" style="--c:#1e8449"><strong></strong></span><span class="tc" style="--c:#1e8449">O(·) is big-O notation (an asymptotic upper bound); the input length is n = |x|.</span></p>
+</section>
+<section id="complexity-classes" data-idx="Complexity classes">
+<h3>Complexity classes</h3>
+<p class="sh" style="background:#eaf1f8;padding:.3rem .6rem;border-radius:6px">Time(t(n)) = { L | ∃ a halting TM M that runs in time t(n) such that L = L(M) }</p>
+<p class="sh" style="background:#eaf1f8;padding:.3rem .6rem;border-radius:6px">Space(S(n)) = { L | ∃ M requiring S(n) such that L = L(M) }</p>
+<p class="sh" style="background:#e9f1f9;padding:.3rem .6rem;border-radius:6px"><span class="tc" style="--c:#2471a3">To match the definitions above, read t(n) as O(t(n)) steps and S(n) as O(S(n)) cells.</span><span class="tc" style="--c:#2471a3"><em>   (reconstructed from context)</em></span></p>
+</section>
+<section id="p-and-np-classes" data-idx="P and NP Classes">
+<h2>P and NP Classes</h2>
+</section>
+<section id="p-class" data-idx="P-class">
+<h3>P-class</h3>
+<p>The class of languages that are decidable in a polynomial amount of time on a deterministic TM.</p>
+<p class="sh" style="background:#eaf1f8;padding:.3rem .6rem;border-radius:6px">P = ∪<sub>k ≥ 0</sub> TIME(n<sup>k</sup>)</p>
+</section>
+<section id="np-class" data-idx="NP-class">
+<h3>NP-class</h3>
+<p><em>(n → non-deterministic)</em></p>
+<p class="sh" style="background:#e8f6ec;padding:.3rem .6rem;border-radius:6px"><span class="tc" style="--c:#1e8449"><strong></strong></span><span class="tc" style="--c:#1e8449">NP = ∪</span><span class="tc" style="--c:#1e8449"><sub>k ≥ 0</sub></span><span class="tc" style="--c:#1e8449"> NTIME(n</span><span class="tc" style="--c:#1e8449"><sup>k</sup></span><span class="tc" style="--c:#1e8449">)</span></p>
+<p><em>The left side must be NP (the class), not N; the N in N.TIME is for non-deterministic.</em></p>
+<p class="sh" style="background:#eaf1f8;padding:.3rem .6rem;border-radius:6px"><span class="tc" style="--c:#1f3a5f"><strong>Question:  </strong></span>Example for P-class.</p>
+<p><span class="tc" style="--c:#2a8c82"><strong>Solution:</strong></span></p>
+<ul>
+<li>There will exist an efficient solution.
+</li>
+<li>Sorting, finding a path between 2 nodes in a graph (shortest path), matrix multiplication, etc.
+</li></ul>
+<p class="sh" style="background:#eaf1f8;padding:.3rem .6rem;border-radius:6px"><span class="tc" style="--c:#1f3a5f"><strong>Question:  </strong></span>Example for NP-class.</p>
+<p><span class="tc" style="--c:#2a8c82"><strong>Solution:</strong></span></p>
+<ul>
+<li>Sudoku puzzle, N-Queens problem, checking whether a given number is prime or not.
+</li></ul>
+<p class="sh" style="background:#e8f6ec;padding:.3rem .6rem;border-radius:6px"><span class="tc" style="--c:#1e8449"><strong></strong></span><span class="tc" style="--c:#1e8449">Primality testing is in P (AKS algorithm, 2002); it is in NP only because P ⊆ NP.</span></p>
+<p><em>Sudoku and N-Queens (generalised versions) are the genuine hard-looking NP examples.</em></p>
+<p style="text-align:center"><img src="../assets/notes/n-decidability/image2.png" alt="Number line with marks at 2, 3, 5, 7, 11 and so on" width="418" loading="lazy"></p>
+<p style="text-align:center"><em>The primes 2, 3, 5, 7, 11, … (reconstructed from context)</em></p>
+<ul>
+<li>Zeta-function.
+</li>
+<li>Lean-Programming.
+</li></ul>
+</section>
+<section id="alternate-definition-of-np-class" data-idx="Alternate Definition of NP-class">
+<h2>Alternate Definition of NP-class</h2>
+<p>L ⊆ Σ<sup>*</sup> is said to be in NP if there exist constants c &gt; 0 and k &gt; 0 and a deterministic polynomial-time TM V (also known as the verifier) such that for all x ∈ Σ<sup>*</sup>:</p>
+<p class="sh" style="background:#eaf1f8;padding:.3rem .6rem;border-radius:6px">x ∈ L  ⟺  ∃ y ∈ Σ<sup>*</sup>,  |y| ≤ c·n<sup>k</sup>,  V(x, y) = 1</p>
+<ul>
+<li>V is a deterministic TM that takes 2 inputs, x and y.
+</li>
+<li>y is the certificate (proof): a string whose length is polynomial, i.e. |x| = n.
+</li></ul>
+</section>
+<section id="examples" data-idx="Examples">
+<h3>Examples</h3>
+<p class="sh" style="background:#eaf1f8;padding:.3rem .6rem;border-radius:6px"><span class="tc" style="--c:#1f3a5f"><strong>Question:  </strong></span>1.  Graph Isomorphism  (G<sub>1</sub> ≅ G<sub>2</sub>):  v<sub>1</sub> — v<sub>2</sub>  ⟹  f(v<sub>1</sub>) — f(v<sub>2</sub>)</p>
+<p class="sh" style="background:#e9f1f9;padding:.3rem .6rem;border-radius:6px"><span class="tc" style="--c:#2471a3">Certificate y = the bijection f; V checks that every edge v₁ — v₂ of G₁ maps to the edge f(v₁) — f(v₂) of G₂.</span><span class="tc" style="--c:#2471a3"><em>   (reconstructed from context)</em></span></p>
+<p class="sh" style="background:#eaf1f8;padding:.3rem .6rem;border-radius:6px"><span class="tc" style="--c:#1f3a5f"><strong>Question:  </strong></span>2.  Clique problem:   CLIQUE = { (G, K) | G has a complete graph of size ≥ K }</p>
+<p class="sh" style="background:#e8f6ec;padding:.3rem .6rem;border-radius:6px"><span class="tc" style="--c:#1e8449"><strong></strong></span><span class="tc" style="--c:#1e8449">G has a complete subgraph (a clique) with at least K vertices</span></p>
+<p><span class="tc" style="--c:#2a8c82"><strong>Solution:</strong></span></p>
+<p style="text-align:center"><img src="../assets/notes/n-decidability/image3.png" alt="Graph with vertices 1 to 6: edges 1-3, 1-4, 3-4, 1-2, 2-3, 2-5, 2-6; triangle 1,2,3 highlighted" width="265" loading="lazy"></p>
+<p>Ex: K = 3, as each of 1, 2, 3 is connected with the other two. Vertex 4 is connected only to 1 and 3, but not to 2. Accepted: ((1,2,3), (1,4,3)), K = 3.</p>
+<p class="sh" style="background:#e8f6ec;padding:.3rem .6rem;border-radius:6px"><span class="tc" style="--c:#1e8449"><strong></strong></span><span class="tc" style="--c:#1e8449">K is a number. A clique is a set of K vertices of the undirected graph G in which every pair is joined by an edge (a complete subgraph).</span></p>
+</section>
+<section id="np-algorithm-for-clique" data-idx="NP Algorithm for CLIQUE">
+<h2>NP Algorithm for CLIQUE</h2>
+<p class="sh" style="background:#eaf1f8;padding:.3rem .6rem;border-radius:6px"><span class="tc" style="--c:#1f3a5f"><strong>Question:  </strong></span>NP algorithm. (Only the heading is written; the task — show CLIQUE ∈ NP by giving a certificate and a verifier — is reconstructed from context.)</p>
+<p><span class="tc" style="--c:#2a8c82"><strong>Solution:</strong></span></p>
+<ul>
+<li>Input: (G, K).
+</li>
+<li>Certificate: U = { V<sub>1</sub>, V<sub>2</sub>, …, V<sub>K</sub> }.
+</li></ul>
+</section>
+<section id="verifier-s-algorithm-g-k-u" data-idx="Verifier’s algorithm (G, K, U)">
+<h3>Verifier’s algorithm  (G, K, U)</h3>
+<p class="sh" style="background:#e9f1f9;padding:.3rem .6rem;border-radius:6px"><span class="tc" style="--c:#2471a3"><strong>0.  </strong></span><span class="tc" style="--c:#2471a3">Check that U consists of K distinct vertices of G.</span><span class="tc" style="--c:#2471a3"><em>   (reconstructed from context)</em></span></p>
+<p class="sh" style="background:#e8f6ec;padding:.3rem .6rem;border-radius:6px"><span class="tc" style="--c:#1e8449"><strong></strong></span><span class="tc" style="--c:#1e8449">1.  For every pair V</span><span class="tc" style="--c:#1e8449"><sub>i</sub></span><span class="tc" style="--c:#1e8449">, V</span><span class="tc" style="--c:#1e8449"><sub>j</sub></span><span class="tc" style="--c:#1e8449"> ∈ U with i ≠ j, check whether (V</span><span class="tc" style="--c:#1e8449"><sub>i</sub></span><span class="tc" style="--c:#1e8449">, V</span><span class="tc" style="--c:#1e8449"><sub>j</sub></span><span class="tc" style="--c:#1e8449">) ∈ E (the set of edges).</span></p>
+<p><em>The pair (V</em><em><sub>i</sub></em><em>, V</em><em><sub>j</sub></em><em>) is a pair of vertices taken from U, not an element of U.</em></p>
+<p>2.  If the check fails for any pair, then reject; else accept.</p>
+<p class="sh" style="background:#e9f1f9;padding:.3rem .6rem;border-radius:6px"><span class="tc" style="--c:#2471a3">There are K(K − 1)/2 pairs, so V runs in time polynomial in the input size, and |U| ≤ |V(G)| is polynomial: hence CLIQUE ∈ NP.</span><span class="tc" style="--c:#2471a3"><em>   (reconstructed from context)</em></span></p>
+</section>
+</article>
+</div>
+<script src="../assets/ref.js"></script>
+</body>
+</html>

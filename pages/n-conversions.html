@@ -98,7 +98,6 @@
 <h3>From R.L to R.E</h3>
 <div class="tw"><table><colgroup><col style="width:63.6%"><col style="width:36.4%"></colgroup><tr><th class="sh dk" style="background:#1f3a5f;vertical-align:middle"><p><strong>R.L</strong></p></th><th class="sh dk" style="background:#1f3a5f;vertical-align:middle"><p><strong>R.E</strong></p></th></tr><tr><td style="vertical-align:middle"><p>①  { w ∈ {0,1}<sup>*</sup> | w has single 1 }</p></td><td style="vertical-align:middle"><p>0<sup>*</sup>10<sup>*</sup></p></td></tr><tr><td style="vertical-align:middle"><p>②  { w ∈ {0,1}<sup>*</sup> | w has at most single 1 }</p></td><td style="vertical-align:middle"><p>0<sup>*</sup> + 0<sup>*</sup>10<sup>*</sup></p></td></tr><tr><td style="vertical-align:middle"><p>③  { w ∈ {0,1}<sup>*</sup> | |w| is divisible by 3 }</p></td><td style="vertical-align:middle"><p>((0 + 1)(0 + 1)(0 + 1))<sup>*</sup></p></td></tr><tr><td style="vertical-align:middle"><p>④  { w ∈ {0,1}<sup>*</sup> | w has 1 at every odd position  (|w| is odd) }</p></td><td style="vertical-align:middle"><p>1((0 + 1)1)<sup>*</sup></p></td></tr></table></div>
 <p>… and so on.</p>
-<p><em>Checked: every row except the two flagged above is correct (“single 1” means exactly one 1).</em></p>
 </section>
 <section id="regular-expression-regular-language-defi" data-idx="Regular Expression ⟷ Regular Language (definitions)">
 <h2>Regular Expression ⟷ Regular Language (definitions)</h2>
@@ -222,7 +221,6 @@
 <p class="sh" style="background:#eaf1f8;padding:.3rem .6rem;border-radius:6px">q<sub>1</sub> = ε + q<sub>1</sub>(ab + ba)        [ R = q<sub>1</sub>,  Q = ε,  P = (ab + ba) ]</p>
 <p class="sh" style="background:#eaf1f8;padding:.3rem .6rem;border-radius:6px">q<sub>1</sub> = ε(ab + ba)<sup>*</sup></p>
 <p class="sh" style="background:#e9f1f9;padding:.3rem .6rem;border-radius:6px"><span class="tc" style="--c:#2471a3">= (ab + ba)</span><span class="tc" style="--c:#2471a3"><sup>*</sup></span><span class="tc" style="--c:#2471a3">, since εR = R, and ε ∉ (ab + ba), so Arden’s condition holds. (reconstructed from context)</span></p>
-<p><em>Checked: all four equations match the diagram and the substitutions are correct.</em></p>
 </section>
 <section id="worked-example-dfa-regular-expression-st" data-idx="Worked Example: DFA → Regular Expression (State Elimination)">
 <h2>Worked Example: DFA → Regular Expression (State Elimination)</h2>
@@ -233,7 +231,6 @@
 <p class="sh" style="background:#eaf1f8;padding:.3rem .6rem;border-radius:6px"><strong>R.E = a</strong><strong><sup>*</sup></strong><strong>b(a ∪ b)</strong><strong><sup>*</sup></strong></p>
 <p class="sh" style="background:#e8f6ec;padding:.3rem .6rem;border-radius:6px"><span class="tc" style="--c:#1e8449"><strong></strong></span><span class="tc" style="--c:#1e8449">In a GNFA only q_accept accepts; q₂ is an ordinary state (drawn that way here).</span></p>
 <p><em>The final answer is unaffected.</em></p>
-<p><em>Checked: the DFA accepts exactly the strings containing at least one b, which is a*b(a ∪ b)*.</em></p>
 </section>
 <section id="worked-example-dfa-regular-expression-3-" data-idx="Worked Example: DFA → Regular Expression (3 states)">
 <h2>Worked Example: DFA → Regular Expression (3 states)</h2>

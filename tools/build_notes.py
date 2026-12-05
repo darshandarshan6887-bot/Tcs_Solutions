@@ -31,6 +31,8 @@ NOTES = [
   'DFA minimisation, pumping lemma, grammars, parse trees, ambiguity, Chomsky normal form', ['Automata & languages', 'Grammars, PDAs & TMs'], '#e0556b'),
  ('n-pda-tm', 'Theory_of_Computation_Notes', 'PDAs, Turing Machines and Decidability',
   'Pushdown automata, Turing machines, variants, decidability of DFA problems', ['Grammars, PDAs & TMs'], '#2f7de1'),
+ ('n-decidability', 'TCS_Notes_Part4_Clean', 'Decidability and Complexity: P and NP',
+  'Decidable problems for DFAs and CFGs, EQ_CFG undecidable, time and space, P, NP, verifiers, CLIQUE', ['Grammars, PDAs & TMs'], '#14a07d'),
 ]
 
 HEAD = '''<!doctype html>
@@ -82,10 +84,14 @@ LABEL_ONLY = re.compile(r'[✗✘]\s*(as written in (the )?notes|in the notes|or
 def clean_markup(h):
     def para(m):
         t = plain(m.group(0))
+        if re.search(r'is a slip for|contradicts .undirected', t): return ''     # remarks about a slip of the pen
+        if t.startswith('⚠'): return ''                              # reviewer remarks about the handwriting
         if LABEL_ONLY.fullmatch(t) or re.fullmatch(r'(as written in (the )?notes|in the notes|original( text)?)\s*:?', t, re.I): return ''                       # red-cross label whose text was struck out
         if re.match(r'(corrected|original|as written)( text| version| in (the )?notes)?\s*:?\s*$', t, re.I): return ''
         if re.match(r'corrected\s*:', t, re.I):                    # "Corrected: ..." label in front of the right version
             return re.sub(r'Corrected\s*:\s*', '', m.group(0), count=1, flags=re.I)
+        if re.match(r'checked\s*:', t, re.I):                       # "Checked: ..." review stamp, dropped
+            return ''
         if t.startswith('✓'):                                       # green-tick label in front of the corrected text
             return re.sub(r'✓\s*(?:Corrected(?: text| version)?\s*:?\s*)?', '', m.group(0), count=1)
         return m.group(0)
