@@ -128,7 +128,7 @@ def main():
     print('TOTAL', totals)
     if report: return
     m = S.load_manifest()
-    old = [p for p in m['pages'] if p['id'] == 'cheatsheet']
+    old = [p for p in m['pages'] if p['id'] in ('cheatsheet', 'exam-cheatsheet')]
     for p in old:
         p['title'] = 'All formulas on one page'; p['order'] = 1; p['topic'] = 'Every chapter on a single printable sheet'
     m['pages'] = [p for p in m['pages'] if p.get('group') != 'ref'] + old + entries

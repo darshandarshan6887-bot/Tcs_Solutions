@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>COMP202 Exam-Only Cheat Sheet</title>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@700&family=Patrick+Hand&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#e9e4d6;--paper:#fffef6;--lines:#cfe3f5;--ink:#1d2b6b;--mar:#e0556b;--given:#1f6fd1;--formula:#d9730d;--check:#168a4a;--why:#e3f0ff;--fin:#e6f8ee;--pen:#e0556b;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#15151f;--paper:#22232f;--lines:#33384f;--ink:#e6e8ff;--mar:#ff7b90;--given:#6fb1ff;--formula:#ffb066;--check:#59d98e;--why:#1d3250;--fin:#133a2a}}
+html{color-scheme:light dark;scroll-padding-top:70px}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:'Patrick Hand','Comic Sans MS',cursive,sans-serif;font-size:20px;line-height:32px;padding:12px}
+.wrap{max-width:880px;margin:0 auto}
+h1{font-family:'Caveat','Brush Script MT',cursive;font-weight:700;color:var(--mar);text-align:center;font-size:44px;line-height:52px;margin:8px 0 0}
+.sub{text-align:center;font-size:17px;margin:0 0 10px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;border:2px dashed var(--mar);border-radius:14px;padding:6px 10px;margin:0 0 26px;position:sticky;top:env(safe-area-inset-top,0px);background:var(--paper);z-index:5}
+.chips a{color:var(--ink);text-decoration:none;border:2px solid var(--mar);border-radius:16px;padding:0 10px;font-size:17px}
+section{--tint:color-mix(in srgb,var(--pen) 14%,var(--paper));background:var(--paper) repeating-linear-gradient(transparent 0 31px,var(--lines) 31px 32px);border-left:6px double var(--pen);border-radius:6px;box-shadow:0 4px 14px rgba(0,0,0,.18);padding:6px 16px 14px 20px;margin-bottom:26px;overflow-wrap:anywhere}
+#q2,#q7,#q12{--pen:#2f7de1}#q3,#q8,#q13{--pen:#14a07d}#q4,#q9,#q14{--pen:#e59a0b}#q5,#q10{--pen:#8b5cf6}
+h2{font-family:'Caveat','Brush Script MT',cursive;font-weight:700;font-size:33px;line-height:40px;color:var(--pen);margin:6px 0;text-decoration:underline wavy var(--pen);text-underline-offset:6px}
+h3{margin:12px 0 0;color:var(--pen);font-size:22px}
+p{margin:0}.p{break-inside:avoid;page-break-inside:avoid}
+.qb{background:var(--tint);border-left:4px solid var(--pen);padding:2px 12px;margin:6px 0}
+.gv{color:var(--given);font-weight:bold}.fm{color:var(--formula);font-weight:bold}.ck{color:var(--check);font-weight:bold}.sl{color:var(--pen);font-weight:bold}
+.why{background:var(--why);border-radius:6px;padding:2px 12px;margin:4px 0}
+.s{border-left:4px dashed var(--pen);padding-left:10px;margin:2px 0}.s b{color:var(--pen)}.s .s{margin:2px 0 2px 14px;border-left:3px dotted var(--pen)}
+.note,.mist,.tip{background:#fff3b0;color:#4a3b00;border-radius:8px;padding:2px 12px;margin:6px 0;line-height:28px}
+.note{background:#ffe0e4}.tip{background:#d9f2ff;color:#0b3550}
+.fin{background:var(--fin);border:3px solid #168a4a;border-radius:10px;box-shadow:3px 3px 0 #168a4a;font-weight:bold;padding:2px 12px;margin:10px 4px 6px 0}
+.bd{background:#1e4a38;color:#f4f1de;border:6px solid #8b6b3d;border-radius:8px;padding:6px 14px;margin:8px 0;font-family:monospace;font-size:16px;line-height:26px;overflow-x:auto;white-space:pre}
+.y{color:#ffe08a}.b{color:#8fd3ff}.pk{color:#ff9eb5}.g{color:#8ef0a8}
+svg{display:block;margin:8px auto;max-width:600px;width:100%;height:auto;background:#1e4a38;border:6px solid #8b6b3d;border-radius:8px;box-sizing:border-box;font-family:'Patrick Hand',sans-serif}
+table.t{border-collapse:collapse;background:#1e4a38;color:#f4f1de;border:4px solid #8b6b3d;font-family:monospace;font-size:15px;margin:6px 0}
+.t td,.t th{border:1px solid #8b6b3d;padding:0 8px;text-align:center;line-height:26px}
+.sc{overflow-x:auto}table.sm{border-collapse:collapse;width:100%;background:var(--paper);font-size:18px}.sm td,.sm th{border:2px solid var(--ink);padding:0 8px;text-align:left}
+@media print{.chips{display:none}section{box-shadow:none}.qb,.fin,.why,.note,.mist,.tip{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+td{border:1px solid var(--pen);padding:0 8px}table{border-collapse:collapse;margin:6px 0}</style></head><body><div class="wrap">
+<h1>Exam-Only Cheat Sheet</h1>
+<p class="sub">From End Term papers Dec 2024, 2025 and 2026 only. The tag shows which years asked it.</p>
+<section id="s1"><h2>Logic and proofs</h2>
+<p class="p" id="e1" data-idx="Translation"><b>Translation</b> <small>[2024, 2025, 2026]</small>: “All A are B”: ∀x(A→B). “Some A are B”: ∃x(A∧B).</p>
+<p class="p" id="e2" data-idx="Negation"><b>Negation</b> <small>[2024, 2026]</small>: ¬∀x(P→Q) ≡ ∃x(P∧¬Q). Order matters: ∀x∃y differs from ∃y∀x.</p>
+<p class="p" id="e3" data-idx="Implication forms"><b>Implication forms</b> <small>[2025, 2026]</small>: p→q: converse q→p, contrapositive ¬q→¬p (equivalent).</p>
+<p class="p" id="e4" data-idx="Inference"><b>Inference</b> <small>[2024, 2026]</small>: p, p→q ⊢ q. Knowing ¬P and (P∧Q)→R tells nothing about R. p∧¬p is a contradiction. ¬(p↔q) ⊨ p∨q.</p>
+</section>
+<section id="s2"><h2>Counting</h2>
+<p class="p" id="e5" data-idx="Combinations"><b>Combinations</b> <small>[2024, 2026]</small>: C(n,r)=n!/(r!(n−r)!). “At least k”: add the cases. 8-bit strings with three 1s: C(8,3)=56.</p>
+<p class="p" id="e6" data-idx="Binomial"><b>Binomial</b> <small>[2024, 2025]</small>: (a+b)ⁿ = Σ C(n,k) aⁿ⁻ᵏbᵏ. Term independent of x: make the total power 0.</p>
+<p class="p" id="e7" data-idx="Pigeonhole"><b>Pigeonhole</b> <small>[2024, 2025, 2026]</small>: Some box has ≥ ⌈N/k⌉. To force m in a box: k(m−1)+1 objects.</p>
+<p class="p" id="e8" data-idx="Multinomial, Catalan"><b>Multinomial, Catalan</b> <small>[2026]</small>: n!/(n₁!n₂!n₃!). Balanced P/R sequences: C(2n,n)/(n+1).</p>
+<p class="p" id="e9" data-idx="Generating functions"><b>Generating functions</b> <small>[2024, 2026]</small>: 1,1,1,… = 1/(1−x). First n ones = (1−xⁿ)/(1−x). At least 2: x²/(1−x). Even: 1/(1−x²).</p>
+</section>
+<section id="s3"><h2>Induction, recurrences, relations</h2>
+<p class="p" id="e10" data-idx="Induction"><b>Induction</b> <small>[2025, 2026]</small>: Base case, assume P(k), prove P(k+1), and say where the assumption is used.</p>
+<p class="p" id="e11" data-idx="Recurrence"><b>Recurrence</b> <small>[2025]</small>: Split by the last step. Steps of 1, 2, 3: aₙ=aₙ₋₁+aₙ₋₂+aₙ₋₃; a₀=1, a₁=1, a₂=2.</p>
+<p class="p" id="e12" data-idx="Relations"><b>Relations</b> <small>[2026]</small>: Reflexive: diagonal all 1. Symmetric: M=Mᵀ. Transitive: (a,b),(b,c)⇒(a,c). Relations: 2^(n²); symmetric: 2^(n(n+1)/2). Partitions into k blocks: S(n,k).</p>
+</section>
+<section id="s4"><h2>Automata and grammars</h2>
+<p class="p" id="e13" data-idx="DFA minimisation"><b>DFA minimisation</b> <small>[2024, 2025, 2026]</small>: Remove unreachable states, split accepting / non-accepting, refine until nothing changes.</p>
+<p class="p" id="e14" data-idx="Language operations"><b>Language operations</b> <small>[2025]</small>: L⁺ is one or more words of L; L* also includes ε; Lᴿ reverses every word.</p>
+<p class="p" id="e15" data-idx="Regular expressions"><b>Regular expressions</b> <small>[2024, 2026]</small>: State elimination: path i→k→j becomes R_ik (R_kk)* R_kj.</p>
+<p class="p" id="e16" data-idx="Pumping lemma"><b>Pumping lemma</b> <small>[2026]</small>: Pick w with |w|≥N; w=xyz, |xy|≤N, |y|≥1; show some xyⁱz is not in L.</p>
+<p class="p" id="e17" data-idx="CFG"><b>CFG</b> <small>[2024, 2025, 2026]</small>: S→aSb|ε gives aⁿbⁿ; S→cSpp|cpp gives cⁿp²ⁿ. Palindromes: S→aSa|bSb|ε.</p>
+<p class="p" id="e18" data-idx="PDA"><b>PDA</b> <small>[2025, 2026]</small>: Push to count, pop to match. Deterministic PDA: at most one move in each situation.</p>
+</section>
+<section id="s5"><h2>Turing machines and complexity</h2>
+<p class="p" id="e19" data-idx="TM"><b>TM</b> <small>[2024, 2026]</small>: Configuration u q v: head on first symbol of v. To count pairs, mark them and write a symbol at the end.</p>
+<p class="p" id="e20" data-idx="Decidability"><b>Decidability</b> <small>[2025, 2026]</small>: DFA equivalence and CFG emptiness are decidable; CFG equivalence is not. “More than k steps” on some / all inputs is decidable.</p>
+<p class="p" id="e21" data-idx="NP"><b>NP</b> <small>[2025, 2026]</small>: NP: certificate checkable in polynomial time. NP-complete: in NP and every NP problem reduces to it.</p>
+</section>
+</div></body></html>

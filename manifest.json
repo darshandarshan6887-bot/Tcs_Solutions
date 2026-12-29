@@ -400,124 +400,6 @@
    ]
   },
   {
-   "id": "cheatsheet",
-   "title": "All formulas on one page",
-   "file": "pages/cheatsheet.html",
-   "group": "ref",
-   "order": 1,
-   "color": "#8b5cf6",
-   "topic": "Every chapter on a single printable sheet",
-   "tags": []
-  },
-  {
-   "id": "cs-counting",
-   "title": "1 · Counting rules and pigeonhole",
-   "file": "pages/cs-counting.html",
-   "group": "ref",
-   "order": 2,
-   "color": "#e0556b",
-   "topic": "Product, sum, division and subtraction rules, inclusion–exclusion, pigeonhole, Ramsey · 4 must know, 13 in total",
-   "tags": [
-    "Counting"
-   ]
-  },
-  {
-   "id": "cs-binomial",
-   "title": "2 · Permutations, combinations and binomials",
-   "file": "pages/cs-binomial.html",
-   "group": "ref",
-   "order": 3,
-   "color": "#2f7de1",
-   "topic": "Arrangements, selections, stars and bars, binomial identities, derangements, Catalan numbers · 7 must know, 19 in total",
-   "tags": [
-    "Counting"
-   ]
-  },
-  {
-   "id": "cs-recurrence",
-   "title": "3 · Recurrences and generating functions",
-   "file": "pages/cs-recurrence.html",
-   "group": "ref",
-   "order": 4,
-   "color": "#14a07d",
-   "topic": "Linear homogeneous recurrences, characteristic roots, Fibonacci, generating functions · 5 must know, 10 in total",
-   "tags": [
-    "Generating functions & recurrences"
-   ]
-  },
-  {
-   "id": "cs-induction",
-   "title": "4 · Induction, recursion and program correctness",
-   "file": "pages/cs-induction.html",
-   "group": "ref",
-   "order": 5,
-   "color": "#e59a0b",
-   "topic": "Induction, strong induction, recursive algorithms, loop invariants · 2 must know, 7 in total",
-   "tags": [
-    "Induction & recursion"
-   ]
-  },
-  {
-   "id": "cs-logic",
-   "title": "5 · Logic and proofs",
-   "file": "pages/cs-logic.html",
-   "group": "ref",
-   "order": 6,
-   "color": "#8b5cf6",
-   "topic": "Connectives, equivalences, rules of inference, quantifiers, proof methods · 7 must know, 10 in total",
-   "tags": [
-    "Logic & proofs"
-   ]
-  },
-  {
-   "id": "cs-relations",
-   "title": "6 · Relations, equivalence and order",
-   "file": "pages/cs-relations.html",
-   "group": "ref",
-   "order": 7,
-   "color": "#0ea5b7",
-   "topic": "Relation properties, equivalence classes, partitions, partial orders, closures, Warshall · 3 must know, 9 in total",
-   "tags": [
-    "Relations"
-   ]
-  },
-  {
-   "id": "cs-automata",
-   "title": "7 · Automata and regular languages",
-   "file": "pages/cs-automata.html",
-   "group": "ref",
-   "order": 8,
-   "color": "#d6336c",
-   "topic": "DFA design, NFA to DFA, regular expressions, minimisation, closure, pumping lemma · 14 must know, 19 in total",
-   "tags": [
-    "Automata & languages"
-   ]
-  },
-  {
-   "id": "cs-cfg-pda",
-   "title": "8 · Context-free grammars and pushdown automata",
-   "file": "pages/cs-cfg-pda.html",
-   "group": "ref",
-   "order": 9,
-   "color": "#2f7de1",
-   "topic": "CFG design, parse trees, ambiguity, Chomsky normal form, PDAs, pumping lemma for CFLs · 6 must know, 8 in total",
-   "tags": [
-    "Grammars, PDAs & TMs"
-   ]
-  },
-  {
-   "id": "cs-tm",
-   "title": "9 · Turing machines, decidability and complexity",
-   "file": "pages/cs-tm.html",
-   "group": "ref",
-   "order": 10,
-   "color": "#14a07d",
-   "topic": "Turing machines, recognisable vs decidable, A_DFA, E_DFA, EQ_DFA, A_TM, P, NP, PSPACE · 10 must know, 15 in total",
-   "tags": [
-    "Grammars, PDAs & TMs"
-   ]
-  },
-  {
    "id": "n-counting",
    "title": "Counting and Pigeonhole",
    "file": "pages/n-counting.html",
@@ -626,6 +508,146 @@
    "order": 9,
    "color": "#14a07d",
    "topic": "Decidable problems for DFAs and CFGs, EQ_CFG undecidable, time and space, P, NP, verifiers, CLIQUE",
+   "tags": [
+    "Grammars, PDAs & TMs"
+   ]
+  },
+  {
+   "id": "exam-dec2026",
+   "title": "End Term – Dec 2026",
+   "file": "pages/exam-dec2026.html",
+   "group": "exam",
+   "order": 3,
+   "color": "#14a07d",
+   "topic": "End term exam, 9 Dec 2026",
+   "qcount": 5,
+   "tags": [
+    "Full papers"
+   ]
+  },
+  {
+   "id": "cheatsheet",
+   "title": "All formulas on one page",
+   "file": "pages/cheatsheet.html",
+   "group": "ref",
+   "order": 1,
+   "color": "#8b5cf6",
+   "topic": "Every chapter on a single printable sheet",
+   "tags": []
+  },
+  {
+   "id": "exam-cheatsheet",
+   "title": "All formulas on one page",
+   "file": "pages/exam-cheatsheet.html",
+   "group": "ref",
+   "order": 1,
+   "color": "#e0556b",
+   "topic": "Every chapter on a single printable sheet"
+  },
+  {
+   "id": "cs-counting",
+   "title": "1 · Counting rules and pigeonhole",
+   "file": "pages/cs-counting.html",
+   "group": "ref",
+   "order": 2,
+   "color": "#e0556b",
+   "topic": "Product, sum, division and subtraction rules, inclusion–exclusion, pigeonhole, Ramsey · 4 must know, 13 in total",
+   "tags": [
+    "Counting"
+   ]
+  },
+  {
+   "id": "cs-binomial",
+   "title": "2 · Permutations, combinations and binomials",
+   "file": "pages/cs-binomial.html",
+   "group": "ref",
+   "order": 3,
+   "color": "#2f7de1",
+   "topic": "Arrangements, selections, stars and bars, binomial identities, derangements, Catalan numbers · 7 must know, 19 in total",
+   "tags": [
+    "Counting"
+   ]
+  },
+  {
+   "id": "cs-recurrence",
+   "title": "3 · Recurrences and generating functions",
+   "file": "pages/cs-recurrence.html",
+   "group": "ref",
+   "order": 4,
+   "color": "#14a07d",
+   "topic": "Linear homogeneous recurrences, characteristic roots, Fibonacci, generating functions · 6 must know, 10 in total",
+   "tags": [
+    "Generating functions & recurrences"
+   ]
+  },
+  {
+   "id": "cs-induction",
+   "title": "4 · Induction, recursion and program correctness",
+   "file": "pages/cs-induction.html",
+   "group": "ref",
+   "order": 5,
+   "color": "#e59a0b",
+   "topic": "Induction, strong induction, recursive algorithms, loop invariants · 2 must know, 7 in total",
+   "tags": [
+    "Induction & recursion"
+   ]
+  },
+  {
+   "id": "cs-logic",
+   "title": "5 · Logic and proofs",
+   "file": "pages/cs-logic.html",
+   "group": "ref",
+   "order": 6,
+   "color": "#8b5cf6",
+   "topic": "Connectives, equivalences, rules of inference, quantifiers, proof methods · 7 must know, 10 in total",
+   "tags": [
+    "Logic & proofs"
+   ]
+  },
+  {
+   "id": "cs-relations",
+   "title": "6 · Relations, equivalence and order",
+   "file": "pages/cs-relations.html",
+   "group": "ref",
+   "order": 7,
+   "color": "#0ea5b7",
+   "topic": "Relation properties, equivalence classes, partitions, partial orders, closures, Warshall · 4 must know, 9 in total",
+   "tags": [
+    "Relations"
+   ]
+  },
+  {
+   "id": "cs-automata",
+   "title": "7 · Automata and regular languages",
+   "file": "pages/cs-automata.html",
+   "group": "ref",
+   "order": 8,
+   "color": "#d6336c",
+   "topic": "DFA design, NFA to DFA, regular expressions, minimisation, closure, pumping lemma · 15 must know, 19 in total",
+   "tags": [
+    "Automata & languages"
+   ]
+  },
+  {
+   "id": "cs-cfg-pda",
+   "title": "8 · Context-free grammars and pushdown automata",
+   "file": "pages/cs-cfg-pda.html",
+   "group": "ref",
+   "order": 9,
+   "color": "#2f7de1",
+   "topic": "CFG design, parse trees, ambiguity, Chomsky normal form, PDAs, pumping lemma for CFLs · 6 must know, 8 in total",
+   "tags": [
+    "Grammars, PDAs & TMs"
+   ]
+  },
+  {
+   "id": "cs-tm",
+   "title": "9 · Turing machines, decidability and complexity",
+   "file": "pages/cs-tm.html",
+   "group": "ref",
+   "order": 10,
+   "color": "#14a07d",
+   "topic": "Turing machines, recognisable vs decidable, A_DFA, E_DFA, EQ_DFA, A_TM, P, NP, PSPACE · 11 must know, 15 in total",
    "tags": [
     "Grammars, PDAs & TMs"
    ]
